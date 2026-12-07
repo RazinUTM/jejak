@@ -6,7 +6,7 @@ State and images live in IndexedDB on the device; data leaves only through the m
 ## Files
 - `index.html`, `style.css`, `app.js` — UI (Peta · Hari Ini · Galeri · Saya · Ibu bapa behind PIN)
 - `engine.js` — scheduler (6.3), XP rules (6.4), levels (6.5); pure functions
-- `content/t4-b01.json` … `content/t4-b10.json` — Tingkatan 4 content packs, Bab 1–10 (3 cards × 12 facts each). Every fact carries the KSSM Sejarah T4 textbook page it comes from (`page`); a parent can correct a page in the parent view. Pages were matched against an OCR of the textbook, so spot-check before relying on them.
+- `content/t4-b01.json` … `content/t4-b10.json` — Tingkatan 4 content packs, Bab 1–10 (3 cards × 12 facts each; Bab 3 and Bab 4 have a fourth card). Every fact carries the KSSM Sejarah T4 textbook page it comes from (`page`); a parent can correct a page in the parent view. Pages were matched against an OCR of the textbook, so spot-check before relying on them.
 - `sw.js`, `manifest.webmanifest`, `icon.svg` — offline / installable when served over HTTPS (e.g. GitHub Pages)
 - `test_engine.js` — `node test_engine.js` reproduces the worked example (70, 130, 0, 0, 100 XP)
 

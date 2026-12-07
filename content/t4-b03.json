@@ -10,6 +10,311 @@
  },
  "cards": [
   {
+   "id": "t4-b03-k4",
+   "title": "Nasionalisme sebelum perang dan perang di Eropah",
+   "sub": "3.1, 3.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kelantan, 1915. Di Pasir Puteh, Tok Janggut bangkit menentang British. Di Istanbul, khalifah Uthmaniyah baru sahaja menyeru umat Islam bangkit menentang penjajah.",
+      "ask": {
+       "q": "Apa yang mempengaruhi kebangkitan Tok Janggut?",
+       "o": [
+        "Penglibatan empayar Uthmaniyah dalam Perang Dunia Pertama",
+        "Arahan Jepun",
+        "Penubuhan UMNO"
+       ],
+       "w": "Ia turut dikaitkan dengan isu cukai (hlm. 52)."
+      }
+     },
+     {
+      "t": "Tahun 1920-an. Akhbar Melayu menyiarkan kisah seekor burung tekukur yang terkurung dalam \"sangkar emas\". Pembaca faham: ini cerita tentang negeri yang hilang kebebasan.",
+      "ask": {
+       "q": "Kenapa penulis bercerita melalui haiwan?",
+       "o": [
+        "Undang-undang British mengongkong penerbitan akhbar",
+        "Kerana cerita kanak-kanak lebih laku",
+        "Kerana burung tekukur lambang British"
+       ],
+       "w": "Hlm. 53."
+      }
+     },
+     {
+      "t": "Eropah, Jun 1944. Ribuan tentera Bersekutu mendarat di pantai Normandy, Perancis. Jerman menyangka mereka akan datang ikut Calais."
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Enakmen Undang-Undang Islam 1904: sesiapa mencetak atau mengedar tulisan agama dan politik Islam tanpa izin sultan boleh dipenjara",
+     "page": 52,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "British menubuhkan Jabatan Siasatan Jenayah (CID) dan Biro Siasatan Politik untuk mengawasi gerakan Islah Islamiah",
+     "page": 52,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "11 November 1914: empayar Uthmaniyah menyeru umat Islam yang ditindas penjajah Barat supaya bangkit",
+     "page": 52,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Penentangan Tok Janggut di Pasir Puteh, Kelantan dipengaruhi penglibatan Uthmaniyah dalam Perang Dunia Pertama dan isu cukai",
+     "page": 52,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "\"Cerita Tekukur\" dalam akhbar Melayu (1920) menyatakan hasrat merdeka secara berselindung; \"Tekukur 1874\" dan \"1909\" merujuk tarikh British menguasai negeri Melayu",
+     "page": 53,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Seditious Publication (Prohibition) Enactment 1919 dan undang-undang penerbitan menyekat orang Melayu menyatakan sikap politik",
+     "page": 53,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Semasa Perang Dunia Pertama, Raja-raja Melayu diminta menyokong British dan hasil bijih timah serta getah membiayai operasi perang British",
+     "page": 57,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Perang Dunia Pertama menamatkan pemerintahan beraja di Jerman, Austria-Hungary, Rusia dan empayar Uthmaniyah; Turki menjadi republik di bawah Mustafa Kemal Ataturk",
+     "page": 57,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Operasi Barbarossa: Jerman menyerang Rusia, menyasarkan Leningrad, Moscow dan Stalingrad",
+     "page": 60,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Januari 1943: Jeneral Friedrich Von Paulus menyerah kalah kepada tentera Rusia di Stalingrad",
+     "page": 62,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "\"D-Day\", Jun 1944: tentera Bersekutu mendarat di Normandy setelah memperdaya Jerman bahawa pendaratan di Calais",
+     "page": 63,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Hitler mati pada April 1945; Jerman menyerah kalah dan perang enam tahun di Eropah tamat",
+     "page": 63,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Enakmen Undang-Undang Islam",
+     "date": "1904",
+     "show": "1904"
+    },
+    {
+     "id": "E2",
+     "label": "Seruan empayar Uthmaniyah",
+     "date": "1914-11-11",
+     "show": "11 Nov 1914"
+    },
+    {
+     "id": "E3",
+     "label": "Seditious Publication Enactment",
+     "date": "1919",
+     "show": "1919"
+    },
+    {
+     "id": "E4",
+     "label": "Von Paulus menyerah di Stalingrad",
+     "date": "1943-01",
+     "show": "Jan 1943"
+    },
+    {
+     "id": "E5",
+     "label": "D-Day di Normandy",
+     "date": "1944-06",
+     "show": "Jun 1944"
+    },
+    {
+     "id": "E6",
+     "label": "Hitler mati",
+     "date": "1945-04",
+     "show": "Apr 1945"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kesedaran nasionalisme di negara kita sudah wujud sebelum Perang Dunia Kedua.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua langkah British menyekat pengaruh gerakan Islam pada awal abad ke-20.",
+       "m": 2,
+       "scheme": [
+        "Enakmen Undang-Undang Islam 1904",
+        "Jabatan Siasatan Jenayah (CID)",
+        "Biro Siasatan Politik",
+        "Mengawasi gerakan Islah Islamiah"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan bagaimana akhbar digunakan untuk menyuarakan kesedaran kebangsaan.",
+       "m": 4,
+       "scheme": [
+        "Akhbar dan majalah menjadi wahana penting",
+        "Cerita Tekukur menyampaikan hasrat merdeka secara berselindung",
+        "Disiarkan dalam Utusan Melayu dan akhbar lain",
+        "Berselindung kerana undang-undang mengongkong penerbitan",
+        "Seditious Publication (Prohibition) Enactment 1919"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah perjuangan perlu bijak menyesuaikan cara dengan keadaan?",
+       "m": 4,
+       "scheme": [
+        "Elak tindakan keras penjajah",
+        "Mesej tetap sampai kepada rakyat",
+        "Menyemai semangat cinta akan negara",
+        "Menjadi asas perjuangan selepas perang"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Penentangan Tok Janggut berlaku di…",
+     "o": [
+      "Pasir Puteh, Kelantan",
+      "Kuala Terengganu",
+      "Pasir Salak, Perak",
+      "Sibu, Sarawak"
+     ],
+     "w": "Hlm. 52."
+    },
+    {
+     "q": "\"Cerita Tekukur\" menyampaikan mesej merdeka secara berselindung kerana…",
+     "o": [
+      "undang-undang British mengongkong penerbitan akhbar",
+      "akhbar diharamkan sepenuhnya",
+      "penulis tidak tahu menulis berita",
+      "Jepun menapis akhbar"
+     ],
+     "w": "Hlm. 53."
+    },
+    {
+     "q": "Badan yang ditubuhkan British untuk mengawasi gerakan Islah Islamiah ialah…",
+     "o": [
+      "Biro Siasatan Politik",
+      "Kempeitai",
+      "Force 136",
+      "Majlis Mesyuarat Persekutuan"
+     ],
+     "w": "Hlm. 52."
+    },
+    {
+     "q": "Operasi pendaratan tentera Bersekutu di Normandy dikenali sebagai…",
+     "o": [
+      "D-Day",
+      "Operasi Barbarossa",
+      "Double Tenth",
+      "Operasi Zipper"
+     ],
+     "w": "Jun 1944 (hlm. 63)."
+    },
+    {
+     "q": "Kesan Perang Dunia Pertama terhadap empayar Uthmaniyah ialah…",
+     "o": [
+      "Turki menjadi republik di bawah Mustafa Kemal Ataturk",
+      "Uthmaniyah menakluk Rusia",
+      "Uthmaniyah menyertai Liga Bangsa-Bangsa sebagai pengasas",
+      "Khalifah berpindah ke Mesir"
+     ],
+     "w": "Hlm. 57."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "British menyekat gerakan Islam",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Akhbar dan undang-undang",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Kesan Perang Dunia Pertama",
+      "f": [
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Perang di Eropah berakhir",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "mesin cetak berkunci \"1904\"",
+     "F2": "kanta pembesar atas kitab",
+     "F3": "bulan sabit + \"11/11/1914\"",
+     "F4": "janggut panjang + keris",
+     "F5": "burung dalam sangkar emas",
+     "F6": "akhbar dipangkah \"1919\"",
+     "F7": "timah dan getah masuk peti perang",
+     "F8": "empat mahkota jatuh",
+     "F9": "anak panah ke Moscow",
+     "F10": "bendera putih di salji",
+     "F11": "kapal ke pantai \"D\"",
+     "F12": "jam berhenti \"1945\""
+    }
+   }
+  },
+  {
    "id": "t4-b03-k1",
    "title": "Perang dunia dan serangan Jepun",
    "sub": "3.2 – 3.5",

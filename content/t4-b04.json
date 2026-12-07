@@ -619,6 +619,312 @@
    }
   },
   {
+   "id": "t4-b04-k4",
+   "title": "Kenapa Sarawak dan Sabah diserahkan",
+   "sub": "4.4 – 4.6",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kuching, 11 September 1945. Tentera Australia mendarat dan membentuk pentadbiran tentera. Rajah Vyner Brooke semakin tua, dan beliau tiada anak lelaki.",
+      "ask": {
+       "q": "Kenapa takhta Brooke menjadi masalah?",
+       "o": [
+        "Vyner Brooke tiada pewaris lelaki dan enggan melantik Anthony Brooke",
+        "Rakyat mahu raja baru dari Johor",
+        "Jepun masih menguasai Kuching"
+       ],
+       "w": "Hlm. 107."
+      }
+     },
+     {
+      "t": "Setiausaha peribadinya, Gerard T. MacBryan, berjalan dari rumah panjang ke rumah panjang dengan sehelai dokumen. Ada yang ditekan, ada yang dipujuk, ada yang disogok.",
+      "ask": {
+       "q": "Apakah yang dilanggar oleh penyerahan ini?",
+       "o": [
+        "Prinsip Kelapan Perlembagaan 1941 tentang pemerintahan sendiri",
+        "Perjanjian Pangkor",
+        "Perlembagaan Persekutuan 1957"
+       ],
+       "w": "Hlm. 109."
+      }
+     },
+     {
+      "t": "Tetapi bukan semua menentang. Datu Bandar Abang Haji Mustapha berkata Sarawak yang musnah akibat perang perlu dibangunkan semula."
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "11 September 1945: tentera Australia mendarat di Kuching dan memperkenalkan British Borneo Civil Affairs Unit (BBCAU)",
+     "page": 107,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Vyner Brooke tiada anak lelaki sebagai pewaris dan enggan melantik anak saudaranya, Anthony Brooke",
+     "page": 107,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Pejabat Tanah Jajahan mendesak Vyner Brooke (19 Jun 1944) dan mengutus surat penyerahan (28 Februari 1945)",
+     "page": 107,
+     "tags": [
+      "sebab",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "24 Oktober 1945: Vyner Brooke bersetuju menyerahkan Sarawak tanpa persetujuan rakyat terlebih dahulu",
+     "page": 108,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Gammans dan Rees Williams tiba di Kuching 2 Mei 1946: kebanyakan peribumi menentang, orang Cina menyokong penyerahan",
+     "page": 108,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Penyerahan melanggar Prinsip Kelapan Perlembagaan 1941 yang menjanjikan pemerintahan sendiri kepada rakyat Sarawak",
+     "page": 109,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Vyner Brooke mengetepikan surat wasiat Charles Brooke dan tidak berbincang dengan Anthony serta Bertram Brooke",
+     "page": 109,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Gerard T. MacBryan menggunakan tekanan, desakan, pujukan dan sogokan untuk mendapatkan persetujuan ketua tempatan",
+     "page": 109,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "30 Oktober 1946: demonstrasi pertama di Astana semasa Gabenor Charles Arden Clarke tiba, dengan sepanduk \"No Cession\"",
+     "page": 110,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Penyokong penyerahan dipimpin Datu Bandar Abang Haji Mustapha dan Datu Amar Abang Haji Suleiman, untuk memajukan Sarawak selepas perang",
+     "page": 113,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Golongan pro-penyerahan menubuhkan Young Malay Association (YMA), dengan cawangan di Sibu, Kalaka dan Miri",
+     "page": 113,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Sabah menjadi tanah jajahan: British memerlukan pengganti India, Sri Lanka dan Burma; Gabenor pertama ialah Sir Edward Twining",
+     "page": 114,
+     "tags": [
+      "sebab"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Desakan Pejabat Tanah Jajahan",
+     "date": "1944-06-19",
+     "show": "19 Jun 1944"
+    },
+    {
+     "id": "E2",
+     "label": "BBCAU di Kuching",
+     "date": "1945-09-11",
+     "show": "11 Sep 1945"
+    },
+    {
+     "id": "E3",
+     "label": "Vyner Brooke bersetuju menyerah",
+     "date": "1945-10-24",
+     "show": "24 Okt 1945"
+    },
+    {
+     "id": "E4",
+     "label": "Gammans dan Rees Williams di Kuching",
+     "date": "1946-05-02",
+     "show": "2 Mei 1946"
+    },
+    {
+     "id": "E5",
+     "label": "Demonstrasi pertama",
+     "date": "1946-10-30",
+     "show": "30 Okt 1946"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Penyerahan Sarawak kepada British pada 1 Julai 1946 menimbulkan reaksi berbeza.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua faktor Vyner Brooke menyerahkan Sarawak kepada British.",
+       "m": 2,
+       "scheme": [
+        "Masalah pewarisan takhta",
+        "Tiada anak lelaki",
+        "Desakan Pejabat Tanah Jajahan",
+        "British mahu menguasai kekayaan ekonomi Sarawak"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan faktor sebahagian rakyat Sarawak menentang penyerahan.",
+       "m": 4,
+       "scheme": [
+        "Melanggar Prinsip Kelapan Perlembagaan 1941",
+        "Menafikan hak pemerintahan sendiri",
+        "Mengetepikan surat wasiat Charles Brooke",
+        "Tidak berbincang dengan Anthony dan Bertram Brooke",
+        "MacBryan menggunakan tekanan, pujukan dan sogokan"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah ada golongan yang menyokong penyerahan? Berikan pandangan anda.",
+       "m": 4,
+       "scheme": [
+        "Memajukan Sarawak selepas kemusnahan perang",
+        "Memajukan penduduk tempatan melalui YMA",
+        "Peluang pekerjaan dalam perkhidmatan awam",
+        "Pendirian berbeza perlu dihormati"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Siapakah setiausaha peribadi Vyner Brooke yang mendapatkan persetujuan ketua tempatan?",
+     "o": [
+      "Gerard T. MacBryan",
+      "Harold MacMichael",
+      "Duncan Stewart",
+      "Charles Arden Clarke"
+     ],
+     "w": "Hlm. 108 hingga 109."
+    },
+    {
+     "q": "Prinsip Kelapan Perlembagaan 1941 Sarawak menjanjikan…",
+     "o": [
+      "pemerintahan sendiri kepada rakyat Sarawak",
+      "penyerahan Sarawak kepada British",
+      "penggabungan dengan Brunei",
+      "hak istimewa SBUB"
+     ],
+     "w": "Hlm. 109."
+    },
+    {
+     "q": "Pertubuhan yang ditubuhkan golongan pro-penyerahan ialah…",
+     "o": [
+      "Young Malay Association (YMA)",
+      "Rukun 13",
+      "Barisan Pemuda Sarawak",
+      "Persatuan Kebangsaan Melayu Sarawak"
+     ],
+     "w": "Hlm. 113."
+    },
+    {
+     "q": "Pentadbiran tentera pertama di Sarawak selepas perang ialah…",
+     "o": [
+      "British Borneo Civil Affairs Unit (BBCAU)",
+      "Malayan Union",
+      "Kita Boruneo",
+      "SBUB"
+     ],
+     "w": "11 September 1945 (hlm. 107)."
+    },
+    {
+     "q": "Gabenor British pertama di Sabah ialah…",
+     "o": [
+      "Sir Edward Twining",
+      "Sir Duncan Stewart",
+      "C.F.C. Macaskie",
+      "Sir Henry Gurney"
+     ],
+     "w": "Hlm. 114."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Kenapa Brooke menyerah",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Kenapa ada yang menentang",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Kenapa ada yang menyokong",
+      "f": [
+       "F10",
+       "F11"
+      ]
+     },
+     {
+      "t": "Sabah",
+      "f": [
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "kapal Australia di Kuching",
+     "F2": "mahkota tanpa pewaris",
+     "F3": "surat dari London",
+     "F4": "pen tandatangan \"24/10\"",
+     "F5": "dua lelaki berbaju kot",
+     "F6": "buku \"1941\" bertanda 8",
+     "F7": "wasiat dikoyak",
+     "F8": "tangan beri sampul",
+     "F9": "sepanduk \"No Cession\"",
+     "F10": "jambatan dibina semula",
+     "F11": "papan tanda YMA",
+     "F12": "peta Sabah + topi gabenor"
+    }
+   }
+  },
+  {
    "id": "t4-b04-k3",
    "title": "Penyerahan Sarawak dan Sabah",
    "sub": "4.4 – 4.7",
