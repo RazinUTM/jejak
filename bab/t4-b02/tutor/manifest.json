@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b02",
+ "title": "Tingkatan 4 Bab 2: Kebangkitan Nasionalisme",
+ "folder": "bab/t4-b02",
+ "sections": [
+  {
+   "id": "t4-b02-k1",
+   "view": "kad",
+   "anchor": "t4-b02-k1",
+   "title_en": "Nasionalisme di Barat dan Asia",
+   "title_ms": "Nasionalisme di Barat dan Asia"
+  },
+  {
+   "id": "t4-b02-k2",
+   "view": "kad",
+   "anchor": "t4-b02-k2",
+   "title_en": "Kesedaran dan faktor nasionalisme di negara kita",
+   "title_ms": "Kesedaran dan faktor nasionalisme di negara kita"
+  },
+  {
+   "id": "t4-b02-k3",
+   "view": "kad",
+   "anchor": "t4-b02-k3",
+   "title_en": "Perkembangan dan kesan nasionalisme",
+   "title_ms": "Perkembangan dan kesan nasionalisme"
+  }
+ ]
+}

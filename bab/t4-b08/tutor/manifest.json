@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b08",
+ "title": "Tingkatan 4 Bab 8: Pilihan Raya",
+ "folder": "bab/t4-b08",
+ "sections": [
+  {
+   "id": "t4-b08-k1",
+   "view": "kad",
+   "anchor": "t4-b08-k1",
+   "title_en": "Pilihan raya awal",
+   "title_ms": "Pilihan raya awal"
+  },
+  {
+   "id": "t4-b08-k2",
+   "view": "kad",
+   "anchor": "t4-b08-k2",
+   "title_en": "Pilihan Raya Umum pertama 1955",
+   "title_ms": "Pilihan Raya Umum pertama 1955"
+  },
+  {
+   "id": "t4-b08-k3",
+   "view": "kad",
+   "anchor": "t4-b08-k3",
+   "title_en": "Majlis Perundangan dan kabinet pertama",
+   "title_ms": "Majlis Perundangan dan kabinet pertama"
+  }
+ ]
+}

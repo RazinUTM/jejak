@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b05",
+ "title": "Tingkatan 4 Bab 5: Persekutuan Tanah Melayu 1948",
+ "folder": "bab/t4-b05",
+ "sections": [
+  {
+   "id": "t4-b05-k1",
+   "view": "kad",
+   "anchor": "t4-b05-k1",
+   "title_en": "Jawatankuasa Kerja dan Perlembagaan Rakyat",
+   "title_ms": "Jawatankuasa Kerja dan Perlembagaan Rakyat"
+  },
+  {
+   "id": "t4-b05-k2",
+   "view": "kad",
+   "anchor": "t4-b05-k2",
+   "title_en": "Faktor penubuhan Persekutuan Tanah Melayu 1948",
+   "title_ms": "Faktor penubuhan Persekutuan Tanah Melayu 1948"
+  },
+  {
+   "id": "t4-b05-k3",
+   "view": "kad",
+   "anchor": "t4-b05-k3",
+   "title_en": "Ciri-ciri dan kesan Persekutuan Tanah Melayu 1948",
+   "title_ms": "Ciri-ciri dan kesan Persekutuan Tanah Melayu 1948"
+  }
+ ]
+}

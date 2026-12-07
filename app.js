@@ -5,7 +5,7 @@
 {
 "use strict";
 const JE = window.JE;
-const PACK_FILES = ["content/t4-b04.json", "content/t4-b06.json"];
+const PACK_FILES = ["content/t4-b01.json", "content/t4-b02.json", "content/t4-b03.json", "content/t4-b04.json", "content/t4-b05.json", "content/t4-b06.json", "content/t4-b07.json", "content/t4-b08.json", "content/t4-b09.json", "content/t4-b10.json"];
 const CATALOG = [
   [4, 1, "Warisan Negara Bangsa"], [4, 2, "Kebangkitan Nasionalisme"], [4, 3, "Konflik Dunia dan Pendudukan Jepun di Negara Kita"],
   [4, 4, "Era Peralihan Kuasa British di Negara Kita"], [4, 5, "Persekutuan Tanah Melayu 1948"], [4, 6, "Ancaman Komunis dan Perisytiharan Darurat"],

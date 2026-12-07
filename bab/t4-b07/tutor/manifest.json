@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b07",
+ "title": "Tingkatan 4 Bab 7: Usaha ke Arah Kemerdekaan",
+ "folder": "bab/t4-b07",
+ "sections": [
+  {
+   "id": "t4-b07-k1",
+   "view": "kad",
+   "anchor": "t4-b07-k1",
+   "title_en": "Idea negara merdeka dan parti politik",
+   "title_ms": "Idea negara merdeka dan parti politik"
+  },
+  {
+   "id": "t4-b07-k2",
+   "view": "kad",
+   "anchor": "t4-b07-k2",
+   "title_en": "CLC dan Sistem Ahli",
+   "title_ms": "CLC dan Sistem Ahli"
+  },
+  {
+   "id": "t4-b07-k3",
+   "view": "kad",
+   "anchor": "t4-b07-k3",
+   "title_en": "Pendidikan kebangsaan dan Parti Perikatan",
+   "title_ms": "Pendidikan kebangsaan dan Parti Perikatan"
+  }
+ ]
+}

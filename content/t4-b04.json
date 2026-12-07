@@ -1,6 +1,6 @@
 {
  "schema": "jejak-pack/1",
- "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 4. page = textbook page; null until checked against the school textbook.",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 4. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
  "chapter": {
   "id": "t4-b04",
   "form": 4,
@@ -17,10 +17,10 @@
     "type": "text",
     "scenes": [
      {
-      "t": "Ogos 1945. Jepun menyerah kalah. Sebelum British tiba, Bintang Tiga (MPAJA) bertindak sesuka hati selama kira-kira dua minggu. Ramai yang dituduh tali barut Jepun dihukum tanpa bicara, dan ketegangan kaum memuncak."
+      "t": "Ogos 1945. Jepun menyerah kalah. Sebelum British tiba, Bintang Tiga (MPAJA) menguasai Tanah Melayu selama kira-kira 14 hari. Sesiapa yang dituduh bekerjasama dengan Jepun dihukum tanpa bicara, dan keadaan menjadi tidak aman."
      },
      {
-      "t": "September 1945, British kembali dan menubuhkan BMA, pentadbiran tentera sementara. Makanan tak cukup, harga melambung, dan duit Jepun tak laku lagi.",
+      "t": "12 September 1945, British kembali dan menubuhkan BMA, pentadbiran tentera sementara. Makanan dan ubat tak cukup, harga melambung, dan pasar gelap berleluasa.",
       "ask": {
        "q": "BMA ialah pentadbiran yang bersifat…",
        "o": [
@@ -49,29 +49,29 @@
     {
      "id": "F1",
      "text": "Jepun menyerah kalah pada Ogos 1945",
-     "page": null,
+     "page": 94,
      "tags": [
       "tarikh"
      ]
     },
     {
      "id": "F2",
-     "text": "Zaman Bintang Tiga: kira-kira 14 hari MPAJA menghukum mereka yang dituduh tali barut Jepun",
-     "page": null,
+     "text": "Bintang Tiga menguasai Tanah Melayu kira-kira 14 hari dan menghukum sesiapa yang dituduh bekerjasama dengan Jepun (Bab 3)",
+     "page": 84,
      "tags": []
     },
     {
      "id": "F3",
-     "text": "Ketegangan kaum meningkat semasa zaman Bintang Tiga",
-     "page": null,
+     "text": "BMA gagal membanteras jenayah, kongsi gelap dan ketegangan kaum",
+     "page": 94,
      "tags": [
       "kesan"
      ]
     },
     {
      "id": "F4",
-     "text": "BMA (British Military Administration) ditubuhkan September 1945 sebagai pentadbiran tentera sementara",
-     "page": null,
+     "text": "BMA (British Military Administration) bermula 12 September 1945 sebagai pentadbiran tentera sementara",
+     "page": 94,
      "tags": [
       "tarikh"
      ]
@@ -79,59 +79,59 @@
     {
      "id": "F5",
      "text": "BMA berakhir pada 1 April 1946 apabila Malayan Union bermula",
-     "page": null,
+     "page": 96,
      "tags": [
       "tarikh"
      ]
     },
     {
      "id": "F6",
-     "text": "Masalah BMA: kekurangan makanan dan inflasi",
-     "page": null,
+     "text": "Masalah BMA: kekurangan makanan dan ubat, harga melambung (inflasi) dan pasar gelap",
+     "page": 94,
      "tags": []
     },
     {
      "id": "F7",
-     "text": "Duit Jepun (duit pisang) tidak laku lagi",
-     "page": null,
+     "text": "BMA membubarkan MPAJA pada 1 Disember 1945 tetapi gagal mengumpul semula senjata mereka",
+     "page": 94,
      "tags": []
     },
     {
      "id": "F8",
-     "text": "Malayan Union dirancang di London semasa perang",
-     "page": null,
+     "text": "Malayan Union dirancang oleh Unit Perancang Tanah Melayu di London sejak Februari 1943",
+     "page": 96,
      "tags": [
       "sebab"
      ]
     },
     {
      "id": "F9",
-     "text": "Negeri-negeri Melayu, Pulau Pinang dan Melaka disatukan; Singapura diasingkan",
-     "page": null,
+     "text": "NNMB, NNMTB dan Negeri-negeri Selat kecuali Singapura disatukan menjadi satu unit pentadbiran",
+     "page": 97,
      "tags": [
       "ciri"
      ]
     },
     {
      "id": "F10",
-     "text": "Diketuai Gabenor British; kuasa Raja hanya dalam hal agama Islam dan adat istiadat Melayu",
-     "page": null,
+     "text": "Diketuai Gabenor British; Sultan hanya membincangkan hal agama Islam dan adat istiadat Melayu dalam Majlis Raja-Raja",
+     "page": 97,
      "tags": [
       "ciri"
      ]
     },
     {
      "id": "F11",
-     "text": "Kerakyatan jus soli (ikut tempat lahir) dan hak sama rata untuk semua warganegara",
-     "page": null,
+     "text": "Kerakyatan jus soli: semua yang lahir di Tanah Melayu dan Singapura menjadi warganegara Malayan Union",
+     "page": 97,
      "tags": [
       "ciri"
      ]
     },
     {
      "id": "F12",
-     "text": "Sir Harold MacMichael tiba Oktober 1945 dan mendapatkan tandatangan Raja-raja Melayu dengan tekanan dan ugutan",
-     "page": null,
+     "text": "Sir Harold MacMichael tiba 11 Oktober 1945 dan mendapatkan tandatangan Raja-raja Melayu dengan tekanan dan ugutan",
+     "page": 98,
      "tags": [
       "tokoh",
       "tarikh"
@@ -176,7 +176,7 @@
        "scheme": [
         "Kekurangan makanan",
         "Inflasi / harga barang tinggi",
-        "Duit Jepun tidak laku",
+        "Pasar gelap dan rasuah berleluasa",
         "Jenayah dan penyakit",
         "Ketegangan kaum"
        ]
@@ -190,7 +190,7 @@
         "Diketuai Gabenor British",
         "Kuasa Raja terhad kepada agama Islam dan adat",
         "Kerakyatan jus soli",
-        "Hak sama rata semua warganegara"
+        "Kerakyatan jus soli untuk semua yang lahir di Tanah Melayu dan Singapura"
        ]
       },
       {
@@ -215,7 +215,7 @@
       "Serangan semula tentera Jepun",
       "Kemasukan buruh India secara besar-besaran"
      ],
-     "w": "Selepas perang, bekalan makanan terputus dan harga melambung. Duit Jepun juga tidak laku."
+     "w": "Selepas perang, bekalan makanan dan ubat sukar didapati dan harganya melambung (hlm. 94)."
     },
     {
      "q": "Selepas Jepun menyerah kalah, siapakah yang bertindak sesuka hati selama kira-kira 14 hari?",
@@ -305,7 +305,7 @@
      "F4": "topi askar bertulis BMA",
      "F5": "kalendar \"1/4/46\"",
      "F6": "pinggan kosong + anak panah harga naik",
-     "F7": "duit kertas bergambar pisang dipangkah",
+     "F7": "senapang dengan tanda soal: senjata MPAJA tak dipulangkan",
      "F8": "Big Ben (London) + gulungan pelan",
      "F9": "peta: negeri-negeri dalam satu bulatan, Singapura di luar",
      "F10": "Gabenor besar, mahkota kecil di sebelah",
@@ -354,15 +354,15 @@
     {
      "id": "F1",
      "text": "Orang Melayu menentang kerana kedaulatan Raja-raja Melayu terhakis",
-     "page": null,
+     "page": 100,
      "tags": [
       "sebab"
      ]
     },
     {
      "id": "F2",
-     "text": "Kerakyatan jus soli terlalu longgar; kedudukan orang Melayu terancam",
-     "page": null,
+     "text": "Kerakyatan jus soli dibantah kerana mengancam kedudukan orang Melayu",
+     "page": 97,
      "tags": [
       "sebab"
      ]
@@ -370,7 +370,7 @@
     {
      "id": "F3",
      "text": "Cara MacMichael mendesak Raja-raja Melayu dibantah",
-     "page": null,
+     "page": 100,
      "tags": [
       "sebab"
      ]
@@ -378,7 +378,7 @@
     {
      "id": "F4",
      "text": "Rapat umum dan demonstrasi diadakan di seluruh negeri",
-     "page": null,
+     "page": 106,
      "tags": [
       "reaksi"
      ]
@@ -386,23 +386,23 @@
     {
      "id": "F5",
      "text": "Kain putih dililit pada songkok sebagai tanda berkabung",
-     "page": null,
+     "page": 105,
      "tags": [
       "reaksi"
      ]
     },
     {
      "id": "F6",
-     "text": "Akhbar Melayu menyebarkan bantahan dan kesedaran",
-     "page": null,
+     "text": "Akhbar Melayu seperti Utusan Melayu, Majlis dan Warta Negara mengecam Malayan Union",
+     "page": 102,
      "tags": [
       "reaksi"
      ]
     },
     {
      "id": "F7",
-     "text": "Kongres Melayu Se-Malaya, Mac 1946, di Kelab Sultan Sulaiman, Kuala Lumpur",
-     "page": null,
+     "text": "Kongres Melayu, 1 hingga 4 Mac 1946, di Kelab Sultan Sulaiman, Kampung Baru, Kuala Lumpur; 41 pertubuhan Melayu hadir",
+     "page": 105,
      "tags": [
       "tarikh",
       "tempat"
@@ -410,8 +410,8 @@
     },
     {
      "id": "F8",
-     "text": "UMNO ditubuhkan 11 Mei 1946 di Johor Bahru; Yang Dipertua pertama Dato' Onn Jaafar",
-     "page": null,
+     "text": "UMNO ditubuhkan 11 Mei 1946 di Istana Johor, Johor Bahru, dipimpin Dato' Onn Jaafar",
+     "page": 105,
      "tags": [
       "tarikh",
       "tokoh"
@@ -420,7 +420,7 @@
     {
      "id": "F9",
      "text": "Raja-raja Melayu memulaukan istiadat pelantikan Gabenor Sir Edward Gent, 1 April 1946",
-     "page": null,
+     "page": 101,
      "tags": [
       "reaksi",
       "tarikh"
@@ -428,8 +428,8 @@
     },
     {
      "id": "F10",
-     "text": "Bekas pegawai British seperti Frank Swettenham dan Richard Winstedt mengkritik Malayan Union",
-     "page": null,
+     "text": "Bekas pegawai British seperti Frank Swettenham, Richard Winstedt dan Roland Braddell mengkritik Malayan Union",
+     "page": 103,
      "tags": [
       "tokoh"
      ]
@@ -437,7 +437,7 @@
     {
      "id": "F11",
      "text": "British berunding semula dengan Raja-raja Melayu dan UMNO",
-     "page": null,
+     "page": 126,
      "tags": [
       "kesan"
      ]
@@ -445,7 +445,7 @@
     {
      "id": "F12",
      "text": "Malayan Union digantikan oleh Persekutuan Tanah Melayu pada 1 Februari 1948",
-     "page": null,
+     "page": 132,
      "tags": [
       "kesan",
       "tarikh"
@@ -641,7 +641,7 @@
       }
      },
      {
-      "t": "15 Julai 1946. Syarikat Berpiagam Borneo Utara menyerahkan Sabah kepada British kerana kos membangun semula selepas perang terlalu tinggi.",
+      "t": "26 Jun 1946. Syarikat Borneo Utara British (SBUB) bersetuju menyerahkan Sabah kepada British, dan penyerahan berkuat kuasa 15 Julai 1946. Kos membangun semula Jesselton, Kudat dan Sandakan selepas perang terlalu tinggi.",
       "ask": {
        "q": "Berbanding Sarawak, adakah rakyat Sabah menentang hebat?",
        "o": [
@@ -658,7 +658,7 @@
     {
      "id": "F1",
      "text": "Charles Vyner Brooke menyerahkan Sarawak kepada British pada 1 Julai 1946",
-     "page": null,
+     "page": 107,
      "tags": [
       "tarikh",
       "tokoh"
@@ -667,7 +667,7 @@
     {
      "id": "F2",
      "text": "Sarawak menjadi tanah jajahan mahkota British",
-     "page": null,
+     "page": 108,
      "tags": [
       "kesan"
      ]
@@ -675,7 +675,7 @@
     {
      "id": "F3",
      "text": "Penentangan di Sarawak dipimpin Datu Patinggi Abang Haji Abdillah",
-     "page": null,
+     "page": 110,
      "tags": [
       "tokoh"
      ]
@@ -683,15 +683,15 @@
     {
      "id": "F4",
      "text": "Pertubuhan antipenyerahan: Persatuan Kebangsaan Melayu Sarawak, Pergerakan Pemuda Melayu, Barisan Pemuda Sarawak",
-     "page": null,
+     "page": 110,
      "tags": [
       "pertubuhan"
      ]
     },
     {
      "id": "F5",
-     "text": "Pekeliling No. 9 melarang kakitangan kerajaan menyertai gerakan; ratusan kakitangan meletak jawatan",
-     "page": null,
+     "text": "Pekeliling No. 9 melarang kakitangan kerajaan menyertai gerakan; 409 kakitangan meletak jawatan pada 2 April 1947",
+     "page": 110,
      "tags": [
       "reaksi"
      ]
@@ -699,15 +699,15 @@
     {
      "id": "F6",
      "text": "Wanita turut berjuang, contohnya Cikgu Lily Eberwein dan Cikgu Ajibah Abol",
-     "page": null,
+     "page": 111,
      "tags": [
       "tokoh"
      ]
     },
     {
      "id": "F7",
-     "text": "Rukun 13 ialah kumpulan rahsia antipenyerahan di Sibu",
-     "page": null,
+     "text": "Rukun 13 ialah kumpulan rahsia antipenyerahan yang ditubuhkan di Sibu pada 1948",
+     "page": 112,
      "tags": [
       "pertubuhan"
      ]
@@ -715,7 +715,7 @@
     {
      "id": "F8",
      "text": "3 Disember 1949: Rosli Dhobi menikam Gabenor Sir Duncan Stewart di Sibu",
-     "page": null,
+     "page": 112,
      "tags": [
       "tarikh",
       "tokoh"
@@ -724,15 +724,15 @@
     {
      "id": "F9",
      "text": "British mengharamkan pertubuhan antipenyerahan; Rosli Dhobi dihukum gantung; gerakan menjadi lemah",
-     "page": null,
+     "page": 112,
      "tags": [
       "kesan"
      ]
     },
     {
      "id": "F10",
-     "text": "15 Julai 1946: Syarikat Berpiagam Borneo Utara menyerahkan Sabah kerana kos pembangunan semula terlalu tinggi",
-     "page": null,
+     "text": "SBUB menandatangani perjanjian dengan British pada 26 Jun 1946; Sabah diserahkan 15 Julai 1946 kerana SBUB tidak mampu menanggung kos membangun semula",
+     "page": 114,
      "tags": [
       "tarikh",
       "sebab"
@@ -741,7 +741,7 @@
     {
      "id": "F11",
      "text": "Tiada penentangan besar di Sabah: masyarakat berbilang etnik sukar bersatu dan pertubuhan lemah dari segi kewangan dan pemimpin",
-     "page": null,
+     "page": 116,
      "tags": [
       "sebab"
      ]
@@ -749,7 +749,7 @@
     {
      "id": "F12",
      "text": "Pertubuhan di Sabah seperti BARIP dan PASPAS; pemimpinnya ditawarkan jawatan atau latihan oleh British",
-     "page": null,
+     "page": 116,
      "tags": [
       "pertubuhan"
      ]

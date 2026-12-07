@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b09",
+ "title": "Tingkatan 4 Bab 9: Perlembagaan Persekutuan Tanah Melayu 1957",
+ "folder": "bab/t4-b09",
+ "sections": [
+  {
+   "id": "t4-b09-k1",
+   "view": "kad",
+   "anchor": "t4-b09-k1",
+   "title_en": "Rundingan kemerdekaan di London",
+   "title_ms": "Rundingan kemerdekaan di London"
+  },
+  {
+   "id": "t4-b09-k2",
+   "view": "kad",
+   "anchor": "t4-b09-k2",
+   "title_en": "Suruhanjaya Reid dan penggubalan perlembagaan",
+   "title_ms": "Suruhanjaya Reid dan penggubalan perlembagaan"
+  },
+  {
+   "id": "t4-b09-k3",
+   "view": "kad",
+   "anchor": "t4-b09-k3",
+   "title_en": "Perjanjian Persekutuan Tanah Melayu 1957",
+   "title_ms": "Perjanjian Persekutuan Tanah Melayu 1957"
+  }
+ ]
+}

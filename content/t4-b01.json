@@ -1,0 +1,976 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 1. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b01",
+  "form": 4,
+  "no": 1,
+  "title": "Warisan Negara Bangsa",
+  "era": "sebelum 1511"
+ },
+ "cards": [
+  {
+   "id": "t4-b01-k1",
+   "title": "Negara bangsa kerajaan Alam Melayu",
+   "sub": "1.1",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Jauh sebelum Portugis tiba, Alam Melayu sudah ada kerajaan yang hebat: Funan, Champa, Kedah Tua, Gangga Nagara, Srivijaya, Majapahit."
+     },
+     {
+      "t": "Di Srivijaya, air dituang ke atas Inskripsi Telaga Batu, ditadah, lalu diminum oleh rakyat.",
+      "ask": {
+       "q": "Apakah maksud upacara ini?",
+       "o": [
+        "Rakyat bersumpah setia kepada raja",
+        "Upacara menyambut musim hujan",
+        "Rawatan perubatan"
+       ],
+       "w": "Kesetiaan rakyat ialah salah satu ciri negara bangsa (hlm. 4 hingga 5)."
+      }
+     },
+     {
+      "t": "Ciri-ciri ini diwarisi: daripada Funan dan Champa kepada Srivijaya, kemudian Kesultanan Melayu Melaka, dan diteruskan oleh Johor-Riau.",
+      "ask": {
+       "q": "Empat ciri negara bangsa kerajaan Alam Melayu ialah…",
+       "o": [
+        "raja, undang-undang, wilayah pengaruh, rakyat",
+        "parlimen, pilihan raya, bendera, lagu",
+        "tentera, kapal, kota, wang"
+       ],
+       "w": "Hlm. 4."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Asas negara bangsa telah wujud di Alam Melayu sebelum kedatangan Barat",
+     "page": 4,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Kerajaan awal Alam Melayu: Funan, Champa, Kedah Tua, Gangga Nagara, Srivijaya, Angkor, Majapahit",
+     "page": 4,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Ciri negara bangsa Alam Melayu: raja, undang-undang, wilayah pengaruh dan rakyat",
+     "page": 4,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Raja tonggak utama kerajaan, dibantu pembesar dan dianggap suci; contoh Raja Champa dikaitkan dengan Dewa Siva",
+     "page": 4,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Undang-undang menjadi panduan pentadbiran; contoh Majapahit mengamalkan undang-undang Kutara Manawa",
+     "page": 4,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Wilayah pengaruh: kawasan yang rakyatnya memperakui pemerintahan raja; contoh Funan dari Sungai Mekong hingga Segenting Kra",
+     "page": 4,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Rakyat setia kepada raja dan tidak menderhaka; contoh rakyat Srivijaya",
+     "page": 4,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Srivijaya berpusat di Palembang dan meneruskan ciri negara bangsa Funan dan Champa",
+     "page": 5,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "Upacara persetiaan Srivijaya: air dituang ke atas Inskripsi Telaga Batu lalu diminum rakyat",
+     "page": 5,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "\"Srivijaya\" dalam bahasa Sanskrit: \"sri\" bercahaya, \"vijaya\" kemenangan",
+     "page": 5,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Ciri negara bangsa Srivijaya diwarisi Kesultanan Melayu Melaka",
+     "page": 5,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Kesultanan Johor-Riau meneruskan ciri ini dengan menekankan kepentingan Islam",
+     "page": 5,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Kerajaan Funan",
+     "date": "0100-01-01",
+     "show": "awal Masihi"
+    },
+    {
+     "id": "E2",
+     "label": "Empayar Srivijaya",
+     "date": "0700-01-01",
+     "show": "abad ke-7"
+    },
+    {
+     "id": "E3",
+     "label": "Kesultanan Melayu Melaka",
+     "date": "1400-01-01",
+     "show": "abad ke-15"
+    },
+    {
+     "id": "E4",
+     "label": "Kesultanan Johor-Riau",
+     "date": "1530-01-01",
+     "show": "abad ke-16"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kerajaan Alam Melayu mempunyai ciri-ciri negara bangsa sebelum kedatangan Barat.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua ciri negara bangsa kerajaan Alam Melayu.",
+       "m": 2,
+       "scheme": [
+        "Raja",
+        "Undang-undang",
+        "Wilayah pengaruh",
+        "Rakyat"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan bagaimana rakyat Srivijaya menunjukkan kesetiaan kepada raja.",
+       "m": 4,
+       "scheme": [
+        "Upacara persetiaan",
+        "Air dituang ke atas Inskripsi Telaga Batu",
+        "Air ditadah dan diminum",
+        "Berikrar tidak menderhaka",
+        "Mengakui pemerintahan raja"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kita perlu berbangga dengan warisan negara bangsa?",
+       "m": 4,
+       "scheme": [
+        "Bukti tamadun awal",
+        "Identiti bangsa",
+        "Semangat cinta akan negara",
+        "Asas kedaulatan hari ini"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Kerajaan manakah yang mewariskan ciri-ciri negara bangsa kepada Kesultanan Melayu Melaka?",
+     "o": [
+      "Srivijaya",
+      "Majapahit",
+      "Johor-Riau",
+      "Kedah Tua"
+     ],
+     "w": "Hlm. 5."
+    },
+    {
+     "q": "Undang-undang Kutara Manawa diamalkan oleh kerajaan…",
+     "o": [
+      "Majapahit",
+      "Funan",
+      "Champa",
+      "Melaka"
+     ],
+     "w": "Hlm. 4."
+    },
+    {
+     "q": "Raja Champa dianggap suci dan dikaitkan dengan…",
+     "o": [
+      "Dewa Siva",
+      "Buddha",
+      "Maharaja China",
+      "Sang Sapurba"
+     ],
+     "w": "Hlm. 4."
+    },
+    {
+     "q": "Pusat kerajaan Srivijaya terletak di…",
+     "o": [
+      "Palembang",
+      "Melaka",
+      "Kota Bharu",
+      "Angkor"
+     ],
+     "w": "Hlm. 5."
+    },
+    {
+     "q": "Wilayah pengaruh bermaksud…",
+     "o": [
+      "kawasan yang rakyatnya memperakui pemerintahan raja",
+      "kawasan yang dijajah Barat",
+      "pelabuhan dagang",
+      "tanah milik pembesar"
+     ],
+     "w": "Hlm. 4."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Latar",
+      "f": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "t": "Empat ciri",
+      "f": [
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Srivijaya dan pewaris",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "peta Alam Melayu + jam pasir",
+     "F2": "tujuh mahkota kecil",
+     "F3": "empat kotak: mahkota, kitab, peta, orang",
+     "F4": "mahkota bersinar + trisula",
+     "F5": "kitab \"Kutara Manawa\"",
+     "F6": "peta Funan berlorek",
+     "F7": "orang tunduk hormat",
+     "F8": "Palembang di peta",
+     "F9": "batu bersurat + air mengalir",
+     "F10": "matahari + panji kemenangan",
+     "F11": "anak panah Srivijaya → Melaka",
+     "F12": "bulan sabit atas Johor-Riau"
+    }
+   }
+  },
+  {
+   "id": "t4-b01-k2",
+   "title": "Ciri negara bangsa Kesultanan Melayu Melaka",
+   "sub": "1.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Melaka abad ke-15. Pelabuhan sesak dengan pedagang. Di istana, sultan dihadap oleh para pembesar."
+     },
+     {
+      "t": "Dinasti Ming mengiktiraf Melaka. Tiada kuasa asing berani campur tangan.",
+      "ask": {
+       "q": "Pengiktirafan ini membuktikan ciri…",
+       "o": [
+        "kedaulatan",
+        "lambang kebesaran",
+        "undang-undang"
+       ],
+       "w": "Kedaulatan ialah kekuasaan tertinggi sultan (hlm. 6)."
+      }
+     },
+     {
+      "t": "Siantan dihadiahkan Majapahit kerana Sultan Mansur Shah mengahwini puterinya.",
+      "ask": {
+       "q": "Wilayah ini diperoleh melalui…",
+       "o": [
+        "perkahwinan",
+        "peperangan",
+        "pembelian"
+       ],
+       "w": "Wilayah juga diperoleh melalui penaklukan dan naungan (hlm. 7)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Enam ciri negara bangsa Melaka: kerajaan, rakyat, kedaulatan, wilayah pengaruh, undang-undang, lambang kebesaran",
+     "page": 6,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Kerajaan: raja pemerintah tertinggi dibantu Sistem Pembesar Empat Lipatan",
+     "page": 6,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Selepas kedatangan Islam, pemerintah Melaka menggunakan gelaran sultan",
+     "page": 6,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Rakyat: orang Melayu dan Orang Laut; golongan diperintah terdiri daripada orang merdeka dan hamba",
+     "page": 6,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Hubungan timbal balik: sultan menjamin kesejahteraan, rakyat mengakui kekuasaan sultan",
+     "page": 6,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Kedaulatan: kuasa mutlak sultan atas rakyat dan wilayah, bebas campur tangan asing, diiktiraf Dinasti Ming",
+     "page": 6,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Wilayah pengaruh merangkumi seluruh Semenanjung dan pantai timur Sumatera",
+     "page": 7,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Wilayah diperoleh melalui penaklukan (Pahang, Kelantan, Kampar), naungan dan perkahwinan",
+     "page": 7,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "Siantan dihadiahkan Majapahit apabila Sultan Mansur Shah mengahwini Puteri Majapahit",
+     "page": 7,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Undang-undang bertulis: Hukum Kanun Melaka dan Undang-Undang Laut Melaka",
+     "page": 7,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Lambang kebesaran: adat istiadat, warna, nobat, regalia dan cap mohor",
+     "page": 7,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Cap mohor digunakan untuk mengesahkan arahan sultan",
+     "page": 7,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Srivijaya mewariskan ciri negara bangsa",
+     "date": "0700-01-01",
+     "show": "abad ke-7"
+    },
+    {
+     "id": "E2",
+     "label": "Melaka diasaskan dan menjadi empayar",
+     "date": "1400-01-01",
+     "show": "abad ke-15"
+    },
+    {
+     "id": "E3",
+     "label": "Kesultanan Johor-Riau meneruskan warisan",
+     "date": "1530-01-01",
+     "show": "abad ke-16"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kesultanan Melayu Melaka mempunyai ciri-ciri negara bangsa yang kukuh.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua lambang kebesaran Kesultanan Melayu Melaka.",
+       "m": 2,
+       "scheme": [
+        "Adat istiadat",
+        "Penggunaan warna",
+        "Nobat",
+        "Regalia",
+        "Cap mohor"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan cara Melaka memperoleh wilayah pengaruh.",
+       "m": 4,
+       "scheme": [
+        "Penaklukan",
+        "Contoh Pahang, Kelantan, Kampar",
+        "Naungan",
+        "Perkahwinan",
+        "Contoh Siantan dari Majapahit"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kedaulatan negara perlu dipertahankan?",
+       "m": 4,
+       "scheme": [
+        "Bebas campur tangan asing",
+        "Maruah bangsa",
+        "Keamanan",
+        "Kemakmuran ekonomi"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Kedaulatan Kesultanan Melayu Melaka diiktiraf oleh…",
+     "o": [
+      "Dinasti Ming",
+      "Portugis",
+      "Belanda",
+      "British"
+     ],
+     "w": "Hlm. 6."
+    },
+    {
+     "q": "Apakah kegunaan cap mohor?",
+     "o": [
+      "Mengesahkan arahan sultan",
+      "Mata wang dagang",
+      "Hiasan istana",
+      "Senjata pembesar"
+     ],
+     "w": "Hlm. 7."
+    },
+    {
+     "q": "Kesultanan Melayu Melaka mempunyai pelbagai lambang kebesaran seperti nobat. Apakah kepentingannya?",
+     "o": [
+      "Menunjukkan kedaulatan raja",
+      "Membuktikan keturunan raja",
+      "Menggambarkan kemewahan raja",
+      "Menandakan kawasan pemerintahan"
+     ],
+     "w": "Lambang kebesaran ialah simbol kedaulatan (hlm. 7)."
+    },
+    {
+     "q": "Siantan diperoleh Melaka melalui…",
+     "o": [
+      "perkahwinan",
+      "penaklukan",
+      "pertukaran dagang",
+      "perjanjian dengan Portugis"
+     ],
+     "w": "Hlm. 7."
+    },
+    {
+     "q": "Rakyat Melaka secara umumnya terdiri daripada…",
+     "o": [
+      "orang Melayu dan Orang Laut",
+      "pedagang Arab sahaja",
+      "orang Portugis",
+      "askar upahan"
+     ],
+     "w": "Hlm. 6."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Kerajaan dan rakyat",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Kedaulatan dan wilayah",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Undang-undang dan lambang",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "enam bintang",
+     "F2": "sultan + empat pembesar",
+     "F3": "mahkota + bulan sabit",
+     "F4": "perahu + rumah",
+     "F5": "anak panah dua hala",
+     "F6": "perisai + naga Ming",
+     "F7": "peta Semenanjung + Sumatera",
+     "F8": "pedang, payung, cincin",
+     "F9": "cincin kahwin + pulau",
+     "F10": "dua kitab + kapal",
+     "F11": "gendang nobat + payung kuning",
+     "F12": "cop mohor atas surat"
+    }
+   }
+  },
+  {
+   "id": "t4-b01-k3",
+   "title": "Pentadbiran, undang-undang dan waadat",
+   "sub": "1.3 – 1.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Bendahara, Penghulu Bendahari, Temenggung dan Laksamana: empat pembesar, empat tugas, satu kerajaan yang tersusun."
+     },
+     {
+      "t": "Hukum Kanun Melaka ada 44 fasal. Di laut, nakhoda diibaratkan raja di atas kapal.",
+      "ask": {
+       "q": "Siapakah yang mengusahakan Undang-Undang Laut Melaka?",
+       "o": [
+        "Nakhoda Jenal, Nakhoda Diri dan Nakhoda Sahak",
+        "Bendahara dan Temenggung",
+        "Pedagang Portugis"
+       ],
+       "w": "Diperkenan oleh Sultan Mahmud Shah (hlm. 11)."
+      }
+     },
+     {
+      "t": "Sang Sapurba dan Demang Lebar Daun membuat waadat: raja tidak menzalimi, rakyat tidak menderhaka.",
+      "ask": {
+       "q": "\"Rakyat itu umpama akar, raja itu umpama pohon.\" Maksudnya…",
+       "o": [
+        "raja dan rakyat saling memerlukan",
+        "rakyat lebih tinggi daripada raja",
+        "raja tidak memerlukan rakyat"
+       ],
+       "w": "Hubungan timbal balik (hlm. 13)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Sistem Pembesar Empat Lipatan menjadikan pentadbiran Melaka tersusun dan berhierarki",
+     "page": 8,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Pembesar Berempat: Bendahara, Penghulu Bendahari, Temenggung dan Laksamana",
+     "page": 8,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Bendahara: ketua pentadbir, ketua turus angkatan tentera, penasihat dan pemangku sultan",
+     "page": 9,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Penghulu Bendahari mengurus perbendaharaan; Syahbandar mengutip cukai di pelabuhan",
+     "page": 9,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Temenggung menjaga keselamatan kota; Laksamana panglima angkatan laut",
+     "page": 9,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Pentadbiran dua peringkat: pusat dan jajahan (kawasan pegangan pembesar)",
+     "page": 9,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Hukum Kanun Melaka: 44 fasal tentang jenayah, kuasa sultan dan pembesar, kekeluargaan dan ekonomi",
+     "page": 10,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Undang-Undang Laut Melaka diusahakan nakhoda dan diperkenan Sultan Mahmud Shah",
+     "page": 11,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Nakhoda berkuasa penuh seperti raja dalam pelayaran; malim mesti arif ilmu pelayaran",
+     "page": 11,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Peranan sultan: menaungi rakyat, menjamin keselamatan, perpaduan dan kemakmuran",
+     "page": 12,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Peranan pembesar: menjaga kawasan pegangan, perantara sultan dan rakyat, sistem serah dan kerah",
+     "page": 12,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Waadat Sang Sapurba dan Demang Lebar Daun: raja tidak zalim, rakyat tidak derhaka",
+     "page": 13,
+     "tags": [
+      "tokoh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Waadat Sang Sapurba dan Demang Lebar Daun",
+     "date": "1300-01-01",
+     "show": "zaman awal"
+    },
+    {
+     "id": "E2",
+     "label": "Hukum Kanun Melaka dikuatkuasakan",
+     "date": "1450-01-01",
+     "show": "abad ke-15"
+    },
+    {
+     "id": "E3",
+     "label": "Undang-Undang Laut diperkenan Sultan Mahmud Shah",
+     "date": "1490-01-01",
+     "show": "akhir abad ke-15"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Sistem pentadbiran dan undang-undang Melaka menjadikannya kerajaan yang unggul.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua tugas Bendahara.",
+       "m": 2,
+       "scheme": [
+        "Ketua pentadbir",
+        "Ketua turus angkatan tentera",
+        "Penasihat sultan",
+        "Pemangku sultan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kandungan Undang-Undang Laut Melaka.",
+       "m": 4,
+       "scheme": [
+        "Peranan nakhoda",
+        "Peranan jurumudi, malim, jurubatu",
+        "Pelayaran",
+        "Jenayah di atas kapal",
+        "Percukaian"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, apakah yang akan berlaku jika rakyat tidak mematuhi undang-undang?",
+       "m": 4,
+       "scheme": [
+        "Huru-hara",
+        "Jenayah meningkat",
+        "Ekonomi terjejas",
+        "Keselamatan terancam"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Sistem pentadbiran Kesultanan Melayu Melaka dikenali sebagai…",
+     "o": [
+      "Sistem Pembesar Empat Lipatan",
+      "Sistem Pembesar Berpusat",
+      "Sistem Ahli",
+      "Sistem Residen"
+     ],
+     "w": "Hlm. 8."
+    },
+    {
+     "q": "Pembesar yang menjaga keselamatan kota Melaka ialah…",
+     "o": [
+      "Temenggung",
+      "Laksamana",
+      "Bendahara",
+      "Syahbandar"
+     ],
+     "w": "Hlm. 9."
+    },
+    {
+     "q": "Berapakah fasal dalam Hukum Kanun Melaka?",
+     "o": [
+      "44",
+      "99",
+      "12",
+      "13"
+     ],
+     "w": "Hlm. 10."
+    },
+    {
+     "q": "Undang-undang yang digunakan dalam pentadbiran Kesultanan Melayu Melaka ialah…",
+     "o": [
+      "Hukum Kanun Melaka dan Undang-Undang Laut Melaka",
+      "Undang-Undang 99 Perak sahaja",
+      "Kutara Manawa",
+      "Undang-Undang Pelabuhan dan Adat Melaka"
+     ],
+     "w": "Hlm. 10."
+    },
+    {
+     "q": "Waadat dimeterai antara…",
+     "o": [
+      "Sang Sapurba dan Demang Lebar Daun",
+      "Sultan Mansur Shah dan Majapahit",
+      "Bendahara dan Laksamana",
+      "Sultan Mahmud Shah dan nakhoda"
+     ],
+     "w": "Hlm. 13."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Pentadbiran",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Undang-undang",
+      "f": [
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Pemerintah dan rakyat",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tangga hierarki",
+     "F2": "empat kerusi",
+     "F3": "tangan memegang skrol + pedang",
+     "F4": "peti wang + kapal",
+     "F5": "kota + kapal perang",
+     "F6": "dua bulatan: pusat dan jajahan",
+     "F7": "kitab \"44\"",
+     "F8": "kapal + skrol",
+     "F9": "nakhoda bermahkota + bintang",
+     "F10": "payung atas rakyat",
+     "F11": "jambatan sultan ↔ rakyat",
+     "F12": "pokok dengan akar"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan ciri-ciri negara bangsa kerajaan Alam Melayu.",
+     "m": 6,
+     "scheme": [
+      [
+       "Raja",
+       "Tonggak kerajaan dan dianggap suci.",
+       "Raja Champa, Dewa Siva."
+      ],
+      [
+       "Undang-undang",
+       "Panduan pentadbiran.",
+       "Kutara Manawa, Majapahit."
+      ],
+      [
+       "Wilayah pengaruh",
+       "Rakyat memperakui pemerintahan raja.",
+       "Funan."
+      ],
+      [
+       "Rakyat",
+       "Setia dan tidak menderhaka.",
+       "Srivijaya."
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan keunggulan sistem pentadbiran dan undang-undang Kesultanan Melayu Melaka.",
+     "m": 10,
+     "scheme": [
+      [
+       "Sistem Pembesar Empat Lipatan",
+       "Pentadbiran tersusun dan berhierarki.",
+       ""
+      ],
+      [
+       "Bendahara",
+       "Ketua pentadbir dan pemangku sultan.",
+       ""
+      ],
+      [
+       "Penghulu Bendahari dan Syahbandar",
+       "Kewangan dan cukai teratur.",
+       ""
+      ],
+      [
+       "Temenggung dan Laksamana",
+       "Keselamatan darat dan laut.",
+       ""
+      ],
+      [
+       "Pentadbiran pusat dan jajahan",
+       "Kawasan pegangan pembesar.",
+       ""
+      ],
+      [
+       "Hukum Kanun Melaka",
+       "Jenayah, keluarga dan ekonomi.",
+       "44 fasal."
+      ],
+      [
+       "Undang-Undang Laut Melaka",
+       "Mengatur pelayaran dan cukai.",
+       "Sultan Mahmud Shah."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah iktibar daripada hubungan pemerintah dengan rakyat pada zaman Melaka?",
+     "m": 4,
+     "scheme": [
+      [
+       "Taat setia kepada raja dan negara",
+       "Prinsip kedua Rukun Negara.",
+       ""
+      ],
+      [
+       "Pemimpin adil",
+       "Tidak menzalimi rakyat.",
+       "Waadat."
+      ],
+      [
+       "Saling memerlukan",
+       "Raja pohon, rakyat akar.",
+       ""
+      ],
+      [
+       "Kestabilan negara",
+       "Hubungan baik menjamin keamanan.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: enam ciri negara bangsa Melaka, satu contoh setiap satu.",
+  "Bandingkan peranan Bendahara dengan Perdana Menteri hari ini.",
+  "Apakah maksud waadat, dan kenapa ia masih relevan?"
+ ]
+}

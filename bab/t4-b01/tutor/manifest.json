@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b01",
+ "title": "Tingkatan 4 Bab 1: Warisan Negara Bangsa",
+ "folder": "bab/t4-b01",
+ "sections": [
+  {
+   "id": "t4-b01-k1",
+   "view": "kad",
+   "anchor": "t4-b01-k1",
+   "title_en": "Negara bangsa kerajaan Alam Melayu",
+   "title_ms": "Negara bangsa kerajaan Alam Melayu"
+  },
+  {
+   "id": "t4-b01-k2",
+   "view": "kad",
+   "anchor": "t4-b01-k2",
+   "title_en": "Ciri negara bangsa Kesultanan Melayu Melaka",
+   "title_ms": "Ciri negara bangsa Kesultanan Melayu Melaka"
+  },
+  {
+   "id": "t4-b01-k3",
+   "view": "kad",
+   "anchor": "t4-b01-k3",
+   "title_en": "Pentadbiran, undang-undang dan waadat",
+   "title_ms": "Pentadbiran, undang-undang dan waadat"
+  }
+ ]
+}

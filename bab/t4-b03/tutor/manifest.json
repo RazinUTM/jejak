@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b03",
+ "title": "Tingkatan 4 Bab 3: Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+ "folder": "bab/t4-b03",
+ "sections": [
+  {
+   "id": "t4-b03-k1",
+   "view": "kad",
+   "anchor": "t4-b03-k1",
+   "title_en": "Perang dunia dan serangan Jepun",
+   "title_ms": "Perang dunia dan serangan Jepun"
+  },
+  {
+   "id": "t4-b03-k2",
+   "view": "kad",
+   "anchor": "t4-b03-k2",
+   "title_en": "Dasar pendudukan Jepun",
+   "title_ms": "Dasar pendudukan Jepun"
+  },
+  {
+   "id": "t4-b03-k3",
+   "view": "kad",
+   "anchor": "t4-b03-k3",
+   "title_en": "Penentangan dan kekalahan Jepun",
+   "title_ms": "Penentangan dan kekalahan Jepun"
+  }
+ ]
+}

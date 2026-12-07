@@ -1,0 +1,1022 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 10. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b10",
+  "form": 4,
+  "no": 10,
+  "title": "Pemasyhuran Kemerdekaan",
+  "era": "1957 – 1961"
+ },
+ "cards": [
+  {
+   "id": "t4-b10-k1",
+   "title": "Erti merdeka dan persediaan menyambutnya",
+   "sub": "10.1 – 10.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "31 Ogos 1957 bersamaan 5 Safar 1377 Hijrah. Merdeka: bebas daripada cengkaman kuasa asing dan bebas menentukan hala tuju negara."
+     },
+     {
+      "t": "8 Julai 1957, Tunku berucap di Radio Malaya: raikan Hari Kemerdekaan dengan meriah supaya kekal dalam sejarah.",
+      "ask": {
+       "q": "Lagu Negaraku berasal daripada…",
+       "o": [
+        "lagu Terang Bulan, lagu negeri Perak",
+        "lagu ciptaan British",
+        "lagu rakyat Melaka"
+       ],
+       "w": "Liriknya ditulis Saiful Bahari (hlm. 236)."
+      }
+     },
+     {
+      "t": "Stadium Merdeka dibina. 75 ribu bendera ditempah dari Jepun. Menteri memakai baju muskat dari Kedah, ilham Tunku sendiri.",
+      "ask": {
+       "q": "Siapakah yang mengetuai Jawatankuasa Pusat Perayaan Merdeka?",
+       "o": [
+        "Tunku Abdul Rahman",
+        "Dato' Abdul Razak",
+        "Sir Donald MacGillivray"
+       ],
+       "w": "Jawatankuasa Kerja Pusat Merdeka pula diketuai Dato' Abdul Razak (hlm. 237)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "31 Ogos 1957 bersamaan 5 Safar 1377 Hijrah",
+     "page": 234,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Merdeka bermaksud bebas daripada cengkaman kuasa asing dan bebas menentukan pemerintahan serta hala tuju negara",
+     "page": 234,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Kamus Dewan: merdeka ialah bebas daripada penjajahan, kurungan atau naungan; negara merdeka bererti berdaulat",
+     "page": 234,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Tunku: kemerdekaan ibarat tempat perhentian dalam perjalanan jauh membina negara baharu yang berdaulat",
+     "page": 235,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "8 Julai 1957: Tunku berucap di Radio Malaya menyeru rakyat meraikan Hari Kemerdekaan",
+     "page": 236,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "3 Ogos 1957: Dato' Abdul Razak mengumumkan atur cara sambutan melalui Radio Malaya",
+     "page": 236,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Jawatankuasa Persediaan Fizikal: Stadium Merdeka dan istana Yang di-Pertuan Agong dibina",
+     "page": 236,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "Lagu Negaraku dipilih jawatankuasa pimpinan Tunku; berasal daripada lagu Terang Bulan (lirik Saiful Bahari)",
+     "page": 236,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Jawatankuasa Sambutan: bandar dihiasi lampu; 75 ribu bendera ditempah dari Jepun",
+     "page": 237,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Pakaian menteri: baju muskat dari Kedah dengan songket dan tengkolok, ilham Tunku",
+     "page": 237,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Jawatankuasa Pusat Perayaan Merdeka (Tunku) dan Jawatankuasa Kerja Pusat Merdeka (Dato' Abdul Razak)",
+     "page": 237,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kakitangan kerajaan diberi gaji seminggu lebih awal; tiket kereta api dan bas habis ditempah",
+     "page": 237,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Ucapan Tunku di Radio Malaya",
+     "date": "1957-07-08",
+     "show": "8 Jul 1957"
+    },
+    {
+     "id": "E2",
+     "label": "Atur cara sambutan diumumkan",
+     "date": "1957-08-03",
+     "show": "3 Ogos 1957"
+    },
+    {
+     "id": "E3",
+     "label": "Stadium Merdeka dirasmikan",
+     "date": "1957-08-30",
+     "show": "30 Ogos 1957"
+    },
+    {
+     "id": "E4",
+     "label": "Hari Kemerdekaan",
+     "date": "1957-08-31",
+     "show": "31 Ogos 1957"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pelbagai persediaan dibuat untuk menyambut kemerdekaan.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua jawatankuasa yang ditubuhkan untuk sambutan kemerdekaan.",
+       "m": 2,
+       "scheme": [
+        "Jawatankuasa Persediaan Fizikal",
+        "Jawatankuasa Sambutan",
+        "Jawatankuasa Pusat Perayaan Merdeka",
+        "Jawatankuasa Kerja Pusat Merdeka",
+        "Jawatankuasa Pemilihan Lagu Kebangsaan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan persediaan fizikal dan sambutan kemerdekaan.",
+       "m": 4,
+       "scheme": [
+        "Stadium Merdeka dibina",
+        "Istana Yang di-Pertuan Agong",
+        "Lagu Negaraku",
+        "Bandar dihiasi lampu",
+        "75 ribu bendera",
+        "Pakaian khas menteri"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, bagaimanakah generasi muda boleh mengisi kemerdekaan?",
+       "m": 4,
+       "scheme": [
+        "Belajar bersungguh-sungguh",
+        "Menjaga perpaduan",
+        "Menghormati lambang negara",
+        "Berbakti kepada masyarakat"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "31 Ogos 1957 bersamaan…",
+     "o": [
+      "5 Safar 1377 Hijrah",
+      "1 Muharam 1377 Hijrah",
+      "17 Ramadan 1376 Hijrah",
+      "10 Zulhijah 1377 Hijrah"
+     ],
+     "w": "Hlm. 234."
+    },
+    {
+     "q": "Lagu Negaraku berasal daripada lagu…",
+     "o": [
+      "Terang Bulan",
+      "Bunga Rampai",
+      "Rasa Sayang",
+      "Tanah Pusaka"
+     ],
+     "w": "Hlm. 236."
+    },
+    {
+     "q": "Pakaian rasmi menteri pada Hari Merdeka diubah suai daripada baju muskat dari negeri…",
+     "o": [
+      "Kedah",
+      "Perak",
+      "Johor",
+      "Kelantan"
+     ],
+     "w": "Hlm. 237."
+    },
+    {
+     "q": "Siapakah yang mengumumkan atur cara sambutan kemerdekaan pada 3 Ogos 1957?",
+     "o": [
+      "Dato' Abdul Razak Hussein",
+      "Tunku Abdul Rahman",
+      "V.T. Sambanthan",
+      "Sardon Jubir"
+     ],
+     "w": "Hlm. 236."
+    },
+    {
+     "q": "Berapakah bendera yang ditempah dari Jepun untuk sambutan kemerdekaan?",
+     "o": [
+      "75 ribu",
+      "10 ribu",
+      "100 ribu",
+      "1 juta"
+     ],
+     "w": "Hlm. 237."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Erti merdeka",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Pengumuman",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Persediaan",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "kalendar dua tarikh",
+     "F2": "rantai putus",
+     "F3": "kamus terbuka",
+     "F4": "papan tanda perhentian",
+     "F5": "radio + \"8/7\"",
+     "F6": "radio + jam \"7:33\"",
+     "F7": "stadium + istana",
+     "F8": "not muzik + bulan",
+     "F9": "lampu + timbunan bendera",
+     "F10": "baju muskat + tengkolok",
+     "F11": "dua kerusi pengerusi",
+     "F12": "tiket bas dan kereta api"
+    }
+   }
+  },
+  {
+   "id": "t4-b10-k2",
+   "title": "Detik pemasyhuran kemerdekaan",
+   "sub": "10.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Malam 30 Ogos 1957, Padang Kelab Selangor. Semua lampu dipadam. Gelap gelita."
+     },
+     {
+      "t": "Tepat 12:00 tengah malam, lampu menyala. Union Jack diturunkan, bendera Persekutuan dinaikkan, dan Negaraku dimainkan buat pertama kali kepada umum.",
+      "ask": {
+       "q": "Gelaran apakah yang diberikan kepada Tunku malam itu?",
+       "o": [
+        "Bapa Kemerdekaan Tanah Air",
+        "Bapa Pembangunan",
+        "Bapa Perpaduan"
+       ],
+       "w": "Rantai emas dikalungkan oleh Sardon Jubir (hlm. 239)."
+      }
+     },
+     {
+      "t": "Pagi 31 Ogos 1957, Stadium Merdeka. Duke of Gloucester menyerahkan Surat Perlembagaan. Tunku membaca Pemasyhuran Kemerdekaan dan melaungkan \"Merdeka\" tujuh kali.",
+      "ask": {
+       "q": "Berapa das tembakan dilepaskan menandakan negara merdeka?",
+       "o": [
+        "101",
+        "21",
+        "7"
+       ],
+       "w": "Diikuti bendera dinaikkan dengan lagu Negaraku (hlm. 240)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Sambutan bermula malam 30 Ogos 1957 di Padang Kelab Selangor; lampu dipadamkan",
+     "page": 238,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "12:00 tengah malam: lampu dipasang semula dan orang ramai melaungkan \"Merdeka\"",
+     "page": 238,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Union Jack diturunkan diiringi God Save The Queen, tanda berakhirnya pentadbiran British",
+     "page": 238,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Bendera Persekutuan dinaikkan dan lagu Negaraku diperdengarkan buat pertama kali kepada umum",
+     "page": 238,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Tunku dikalungkan rantai Pingat Emas dan digelar \"Bapa Kemerdekaan Tanah Air\"",
+     "page": 239,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "31 Ogos 1957, Stadium Merdeka: kira-kira 20 ribu orang hadir walaupun hujan",
+     "page": 240,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Duke of Gloucester, wakil Ratu Elizabeth II, menyerahkan Surat Perlembagaan Serahan Kuasa kepada Tunku",
+     "page": 240,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Tunku membaca Pemasyhuran Kemerdekaan dan melaungkan \"Merdeka\" tujuh kali",
+     "page": 240,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Azan dilaungkan oleh Ustaz Hassan Azhari sebagai tanda syukur",
+     "page": 240,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "101 das tembakan menandakan Persekutuan Tanah Melayu merdeka dan berdaulat",
+     "page": 240,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Istiadat Mengangkat Sumpah Yang di-Pertuan Agong di Balairong Seri; Perdana Menteri dan Jemaah Menteri dilantik",
+     "page": 241,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Kemerdekaan dicapai melalui rundingan tanpa pertumpahan darah",
+     "page": 241,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Lampu dipadamkan di Padang Kelab Selangor",
+     "date": "1957-08-30",
+     "show": "malam 30 Ogos"
+    },
+    {
+     "id": "E2",
+     "label": "Union Jack diturunkan pada tengah malam",
+     "date": "1957-08-31T00:00",
+     "show": "12:00 malam"
+    },
+    {
+     "id": "E3",
+     "label": "Pemasyhuran di Stadium Merdeka",
+     "date": "1957-08-31T09:00",
+     "show": "pagi 31 Ogos"
+    },
+    {
+     "id": "E4",
+     "label": "Istiadat Mengangkat Sumpah Agong",
+     "date": "1957-08-31T13:30",
+     "show": "tengah hari"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kemerdekaan negara dimasyhurkan pada 31 Ogos 1957.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua peristiwa di Padang Kelab Selangor pada tengah malam 30 Ogos 1957.",
+       "m": 2,
+       "scheme": [
+        "Lampu dipadam lalu dipasang",
+        "Union Jack diturunkan",
+        "Bendera Persekutuan dinaikkan",
+        "Negaraku diperdengarkan",
+        "Tunku digelar Bapa Kemerdekaan"
+       ]
+      },
+      {
+       "q": "(b) Huraikan upacara di Stadium Merdeka pada 31 Ogos 1957.",
+       "m": 4,
+       "scheme": [
+        "Duke of Gloucester menyerahkan Surat Perlembagaan",
+        "Tunku membaca Pemasyhuran",
+        "\"Merdeka\" tujuh kali",
+        "Azan dilaungkan",
+        "Bendera dinaikkan dengan Negaraku",
+        "101 das tembakan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kemerdekaan melalui rundingan perlu dihargai?",
+       "m": 4,
+       "scheme": [
+        "Tiada pertumpahan darah",
+        "Hasil permuafakatan",
+        "Jasa pemimpin pelbagai kaum",
+        "Asas keamanan hari ini"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Di manakah bendera Union Jack diturunkan pada tengah malam 30 Ogos 1957?",
+     "o": [
+      "Padang Kelab Selangor",
+      "Stadium Merdeka",
+      "Padang Bandar Hilir",
+      "King's House"
+     ],
+     "w": "Hlm. 238."
+    },
+    {
+     "q": "Siapakah wakil Ratu Elizabeth II di Stadium Merdeka?",
+     "o": [
+      "Duke of Gloucester",
+      "Sir Donald MacGillivray",
+      "Lord Reid",
+      "Sir Gerald Templer"
+     ],
+     "w": "Hlm. 240."
+    },
+    {
+     "q": "Berapa kali Tunku melaungkan \"Merdeka\" di Stadium Merdeka?",
+     "o": [
+      "Tujuh kali",
+      "Tiga kali",
+      "Sekali",
+      "Sepuluh kali"
+     ],
+     "w": "Hlm. 240."
+    },
+    {
+     "q": "Gelaran \"Bapa Kemerdekaan Tanah Air\" diberikan kepada Tunku di…",
+     "o": [
+      "Padang Kelab Selangor",
+      "Stadium Merdeka",
+      "London",
+      "Melaka"
+     ],
+     "w": "Hlm. 239."
+    },
+    {
+     "q": "Siapakah yang melaungkan azan di Stadium Merdeka?",
+     "o": [
+      "Ustaz Hassan Azhari",
+      "Tuan Haji Massood Hayati",
+      "Sheikh Abdullah Fahim",
+      "Ismail Bontak"
+     ],
+     "w": "Hlm. 240."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Tengah malam",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Stadium Merdeka",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Selepas",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "padang gelap + bulan",
+     "F2": "jam 12 + lampu menyala",
+     "F3": "bendera British turun",
+     "F4": "bendera Persekutuan naik + not muzik",
+     "F5": "pingat emas + rantai",
+     "F6": "stadium + payung hujan",
+     "F7": "skrol diserahkan",
+     "F8": "tangan diangkat \"x7\"",
+     "F9": "menara masjid",
+     "F10": "meriam \"101\"",
+     "F11": "mahkota + kerusi menteri",
+     "F12": "merpati putih"
+    }
+   }
+  },
+  {
+   "id": "t4-b10-k3",
+   "title": "Kesan kemerdekaan dan prinsip kedaulatan",
+   "sub": "10.4 – 10.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Merdeka bukan penamat. Negara baharu perlu ditadbir, dipertahankan dan dibangunkan oleh rakyatnya sendiri."
+     },
+     {
+      "t": "Buat pertama kali, Persekutuan ada Menteri Luar. Negara menyertai PBB dan Komanwel, dan menandatangani AMDA dengan Britain.",
+      "ask": {
+       "q": "Kenapa Persekutuan memeterai AMDA pada 1957?",
+       "o": [
+        "Negara belum mempunyai kekuatan pertahanan sendiri",
+        "Untuk menyertai Blok Sterling",
+        "Untuk membina stadium"
+       ],
+       "w": "Anglo Malayan Defence Agreement (hlm. 243)."
+      }
+     },
+     {
+      "t": "FELDA (1956) membuka tanah baharu. Bank Negara beroperasi 1959. Dewan Bahasa dan Pustaka ditubuhkan 1956.",
+      "ask": {
+       "q": "Aspek kedaulatan negara merangkumi…",
+       "o": [
+        "wilayah, kerajaan, undang-undang, lambang dan rakyat",
+        "tentera dan polis sahaja",
+        "ekonomi dan cukai sahaja"
+       ],
+       "w": "Hlm. 246."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Politik: Raja Berperlembagaan diamalkan; Yang di-Pertuan Agong ketua utama negara",
+     "page": 242,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Politik: Demokrasi Berparlimen; rakyat memilih kerajaan melalui pilihan raya; Parlimen dan Dewan Undangan Negeri menggubal undang-undang",
+     "page": 242,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Tunku Perdana Menteri pertama; Dato' Abdul Razak Timbalan Perdana Menteri; jawatan Menteri Luar diwujudkan",
+     "page": 242,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Antarabangsa: menyertai PBB dan Komanwel; Dr. Ismail dan Ghazali Shafie membentuk dasar luar",
+     "page": 243,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Pertahanan: Anglo Malayan Defence Agreement (AMDA) dengan Britain, 1957",
+     "page": 243,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Ekonomi: Rancangan Malaya Pertama (1956 hingga 1960) menumpukan luar bandar dan kepelbagaian pertanian",
+     "page": 244,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "FELDA ditubuhkan 1956 untuk membuka tanah baharu dan menempatkan semula peneroka",
+     "page": 244,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Bank Negara mula beroperasi 26 Januari 1959; Kementerian Pembangunan Luar Bandar 17 November 1959",
+     "page": 244,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Sosial: Penyata Rahman Talib menekankan bahasa Melayu sebagai bahasa pengantar di sekolah",
+     "page": 245,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Dewan Bahasa dan Pustaka ditubuhkan 22 Jun 1956 di Johor Bahru; Perkara 152 menetapkan bahasa Melayu bahasa kebangsaan",
+     "page": 245,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Kedaulatan: kuasa tertinggi negara bebas daripada kongkongan luar; aspeknya wilayah, kerajaan, undang-undang, lambang, rakyat",
+     "page": 246,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Persekutuan 1957 terdiri daripada 11 negeri; kerajaan ada Badan Perundangan, Eksekutif dan Kehakiman",
+     "page": 246,
+     "tags": [
+      "ciri"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Dewan Bahasa dan Pustaka ditubuhkan",
+     "date": "1956-06-22",
+     "show": "22 Jun 1956"
+    },
+    {
+     "id": "E2",
+     "label": "FELDA ditubuhkan",
+     "date": "1956-07-01",
+     "show": "1956"
+    },
+    {
+     "id": "E3",
+     "label": "AMDA dimeterai",
+     "date": "1957-10-12",
+     "show": "1957"
+    },
+    {
+     "id": "E4",
+     "label": "Bank Negara beroperasi",
+     "date": "1959-01-26",
+     "show": "26 Jan 1959"
+    },
+    {
+     "id": "E5",
+     "label": "Kementerian Pembangunan Luar Bandar",
+     "date": "1959-11-17",
+     "show": "17 Nov 1959"
+    },
+    {
+     "id": "E6",
+     "label": "Rancangan Buku Merah dilancarkan",
+     "date": "1961-01-25",
+     "show": "25 Jan 1961"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kemerdekaan membawa pelbagai kesan kepada negara.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua kesan politik kemerdekaan.",
+       "m": 2,
+       "scheme": [
+        "Raja Berperlembagaan",
+        "Demokrasi Berparlimen",
+        "Parlimen menggubal undang-undang",
+        "Perdana Menteri dan kabinet sendiri",
+        "Menteri Luar"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kesan ekonomi dan sosial kemerdekaan.",
+       "m": 4,
+       "scheme": [
+        "Rancangan Malaya Pertama",
+        "FELDA",
+        "Bank Negara",
+        "Pembangunan luar bandar",
+        "Penyata Rahman Talib",
+        "Dewan Bahasa dan Pustaka",
+        "Hospital dan kemudahan asas"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, bagaimanakah rakyat boleh mempertahankan kedaulatan negara?",
+       "m": 4,
+       "scheme": [
+        "Setia kepada raja dan negara",
+        "Mematuhi undang-undang",
+        "Menjaga perpaduan",
+        "Menghormati lambang negara"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Perjanjian pertahanan yang dimeterai dengan Britain selepas merdeka ialah…",
+     "o": [
+      "AMDA",
+      "SEATO",
+      "ASEAN",
+      "PBB"
+     ],
+     "w": "1957 (hlm. 243)."
+    },
+    {
+     "q": "FELDA ditubuhkan untuk…",
+     "o": [
+      "membuka tanah baharu untuk pertanian dan penempatan",
+      "mengendalikan pilihan raya",
+      "menerbitkan buku",
+      "mengawal mata wang"
+     ],
+     "w": "Hlm. 244."
+    },
+    {
+     "q": "Bank Negara mula beroperasi pada…",
+     "o": [
+      "26 Januari 1959",
+      "31 Ogos 1957",
+      "22 Jun 1956",
+      "17 November 1959"
+     ],
+     "w": "Hlm. 244."
+    },
+    {
+     "q": "Dewan Bahasa dan Pustaka mula ditubuhkan di…",
+     "o": [
+      "Johor Bahru",
+      "Kuala Lumpur",
+      "Melaka",
+      "Pulau Pinang"
+     ],
+     "w": "22 Jun 1956 (hlm. 245)."
+    },
+    {
+     "q": "Kedaulatan negara bermaksud…",
+     "o": [
+      "kuasa tertinggi negara yang bebas daripada kongkongan kuasa luar",
+      "kuasa tentera sahaja",
+      "kebebasan berdagang",
+      "hak memilih Ketua Menteri"
+     ],
+     "w": "Hlm. 246."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Politik",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Luar dan pertahanan",
+      "f": [
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Ekonomi",
+      "f": [
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Sosial",
+      "f": [
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Kedaulatan",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "mahkota di atas buku perlembagaan",
+     "F2": "peti undi + dewan",
+     "F3": "tiga kerusi: PM, TPM, Luar",
+     "F4": "bendera PBB + Komanwel",
+     "F5": "perisai \"AMDA\"",
+     "F6": "buku rancangan + padi",
+     "F7": "pokok sawit + rumah",
+     "F8": "bangunan bank",
+     "F9": "sekolah + \"BM\"",
+     "F10": "buku DBP \"152\"",
+     "F11": "lima ikon kedaulatan",
+     "F12": "peta 11 negeri"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan persediaan menyambut kemerdekaan negara.",
+     "m": 6,
+     "scheme": [
+      [
+       "Ucapan di Radio Malaya",
+       "Menyeru rakyat meraikan.",
+       "Tunku, 8 Julai 1957."
+      ],
+      [
+       "Persediaan fizikal",
+       "Stadium Merdeka dan istana.",
+       ""
+      ],
+      [
+       "Lagu kebangsaan",
+       "Negaraku dipilih.",
+       "Daripada Terang Bulan."
+      ],
+      [
+       "Jawatankuasa sambutan",
+       "Bandar dihiasi; 75 ribu bendera.",
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan detik pemasyhuran kemerdekaan negara.",
+     "m": 10,
+     "scheme": [
+      [
+       "Padang Kelab Selangor",
+       "Sambutan malam 30 Ogos.",
+       "Lampu dipadam."
+      ],
+      [
+       "Union Jack diturunkan",
+       "Berakhir pentadbiran British.",
+       "12:00 tengah malam."
+      ],
+      [
+       "Bendera Persekutuan dinaikkan",
+       "Negaraku diperdengarkan pertama kali.",
+       ""
+      ],
+      [
+       "Bapa Kemerdekaan",
+       "Rantai Pingat Emas kepada Tunku.",
+       "Sardon Jubir."
+      ],
+      [
+       "Stadium Merdeka",
+       "Surat Perlembagaan diserahkan.",
+       "Duke of Gloucester."
+      ],
+      [
+       "Pemasyhuran dibaca",
+       "\"Merdeka\" tujuh kali.",
+       ""
+      ],
+      [
+       "101 das tembakan",
+       "Negara merdeka dan berdaulat.",
+       "Azan oleh Ustaz Hassan Azhari."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Bagaimanakah generasi muda boleh mengekalkan kemerdekaan?",
+     "m": 4,
+     "scheme": [
+      [
+       "Jati diri",
+       "Bangga sebagai rakyat Malaysia.",
+       ""
+      ],
+      [
+       "Perpaduan",
+       "Menghormati semua kaum.",
+       ""
+      ],
+      [
+       "Bersyukur",
+       "Menghargai pengorbanan pejuang.",
+       ""
+      ],
+      [
+       "Berilmu dan berdisiplin",
+       "Menyumbang kepada pembangunan.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: urutan peristiwa dari malam 30 Ogos hingga tengah hari 31 Ogos 1957.",
+  "Pilih satu kesan politik, satu ekonomi dan satu sosial kemerdekaan, dengan contoh.",
+  "Apakah lima aspek kedaulatan negara, dan bagaimana kamu menjaganya hari ini?"
+ ]
+}

@@ -1,0 +1,1028 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 5. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b05",
+  "form": 4,
+  "no": 5,
+  "title": "Persekutuan Tanah Melayu 1948",
+  "era": "1946 – 1948"
+ },
+ "cards": [
+  {
+   "id": "t4-b05-k1",
+   "title": "Jawatankuasa Kerja dan Perlembagaan Rakyat",
+   "sub": "5.1",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Malayan Union ditolak. Pada 25 Julai 1946, British menubuhkan Jawatankuasa Kerja untuk merangka perjanjian baharu bersama wakil Raja-raja Melayu dan UMNO."
+     },
+     {
+      "t": "Tetapi tidak semua orang diajak berunding. Nasionalis Melayu radikal dan golongan bukan Melayu rasa ditinggalkan.",
+      "ask": {
+       "q": "Apa agaknya yang mereka lakukan?",
+       "o": [
+        "Bergabung dan mencadangkan perlembagaan sendiri",
+        "Menyertai Jawatankuasa Kerja secara senyap",
+        "Berpindah ke Singapura"
+       ],
+       "w": "PUTERA dan AMCJA bergabung lalu mengemukakan Perlembagaan Rakyat (hlm. 130)."
+      }
+     },
+     {
+      "t": "British menolak Perlembagaan Rakyat. Pada 20 Oktober 1947, kedai, pejabat dan ladang di bandar utama ditutup sehari: Hari Hartal Se-Malaya.",
+      "ask": {
+       "q": "Hartal ialah protes secara…",
+       "o": [
+        "menutup kedai dan menghentikan kegiatan ekonomi tanpa keganasan",
+        "perarakan bersenjata",
+        "mogok lapar pemimpin"
+       ],
+       "w": "Hartal ialah protes tanpa keganasan (hlm. 131)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Jawatankuasa Kerja ditubuhkan pada 25 Julai 1946 untuk merangka Perjanjian Persekutuan Tanah Melayu",
+     "page": 126,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Anggota Jawatankuasa Kerja: wakil Raja-raja Melayu, wakil UMNO dan pegawai kanan British",
+     "page": 126,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Wakil UMNO termasuk Dato' Onn Jaafar, Dato' Abdul Rahman Mohd Yassin dan Haji Megat Yunus",
+     "page": 127,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Jawatankuasa Kerja bersidang dari awal Ogos hingga pertengahan November 1946",
+     "page": 127,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Cadangannya: kedaulatan Raja dipulihkan, kedudukan istimewa orang Melayu dijaga, syarat kewarganegaraan diketatkan",
+     "page": 127,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "PKMM disisihkan; nasionalis Melayu radikal membentuk PUTERA (PKMM, API, GERAM, Hizbul Muslimin, BATAS, AWAS)",
+     "page": 128,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Golongan bukan Melayu membentuk AMCJA dipengerusikan Tan Cheng Lock (PMFTU, MDU, MIC)",
+     "page": 128,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "PUTERA dan AMCJA membantah kerana Jawatankuasa Kerja tidak mewakili semua kaum dan dianggap tidak demokratik",
+     "page": 128,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Mac 1947: cadangan PUTERA dan AMCJA digabung menjadi Perlembagaan Rakyat; draf dikemukakan Julai 1947",
+     "page": 130,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Perlembagaan Rakyat: Tanah Melayu disatukan dengan Singapura, kewarganegaraan sama, bahasa Melayu bahasa kebangsaan",
+     "page": 130,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "British menolak Perlembagaan Rakyat dan menerima rangka Jawatankuasa Kerja",
+     "page": 131,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "PUTERA-AMCJA menganjurkan Hari Hartal Se-Malaya pada 20 Oktober 1947",
+     "page": 131,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Jawatankuasa Kerja ditubuhkan",
+     "date": "1946-07-25",
+     "show": "25 Jul 1946"
+    },
+    {
+     "id": "E2",
+     "label": "Rangka perjanjian dibentangkan di King's House",
+     "date": "1946-11-20",
+     "show": "20 Nov 1946"
+    },
+    {
+     "id": "E3",
+     "label": "PUTERA-AMCJA menggabungkan cadangan",
+     "date": "1947-03-31",
+     "show": "Mac 1947"
+    },
+    {
+     "id": "E4",
+     "label": "Draf Perlembagaan Rakyat dikemukakan",
+     "date": "1947-07-15",
+     "show": "Jul 1947"
+    },
+    {
+     "id": "E5",
+     "label": "Hari Hartal Se-Malaya",
+     "date": "1947-10-20",
+     "show": "20 Okt 1947"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "British menubuhkan Jawatankuasa Kerja untuk menggantikan Malayan Union.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua pihak yang menganggotai Jawatankuasa Kerja.",
+       "m": 2,
+       "scheme": [
+        "Wakil Raja-raja Melayu",
+        "Wakil UMNO",
+        "Pegawai kanan British"
+       ]
+      },
+      {
+       "q": "(b) Mengapakah PUTERA-AMCJA menentang Jawatankuasa Kerja?",
+       "m": 4,
+       "scheme": [
+        "Tidak mewakili semua kaum",
+        "PKMM disisihkan",
+        "Dianggap tidak demokratik",
+        "Rundingan tertutup dengan UMNO",
+        "Mengukuhkan British"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, apakah kebaikan protes secara aman seperti hartal?",
+       "m": 4,
+       "scheme": [
+        "Tidak mengorbankan nyawa",
+        "Menunjukkan perpaduan",
+        "Suara rakyat didengar",
+        "Ketenteraman terpelihara"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Jawatankuasa Kerja 1946 ditubuhkan untuk…",
+     "o": [
+      "merangka Perjanjian Persekutuan Tanah Melayu",
+      "merangka Perlembagaan Rakyat",
+      "melaksanakan Malayan Union",
+      "menentang komunis"
+     ],
+     "w": "Ditubuhkan 25 Julai 1946 (hlm. 126)."
+    },
+    {
+     "q": "Siapakah pengerusi AMCJA?",
+     "o": [
+      "Tan Cheng Lock",
+      "Dr. Burhanuddin al-Helmi",
+      "Ahmad Boestamam",
+      "Dato' Onn Jaafar"
+     ],
+     "w": "AMCJA mewakili golongan bukan Melayu (hlm. 128)."
+    },
+    {
+     "q": "Antara berikut, yang manakah anggota PUTERA?",
+     "o": [
+      "API",
+      "MDU",
+      "PMFTU",
+      "MIC"
+     ],
+     "w": "MDU, PMFTU dan MIC ialah anggota AMCJA (hlm. 128)."
+    },
+    {
+     "q": "Apakah tujuan Hari Hartal Se-Malaya pada 20 Oktober 1947?",
+     "o": [
+      "Membantah penolakan Perlembagaan Rakyat",
+      "Meraikan Persekutuan Tanah Melayu",
+      "Menentang Jepun",
+      "Menyokong Malayan Union"
+     ],
+     "w": "Kedai dan pejabat ditutup tanpa keganasan (hlm. 131)."
+    },
+    {
+     "q": "Antara berikut, yang manakah kandungan Perlembagaan Rakyat?",
+     "o": [
+      "Tanah Melayu disatukan dengan Singapura",
+      "Singapura kekal tanah jajahan",
+      "Gabenor diganti Sultan",
+      "Kewarganegaraan jus soli dihapuskan"
+     ],
+     "w": "Perlembagaan Rakyat mahu Singapura bersatu dengan Tanah Melayu (hlm. 130)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Jawatankuasa Kerja",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Pembangkang",
+      "f": [
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Perlembagaan Rakyat",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "meja bulat + \"25/7/46\"",
+     "F2": "mahkota, keris, topi British",
+     "F3": "tiga wajah UMNO",
+     "F4": "kalendar Ogos ke November",
+     "F5": "mahkota bersinar + perisai",
+     "F6": "kepalan tangan \"PUTERA\"",
+     "F7": "tangan berjabat \"AMCJA\"",
+     "F8": "pintu tertutup",
+     "F9": "dua kertas digabung",
+     "F10": "peta Tanah Melayu + Singapura",
+     "F11": "kertas dipangkah",
+     "F12": "kedai bertutup \"20/10/47\""
+    }
+   }
+  },
+  {
+   "id": "t4-b05-k2",
+   "title": "Faktor penubuhan Persekutuan Tanah Melayu 1948",
+   "sub": "5.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Ahli Parlimen British, Gammans dan Rees Williams, melihat sendiri bantahan orang Melayu. Gammans memberi amaran: teruskan Malayan Union dan Tanah Melayu akan huru-hara."
+     },
+     {
+      "t": "27 Mei 1946, Kuala Kangsar. Raja-raja Melayu berunding dengan MacDonald dan Gent.",
+      "ask": {
+       "q": "Apakah yang dicadangkan oleh Raja-raja Melayu?",
+       "o": [
+        "Persekutuan bertaraf naungan, bukan tanah jajahan",
+        "Malayan Union diteruskan",
+        "Singapura dijadikan ibu negeri"
+       ],
+       "w": "Raja-raja juga mahu Pesuruhjaya Tinggi menggantikan Gabenor (hlm. 132)."
+      }
+     },
+     {
+      "t": "21 Januari 1948, Raja-raja Melayu menandatangani perjanjian di King's House. Pada 1 Februari 1948, Persekutuan Tanah Melayu ditubuhkan secara rasmi.",
+      "ask": {
+       "q": "Kenapa pentadbir British menyokong konsep persekutuan?",
+       "o": [
+        "Mewujudkan keamanan, kestabilan dan kemajuan ekonomi",
+        "Mahu keluar segera dari Tanah Melayu",
+        "Disuruh oleh Jepun"
+       ],
+       "w": "Politik stabil menarik pelabur (hlm. 133)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Faktor 1: penentangan orang Melayu, Raja-raja Melayu dan UMNO terhadap Malayan Union",
+     "page": 132,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Ahli Parlimen British Gammans dan Rees Williams menyaksikan bantahan dan melaporkannya ke Parlimen British",
+     "page": 132,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Gammans memberi amaran Tanah Melayu akan huru-hara jika Malayan Union diteruskan",
+     "page": 132,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Faktor 2: cadangan Raja-raja Melayu dan UMNO dalam rundingan di Kuala Kangsar, 27 Mei 1946",
+     "page": 132,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Raja-raja mencadangkan persekutuan bertaraf naungan, bukan tanah jajahan, dan perjanjian baharu",
+     "page": 132,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Raja-raja mencadangkan Pesuruhjaya Tinggi menggantikan Gabenor dan istilah \"Negeri-negeri Melayu\" dikekalkan",
+     "page": 132,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Sultan Perak menghantar surat bantahan: baginda menandatangani kerana dipaksa dan terburu-buru",
+     "page": 132,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Faktor 3: sokongan pentadbir British kerana persekutuan membawa keamanan, kestabilan dan kemajuan ekonomi",
+     "page": 133,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Pentadbir yang menyokong termasuk Sir Edward Gent, Malcolm MacDonald dan Sir Ralph Hone",
+     "page": 133,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "18 Julai 1946, King's House: Dato' Onn Jaafar dan Raja-raja Melayu diberi peluang mengemukakan cadangan balas",
+     "page": 133,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Raja-raja Melayu menandatangani Perjanjian Persekutuan Tanah Melayu pada 21 Januari 1948",
+     "page": 133,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Persekutuan Tanah Melayu ditubuhkan secara rasmi pada 1 Februari 1948",
+     "page": 132,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Rundingan Raja-raja Melayu di Kuala Kangsar",
+     "date": "1946-05-27",
+     "show": "27 Mei 1946"
+    },
+    {
+     "id": "E2",
+     "label": "Cadangan balas di King's House",
+     "date": "1946-07-18",
+     "show": "18 Jul 1946"
+    },
+    {
+     "id": "E3",
+     "label": "Perjanjian ditandatangani",
+     "date": "1948-01-21",
+     "show": "21 Jan 1948"
+    },
+    {
+     "id": "E4",
+     "label": "Persekutuan Tanah Melayu ditubuhkan",
+     "date": "1948-02-01",
+     "show": "1 Feb 1948"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Persekutuan Tanah Melayu ditubuhkan pada 1 Februari 1948.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua cadangan Raja-raja Melayu dalam rundingan di Kuala Kangsar.",
+       "m": 2,
+       "scheme": [
+        "Persekutuan bertaraf naungan",
+        "Perjanjian baharu ganti Malayan Union",
+        "Pesuruhjaya Tinggi ganti Gabenor",
+        "Raja berkuasa dalam perundangan",
+        "Istilah \"Negeri-negeri Melayu\" dikekalkan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan faktor penubuhan Persekutuan Tanah Melayu 1948.",
+       "m": 4,
+       "scheme": [
+        "Penentangan terhadap Malayan Union",
+        "Cadangan Raja-raja Melayu dan UMNO",
+        "Sokongan pentadbir British",
+        "Laporan Gammans dan Rees Williams",
+        "Kestabilan untuk pelaburan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kerjasama Raja dan rakyat penting?",
+       "m": 4,
+       "scheme": [
+        "Suara lebih kuat",
+        "Kedaulatan terpelihara",
+        "Penjajah sukar memecahbelahkan",
+        "Matlamat tercapai secara aman"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Siapakah Ahli Parlimen British yang menyaksikan bantahan terhadap Malayan Union?",
+     "o": [
+      "Gammans dan Rees Williams",
+      "Briggs dan Templer",
+      "Swettenham dan Weld",
+      "Gurney dan Gent"
+     ],
+     "w": "Mereka melaporkan kepada Parlimen British (hlm. 132)."
+    },
+    {
+     "q": "Raja-raja Melayu mahu persekutuan baharu bertaraf…",
+     "o": [
+      "naungan",
+      "tanah jajahan",
+      "republik",
+      "dominion"
+     ],
+     "w": "Bukan tanah jajahan seperti Malayan Union (hlm. 132)."
+    },
+    {
+     "q": "Bilakah Perjanjian Persekutuan Tanah Melayu ditandatangani?",
+     "o": [
+      "21 Januari 1948",
+      "1 Februari 1948",
+      "1 April 1946",
+      "31 Ogos 1957"
+     ],
+     "w": "Persekutuan berkuat kuasa 1 Februari 1948 (hlm. 132 hingga 133)."
+    },
+    {
+     "q": "Mengapakah pentadbir British menyokong konsep persekutuan?",
+     "o": [
+      "Mewujudkan kestabilan dan kemajuan ekonomi",
+      "Mahu menyerahkan Tanah Melayu kepada PKM",
+      "Mengikut arahan Jepun",
+      "Mahu menghapuskan Raja-raja Melayu"
+     ],
+     "w": "Politik stabil menarik pelabur (hlm. 133)."
+    },
+    {
+     "q": "Rundingan antara Raja-raja Melayu dengan MacDonald dan Gent pada 27 Mei 1946 diadakan di…",
+     "o": [
+      "Kuala Kangsar",
+      "Johor Bahru",
+      "Kuala Lumpur",
+      "London"
+     ],
+     "w": "Hlm. 132."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Penentangan",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Cadangan Raja dan UMNO",
+      "f": [
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Sokongan British",
+      "f": [
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Hasil",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "sepanduk \"Tolak MU\"",
+     "F2": "dua lelaki bawa buku nota",
+     "F3": "tanda amaran ⚠",
+     "F4": "istana + \"27/5/46\"",
+     "F5": "payung naungan atas peta",
+     "F6": "topi Pesuruhjaya",
+     "F7": "surat dengan cop Perak",
+     "F8": "graf naik + burung merpati",
+     "F9": "tiga topi British",
+     "F10": "bangunan King's House",
+     "F11": "pen menandatangani \"21/1/48\"",
+     "F12": "bendera + \"1/2/48\""
+    }
+   }
+  },
+  {
+   "id": "t4-b05-k3",
+   "title": "Ciri-ciri dan kesan Persekutuan Tanah Melayu 1948",
+   "sub": "5.3 – 5.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Sembilan negeri Melayu dan dua Negeri-negeri Selat bergabung. Singapura? Kekal tanah jajahan British."
+     },
+     {
+      "t": "Ketua kerajaan kini Pesuruhjaya Tinggi British, bukan Gabenor. Majlis Raja-Raja ditubuhkan.",
+      "ask": {
+       "q": "Apa yang berbeza tentang kewarganegaraan berbanding Malayan Union?",
+       "o": [
+        "Lebih ketat: jus soli hanya untuk rakyat Raja dan rakyat British",
+        "Lebih longgar: semua orang automatik",
+        "Tiada kewarganegaraan langsung"
+       ],
+       "w": "Pendaftaran perlu bermastautin 15 daripada 20 tahun (hlm. 135)."
+      }
+     },
+     {
+      "t": "Raja-raja Melayu kembali berdaulat, kedudukan istimewa orang Melayu dijaga, dan kaum lain tetap boleh menjadi warganegara.",
+      "ask": {
+       "q": "Jawatankuasa yang memupuk persefahaman pemimpin pelbagai kaum ialah…",
+       "o": [
+        "Jawatankuasa Hubungan Antara Kaum (CLC)",
+        "Jawatankuasa Kerja",
+        "Majlis Mesyuarat Persekutuan"
+       ],
+       "w": "Kebanyakan cadangan CLC diluluskan Majlis Perundangan (hlm. 137)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Rangka perjanjian dibentangkan 20 November 1946 selepas lima bulan dirangka",
+     "page": 134,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Gabungan sembilan negeri Melayu dan dua Negeri-negeri Selat; Singapura kekal tanah jajahan British",
+     "page": 134,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Kerajaan Persekutuan diketuai Pesuruhjaya Tinggi British yang mempunyai kuasa eksekutif",
+     "page": 134,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Majlis Mesyuarat Persekutuan dan Majlis Perundangan Persekutuan membantu Pesuruhjaya Tinggi",
+     "page": 134,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Majlis Raja-Raja dibentuk; rang undang-undang perlu perkenan Raja-raja Melayu",
+     "page": 134,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Di peringkat negeri, sultan mengesahkan rang undang-undang Dewan Perundangan Negeri",
+     "page": 134,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Kewarganegaraan diperketatkan: jus soli hanya untuk rakyat Raja dan rakyat British",
+     "page": 135,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Pendaftaran: lahir di Persekutuan dan bermastautin 15 daripada 20 tahun, berkelakuan baik, menguasai bahasa Melayu atau Inggeris",
+     "page": 135,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Kesan: kedudukan dan kedaulatan Raja-raja Melayu dikembalikan; Tanah Melayu kembali bertaraf naungan",
+     "page": 136,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Kesan: kedudukan istimewa orang Melayu dan kepentingan sah kaum lain diiktiraf",
+     "page": 136,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Kesan: ruang kewarganegaraan dibuka kepada orang bukan Melayu",
+     "page": 136,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kesan: kerjasama kaum melalui CLC; Persekutuan 1948 merintis Perlembagaan 1957 dan kemerdekaan",
+     "page": 137,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Rangka perjanjian dibentangkan",
+     "date": "1946-11-20",
+     "show": "20 Nov 1946"
+    },
+    {
+     "id": "E2",
+     "label": "Perjanjian ditandatangani di King's House",
+     "date": "1948-01-21",
+     "show": "21 Jan 1948"
+    },
+    {
+     "id": "E3",
+     "label": "Persekutuan Tanah Melayu bermula",
+     "date": "1948-02-01",
+     "show": "1 Feb 1948"
+    },
+    {
+     "id": "E4",
+     "label": "Persidangan Majlis Raja-Raja",
+     "date": "1948-02-15",
+     "show": "15 Feb 1948"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Persekutuan Tanah Melayu 1948 berbeza daripada Malayan Union.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua ciri pentadbiran Persekutuan Tanah Melayu 1948.",
+       "m": 2,
+       "scheme": [
+        "Diketuai Pesuruhjaya Tinggi British",
+        "Majlis Mesyuarat Persekutuan",
+        "Majlis Perundangan Persekutuan",
+        "Majlis Raja-Raja",
+        "Singapura kekal tanah jajahan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kesan penubuhan Persekutuan Tanah Melayu 1948.",
+       "m": 4,
+       "scheme": [
+        "Kedaulatan Raja dikembalikan",
+        "Kedudukan istimewa Melayu dijaga",
+        "Kewarganegaraan dibuka kepada bukan Melayu",
+        "Kerjasama kaum melalui CLC",
+        "Merintis kemerdekaan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah tolak ansur antara kaum penting dalam pembinaan negara?",
+       "m": 4,
+       "scheme": [
+        "Mengelak konflik",
+        "Kestabilan politik",
+        "Pembangunan ekonomi",
+        "Kemerdekaan lebih mudah dicapai"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Siapakah ketua kerajaan Persekutuan Tanah Melayu 1948?",
+     "o": [
+      "Pesuruhjaya Tinggi British",
+      "Gabenor British",
+      "Perdana Menteri",
+      "Yang di-Pertuan Agong"
+     ],
+     "w": "Pesuruhjaya Tinggi mempunyai kuasa eksekutif (hlm. 134)."
+    },
+    {
+     "q": "Negeri manakah yang tidak menyertai Persekutuan Tanah Melayu 1948?",
+     "o": [
+      "Singapura",
+      "Pulau Pinang",
+      "Melaka",
+      "Johor"
+     ],
+     "w": "Singapura kekal tanah jajahan British (hlm. 134)."
+    },
+    {
+     "q": "Syarat kewarganegaraan melalui pendaftaran memerlukan pemohon bermastautin…",
+     "o": [
+      "15 daripada 20 tahun",
+      "5 daripada 10 tahun",
+      "2 tahun",
+      "30 tahun"
+     ],
+     "w": "Hlm. 135."
+    },
+    {
+     "q": "Antara berikut, yang manakah kesan Persekutuan Tanah Melayu 1948?",
+     "o": [
+      "Kedudukan Raja-raja Melayu dikembalikan",
+      "Singapura disatukan",
+      "Majlis Raja-Raja dibubarkan",
+      "Jus soli untuk semua"
+     ],
+     "w": "Tanah Melayu kembali bertaraf naungan (hlm. 136)."
+    },
+    {
+     "q": "Rang undang-undang Persekutuan perlu mendapat perkenan…",
+     "o": [
+      "Raja-raja Melayu melalui Majlis Raja-Raja",
+      "Parlimen British sahaja",
+      "UMNO",
+      "Ketua Menteri"
+     ],
+     "w": "Hlm. 134."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Pentadbiran",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Kuasa Raja",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Kewarganegaraan",
+      "f": [
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Kesan",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "gulungan kertas + \"20/11/46\"",
+     "F2": "11 kotak, satu (Singapura) di luar",
+     "F3": "topi Pesuruhjaya + kunci",
+     "F4": "dua meja majlis",
+     "F5": "sembilan mahkota",
+     "F6": "cop mohor sultan",
+     "F7": "pintu sempit",
+     "F8": "kalendar \"15/20\"",
+     "F9": "mahkota kembali bersinar",
+     "F10": "perisai",
+     "F11": "pintu separuh terbuka",
+     "F12": "tangan berpegangan + \"1957\""
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan latar belakang penubuhan Persekutuan Tanah Melayu 1948.",
+     "m": 6,
+     "scheme": [
+      [
+       "Malayan Union ditolak",
+       "Penentangan besar-besaran orang Melayu.",
+       ""
+      ],
+      [
+       "Jawatankuasa Kerja ditubuhkan",
+       "Merangka perjanjian baharu.",
+       "25 Julai 1946."
+      ],
+      [
+       "Anggota jawatankuasa",
+       "Wakil Raja-raja Melayu, UMNO dan British.",
+       "Dato' Onn Jaafar."
+      ],
+      [
+       "Bantahan PUTERA-AMCJA",
+       "Mengemukakan Perlembagaan Rakyat.",
+       "Hartal 20 Oktober 1947."
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan ciri-ciri Persekutuan Tanah Melayu 1948.",
+     "m": 10,
+     "scheme": [
+      [
+       "Gabungan negeri",
+       "Sembilan negeri Melayu dan dua Negeri-negeri Selat.",
+       "Singapura dikecualikan."
+      ],
+      [
+       "Pesuruhjaya Tinggi British",
+       "Ketua kerajaan dengan kuasa eksekutif.",
+       ""
+      ],
+      [
+       "Majlis Mesyuarat dan Majlis Perundangan",
+       "Membantu Pesuruhjaya Tinggi.",
+       ""
+      ],
+      [
+       "Majlis Raja-Raja",
+       "Rang undang-undang perlu perkenan Raja.",
+       ""
+      ],
+      [
+       "Kuasa sultan di negeri",
+       "Mengesahkan undang-undang negeri.",
+       ""
+      ],
+      [
+       "Kewarganegaraan diperketat",
+       "Jus soli terhad.",
+       "Bermastautin 15 daripada 20 tahun."
+      ],
+      [
+       "Kedudukan istimewa",
+       "Orang Melayu dan kepentingan sah kaum lain dijaga.",
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah iktibar daripada penubuhan Persekutuan Tanah Melayu 1948?",
+     "m": 4,
+     "scheme": [
+      [
+       "Perpaduan membawa kejayaan",
+       "Raja dan rakyat bersatu.",
+       ""
+      ],
+      [
+       "Rundingan secara aman",
+       "Masalah diselesaikan tanpa keganasan.",
+       ""
+      ],
+      [
+       "Menghormati institusi Raja",
+       "Lambang kedaulatan negara.",
+       ""
+      ],
+      [
+       "Tolak ansur antara kaum",
+       "Asas kemerdekaan.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: kenapa British setuju menggantikan Malayan Union? (Sasaran: 3 faktor.)",
+  "Bandingkan Malayan Union dengan Persekutuan Tanah Melayu 1948 dari segi ketua kerajaan, kuasa Raja dan kewarganegaraan.",
+  "Kenapa PUTERA-AMCJA tak puas hati, dan apa yang mereka buat?"
+ ]
+}

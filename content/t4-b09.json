@@ -1,0 +1,1019 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 9. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b09",
+  "form": 4,
+  "no": 9,
+  "title": "Perlembagaan Persekutuan Tanah Melayu 1957",
+  "era": "1956 – 1957"
+ },
+ "cards": [
+  {
+   "id": "t4-b09-k1",
+   "title": "Rundingan kemerdekaan di London",
+   "sub": "9.1",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Januari 1956, Pelabuhan Tanjung Pagar, Singapura. Kira-kira 10 ribu orang menghantar rombongan kemerdekaan menaiki kapal M.V. Asia."
+     },
+     {
+      "t": "Kenapa Tunku pilih kapal laut ke Karachi dahulu? Supaya ada masa berbincang dengan wakil Raja-raja Melayu sepanjang pelayaran.",
+      "ask": {
+       "q": "Siapakah yang menganggotai rombongan kemerdekaan?",
+       "o": [
+        "Wakil Raja-raja Melayu dan wakil Parti Perikatan",
+        "Wakil PKM",
+        "Pegawai British sahaja"
+       ],
+       "w": "Empat wakil Raja dan empat wakil Perikatan (hlm. 216)."
+      }
+     },
+     {
+      "t": "18 Januari hingga 6 Februari 1956, Lancaster House, London. British bersetuju: merdeka tidak lewat dari 31 Ogos 1957.",
+      "ask": {
+       "q": "Di manakah Tunku mengumumkan tarikh kemerdekaan pada 20 Februari 1956?",
+       "o": [
+        "Padang Bandar Hilir, Melaka",
+        "Stadium Merdeka",
+        "Istana Negara"
+       ],
+       "w": "Kira-kira 100 ribu orang hadir (hlm. 219)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "PRU 1955 menjadi asas; British berjanji membantu Persekutuan berkerajaan sendiri secepat mungkin",
+     "page": 216,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Rombongan: wakil Raja-raja Melayu (empat Menteri Besar) dan wakil Perikatan (Tunku, Abdul Razak, Dr. Ismail, H.S. Lee)",
+     "page": 216,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Rundingan disokong pelbagai pihak termasuk Ahmad Boestamam (Parti Rakyat) dan E.E.C. Thuraisingham",
+     "page": 216,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Rombongan belayar dengan M.V. Asia dari Tanjung Pagar ke Karachi untuk berbincang strategi sepanjang pelayaran",
+     "page": 217,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Rundingan di Lancaster House, London, 18 Januari hingga 6 Februari 1956",
+     "page": 218,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Tunku menuntut berkerajaan sendiri serta-merta dan merdeka penuh tahun berikutnya",
+     "page": 218,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Dipersetujui: merdeka tidak lewat dari 31 Ogos 1957",
+     "page": 218,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Dipersetujui: Menteri Kewangan dan Menteri Pertahanan daripada rakyat tempatan; Perjanjian Pertahanan dengan British",
+     "page": 218,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Dipersetujui: suruhanjaya bebas akan merangka perlembagaan",
+     "page": 218,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Tarikh 31 Ogos 1957 ditetapkan selepas mendapat pandangan Sheikh Abdullah Fahim",
+     "page": 218,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Rombongan tiba di Lapangan Terbang Batu Berendam, Melaka, 20 Februari 1956",
+     "page": 219,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Tunku mengumumkan tarikh kemerdekaan di Padang Bandar Hilir, Melaka; kira-kira 100 ribu orang melaungkan \"Merdeka\"",
+     "page": 219,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Rombongan bertolak dari Singapura",
+     "date": "1956-01-01",
+     "show": "Jan 1956"
+    },
+    {
+     "id": "E2",
+     "label": "Rundingan Lancaster House bermula",
+     "date": "1956-01-18",
+     "show": "18 Jan 1956"
+    },
+    {
+     "id": "E3",
+     "label": "Rundingan tamat",
+     "date": "1956-02-06",
+     "show": "6 Feb 1956"
+    },
+    {
+     "id": "E4",
+     "label": "Pengumuman di Padang Bandar Hilir",
+     "date": "1956-02-20",
+     "show": "20 Feb 1956"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Rombongan kemerdekaan ke London pada tahun 1956 berjaya.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua pihak dalam rombongan kemerdekaan.",
+       "m": 2,
+       "scheme": [
+        "Wakil Raja-raja Melayu",
+        "Wakil Parti Perikatan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan persetujuan yang dicapai dalam rundingan di London.",
+       "m": 4,
+       "scheme": [
+        "Merdeka tidak lewat 31 Ogos 1957",
+        "Menteri Kewangan tempatan",
+        "Menteri Pertahanan tempatan",
+        "Perjanjian Pertahanan dengan British",
+        "Suruhanjaya bebas merangka perlembagaan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah perundingan lebih baik daripada kekerasan?",
+       "m": 4,
+       "scheme": [
+        "Tiada korban nyawa",
+        "Hubungan baik berterusan",
+        "Kestabilan",
+        "Hasil diterima semua pihak"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Rundingan kemerdekaan 1956 diadakan di…",
+     "o": [
+      "Lancaster House, London",
+      "King's House, Kuala Lumpur",
+      "Karachi",
+      "Istana Iskandariah"
+     ],
+     "w": "Hlm. 218."
+    },
+    {
+     "q": "Tarikh kemerdekaan ditetapkan selepas mendapat pandangan…",
+     "o": [
+      "Sheikh Abdullah Fahim",
+      "Lord Reid",
+      "Sir Donald MacGillivray",
+      "Dato' Onn Jaafar"
+     ],
+     "w": "Hlm. 218."
+    },
+    {
+     "q": "Kenapa rombongan menaiki kapal laut ke Karachi?",
+     "o": [
+      "Untuk berbincang strategi dengan wakil Raja-raja Melayu",
+      "Tiket kapal terbang habis",
+      "Arahan British",
+      "Melawat Pakistan"
+     ],
+     "w": "Hlm. 217."
+    },
+    {
+     "q": "Tunku mengumumkan tarikh kemerdekaan pada 20 Februari 1956 di…",
+     "o": [
+      "Padang Bandar Hilir, Melaka",
+      "Stadium Merdeka",
+      "Padang Kelab Selangor",
+      "Tanjung Pagar"
+     ],
+     "w": "Hlm. 219."
+    },
+    {
+     "q": "Antara persetujuan rundingan London ialah…",
+     "o": [
+      "Menteri Pertahanan daripada rakyat tempatan",
+      "Singapura disatukan",
+      "Malayan Union dihidupkan",
+      "Raja-raja dihapuskan"
+     ],
+     "w": "Hlm. 218."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Persiapan",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Di London",
+      "f": [
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Pulang",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "peti undi + tangga ke London",
+     "F2": "dua barisan, mahkota dan kapal layar",
+     "F3": "banyak tangan menyokong",
+     "F4": "kapal M.V. Asia",
+     "F5": "bangunan Lancaster House",
+     "F6": "Tunku dengan jam",
+     "F7": "kalendar \"31/8/57\"",
+     "F8": "kunci wang + perisai",
+     "F9": "pena dan kertas perlembagaan",
+     "F10": "ulama berserban",
+     "F11": "kapal terbang mendarat \"20/2/56\"",
+     "F12": "tangan diangkat \"Merdeka!\""
+    }
+   }
+  },
+  {
+   "id": "t4-b09-k2",
+   "title": "Suruhanjaya Reid dan penggubalan perlembagaan",
+   "sub": "9.2 – 9.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "8 Mac 1956, dengan persetujuan Raja-raja Melayu, British mengumumkan Suruhanjaya Perlembagaan Persekutuan Tanah Melayu, atau Suruhanjaya Reid."
+     },
+     {
+      "t": "Jun hingga Oktober 1956: 118 perjumpaan, 131 memorandum bertulis daripada Raja-raja, parti politik dan orang awam.",
+      "ask": {
+       "q": "Memorandum Raja-raja Melayu mencadangkan Ketua Negara dikenali sebagai…",
+       "o": [
+        "Yang di-Pertuan Agong, dipilih berdasarkan kekananan untuk lima tahun",
+        "Gabenor Jeneral",
+        "Presiden yang dipilih rakyat"
+       ],
+       "w": "Hlm. 222."
+      }
+     },
+     {
+      "t": "Perikatan menyerahkan Memorandum Testament Amanah Politik Perikatan. Ada isu jus soli, bahasa dan agama.",
+      "ask": {
+       "q": "Bilakah Perlembagaan Persekutuan Tanah Melayu berkuat kuasa?",
+       "o": [
+        "31 Ogos 1957",
+        "27 Ogos 1957",
+        "5 Ogos 1957"
+       ],
+       "w": "Diluluskan MPP pada 27 Ogos 1957 (hlm. 223)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Suruhanjaya Reid diumumkan 8 Mac 1956 selepas mendapat persetujuan Raja-raja Melayu",
+     "page": 220,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Terma rujukan: kerajaan pusat yang kuat, negeri berautonomi, Demokrasi Berparlimen dengan dua dewan",
+     "page": 220,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Terma rujukan: lindungi Raja Berperlembagaan, wujudkan Yang di-Pertuan Besar (Agong), satu kewarganegaraan",
+     "page": 220,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Terma rujukan: menjaga kedudukan istimewa orang Melayu dan kepentingan sah kaum lain",
+     "page": 220,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Anggota: Lord Reid, Sir Ivor Jennings, Sir William McKell dan Hakim Abdul Hamid",
+     "page": 221,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "118 perjumpaan diadakan dari Jun hingga Oktober 1956",
+     "page": 221,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "131 memorandum bertulis diterima daripada Raja-raja Melayu, parti politik, badan awam dan individu",
+     "page": 222,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "Raja-raja Melayu mencadangkan Yang di-Pertuan Agong dipilih berdasarkan kekananan untuk lima tahun",
+     "page": 222,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Perikatan mengemukakan memorandum Testament Amanah Politik Perikatan; isu jus soli dibahaskan",
+     "page": 222,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Parti Negara, PAS dan Parti Rakyat berkongres 4 hingga 7 Mei 1957 membincangkan draf perlembagaan",
+     "page": 223,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "9 Mei 1957: Tunku dan rombongan ke London sekali lagi untuk isu kewarganegaraan yang belum muktamad",
+     "page": 223,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Draf diluluskan MPP pada 27 Ogos 1957 dan Perlembagaan berkuat kuasa 31 Ogos 1957",
+     "page": 223,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Suruhanjaya Reid diumumkan",
+     "date": "1956-03-08",
+     "show": "8 Mac 1956"
+    },
+    {
+     "id": "E2",
+     "label": "Perjumpaan suruhanjaya bermula",
+     "date": "1956-06-01",
+     "show": "Jun 1956"
+    },
+    {
+     "id": "E3",
+     "label": "Kongres Parti Negara, PAS dan Parti Rakyat",
+     "date": "1957-05-04",
+     "show": "4 Mei 1957"
+    },
+    {
+     "id": "E4",
+     "label": "Rombongan kedua ke London",
+     "date": "1957-05-09",
+     "show": "9 Mei 1957"
+    },
+    {
+     "id": "E5",
+     "label": "Draf dibahaskan dalam MPP",
+     "date": "1957-07-10",
+     "show": "10 Jul 1957"
+    },
+    {
+     "id": "E6",
+     "label": "MPP meluluskan perlembagaan",
+     "date": "1957-08-27",
+     "show": "27 Ogos 1957"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Suruhanjaya Reid merangka Perlembagaan Persekutuan Tanah Melayu.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua anggota Suruhanjaya Reid.",
+       "m": 2,
+       "scheme": [
+        "Lord Reid",
+        "Sir Ivor Jennings",
+        "Sir William McKell",
+        "Hakim Abdul Hamid"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan terma rujukan Suruhanjaya Reid.",
+       "m": 4,
+       "scheme": [
+        "Kerajaan pusat kuat",
+        "Negeri berautonomi",
+        "Demokrasi Berparlimen",
+        "Raja Berperlembagaan dilindungi",
+        "Yang di-Pertuan Agong",
+        "Satu kewarganegaraan",
+        "Kedudukan istimewa Melayu dan hak kaum lain"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah suruhanjaya meminta memorandum daripada rakyat?",
+       "m": 4,
+       "scheme": [
+        "Mendengar pandangan semua",
+        "Perlembagaan diterima ramai",
+        "Amalan demokrasi",
+        "Mengelak konflik"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Suruhanjaya Perlembagaan Persekutuan Tanah Melayu dipengerusikan oleh…",
+     "o": [
+      "Lord Reid",
+      "Sir Ivor Jennings",
+      "Sir William McKell",
+      "Oliver Lyttelton"
+     ],
+     "w": "Hlm. 221."
+    },
+    {
+     "q": "Berapakah memorandum bertulis yang diterima Suruhanjaya Reid?",
+     "o": [
+      "131",
+      "118",
+      "52",
+      "44"
+     ],
+     "w": "Hlm. 222."
+    },
+    {
+     "q": "Memorandum Parti Perikatan dinamakan…",
+     "o": [
+      "Testament Amanah Politik Perikatan",
+      "Testament Politik API",
+      "Perlembagaan Rakyat",
+      "Kertas Putih"
+     ],
+     "w": "Hlm. 222."
+    },
+    {
+     "q": "Perlembagaan diluluskan oleh Majlis Perundangan Persekutuan pada…",
+     "o": [
+      "27 Ogos 1957",
+      "31 Ogos 1957",
+      "8 Mac 1956",
+      "20 Februari 1956"
+     ],
+     "w": "Hlm. 223."
+    },
+    {
+     "q": "Suruhanjaya Reid diumumkan selepas mendapat persetujuan…",
+     "o": [
+      "Raja-raja Melayu",
+      "PKM",
+      "Amerika Syarikat",
+      "Parti Negara"
+     ],
+     "w": "8 Mac 1956 (hlm. 220)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Suruhanjaya",
+      "f": [
+       "F1",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Terma rujukan",
+      "f": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Memorandum",
+      "f": [
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Muktamad",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tukul hakim + \"8/3/56\"",
+     "F2": "bangunan pusat + negeri",
+     "F3": "mahkota + kerusi Agong",
+     "F4": "perisai + tangan berjabat",
+     "F5": "empat topi peguam",
+     "F6": "kalendar Jun ke Okt \"118\"",
+     "F7": "timbunan surat \"131\"",
+     "F8": "sembilan mahkota bergilir",
+     "F9": "buku \"Testament\"",
+     "F10": "tiga bendera parti",
+     "F11": "kapal terbang \"9/5/57\"",
+     "F12": "cop \"LULUS 27/8\""
+    }
+   }
+  },
+  {
+   "id": "t4-b09-k3",
+   "title": "Perjanjian Persekutuan Tanah Melayu 1957",
+   "sub": "9.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "5 Ogos 1957, King's House, Kuala Lumpur. Raja-raja Melayu dan Sir Donald MacGillivray, bagi pihak Ratu Elizabeth II, menandatangani Perjanjian Persekutuan Tanah Melayu."
+     },
+     {
+      "t": "Perjanjian ini menjadi asas Perlembagaan 1957: Raja Berperlembagaan, Demokrasi Berparlimen, kewarganegaraan, kedudukan istimewa, agama dan bahasa.",
+      "ask": {
+       "q": "Apakah tiga cara memperoleh kewarganegaraan dalam Perlembagaan 1957?",
+       "o": [
+        "Kuat kuasa undang-undang, pendaftaran, naturalisasi",
+        "Pilihan raya, derma, pelantikan",
+        "Keturunan sahaja"
+       ],
+       "w": "Perkara 14, 15 dan 19 (hlm. 224)."
+      }
+     },
+     {
+      "t": "Semua rakyat ada hak yang sama, tetapi orang Melayu diberi keutamaan sebagai rakyat asal, dan hak kaum lain dilindungi.",
+      "ask": {
+       "q": "Agama Persekutuan ialah Islam. Bagaimana dengan agama lain?",
+       "o": [
+        "Boleh diamalkan dengan aman dan damai",
+        "Dilarang",
+        "Hanya di rumah ibadat tertentu"
+       ],
+       "w": "Hlm. 225."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Perjanjian Persekutuan Tanah Melayu ditandatangani 5 Ogos 1957 di King's House, Kuala Lumpur",
+     "page": 224,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Ditandatangani Raja-raja Melayu dan Sir Donald MacGillivray bagi pihak Ratu Elizabeth II",
+     "page": 224,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Perjanjian ini menjadi asas Perlembagaan Persekutuan Tanah Melayu 1957",
+     "page": 224,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Raja Berperlembagaan dan Sistem Demokrasi Berparlimen diamalkan",
+     "page": 224,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Yang di-Pertuan Agong dipilih dalam kalangan Raja-raja Melayu setiap lima tahun",
+     "page": 224,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Sesiapa yang lahir dalam Persekutuan pada atau selepas hari merdeka menjadi warganegara",
+     "page": 224,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Kewarganegaraan melalui kuat kuasa undang-undang, pendaftaran dan naturalisasi",
+     "page": 224,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Kedudukan istimewa orang Melayu sebagai rakyat asal dijaga oleh Yang di-Pertuan Agong (Perkara 153)",
+     "page": 225,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Kepentingan sah kaum lain tetap dipelihara dan dilindungi",
+     "page": 225,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Islam agama Persekutuan; agama lain boleh diamalkan dengan aman dan damai",
+     "page": 225,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Bahasa Melayu bahasa kebangsaan",
+     "page": 225,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kandungan perjanjian menunjukkan toleransi, pengorbanan dan permuafakatan antara kaum",
+     "page": 214,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Perjanjian ditandatangani di King's House",
+     "date": "1957-08-05",
+     "show": "5 Ogos 1957"
+    },
+    {
+     "id": "E2",
+     "label": "MPP meluluskan perlembagaan",
+     "date": "1957-08-27",
+     "show": "27 Ogos 1957"
+    },
+    {
+     "id": "E3",
+     "label": "Perlembagaan berkuat kuasa",
+     "date": "1957-08-31",
+     "show": "31 Ogos 1957"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Perjanjian Persekutuan Tanah Melayu 1957 menjadi asas perlembagaan negara.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua kandungan Perjanjian Persekutuan Tanah Melayu 1957.",
+       "m": 2,
+       "scheme": [
+        "Raja Berperlembagaan",
+        "Demokrasi Berparlimen",
+        "Kewarganegaraan",
+        "Kedudukan istimewa orang Melayu",
+        "Agama Islam",
+        "Bahasa Melayu"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peruntukan kewarganegaraan dalam Perlembagaan 1957.",
+       "m": 4,
+       "scheme": [
+        "Lahir selepas merdeka jadi warganegara",
+        "Kuat kuasa undang-undang (Perkara 14)",
+        "Pendaftaran (Perkara 15)",
+        "Naturalisasi (Perkara 19)",
+        "Satu kewarganegaraan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kita perlu menjunjung keluhuran perlembagaan?",
+       "m": 4,
+       "scheme": [
+        "Undang-undang tertinggi",
+        "Menjamin hak semua",
+        "Asas perpaduan",
+        "Kestabilan negara"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Perjanjian Persekutuan Tanah Melayu ditandatangani pada…",
+     "o": [
+      "5 Ogos 1957",
+      "31 Ogos 1957",
+      "21 Januari 1948",
+      "6 Februari 1956"
+     ],
+     "w": "Hlm. 224."
+    },
+    {
+     "q": "Siapakah yang menandatangani perjanjian bagi pihak Ratu Elizabeth II?",
+     "o": [
+      "Sir Donald MacGillivray",
+      "Lord Reid",
+      "Sir Gerald Templer",
+      "Oliver Lyttelton"
+     ],
+     "w": "Hlm. 224."
+    },
+    {
+     "q": "Yang di-Pertuan Agong dipilih setiap…",
+     "o": [
+      "lima tahun",
+      "empat tahun",
+      "tujuh tahun",
+      "sepuluh tahun"
+     ],
+     "w": "Hlm. 224."
+    },
+    {
+     "q": "Kedudukan istimewa orang Melayu dijaga oleh…",
+     "o": [
+      "Yang di-Pertuan Agong",
+      "Ketua Menteri",
+      "Pesuruhjaya Tinggi",
+      "Speaker"
+     ],
+     "w": "Perkara 153 (hlm. 225)."
+    },
+    {
+     "q": "Agama Persekutuan ialah…",
+     "o": [
+      "Islam, dan agama lain boleh diamalkan dengan aman",
+      "tiada agama rasmi",
+      "semua agama sama status rasmi",
+      "Islam, dan agama lain dilarang"
+     ],
+     "w": "Hlm. 225."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Perjanjian",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Pemerintahan",
+      "f": [
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Kewarganegaraan",
+      "f": [
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Teras",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "bangunan King's House \"5/8/57\"",
+     "F2": "mahkota + topi British",
+     "F3": "asas bangunan bertulis \"1957\"",
+     "F4": "mahkota + dewan parlimen",
+     "F5": "kalendar 5 tahun + mahkota",
+     "F6": "bayi + bendera",
+     "F7": "tiga pintu",
+     "F8": "perisai \"153\"",
+     "F9": "payung atas semua",
+     "F10": "masjid + rumah ibadat lain",
+     "F11": "buku \"Bahasa Melayu\"",
+     "F12": "tangan berpegangan"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan usaha rundingan kemerdekaan di London pada 1956.",
+     "m": 6,
+     "scheme": [
+      [
+       "Rombongan bersatu",
+       "Wakil Raja-raja Melayu dan Perikatan.",
+       "Tunku Abdul Rahman."
+      ],
+      [
+       "Rundingan Lancaster House",
+       "Membincangkan keselamatan dan perlembagaan.",
+       "18 Januari hingga 6 Februari 1956."
+      ],
+      [
+       "Tarikh merdeka",
+       "Tidak lewat dari 31 Ogos 1957.",
+       "Sheikh Abdullah Fahim."
+      ],
+      [
+       "Suruhanjaya bebas",
+       "Merangka perlembagaan.",
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan langkah penggubalan Perlembagaan Persekutuan Tanah Melayu.",
+     "m": 10,
+     "scheme": [
+      [
+       "Suruhanjaya Reid",
+       "Ditubuhkan dengan persetujuan Raja-raja.",
+       "8 Mac 1956."
+      ],
+      [
+       "Terma rujukan",
+       "Kerajaan pusat kuat, Demokrasi Berparlimen.",
+       ""
+      ],
+      [
+       "Perjumpaan",
+       "Mendengar pelbagai pihak.",
+       "118 perjumpaan."
+      ],
+      [
+       "Memorandum",
+       "Raja-raja, parti, orang awam.",
+       "131 memorandum."
+      ],
+      [
+       "Rombongan kedua ke London",
+       "Isu kewarganegaraan.",
+       "9 Mei 1957."
+      ],
+      [
+       "Perbahasan MPP",
+       "Draf dibahaskan.",
+       "10 hingga 11 Julai 1957."
+      ],
+      [
+       "Diluluskan dan berkuat kuasa",
+       "MPP lulus 27 Ogos 1957.",
+       "31 Ogos 1957."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah iktibar daripada permuafakatan dalam penggubalan perlembagaan?",
+     "m": 4,
+     "scheme": [
+      [
+       "Toleransi",
+       "Memberi dan menerima.",
+       ""
+      ],
+      [
+       "Menghormati keputusan pemimpin",
+       "Keharmonian berkekalan.",
+       ""
+      ],
+      [
+       "Keterbukaan",
+       "Mendengar semua pihak.",
+       ""
+      ],
+      [
+       "Menjunjung perlembagaan",
+       "Asas kestabilan.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: perjalanan dari Lancaster House hingga perlembagaan berkuat kuasa.",
+  "Apakah empat teras Perjanjian Persekutuan 1957, dan kenapa ia menunjukkan tolak ansur?",
+  "Selepas perlembagaan berkuat kuasa, apa yang berlaku pada 31 Ogos 1957? (Rantaian ke Bab 10.)"
+ ]
+}

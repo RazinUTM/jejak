@@ -1,0 +1,1012 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 7. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b07",
+  "form": 4,
+  "no": 7,
+  "title": "Usaha ke Arah Kemerdekaan",
+  "era": "1946 – 1957"
+ },
+ "cards": [
+  {
+   "id": "t4-b07-k1",
+   "title": "Idea negara merdeka dan parti politik",
+   "sub": "7.1, 7.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Selepas perang, semangat \"Merdeka\" muncul di mana-mana. Tapi setiap kumpulan ada gambaran sendiri tentang negara merdeka."
+     },
+     {
+      "t": "KMM dan PKMM mahu Melayu Raya. API melaungkan \"Merdeka dengan Darah\". Hizbul Muslimin dan PAS mahu negara berasaskan Islam.",
+      "ask": {
+       "q": "Apakah persamaan semua idea ini?",
+       "o": [
+        "Bebas daripada penjajah British dan mempertahankan kedaulatan",
+        "Mahu Jepun kembali",
+        "Mahu Malayan Union diteruskan"
+       ],
+       "w": "Walaupun berbeza ideologi, semuanya menjurus kepada matlamat yang sama (hlm. 173)."
+      }
+     },
+     {
+      "t": "Dato' Onn Jaafar pula yakin kemerdekaan mesti dituntut bersama kaum lain. Beliau menubuhkan IMP: \"Tanah Melayu untuk Malayan\".",
+      "ask": {
+       "q": "Pada 1951, slogan UMNO bertukar daripada \"Hidup Melayu\" kepada…",
+       "o": [
+        "\"Merdeka\"",
+        "\"Melayu Raya\"",
+        "\"Merdeka dengan Darah\""
+       ],
+       "w": "UMNO memperjuangkan kemerdekaan melalui rundingan (hlm. 172)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "KMM pimpinan Ibrahim Haji Yaakob memperjuangkan kemerdekaan melalui konsep Melayu Raya",
+     "page": 172,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "PKMM pimpinan Dr. Burhanuddin al-Helmi, Ishak Haji Muhammad dan Ahmad Boestamam meneruskan idea Melayu Raya",
+     "page": 172,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "API pimpinan Ahmad Boestamam menerbitkan Testament Politik API (Disember 1946) dengan slogan \"Merdeka dengan Darah\"; API diharamkan",
+     "page": 172,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "PPM di Sibu mahu Sarawak merdeka di bawah Raja Brooke; anggotanya menubuhkan Rukun 13",
+     "page": 172,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "UMNO pimpinan Dato' Onn Jaafar menukar slogan \"Hidup Melayu\" kepada \"Merdeka\" pada 1951",
+     "page": 172,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "PKML di Labuan pimpinan Tengku Noordin dan Zakaria Gunn menuntut Sabah dimerdekakan",
+     "page": 173,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "MIC diasaskan John Thivy untuk bekerjasama dengan kaum lain menuntut kemerdekaan",
+     "page": 173,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Hizbul Muslimin lahir daripada MATA di Gunung Semanggol, mahu Tanah Melayu merdeka sebagai negara Islam; British mengharamkannya",
+     "page": 173,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "MCA pimpinan Tan Cheng Lock mahu Tanah Melayu negara berdemokrasi penuh melalui kerjasama semua kaum",
+     "page": 173,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "PAS (Yang Dipertua Dr. Burhanuddin al-Helmi) mahu negara merdeka dengan bahasa Melayu bahasa kebangsaan tunggal dan hukum Islam",
+     "page": 173,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Dato' Onn Jaafar menubuhkan IMP dengan idea \"Tanah Melayu untuk Malayan\"",
+     "page": 173,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kebanyakan parti berasaskan kaum, tetapi parti pelbagai kaum muncul sebagai usaha membentuk parti kebangsaan",
+     "page": 185,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Testament Politik API diterbitkan",
+     "date": "1946-12-01",
+     "show": "Dis 1946"
+    },
+    {
+     "id": "E2",
+     "label": "MCA ditubuhkan",
+     "date": "1949-02-27",
+     "show": "1949"
+    },
+    {
+     "id": "E3",
+     "label": "UMNO menukar slogan kepada \"Merdeka\"",
+     "date": "1951-06-01",
+     "show": "1951"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pelbagai pertubuhan memperjuangkan idea negara merdeka selepas Perang Dunia Kedua.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua pertubuhan yang memperjuangkan konsep Melayu Raya.",
+       "m": 2,
+       "scheme": [
+        "KMM",
+        "PKMM",
+        "KRIS"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan idea negara merdeka yang diperjuangkan oleh Dato' Onn Jaafar.",
+       "m": 4,
+       "scheme": [
+        "Menubuhkan IMP",
+        "\"Tanah Melayu untuk Malayan\"",
+        "Kerjasama kaum lain diperlukan",
+        "Orang Melayu memimpin",
+        "Bukan Melayu ada hak politik dan ekonomi"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kepelbagaian idea tidak semestinya memecahbelahkan?",
+       "m": 4,
+       "scheme": [
+        "Matlamat sama: kedaulatan",
+        "Boleh berunding",
+        "Bertolak ansur",
+        "Pemimpin bersederhana"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Siapakah pemimpin KMM yang memperjuangkan konsep Melayu Raya?",
+     "o": [
+      "Ibrahim Haji Yaakob",
+      "Tan Cheng Lock",
+      "John Thivy",
+      "Dato' Onn Jaafar"
+     ],
+     "w": "Hlm. 172."
+    },
+    {
+     "q": "Slogan \"Merdeka dengan Darah\" dikaitkan dengan…",
+     "o": [
+      "API",
+      "UMNO",
+      "MCA",
+      "IMP"
+     ],
+     "w": "Testament Politik API, Disember 1946 (hlm. 172)."
+    },
+    {
+     "q": "IMP ditubuhkan oleh Dato' Onn Jaafar untuk…",
+     "o": [
+      "mewujudkan perpaduan kaum",
+      "menyekat pengaruh komunis sahaja",
+      "menuntut Melayu Raya",
+      "menyokong Malayan Union"
+     ],
+     "w": "\"Tanah Melayu untuk Malayan\" (hlm. 173)."
+    },
+    {
+     "q": "Pertubuhan yang menuntut Sabah dimerdekakan ialah…",
+     "o": [
+      "PKML",
+      "PPM",
+      "MIC",
+      "API"
+     ],
+     "w": "Dipimpin Tengku Noordin dan Zakaria Gunn (hlm. 173)."
+    },
+    {
+     "q": "Hizbul Muslimin lahir daripada perhimpunan di…",
+     "o": [
+      "Gunung Semanggol, Perak",
+      "Kuala Kangsar",
+      "Kampung Baru, Kuala Lumpur",
+      "Sibu"
+     ],
+     "w": "Melalui MATA (hlm. 173)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Melayu Raya",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Borneo",
+      "f": [
+       "F4",
+       "F6"
+      ]
+     },
+     {
+      "t": "Parti kaum dan agama",
+      "f": [
+       "F5",
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Pelbagai kaum",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "peta Nusantara bersatu",
+     "F2": "tiga wajah + \"PKMM\"",
+     "F3": "buku \"Testament\" + titisan merah",
+     "F4": "peta Sarawak + \"13\"",
+     "F5": "sepanduk \"Hidup Melayu\" dipangkah → \"Merdeka\"",
+     "F6": "pulau Labuan + bendera",
+     "F7": "tangan berjabat \"MIC\"",
+     "F8": "gunung + bulan sabit",
+     "F9": "tangan berjabat \"MCA\"",
+     "F10": "bulan sabit + buku",
+     "F11": "payung besar \"IMP\"",
+     "F12": "banyak payung kecil, satu payung besar"
+    }
+   }
+  },
+  {
+   "id": "t4-b07-k2",
+   "title": "CLC dan Sistem Ahli",
+   "sub": "7.2 – 7.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "British memberi mesej jelas: kemerdekaan hanya diberi jika Melayu, Cina dan India boleh bekerjasama."
+     },
+     {
+      "t": "Januari 1949, pemimpin pelbagai kaum duduk semeja dalam Jawatankuasa Hubungan Antara Kaum (CLC), dipengerusikan E.E.C. Thuraisingham.",
+      "ask": {
+       "q": "Apakah tolak ansur yang dicapai dalam CLC?",
+       "o": [
+        "Kedudukan istimewa Melayu diiktiraf, kewarganegaraan bukan Melayu dilonggarkan",
+        "Semua sekolah vernakular ditutup",
+        "Raja-raja Melayu dihapuskan"
+       ],
+       "w": "Kedua-dua pihak memberi dan menerima (hlm. 177)."
+      }
+     },
+     {
+      "t": "April 1951, Sir Henry Gurney mengumumkan Sistem Ahli. Dato' Onn Jaafar menjadi Ahli Hal Ehwal Dalam Negeri.",
+      "ask": {
+       "q": "Sistem Ahli bertujuan…",
+       "o": [
+        "melatih penduduk tempatan mentadbir sebelum merdeka",
+        "memilih Perdana Menteri",
+        "menggantikan Majlis Raja-Raja"
+       ],
+       "w": "Seperti kabinet bayangan (hlm. 178 hingga 179)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "British mensyaratkan kerjasama tiga kaum utama sebelum kemerdekaan diberi",
+     "page": 174,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "CLC ditubuhkan pada Januari 1949, menghimpunkan pemimpin pelbagai kaum",
+     "page": 174,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Pengerusi CLC ialah E.E.C. Thuraisingham; anggota termasuk Dato' Onn Jaafar dan Tan Cheng Lock; MacDonald turut terlibat",
+     "page": 175,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Moto CLC: \"Kesamaan dan Keadilan untuk Penduduk Tanah Melayu\"",
+     "page": 174,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Isu CLC: kedudukan istimewa dan ekonomi orang Melayu, kewarganegaraan bukan Melayu, pendidikan",
+     "page": 176,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Tolak ansur CLC: kedudukan istimewa orang Melayu diiktiraf, syarat kewarganegaraan bukan Melayu dilonggarkan",
+     "page": 177,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "CLC mencadangkan pilihan raya berperingkat: majlis bandaran, majlis negeri, Majlis Perundangan Persekutuan",
+     "page": 177,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "RIDA ditubuhkan pada 1950 atas tuntutan Dato' Onn Jaafar untuk memajukan ekonomi luar bandar",
+     "page": 177,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Sistem Ahli diumumkan oleh Sir Henry Gurney, dilaksanakan April 1951 hingga Jun 1955",
+     "page": 178,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Sistem Ahli: anggota Majlis Perundangan Persekutuan diberi tanggungjawab atas jabatan kerajaan, seperti kabinet bayangan",
+     "page": 178,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Dato' Onn Jaafar menjadi Ahli Hal Ehwal Dalam Negeri; Ahli bertanggungjawab kepada Pesuruhjaya Tinggi",
+     "page": 179,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kepentingan Sistem Ahli: melatih orang tempatan mentadbir dan memupuk kerjasama kaum menjelang kemerdekaan",
+     "page": 179,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "CLC ditubuhkan",
+     "date": "1949-01-10",
+     "show": "Jan 1949"
+    },
+    {
+     "id": "E2",
+     "label": "RIDA ditubuhkan",
+     "date": "1950-08-01",
+     "show": "1950"
+    },
+    {
+     "id": "E3",
+     "label": "Sistem Ahli bermula",
+     "date": "1951-04-01",
+     "show": "Apr 1951"
+    },
+    {
+     "id": "E4",
+     "label": "Rombakan portfolio Sistem Ahli",
+     "date": "1954-01-01",
+     "show": "1954"
+    },
+    {
+     "id": "E5",
+     "label": "Sistem Ahli berakhir",
+     "date": "1955-06-30",
+     "show": "Jun 1955"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "CLC dan Sistem Ahli merupakan persediaan ke arah berkerajaan sendiri.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua isu yang dibincangkan oleh CLC.",
+       "m": 2,
+       "scheme": [
+        "Kedudukan istimewa orang Melayu",
+        "Ekonomi orang Melayu",
+        "Kewarganegaraan bukan Melayu",
+        "Pendidikan",
+        "Politik"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan ciri-ciri Sistem Ahli.",
+       "m": 4,
+       "scheme": [
+        "Diumumkan Gurney 1951",
+        "Anggota MPP menjaga jabatan",
+        "Seperti kabinet bayangan",
+        "Bertanggungjawab kepada Pesuruhjaya Tinggi",
+        "Mencadangkan undang-undang dalam MPP"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, apakah kepentingan tolak ansur seperti dalam CLC kepada negara hari ini?",
+       "m": 4,
+       "scheme": [
+        "Keharmonian kaum",
+        "Kestabilan politik",
+        "Masalah selesai melalui rundingan",
+        "Pembangunan berterusan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Siapakah pengerusi Jawatankuasa Hubungan Antara Kaum (CLC)?",
+     "o": [
+      "E.E.C. Thuraisingham",
+      "Tan Cheng Lock",
+      "Dato' Onn Jaafar",
+      "Malcolm MacDonald"
+     ],
+     "w": "Hlm. 174."
+    },
+    {
+     "q": "Mengapakah British menekankan kerjasama kaum?",
+     "o": [
+      "Ia prasyarat untuk kemerdekaan",
+      "Untuk menghapuskan Raja-raja Melayu",
+      "Untuk menyokong PKM",
+      "Untuk menubuhkan Malayan Union"
+     ],
+     "w": "Hlm. 174."
+    },
+    {
+     "q": "Sistem Ahli dilaksanakan dari…",
+     "o": [
+      "April 1951 hingga Jun 1955",
+      "1946 hingga 1948",
+      "1957 hingga 1963",
+      "1948 hingga 1960"
+     ],
+     "w": "Hlm. 178."
+    },
+    {
+     "q": "Dalam Sistem Ahli, Dato' Onn Jaafar memegang portfolio…",
+     "o": [
+      "Hal Ehwal Dalam Negeri",
+      "Kesihatan",
+      "Pelajaran",
+      "Pertanian dan Perhutanan"
+     ],
+     "w": "Hlm. 179."
+    },
+    {
+     "q": "RIDA ditubuhkan pada 1950 untuk…",
+     "o": [
+      "memajukan ekonomi luar bandar",
+      "melatih tentera",
+      "mengendalikan pilihan raya",
+      "menyiarkan radio"
+     ],
+     "w": "Atas tuntutan Dato' Onn Jaafar (hlm. 177)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "CLC",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Isu dan tolak ansur",
+      "f": [
+       "F5",
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Sistem Ahli",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tiga tangan bertindih",
+     "F2": "meja bulat + \"1949\"",
+     "F3": "pengerusi memegang tukul",
+     "F4": "neraca seimbang",
+     "F5": "empat kotak isu",
+     "F6": "timbangan: perisai vs pintu",
+     "F7": "tangga tiga anak",
+     "F8": "padi + \"RIDA 1950\"",
+     "F9": "kalendar 1951→1955",
+     "F10": "kerusi bertanda \"Ahli\"",
+     "F11": "tanda nama \"Dalam Negeri\"",
+     "F12": "L-plate atas kerusi menteri"
+    }
+   }
+  },
+  {
+   "id": "t4-b07-k3",
+   "title": "Pendidikan kebangsaan dan Parti Perikatan",
+   "sub": "7.4 – 7.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Sekolah Melayu, Cina, Tamil dan Inggeris: bahasa, buku dan sukatan berbeza. Bagaimana nak bina satu bangsa kalau sekolah pun terpisah?"
+     },
+     {
+      "t": "Laporan Barnes (1951), Laporan Fenn-Wu (1951), Ordinan Pelajaran 1952, Laporan Woodhead (1955), dan akhirnya Penyata Razak 1956.",
+      "ask": {
+       "q": "Apakah teras Penyata Razak 1956?",
+       "o": [
+        "Satu sistem persekolahan, bahasa kebangsaan sebagai bahasa pengantar utama, kurikulum seragam",
+        "Semua sekolah guna bahasa Inggeris",
+        "Sekolah vernakular dihapuskan serta-merta"
+       ],
+       "w": "Penyata Razak diluluskan menjadi Ordinan Pelajaran 1957 (hlm. 183)."
+      }
+     },
+     {
+      "t": "Pada 1954, UMNO dan MCA mengadakan Konvensyen Kebangsaan. Oktober 1954, MIC menyertai mereka.",
+      "ask": {
+       "q": "Gabungan UMNO, MCA dan MIC dikenali sebagai…",
+       "o": [
+        "Parti Perikatan",
+        "PUTERA-AMCJA",
+        "IMP"
+       ],
+       "w": "Logonya kapal layar (hlm. 187)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Sistem persekolahan zaman British berasingan mengikut kaum dan menghalang perpaduan",
+     "page": 180,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Laporan Barnes 1951 (L.J. Barnes): sekolah rendah guna bahasa Melayu atau Inggeris; sekolah menengah bahasa Inggeris",
+     "page": 180,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Laporan Fenn-Wu 1951: sekolah Cina diteruskan tetapi berorientasikan Tanah Melayu",
+     "page": 180,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Ordinan Pelajaran 1952: dua jenis sekolah rendah (bahasa Melayu dan Inggeris); ditentang semua kaum",
+     "page": 181,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Laporan Woodhead 1955 di Sarawak dan Sabah: pendidikan rendah dan menengah diperkasa, sukatan dan peperiksaan diseragamkan",
+     "page": 182,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Penyata Razak 1956 (Dato' Abdul Razak Hussein): satu sistem persekolahan, bahasa kebangsaan bahasa pengantar utama, kurikulum seragam",
+     "page": 183,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Penyata Razak diluluskan menjadi Ordinan Pelajaran 1957",
+     "page": 183,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "PUTERA dan AMCJA bergabung, merintis kerjasama politik antara kaum melalui Perlembagaan Rakyat",
+     "page": 186,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "Persidangan Kebangsaan, Februari 1954, diketuai Dato' Panglima Bukit Gantang, disertai IMP dan MIC",
+     "page": 186,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Konvensyen Kebangsaan UMNO-MCA, Ogos 1954, mendesak British mengadakan pilihan raya Persekutuan",
+     "page": 187,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Oktober 1954, MIC menyertai UMNO dan MCA membentuk Parti Perikatan",
+     "page": 187,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Logo Parti Perikatan ialah kapal layar, lambang kesediaan menempuh cabaran ke arah kemerdekaan",
+     "page": 187,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Laporan Barnes dan Laporan Fenn-Wu",
+     "date": "1951-06-01",
+     "show": "1951"
+    },
+    {
+     "id": "E2",
+     "label": "Ordinan Pelajaran 1952",
+     "date": "1952-11-01",
+     "show": "1952"
+    },
+    {
+     "id": "E3",
+     "label": "Persidangan Kebangsaan",
+     "date": "1954-02-15",
+     "show": "Feb 1954"
+    },
+    {
+     "id": "E4",
+     "label": "Konvensyen Kebangsaan UMNO-MCA",
+     "date": "1954-08-15",
+     "show": "Ogos 1954"
+    },
+    {
+     "id": "E5",
+     "label": "MIC menyertai Perikatan",
+     "date": "1954-10-15",
+     "show": "Okt 1954"
+    },
+    {
+     "id": "E6",
+     "label": "Penyata Razak",
+     "date": "1956-05-01",
+     "show": "1956"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Sistem pendidikan kebangsaan dibentuk untuk memupuk perpaduan.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua laporan pendidikan sebelum Penyata Razak.",
+       "m": 2,
+       "scheme": [
+        "Laporan Barnes 1951",
+        "Laporan Fenn-Wu 1951",
+        "Laporan Woodhead 1955",
+        "Ordinan Pelajaran 1952"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan cadangan Penyata Razak 1956.",
+       "m": 4,
+       "scheme": [
+        "Satu sistem persekolahan untuk semua",
+        "Bahasa kebangsaan bahasa pengantar utama",
+        "Kurikulum seragam",
+        "Bahasa Melayu dan Inggeris wajib",
+        "Sekolah Umum dan Sekolah Jenis Umum"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, bagaimanakah sekolah boleh memupuk perpaduan hari ini?",
+       "m": 4,
+       "scheme": [
+        "Aktiviti bersama",
+        "Bahasa kebangsaan",
+        "Menghormati budaya",
+        "Sukan dan kokurikulum"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Penyata Jawatankuasa Pelajaran 1956 dipengerusikan oleh…",
+     "o": [
+      "Dato' Abdul Razak Hussein",
+      "L.J. Barnes",
+      "E.W. Woodhead",
+      "Dr. William P. Fenn"
+     ],
+     "w": "Dikenali sebagai Penyata Razak (hlm. 183)."
+    },
+    {
+     "q": "Laporan yang mengkaji pendidikan di Sarawak dan Sabah ialah…",
+     "o": [
+      "Laporan Woodhead",
+      "Laporan Barnes",
+      "Laporan Fenn-Wu",
+      "Penyata Razak"
+     ],
+     "w": "Hlm. 182."
+    },
+    {
+     "q": "Parti Perikatan lengkap tiga kaum apabila MIC menyertai pada…",
+     "o": [
+      "Oktober 1954",
+      "Januari 1949",
+      "Ogos 1957",
+      "Februari 1948"
+     ],
+     "w": "Hlm. 187."
+    },
+    {
+     "q": "Apakah resolusi Konvensyen Kebangsaan Ogos 1954?",
+     "o": [
+      "Mendesak British mengadakan pilihan raya Persekutuan",
+      "Menolak kemerdekaan",
+      "Menubuhkan Malayan Union",
+      "Menyokong PKM"
+     ],
+     "w": "Hlm. 187."
+    },
+    {
+     "q": "Laporan Fenn-Wu mengkaji pendidikan…",
+     "o": [
+      "Cina",
+      "Melayu",
+      "Tamil",
+      "Inggeris"
+     ],
+     "w": "Sekolah Cina mesti berorientasikan Tanah Melayu (hlm. 180)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Masalah",
+      "f": [
+       "F1"
+      ]
+     },
+     {
+      "t": "Laporan pendidikan",
+      "f": [
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Kerjasama politik",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "empat sekolah dipisah dinding",
+     "F2": "buku \"B 1951\"",
+     "F3": "buku \"F-W\"",
+     "F4": "dua pintu sekolah",
+     "F5": "peta Borneo + buku",
+     "F6": "satu sekolah besar",
+     "F7": "cop \"1957\"",
+     "F8": "dua tangan berjabat",
+     "F9": "mikrofon \"Feb 1954\"",
+     "F10": "peti undi + \"Ogos 1954\"",
+     "F11": "tiga tangan bertindih",
+     "F12": "kapal layar"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan idea negara merdeka yang diperjuangkan oleh pertubuhan selepas Perang Dunia Kedua.",
+     "m": 6,
+     "scheme": [
+      [
+       "Konsep Melayu Raya",
+       "Penyatuan bangsa Melayu serumpun.",
+       "KMM, PKMM."
+      ],
+      [
+       "Merdeka melalui perjuangan",
+       "Slogan \"Merdeka dengan Darah\".",
+       "API."
+      ],
+      [
+       "Negara Islam",
+       "Merdeka dengan asas Islam.",
+       "Hizbul Muslimin, PAS."
+      ],
+      [
+       "Kerjasama kaum",
+       "\"Tanah Melayu untuk Malayan\".",
+       "IMP, Dato' Onn Jaafar."
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan usaha ke arah kemerdekaan sebelum 1955.",
+     "m": 10,
+     "scheme": [
+      [
+       "Penubuhan CLC",
+       "Pemimpin kaum berunding.",
+       "Januari 1949."
+      ],
+      [
+       "Tolak ansur kaum",
+       "Kedudukan istimewa diiktiraf, kewarganegaraan dilonggarkan.",
+       ""
+      ],
+      [
+       "RIDA",
+       "Memajukan ekonomi luar bandar.",
+       "1950."
+      ],
+      [
+       "Sistem Ahli",
+       "Melatih orang tempatan mentadbir.",
+       "April 1951."
+      ],
+      [
+       "Pendidikan kebangsaan",
+       "Menyatukan murid pelbagai kaum.",
+       "Laporan Barnes, Ordinan Pelajaran 1952."
+      ],
+      [
+       "Persidangan dan Konvensyen Kebangsaan",
+       "Mendesak pilihan raya Persekutuan.",
+       "1954."
+      ],
+      [
+       "Parti Perikatan",
+       "Kerjasama UMNO-MCA-MIC.",
+       "Oktober 1954."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah iktibar daripada kerjasama kaum menjelang kemerdekaan?",
+     "m": 4,
+     "scheme": [
+      [
+       "Tolak ansur",
+       "Memberi dan menerima.",
+       ""
+      ],
+      [
+       "Perundingan",
+       "Masalah selesai secara aman.",
+       ""
+      ],
+      [
+       "Perpaduan",
+       "Asas negara bangsa.",
+       ""
+      ],
+      [
+       "Pemimpin berwawasan",
+       "Mendahulukan kepentingan negara.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: tiga langkah yang membuktikan kaum di Tanah Melayu boleh bekerjasama.",
+  "Bandingkan Laporan Barnes, Laporan Fenn-Wu dan Penyata Razak dalam satu ayat setiap satu.",
+  "Kenapa British jadikan perpaduan kaum syarat kemerdekaan? (Rantaian ke Bab 8: pilihan raya.)"
+ ]
+}

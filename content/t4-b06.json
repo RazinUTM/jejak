@@ -1,6 +1,6 @@
 {
  "schema": "jejak-pack/1",
- "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 6. page = textbook page; null until checked against the school textbook.",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 6. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
  "chapter": {
   "id": "t4-b06",
   "form": 4,
@@ -29,7 +29,7 @@
       }
      },
      {
-      "t": "16 Jun 1948, Sungai Siput, Perak. Tiga pengurus ladang Eropah dibunuh. British mengisytiharkan Darurat. Pada 23 Februari 1950, Balai Polis Bukit Kepong diserang; anggotanya bertahan dipimpin Sarjan Jamil Mohd Shah."
+      "t": "16 Jun 1948, Sungai Siput, Perak. Tiga pengurus ladang Eropah dibunuh. British mengisytiharkan Darurat. Komunis kemudian menyerang balai polis, termasuk Balai Polis Bukit Kepong di Muar, Johor."
      },
      {
       "t": "Pengganas di hutan bergantung kepada Min Yuen untuk makanan, ubat dan maklumat. Pada 6 Oktober 1951, Pesuruhjaya Tinggi Sir Henry Gurney dibunuh dalam serangan hendap.",
@@ -49,31 +49,31 @@
     {
      "id": "F1",
      "text": "Pengaruh komunis masuk ke Tanah Melayu sejak 1920-an",
-     "page": null,
+     "page": 146,
      "tags": [
       "tarikh"
      ]
     },
     {
      "id": "F2",
-     "text": "Parti Komunis Malaya (PKM) ditubuhkan pada 1930",
-     "page": null,
+     "text": "Parti Komunis Malaya (PKM) ditubuhkan pada 30 April 1930 di Kuala Pilah, Negeri Sembilan",
+     "page": 147,
      "tags": [
       "tarikh"
      ]
     },
     {
      "id": "F3",
-     "text": "PKM menyusup melalui kesatuan sekerja, sekolah dan akhbar",
-     "page": null,
+     "text": "PKM bergerak melalui kesatuan sekerja, pertubuhan, akhbar dan sekolah Cina",
+     "page": 147,
      "tags": [
       "cara"
      ]
     },
     {
      "id": "F4",
-     "text": "PKM menganjurkan mogok untuk melumpuhkan ekonomi",
-     "page": null,
+     "text": "Menjelang Mei 1948, komunis menguasai 335 kesatuan sekerja; British membalas dengan Trade Union Ordinance 1948",
+     "page": 147,
      "tags": [
       "cara"
      ]
@@ -81,13 +81,13 @@
     {
      "id": "F5",
      "text": "MPAJA menentang Jepun semasa perang dan pernah dibantu British",
-     "page": null,
+     "page": 147,
      "tags": []
     },
     {
      "id": "F6",
      "text": "Selepas perang, PKM mahu menubuhkan republik komunis melalui perjuangan bersenjata",
-     "page": null,
+     "page": 148,
      "tags": [
       "matlamat"
      ]
@@ -95,7 +95,7 @@
     {
      "id": "F7",
      "text": "16 Jun 1948: tiga pengurus ladang Eropah dibunuh di Sungai Siput, Perak",
-     "page": null,
+     "page": 148,
      "tags": [
       "tarikh",
       "tempat"
@@ -103,8 +103,8 @@
     },
     {
      "id": "F8",
-     "text": "Darurat diisytiharkan Jun 1948, bermula di Perak dan Johor, kemudian seluruh Tanah Melayu",
-     "page": null,
+     "text": "Darurat diisytiharkan Jun 1948 oleh Sir Edward Gent, bermula di Perak dan Johor, kemudian seluruh Tanah Melayu (18 Jun 1948)",
+     "page": 148,
      "tags": [
       "tarikh"
      ]
@@ -112,13 +112,13 @@
     {
      "id": "F9",
      "text": "Min Yuen membekalkan makanan, ubat, wang dan maklumat kepada pengganas",
-     "page": null,
+     "page": 157,
      "tags": []
     },
     {
      "id": "F10",
-     "text": "23 Februari 1950: serangan Balai Polis Bukit Kepong, Johor",
-     "page": null,
+     "text": "Komunis menyerang balai polis, contohnya Balai Polis Bukit Kepong, Muar, Johor (23 Februari 1950)",
+     "page": 151,
      "tags": [
       "tarikh",
       "tempat"
@@ -126,8 +126,8 @@
     },
     {
      "id": "F11",
-     "text": "Sarjan Jamil Mohd Shah memimpin pertahanan Bukit Kepong",
-     "page": null,
+     "text": "Sir Henry Gurney dilantik Pesuruhjaya Tinggi pada 13 September 1948, menggantikan Sir Edward Gent",
+     "page": 150,
      "tags": [
       "tokoh"
      ]
@@ -135,7 +135,7 @@
     {
      "id": "F12",
      "text": "6 Oktober 1951: Sir Henry Gurney dibunuh dalam serangan hendap ke Bukit Fraser",
-     "page": null,
+     "page": 150,
      "tags": [
       "tarikh",
       "tokoh"
@@ -185,7 +185,7 @@
        "m": 2,
        "scheme": [
         "Menyusup ke kesatuan sekerja",
-        "Menganjurkan mogok",
+        "Menyusup dan menguasai kesatuan sekerja",
         "Melalui sekolah dan akhbar",
         "Menubuhkan MPAJA semasa perang"
        ]
@@ -227,7 +227,7 @@
     {
      "q": "Antara berikut, yang manakah cara PKM menyebarkan pengaruh sebelum perang?",
      "o": [
-      "Menyusup ke kesatuan sekerja dan menganjurkan mogok",
+      "Menyusup ke kesatuan sekerja, akhbar dan sekolah Cina",
       "Bertanding dalam pilihan raya",
       "Berunding dengan Raja-raja Melayu",
       "Menubuhkan bank"
@@ -245,14 +245,14 @@
      "w": "Sungai Siput (Jun 1948). Bukit Kepong 1950, Gurney 1951, Baling 1955."
     },
     {
-     "q": "Siapakah yang memimpin pertahanan Balai Polis Bukit Kepong?",
+     "q": "Siapakah Pesuruhjaya Tinggi British yang dibunuh dalam serang hendap ke Bukit Fraser pada 1951?",
      "o": [
-      "Sarjan Jamil Mohd Shah",
-      "Rosli Dhobi",
-      "Chin Peng",
-      "Tan Cheng Lock"
+      "Sir Henry Gurney",
+      "Sir Edward Gent",
+      "Sir Gerald Templer",
+      "Sir Harold Briggs"
      ],
-     "w": "23 Februari 1950."
+     "w": "Gurney dibunuh pada 6 Oktober 1951 (hlm. 150)."
     },
     {
      "q": "Apakah peranan Min Yuen?",
@@ -306,7 +306,7 @@
      "F8": "siren amaran \"DARURAT\"",
      "F9": "bakul makanan dihulur ke hutan",
      "F10": "balai polis terbakar \"23/2/50\"",
-     "F11": "lencana polis + nama Jamil",
+     "F11": "dua topi Pesuruhjaya: Gent → Gurney, \"1948\"",
      "F12": "kereta di jalan bukit berliku \"6/10/51\""
     }
    }
@@ -351,7 +351,7 @@
     {
      "id": "F1",
      "text": "Undang-undang Darurat: PKM diharamkan",
-     "page": null,
+     "page": 152,
      "tags": [
       "langkah"
      ]
@@ -359,15 +359,15 @@
     {
      "id": "F2",
      "text": "Undang-undang Darurat membenarkan tahanan tanpa bicara dan perintah berkurung",
-     "page": null,
+     "page": 152,
      "tags": [
       "langkah"
      ]
     },
     {
      "id": "F3",
-     "text": "Pendaftaran kebangsaan dan kad pengenalan diwajibkan",
-     "page": null,
+     "text": "Pendaftaran kebangsaan dan kad pengenalan diwajibkan (23 Julai 1948) untuk semua yang berumur 12 tahun ke atas",
+     "page": 156,
      "tags": [
       "langkah"
      ]
@@ -375,7 +375,7 @@
     {
      "id": "F4",
      "text": "Rancangan Briggs, 1950, oleh Lt. Jen. Sir Harold Briggs",
-     "page": null,
+     "page": 157,
      "tags": [
       "tarikh",
       "tokoh"
@@ -384,7 +384,7 @@
     {
      "id": "F5",
      "text": "Kampung baru: penduduk pinggir hutan dipindahkan supaya bekalan Min Yuen terputus",
-     "page": null,
+     "page": 157,
      "tags": [
       "langkah"
      ]
@@ -392,7 +392,7 @@
     {
      "id": "F6",
      "text": "Sir Gerald Templer menjadi Pesuruhjaya Tinggi pada 1952",
-     "page": null,
+     "page": 159,
      "tags": [
       "tarikh",
       "tokoh"
@@ -401,23 +401,23 @@
     {
      "id": "F7",
      "text": "Strategi Templer: memenangi hati dan fikiran rakyat",
-     "page": null,
+     "page": 159,
      "tags": [
       "langkah"
      ]
     },
     {
      "id": "F8",
-     "text": "Perang saraf: risalah, siaran radio, pengampunan dan ganjaran kepada yang menyerah",
-     "page": null,
+     "text": "Perang saraf: risalah, siaran Radio Malaya dan tawaran pengampunan (6 September 1949) supaya komunis menyerah diri",
+     "page": 158,
      "tags": [
       "langkah"
      ]
     },
     {
      "id": "F9",
-     "text": "Kawasan putih: bebas komunis, sekatan dilonggarkan; Melaka yang pertama, 1953",
-     "page": null,
+     "text": "Kawasan putih: bebas ancaman komunis; menjelang 1954 Melaka, Terengganu, Kedah, Perlis dan Negeri Sembilan",
+     "page": 160,
      "tags": [
       "langkah",
       "tarikh"
@@ -425,8 +425,8 @@
     },
     {
      "id": "F10",
-     "text": "Kawasan hitam: kawasan ancaman komunis dengan kawalan ketat",
-     "page": null,
+     "text": "Kawasan hitam: kegiatan komunis masih aktif; perintah berkurung dikenakan",
+     "page": 160,
      "tags": [
       "langkah"
      ]
@@ -434,15 +434,15 @@
     {
      "id": "F11",
      "text": "Pasukan keselamatan ditambah: Home Guard, polis khas dan tentera Komanwel",
-     "page": null,
+     "page": 152,
      "tags": [
       "langkah"
      ]
     },
     {
      "id": "F12",
-     "text": "Rundingan Baling, Disember 1955: gagal kerana kerajaan enggan mengiktiraf PKM",
-     "page": null,
+     "text": "Rundingan Baling, 28 Disember 1955: gagal kerana Tunku enggan mengiktiraf PKM sebagai parti yang sah",
+     "page": 160,
      "tags": [
       "tarikh"
      ]
@@ -469,9 +469,9 @@
     },
     {
      "id": "E4",
-     "label": "Melaka diisytiharkan kawasan putih pertama",
-     "date": "1953-09-03",
-     "show": "1953"
+     "label": "Lima negeri diisytiharkan kawasan putih",
+     "date": "1954-01-01",
+     "show": "1954"
     },
     {
      "id": "E5",
@@ -549,7 +549,7 @@
       "Kawasan larangan orang awam",
       "Kawasan tentera Komanwel"
      ],
-     "w": "Melaka ialah yang pertama (1953)."
+     "w": "Menjelang 1954, Melaka, Terengganu, Kedah, Perlis dan Negeri Sembilan menjadi kawasan putih (hlm. 160)."
     },
     {
      "q": "Mengapakah Rundingan Baling 1955 gagal?",
@@ -616,7 +616,7 @@
      "F6": "topi Templer + \"1952\"",
      "F7": "hati + otak",
      "F8": "risalah + radio",
-     "F9": "peta Melaka berwarna putih \"1953\"",
+     "F9": "peta dengan lima negeri berwarna putih, \"1954\"",
      "F10": "kawasan hitam berpagar",
      "F11": "tiga topi keledar",
      "F12": "meja Baling dipangkah \"Dis 1955\""
@@ -635,11 +635,11 @@
       "ask": {
        "q": "Bagaimana Darurat mempengaruhi langkah ke arah kemerdekaan?",
        "o": [
-        "British mempercepat pemerintahan sendiri untuk menarik sokongan rakyat",
+        "British mempercepat kemerdekaan kerana perlukan sokongan rakyat berbilang kaum",
         "British membatalkan rancangan kemerdekaan selama-lamanya",
         "Tiada kaitan langsung"
        ],
-       "w": "Pemimpin tempatan yang bersatu dan anti-komunis diberi lebih peranan (lihat juga Bab 7)."
+       "w": "Kerjasama kaum melalui CLC dan Parti Perikatan meyakinkan British bahawa Tanah Melayu boleh menentang komunis sendiri (hlm. 161)."
       }
      }
     ]
@@ -647,8 +647,8 @@
    "facts": [
     {
      "id": "F1",
-     "text": "Politik: British mempercepat langkah ke arah pemerintahan sendiri untuk menarik sokongan rakyat",
-     "page": null,
+     "text": "Politik: Darurat mendorong British mempercepat kemerdekaan Persekutuan Tanah Melayu",
+     "page": 161,
      "tags": [
       "kesan",
       "politik"
@@ -656,8 +656,8 @@
     },
     {
      "id": "F2",
-     "text": "Politik: kerjasama antara kaum digalakkan, contohnya Jawatankuasa Hubungan Antara Kaum (CLC) 1949",
-     "page": null,
+     "text": "Politik: Jawatankuasa Hubungan Antara Kaum (CLC) menyedarkan pemimpin kaum untuk berkongsi hala tuju, membawa kepada Parti Perikatan",
+     "page": 161,
      "tags": [
       "kesan",
       "politik"
@@ -665,8 +665,8 @@
     },
     {
      "id": "F3",
-     "text": "Politik: pemimpin tempatan dilatih, contohnya Sistem Ahli 1951",
-     "page": null,
+     "text": "Politik: MCA ditubuhkan oleh Tan Cheng Lock pada 27 Februari 1949 dan membantu kerajaan menentang komunis",
+     "page": 161,
      "tags": [
       "kesan",
       "politik"
@@ -674,8 +674,8 @@
     },
     {
      "id": "F4",
-     "text": "Politik: pilihan raya tempatan diadakan, contohnya Majlis Perbandaran Kuala Lumpur 1952",
-     "page": null,
+     "text": "Politik: syarat kewarganegaraan dilonggarkan pada 1952; kira-kira 1.2 juta orang Cina dan 180 ribu orang India menjadi warganegara",
+     "page": 161,
      "tags": [
       "kesan",
       "politik"
@@ -683,8 +683,8 @@
     },
     {
      "id": "F5",
-     "text": "Ekonomi: perbelanjaan keselamatan sangat tinggi",
-     "page": null,
+     "text": "Ekonomi: kos Darurat kira-kira $250 ribu hingga $300 ribu sehari",
+     "page": 162,
      "tags": [
       "kesan",
       "ekonomi"
@@ -693,7 +693,7 @@
     {
      "id": "F6",
      "text": "Ekonomi: ladang dan lombong disabotaj; pembangunan terganggu",
-     "page": null,
+     "page": 162,
      "tags": [
       "kesan",
       "ekonomi"
@@ -701,8 +701,8 @@
     },
     {
      "id": "F7",
-     "text": "Sosial: kampung baru dilengkapi kemudahan asas seperti air, elektrik, sekolah dan klinik",
-     "page": null,
+     "text": "Sosial: Kampung Baru dilengkapi elektrik, air paip, sekolah dan kemudahan kesihatan",
+     "page": 157,
      "tags": [
       "kesan",
       "sosial"
@@ -710,8 +710,8 @@
     },
     {
      "id": "F8",
-     "text": "Sosial: ratusan ribu penduduk ditempatkan semula",
-     "page": null,
+     "text": "Sosial: menjelang Mac 1952, lebih 423 ribu penduduk pinggir hutan dipindahkan ke 410 Kampung Baru",
+     "page": 157,
      "tags": [
       "kesan",
       "sosial"
@@ -720,7 +720,7 @@
     {
      "id": "F9",
      "text": "Sosial: kehidupan dikawal melalui perintah berkurung dan catuan makanan",
-     "page": null,
+     "page": 162,
      "tags": [
       "kesan",
       "sosial"
@@ -729,7 +729,7 @@
     {
      "id": "F10",
      "text": "Sosial: kehilangan nyawa anggota keselamatan dan orang awam",
-     "page": null,
+     "page": 163,
      "tags": [
       "kesan",
       "sosial"
@@ -737,8 +737,8 @@
     },
     {
      "id": "F11",
-     "text": "Perpaduan kaum meningkat untuk menghadapi musuh bersama",
-     "page": null,
+     "text": "Sosial: hubungan kaum menjadi renggang kerana Kampung Baru didominasi kaum tertentu",
+     "page": 163,
      "tags": [
       "kesan"
      ]
@@ -746,7 +746,7 @@
     {
      "id": "F12",
      "text": "Darurat tamat pada 31 Julai 1960, selepas 12 tahun",
-     "page": null,
+     "page": 163,
      "tags": [
       "tarikh"
      ]
@@ -755,20 +755,20 @@
    "sequence": [
     {
      "id": "E1",
-     "label": "Jawatankuasa Hubungan Antara Kaum (CLC)",
-     "date": "1949-01-10",
-     "show": "1949"
+     "label": "MCA ditubuhkan",
+     "date": "1949-02-27",
+     "show": "27 Feb 1949"
     },
     {
      "id": "E2",
-     "label": "Sistem Ahli diperkenalkan",
-     "date": "1951-04-01",
-     "show": "1951"
+     "label": "423 ribu penduduk dipindahkan ke Kampung Baru",
+     "date": "1952-03-01",
+     "show": "Mac 1952"
     },
     {
      "id": "E3",
-     "label": "Pilihan raya Majlis Perbandaran Kuala Lumpur",
-     "date": "1952-02-16",
+     "label": "Syarat kewarganegaraan dilonggarkan",
+     "date": "1952-09-01",
      "show": "1952"
     },
     {
@@ -807,7 +807,7 @@
         "Penempatan semula penduduk",
         "Perintah berkurung dan catuan makanan",
         "Kehilangan nyawa",
-        "Perpaduan kaum meningkat"
+        "Hubungan kaum renggang"
        ]
       },
       {
@@ -815,9 +815,9 @@
        "m": 4,
        "scheme": [
         "British perlu sokongan rakyat",
-        "Kerjasama kaum dibuktikan",
-        "Pemimpin tempatan dilatih",
-        "Pilihan raya diadakan"
+        "Kerjasama kaum dibuktikan melalui CLC dan Perikatan",
+        "MCA membantu kerajaan",
+        "Kewarganegaraan dilonggarkan"
        ]
       }
      ]
@@ -849,10 +849,10 @@
      "o": [
       "Kampung baru dilengkapi kemudahan asas",
       "Perbelanjaan keselamatan tinggi",
-      "Pilihan raya tempatan diadakan",
-      "Sistem Ahli diperkenalkan"
+      "MCA ditubuhkan",
+      "Syarat kewarganegaraan dilonggarkan"
      ],
-     "w": "Perbelanjaan ialah kesan ekonomi; pilihan raya dan Sistem Ahli ialah kesan politik."
+     "w": "Perbelanjaan ialah kesan ekonomi; MCA dan kewarganegaraan ialah kesan politik (hlm. 161 hingga 162)."
     }
    ],
    "guide": {
@@ -886,7 +886,7 @@
      }
     ],
     "sketch": {
-     "F1": "tangga menuju \"pemerintahan sendiri\"",
+     "F1": "jam pasir dipercepat menuju \"Merdeka\"",
      "F2": "tangan bersalam pelbagai warna",
      "F3": "orang tempatan dengan tag \"Ahli\"",
      "F4": "peti undi \"KL 1952\"",
@@ -896,7 +896,7 @@
      "F8": "rumah dengan anak panah berpindah",
      "F9": "jam + sukatan beras",
      "F10": "batu nisan",
-     "F11": "tangan berpegangan",
+     "F11": "dua kampung dipisahkan pagar",
      "F12": "kalendar \"31/7/1960\""
     }
    }
@@ -922,8 +922,8 @@
        "Sungai Siput, 16 Jun 1948."
       ],
       [
-       "Mogok dan sabotaj ekonomi",
-       "Melumpuhkan ladang dan lombong.",
+       "Menguasai kesatuan sekerja",
+       "Mengancam ekonomi dan keselamatan.",
        ""
       ],
       [
@@ -955,7 +955,7 @@
       [
        "Kawasan putih dan hitam",
        "Ganjaran untuk kawasan yang bekerjasama.",
-       "Melaka, 1953."
+       "Melaka, Terengganu, Kedah, Perlis, Negeri Sembilan (1954)."
       ],
       [
        "Pengampunan dan ganjaran",

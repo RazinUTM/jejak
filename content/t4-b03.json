@@ -1,0 +1,1024 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 3. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b03",
+  "form": 4,
+  "no": 3,
+  "title": "Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+  "era": "1914 – 1945"
+ },
+ "cards": [
+  {
+   "id": "t4-b03-k1",
+   "title": "Perang dunia dan serangan Jepun",
+   "sub": "3.2 – 3.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Eropah, 1914. Persaingan kuasa imperialis dan pakatan tentera meletup menjadi Perang Dunia Pertama. Dua puluh tahun kemudian, dunia berperang lagi."
+     },
+     {
+      "t": "8 Disember 1941, jam 2:15 pagi waktu Tokyo. Tentera Jepun mendarat di Pantai Kuala Pak Amat, Kota Bharu, sebelum Pearl Harbour diserang.",
+      "ask": {
+       "q": "Kenapa Jepun mahukan Tanah Melayu?",
+       "o": [
+        "Bijih timah, getah dan kedudukan strategik Singapura",
+        "Mahu belajar bahasa Melayu",
+        "Diundang oleh British"
+       ],
+       "w": "Jepun disekat ekonominya oleh pihak Bersekutu (hlm. 65 hingga 68)."
+      }
+     },
+     {
+      "t": "Dalam masa kira-kira 70 hari, Singapura jatuh pada 15 Februari 1942. Jepun menjanjikan \"Asia untuk Orang Asia\".",
+      "ask": {
+       "q": "Slogan \"Asia untuk Orang Asia\" ialah…",
+       "o": [
+        "propaganda untuk menonjolkan Jepun sebagai pembela Asia",
+        "perjanjian rasmi dengan British",
+        "nama parti politik tempatan"
+       ],
+       "w": "Hlm. 68."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Perang Dunia Pertama (1914 hingga 1918) dicetuskan persaingan kuasa imperialis, pakatan ketenteraan dan krisis Balkan",
+     "page": 54,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Pembunuhan Archduke Ferdinand, Putera Mahkota Austria-Hungary, mencetuskan Perang Dunia Pertama",
+     "page": 54,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Perjanjian Versailles, 28 Jun 1919: Jerman membayar pampasan dan Liga Bangsa-Bangsa ditubuhkan",
+     "page": 56,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Faktor Perang Dunia Kedua: ideologi fasisme dan nazisme, tidak puas hati terhadap Versailles, kegagalan Liga Bangsa-Bangsa",
+     "page": 58,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Perang Dunia Kedua di Eropah bermula apabila Jerman menyerang Poland, September 1939",
+     "page": 60,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Jepun meluaskan kuasa kerana keperluan industri, pengaruh golongan tentera dan Orde Baharu Asia",
+     "page": 64,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Amerika Syarikat, British dan Belanda mengenakan sekatan ekonomi ke atas Jepun",
+     "page": 65,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "8 Disember 1941: Jepun mendarat di Pantai Kuala Pak Amat, Kota Bharu, sebelum menyerang Pearl Harbour",
+     "page": 67,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Faktor kedatangan Jepun: bahan mentah (bijih timah, getah, minyak di Miri) dan kedudukan strategik pangkalan Singapura",
+     "page": 68,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Propaganda Jepun: \"Asia untuk Orang Asia\" dan Lingkungan Sekemakmuran Asia Timur Raya",
+     "page": 68,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Serangan ke atas Sarawak dan Sabah bermula 16 Disember 1941; Singapura jatuh 15 Februari 1942",
+     "page": 69,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Bom atom di Hiroshima (6 Ogos 1945) dan Nagasaki; Jepun menyerah kalah 15 Ogos 1945",
+     "page": 81,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Perjanjian Versailles",
+     "date": "1919-06-28",
+     "show": "28 Jun 1919"
+    },
+    {
+     "id": "E2",
+     "label": "Jerman menyerang Poland",
+     "date": "1939-09-01",
+     "show": "Sep 1939"
+    },
+    {
+     "id": "E3",
+     "label": "Jepun mendarat di Kota Bharu",
+     "date": "1941-12-08",
+     "show": "8 Dis 1941"
+    },
+    {
+     "id": "E4",
+     "label": "Singapura jatuh",
+     "date": "1942-02-15",
+     "show": "15 Feb 1942"
+    },
+    {
+     "id": "E5",
+     "label": "Jepun menyerah kalah",
+     "date": "1945-08-15",
+     "show": "15 Ogos 1945"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Jepun menyerang Tanah Melayu pada 8 Disember 1941.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua faktor kedatangan Jepun ke negara kita.",
+       "m": 2,
+       "scheme": [
+        "Bahan mentah seperti bijih timah dan getah",
+        "Minyak di Miri",
+        "Kedudukan strategik Singapura",
+        "Sekatan ekonomi Bersekutu",
+        "Lingkungan Sekemakmuran Asia Timur Raya"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan bagaimana Jepun menguasai Tanah Melayu dengan pantas.",
+       "m": 4,
+       "scheme": [
+        "Serangan kilat darat, laut dan udara",
+        "Mendarat serentak di Kota Bharu dan Thailand",
+        "Kapal Repulse dan Prince of Wales ditenggelamkan",
+        "Mara ke selatan ikut pantai timur dan barat",
+        "Singapura jatuh 15 Februari 1942"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, apakah iktibar daripada peperangan dunia?",
+       "m": 4,
+       "scheme": [
+        "Menghargai keamanan",
+        "Elak persaingan melampau",
+        "Kerjasama antarabangsa",
+        "Pertahanan negara perlu kukuh"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Di manakah tentera Jepun mula mendarat di Tanah Melayu?",
+     "o": [
+      "Pantai Kuala Pak Amat, Kota Bharu",
+      "Pulau Pinang",
+      "Johor Bahru",
+      "Port Swettenham"
+     ],
+     "w": "8 Disember 1941 (hlm. 67)."
+    },
+    {
+     "q": "Bilakah Singapura jatuh ke tangan Jepun?",
+     "o": [
+      "15 Februari 1942",
+      "8 Disember 1941",
+      "15 Ogos 1945",
+      "16 Disember 1941"
+     ],
+     "w": "Hlm. 69."
+    },
+    {
+     "q": "Perjanjian yang menamatkan Perang Dunia Pertama dengan Jerman ialah…",
+     "o": [
+      "Perjanjian Versailles",
+      "Piagam Atlantik",
+      "Pakatan Tiga Negara",
+      "Perjanjian Pangkor"
+     ],
+     "w": "28 Jun 1919 (hlm. 56)."
+    },
+    {
+     "q": "Sasaran utama Jepun di Sarawak ialah…",
+     "o": [
+      "minyak di Miri dan Lutong",
+      "emas di Bau",
+      "lada hitam",
+      "kayu balak"
+     ],
+     "w": "Hlm. 68."
+    },
+    {
+     "q": "Perang Dunia Kedua di Eropah bermula apabila…",
+     "o": [
+      "Jerman menyerang Poland",
+      "Jepun menyerang Pearl Harbour",
+      "Itali menyerang Habsyah",
+      "Rusia menyerang Jerman"
+     ],
+     "w": "September 1939 (hlm. 60)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Perang Dunia Pertama",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Perang Dunia Kedua",
+      "f": [
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Jepun ke negara kita",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "dua pakatan bertembung",
+     "F2": "mahkota + pistol",
+     "F3": "kertas perjanjian \"1919\"",
+     "F4": "tiga anak panah ke perang",
+     "F5": "kereta kebal masuk peta Poland",
+     "F6": "kilang + bendera Jepun",
+     "F7": "pagar sekatan",
+     "F8": "kapal di pantai Kota Bharu \"8/12/41\"",
+     "F9": "bijih timah, getah, tong minyak",
+     "F10": "poster \"Asia untuk Asia\"",
+     "F11": "bendera putih di Singapura \"15/2/42\"",
+     "F12": "cendawan awan \"15/8/45\""
+    }
+   }
+  },
+  {
+   "id": "t4-b03-k2",
+   "title": "Dasar pendudukan Jepun",
+   "sub": "3.6",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Tanah Melayu kini dipanggil Malai Baru. Singapura menjadi Syonan-to. Kempeitai berkawal di mana-mana."
+     },
+     {
+      "t": "Wang kertas Jepun dicetak tanpa kawalan. Orang ramai menggelarnya \"wang pokok pisang\".",
+      "ask": {
+       "q": "Apakah kesannya?",
+       "o": [
+        "Inflasi: terlalu banyak wang, barang tak cukup",
+        "Harga barang turun",
+        "Rakyat semakin kaya"
+       ],
+       "w": "Catuan makanan turut dikuatkuasakan (hlm. 71 hingga 72)."
+      }
+     },
+     {
+      "t": "Di sekolah, murid menghadap arah Jepun setiap pagi dan menyanyikan Kimigayo. Sekolah Inggeris dan Cina ditutup.",
+      "ask": {
+       "q": "Kenapa Jepun melayan kaum secara berbeza?",
+       "o": [
+        "Untuk mendapatkan sokongan kaum tertentu dan menghukum musuh lamanya",
+        "Kerana semua kaum sama-sama menyokong Jepun",
+        "Atas arahan Raja-raja Melayu"
+       ],
+       "w": "Orang Cina dilayan paling kejam kerana Perang China-Jepun (hlm. 73)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Jepun memperkenalkan pemerintahan tentera; Tanah Melayu dan Sumatera mula-mula ditadbir bersama",
+     "page": 70,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "April 1944: Tanah Melayu ditadbir berasingan oleh tentera Jepun ke-29 yang berpusat di Taiping",
+     "page": 70,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Singapura dinamakan Syonan-to; Tanah Melayu dikenali sebagai Malai Baru",
+     "page": 70,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Perlis, Kedah, Kelantan dan Terengganu diserahkan kepada Thailand",
+     "page": 70,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Sarawak, Sabah dan Brunei digabung menjadi Kita Boruneo, berpusat di Kuching",
+     "page": 70,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Kempeitai (polis tentera) bertindak ganas terhadap sesiapa yang disyaki menentang Jepun",
+     "page": 70,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Raja-raja Melayu diiktiraf sebagai ketua agama Islam dan adat Melayu tetapi di bawah pengawasan Gabenor Jepun (Januari 1943)",
+     "page": 71,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Koa Kunrenjo melatih pemimpin muda tempatan untuk jawatan pentadbiran",
+     "page": 71,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "\"Wang pokok pisang\" dicetak tanpa kawalan dan menyebabkan inflasi; catuan makanan dikuatkuasakan",
+     "page": 71,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Pendidikan: bahasa Jepun (Nippon Go), lagu Kimigayo; sekolah Inggeris dan Cina ditutup",
+     "page": 72,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Layanan berbeza: orang Melayu dan India dilayan baik, orang Cina dilayan kejam",
+     "page": 73,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Landasan Kereta Api Maut: buruh Melayu, Cina dan India dipaksa bekerja dan ramai terkorban",
+     "page": 73,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Persidangan Raja-raja di Singapura",
+     "date": "1943-01-15",
+     "show": "Jan 1943"
+    },
+    {
+     "id": "E2",
+     "label": "Tanah Melayu dan Sumatera ditadbir berasingan",
+     "date": "1944-04-01",
+     "show": "Apr 1944"
+    },
+    {
+     "id": "E3",
+     "label": "Jepun menyerah kalah",
+     "date": "1945-08-15",
+     "show": "15 Ogos 1945"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Jepun melaksanakan pelbagai dasar semasa menduduki negara kita.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua dasar pentadbiran Jepun.",
+       "m": 2,
+       "scheme": [
+        "Pemerintahan tentera",
+        "Singapura jadi Syonan-to",
+        "Empat negeri utara diserah kepada Thailand",
+        "Kita Boruneo di Borneo",
+        "Kempeitai"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan dasar ekonomi dan sosial Jepun.",
+       "m": 4,
+       "scheme": [
+        "Wang pokok pisang",
+        "Inflasi dan catuan makanan",
+        "Bahasa Jepun dan Kimigayo",
+        "Sekolah Inggeris dan Cina ditutup",
+        "Layanan berbeza mengikut kaum",
+        "Buruh paksa Landasan Kereta Api Maut"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kita perlu mempertahankan kedaulatan negara?",
+       "m": 4,
+       "scheme": [
+        "Elak penderitaan dijajah",
+        "Hak rakyat terpelihara",
+        "Ekonomi milik sendiri",
+        "Maruah bangsa"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Apakah nama Singapura semasa pendudukan Jepun?",
+     "o": [
+      "Syonan-to",
+      "Malai Baru",
+      "Kita Boruneo",
+      "Temasek"
+     ],
+     "w": "Hlm. 70."
+    },
+    {
+     "q": "Negeri manakah yang diserahkan kepada Thailand?",
+     "o": [
+      "Perlis, Kedah, Kelantan, Terengganu",
+      "Johor dan Melaka",
+      "Perak dan Selangor",
+      "Sabah dan Sarawak"
+     ],
+     "w": "Hlm. 70."
+    },
+    {
+     "q": "\"Wang pokok pisang\" menyebabkan…",
+     "o": [
+      "inflasi",
+      "harga barang turun",
+      "eksport bertambah",
+      "kadar faedah tinggi"
+     ],
+     "w": "Dicetak tanpa kawalan (hlm. 71)."
+    },
+    {
+     "q": "Pusat latihan pemimpin muda yang ditubuhkan Jepun ialah…",
+     "o": [
+      "Koa Kunrenjo",
+      "Kempeitai",
+      "Giyu Gun",
+      "Kimigayo"
+     ],
+     "w": "Di Singapura, Melaka dan Pulau Pinang (hlm. 71)."
+    },
+    {
+     "q": "Kaum yang menerima layanan paling kejam daripada Jepun ialah…",
+     "o": [
+      "Cina",
+      "Melayu",
+      "India",
+      "Iban"
+     ],
+     "w": "Lanjutan Perang China-Jepun (hlm. 73)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Pentadbiran",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Raja dan pemimpin",
+      "f": [
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Ekonomi dan sosial",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "topi tentera di atas peta",
+     "F2": "bangunan Taiping \"1944\"",
+     "F3": "pulau bercahaya",
+     "F4": "empat negeri diwarnakan Thai",
+     "F5": "peta Borneo \"Kita Boruneo\"",
+     "F6": "lencana Kempeitai",
+     "F7": "mahkota di bawah payung Jepun",
+     "F8": "bilik darjah + \"Koa\"",
+     "F9": "duit pokok pisang + anak panah naik",
+     "F10": "murid tunduk ke matahari terbit",
+     "F11": "tiga muka, satu bermuram",
+     "F12": "landasan kereta api + salib"
+    }
+   }
+  },
+  {
+   "id": "t4-b03-k3",
+   "title": "Penentangan dan kekalahan Jepun",
+   "sub": "3.7 – 3.9",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Bukit Candu, Singapura. Leftenan Adnan Saidi dan Rejimen Askar Melayu bertahan hingga ke titisan darah terakhir."
+     },
+     {
+      "t": "Di hutan, MPAJA bergerila. Force 136 menyusup dengan kapal selam. Di Ipoh, Sybil Kathigasu menyembunyikan radio.",
+      "ask": {
+       "q": "MPAJA mendapat senjata dan latihan daripada…",
+       "o": [
+        "British melalui Force 136",
+        "Jepun",
+        "Thailand"
+       ],
+       "w": "Perjanjian kerjasama Disember 1943 (hlm. 75)."
+      }
+     },
+     {
+      "t": "15 Ogos 1945, Jepun menyerah kalah. British hanya tiba 3 September. Dalam jurang itu, Bintang Tiga menguasai Tanah Melayu kira-kira 14 hari.",
+      "ask": {
+       "q": "Siapakah yang mendamaikan Kiai Salleh dengan Bintang Tiga di Batu Pahat?",
+       "o": [
+        "Dato' Onn Jaafar",
+        "Tunku Abdul Rahman",
+        "Ibrahim Haji Yaakob"
+       ],
+       "w": "Hlm. 85."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Rejimen Askar Melayu mempertahankan tanah air; Leftenan Adnan Saidi bertempur di Bukit Candu, Singapura",
+     "page": 74,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "MPAJA, pasukan gerila PKM, dilatih British dan menjadi gerakan anti-Jepun terbesar",
+     "page": 75,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Disember 1943: MPAJA dan Force 136 berjanji bekerjasama; MPAJA dibantu senjata, ubat dan latihan",
+     "page": 75,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Force 136 (1943) melatih gerila Melayu; tokohnya Tengku Mahmood Mahyiddeen, \"Harimau Malaya\"",
+     "page": 76,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Wataniah Pahang dipimpin Yeop Mahidin dengan Sultan Pahang sebagai Pemerintah Kehormat",
+     "page": 77,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Penentangan individu: Gurchan Singh (\"Lion of Malaya\") dan jururawat Sybil Kathigasu di Ipoh",
+     "page": 78,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Sabah: Albert Kwok memimpin Pemberontakan Jesselton (Double Tenth), Oktober 1943; Sarawak: Operasi Semut",
+     "page": 79,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "KMM bekerjasama dengan Jepun tetapi dibubarkan Jun 1942 kerana menuntut kemerdekaan",
+     "page": 80,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "KRIS ditubuhkan 1945 untuk merdeka bersama Indonesia; gagal kerana Jepun menyerah kalah; diteruskan oleh PKMM",
+     "page": 81,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Tentera British mula kembali ke Tanah Melayu pada 3 September 1945",
+     "page": 83,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Bintang Tiga menguasai Tanah Melayu kira-kira 14 hari; orang Melayu bangkit melalui Kiai Salleh (Selempang Merah)",
+     "page": 84,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Dato' Onn Jaafar dan Raja-raja Melayu mendamaikan pergaduhan kaum selepas perang",
+     "page": 85,
+     "tags": [
+      "tokoh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Singapura jatuh, Bukit Candu",
+     "date": "1942-02-14",
+     "show": "Feb 1942"
+    },
+    {
+     "id": "E2",
+     "label": "KMM dibubarkan Jepun",
+     "date": "1942-06-01",
+     "show": "Jun 1942"
+    },
+    {
+     "id": "E3",
+     "label": "Pemberontakan Jesselton",
+     "date": "1943-10-10",
+     "show": "Okt 1943"
+    },
+    {
+     "id": "E4",
+     "label": "Perjanjian MPAJA dan Force 136",
+     "date": "1943-12-15",
+     "show": "Dis 1943"
+    },
+    {
+     "id": "E5",
+     "label": "Jepun menyerah kalah",
+     "date": "1945-08-15",
+     "show": "15 Ogos 1945"
+    },
+    {
+     "id": "E6",
+     "label": "British kembali ke Tanah Melayu",
+     "date": "1945-09-03",
+     "show": "3 Sep 1945"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Rakyat berbilang kaum menentang pendudukan Jepun.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua pasukan yang menentang Jepun.",
+       "m": 2,
+       "scheme": [
+        "Rejimen Askar Melayu",
+        "MPAJA",
+        "Force 136",
+        "Wataniah Pahang",
+        "Gerila Kinabalu",
+        "Gerila Semut"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan keadaan Tanah Melayu selepas Jepun menyerah kalah.",
+       "m": 4,
+       "scheme": [
+        "Kekosongan kuasa sebelum British tiba",
+        "Bintang Tiga berkuasa kira-kira 14 hari",
+        "Hukuman terhadap yang dituduh bekerjasama",
+        "Orang Melayu bangkit menentang",
+        "Pergaduhan kaum",
+        "Dato' Onn dan Raja-raja mendamaikan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, apakah nilai yang ditunjukkan oleh Leftenan Adnan Saidi?",
+       "m": 4,
+       "scheme": [
+        "Berani",
+        "Sanggup berkorban",
+        "Setia kepada tanah air",
+        "Berdisiplin"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Pertempuran Bukit Candu dikaitkan dengan…",
+     "o": [
+      "Leftenan Adnan Saidi",
+      "Albert Kwok",
+      "Yeop Mahidin",
+      "Gurchan Singh"
+     ],
+     "w": "Rejimen Askar Melayu (hlm. 74)."
+    },
+    {
+     "q": "Siapakah yang memimpin Pemberontakan Jesselton?",
+     "o": [
+      "Albert Kwok",
+      "Tengku Mahmood Mahyiddeen",
+      "Sybil Kathigasu",
+      "Kiai Salleh"
+     ],
+     "w": "Oktober 1943 (hlm. 79)."
+    },
+    {
+     "q": "Mengapakah Jepun membubarkan KMM pada Jun 1942?",
+     "o": [
+      "Pemimpinnya menuntut kemerdekaan",
+      "KMM menyokong British",
+      "KMM bergabung dengan MPAJA",
+      "KMM tidak aktif"
+     ],
+     "w": "Hlm. 80."
+    },
+    {
+     "q": "Berapa lamakah Bintang Tiga menguasai Tanah Melayu selepas Jepun menyerah kalah?",
+     "o": [
+      "Kira-kira 14 hari",
+      "Tiga tahun",
+      "Sehari",
+      "Enam bulan"
+     ],
+     "w": "Hlm. 84."
+    },
+    {
+     "q": "Tengku Mahmood Mahyiddeen digelar \"Harimau Malaya\" kerana…",
+     "o": [
+      "siaran radio Suara Harimau Malaya dari India",
+      "menewaskan harimau",
+      "memimpin Wataniah Pahang",
+      "menubuhkan KMM"
+     ],
+     "w": "Pemimpin pasukan Melayu Force 136 (hlm. 76)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Bertempur",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Individu dan Borneo",
+      "f": [
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Nasionalis",
+      "f": [
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Selepas Jepun kalah",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "askar di bukit + bendera",
+     "F2": "bintang tiga di hutan",
+     "F3": "tangan berjabat \"1943\"",
+     "F4": "kepala harimau + radio",
+     "F5": "mahkota Pahang + senapang",
+     "F6": "singa + jarum suntikan",
+     "F7": "semut + api di Jesselton",
+     "F8": "pintu penjara terbuka lalu tertutup",
+     "F9": "dua peta digabung dipangkah",
+     "F10": "kapal British \"3/9/45\"",
+     "F11": "jam pasir \"14 hari\"",
+     "F12": "dua tangan berdamai"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan faktor kedatangan Jepun ke negara kita.",
+     "m": 6,
+     "scheme": [
+      [
+       "Bahan mentah",
+       "Untuk industri dan perang.",
+       "Bijih timah, getah, minyak Miri."
+      ],
+      [
+       "Kedudukan strategik",
+       "Pangkalan British di Singapura.",
+       ""
+      ],
+      [
+       "Sekatan ekonomi Bersekutu",
+       "Jepun perlu sumber baharu.",
+       "Amerika, British, Belanda."
+      ],
+      [
+       "Lingkungan Sekemakmuran Asia Timur Raya",
+       "Propaganda \"Asia untuk Orang Asia\".",
+       ""
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan dasar pendudukan Jepun di negara kita.",
+     "m": 10,
+     "scheme": [
+      [
+       "Pemerintahan tentera",
+       "Ditadbir pasukan tentera.",
+       "Ke-29 di Taiping."
+      ],
+      [
+       "Pembahagian wilayah",
+       "Negeri utara kepada Thailand.",
+       "Syonan-to, Kita Boruneo."
+      ],
+      [
+       "Kempeitai",
+       "Menakutkan penduduk.",
+       ""
+      ],
+      [
+       "Raja-raja Melayu",
+       "Ketua agama di bawah pengawasan Jepun.",
+       "Januari 1943."
+      ],
+      [
+       "Ekonomi kawalan",
+       "Wang pokok pisang dan inflasi.",
+       "Catuan makanan."
+      ],
+      [
+       "Pendidikan Jepun",
+       "Nippon Go, Kimigayo.",
+       "Sekolah Inggeris dan Cina ditutup."
+      ],
+      [
+       "Layanan berbeza kaum",
+       "Memecah belah penduduk.",
+       "Landasan Kereta Api Maut."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah pengajaran daripada penentangan rakyat terhadap Jepun?",
+     "m": 4,
+     "scheme": [
+      [
+       "Semangat patriotik",
+       "Sanggup berkorban.",
+       "Adnan Saidi."
+      ],
+      [
+       "Berani",
+       "Menentang kezaliman.",
+       "Sybil Kathigasu."
+      ],
+      [
+       "Bekerjasama",
+       "Pelbagai kaum menentang musuh sama.",
+       ""
+      ],
+      [
+       "Menghargai keamanan",
+       "Elak perang.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: kenapa Jepun boleh menawan Tanah Melayu dalam masa kira-kira 70 hari?",
+  "Pilih tiga dasar Jepun dan terangkan kesannya kepada rakyat.",
+  "Apa yang berlaku antara 15 Ogos dan 3 September 1945? (Rantaian ke Bab 4.)"
+ ]
+}

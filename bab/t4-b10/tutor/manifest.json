@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b10",
+ "title": "Tingkatan 4 Bab 10: Pemasyhuran Kemerdekaan",
+ "folder": "bab/t4-b10",
+ "sections": [
+  {
+   "id": "t4-b10-k1",
+   "view": "kad",
+   "anchor": "t4-b10-k1",
+   "title_en": "Erti merdeka dan persediaan menyambutnya",
+   "title_ms": "Erti merdeka dan persediaan menyambutnya"
+  },
+  {
+   "id": "t4-b10-k2",
+   "view": "kad",
+   "anchor": "t4-b10-k2",
+   "title_en": "Detik pemasyhuran kemerdekaan",
+   "title_ms": "Detik pemasyhuran kemerdekaan"
+  },
+  {
+   "id": "t4-b10-k3",
+   "view": "kad",
+   "anchor": "t4-b10-k3",
+   "title_en": "Kesan kemerdekaan dan prinsip kedaulatan",
+   "title_ms": "Kesan kemerdekaan dan prinsip kedaulatan"
+  }
+ ]
+}

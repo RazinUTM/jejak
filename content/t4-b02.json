@@ -1,0 +1,1031 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 2. page = page in the KSSM Sejarah Tingkatan 4 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t4-b02",
+  "form": 4,
+  "no": 2,
+  "title": "Kebangkitan Nasionalisme",
+  "era": "abad ke-17 – 1941"
+ },
+ "cards": [
+  {
+   "id": "t4-b02-k1",
+   "title": "Nasionalisme di Barat dan Asia",
+   "sub": "2.1 – 2.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Nasionalisme: perasaan cinta yang mendalam terhadap bangsa dan negara. Tapi di setiap tempat, ia lahir daripada pengalaman yang berbeza."
+     },
+     {
+      "t": "England 1688, kuasa raja berpindah kepada parlimen tanpa pertumpahan darah. Perancis 1789, rakyat melaungkan kebebasan, persamaan, persaudaraan.",
+      "ask": {
+       "q": "Nasionalisme di Barat banyak lahir daripada…",
+       "o": [
+        "penentangan terhadap raja berkuasa mutlak dan penjajahan",
+        "perdagangan rempah",
+        "kedatangan Jepun"
+       ],
+       "w": "Revolusi Keagungan, Revolusi Amerika, Revolusi Perancis (hlm. 24 hingga 25)."
+      }
+     },
+     {
+      "t": "Di Asia Tenggara, Jose Rizal di Filipina, golongan Thakin di Burma, Sumpah Pemuda di Indonesia. Thailand pula berbeza.",
+      "ask": {
+       "q": "Kenapa nasionalisme di Thailand berbeza?",
+       "o": [
+        "Thailand tidak dijajah; ia mempertahankan kedaulatan melalui diplomasi dan pemodenan",
+        "Thailand dijajah Perancis",
+        "Thailand bergabung dengan Burma"
+       ],
+       "w": "Raja Mongkut dan Chulalongkorn (hlm. 31)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Nasionalisme: perasaan cinta yang mendalam terhadap bangsa dan negara, dan gerakan untuk bebas daripada penguasaan asing",
+     "page": 22,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Revolusi Keagungan (1688) di England menegakkan kedaulatan parlimen secara aman; Bill of Rights digubal",
+     "page": 24,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "John Locke menolak raja berkuasa mutlak dan mempopularkan raja berperlembagaan",
+     "page": 24,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Revolusi Amerika: slogan \"tiada cukai tanpa perwakilan\"; Perisytiharan Kemerdekaan Julai 1776",
+     "page": 25,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Revolusi Perancis (1789): kebebasan, persamaan, persaudaraan; dipengaruhi Rousseau dan Voltaire",
+     "page": 25,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "India: Dahagi India 1857; INC ditubuhkan 1885, Liga Muslim 1906; Mahatma Gandhi dan dasar tidak bekerjasama",
+     "page": 26,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Pan-Islamisme (al-Afghani) dan gerakan Islah (Muhammad Abduh) di empayar Uthmaniyah dan Mesir",
+     "page": 27,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Filipina: Jose Rizal menubuhkan Liga Filipina (1892); Katipunan melancarkan revolusi 1896",
+     "page": 28,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Burma: Persatuan Belia Buddha (1906) guna isu kasut; golongan Thakin seperti Aung San menubuhkan Do Bama Asiayone",
+     "page": 29,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Indonesia: Kartini memajukan pendidikan wanita; Sumpah Pemuda 1928: satu tanah air, satu bangsa, satu bahasa",
+     "page": 30,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Thailand: Raja Mongkut dan Raja Chulalongkorn mempertahankan kedaulatan melalui diplomasi dan pemodenan",
+     "page": 31,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Revolusi Thai 1932 oleh Parti Rakyat menamatkan raja berkuasa mutlak",
+     "page": 31,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Revolusi Keagungan",
+     "date": "1688-12-01",
+     "show": "1688"
+    },
+    {
+     "id": "E2",
+     "label": "Perisytiharan Kemerdekaan Amerika",
+     "date": "1776-07-04",
+     "show": "Jul 1776"
+    },
+    {
+     "id": "E3",
+     "label": "Revolusi Perancis",
+     "date": "1789-07-14",
+     "show": "1789"
+    },
+    {
+     "id": "E4",
+     "label": "Dahagi India",
+     "date": "1857-05-10",
+     "show": "1857"
+    },
+    {
+     "id": "E5",
+     "label": "Sumpah Pemuda",
+     "date": "1928-10-28",
+     "show": "1928"
+    },
+    {
+     "id": "E6",
+     "label": "Revolusi Thai",
+     "date": "1932-06-24",
+     "show": "1932"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Nasionalisme berkembang di Barat dan Asia sebelum Perang Dunia Kedua.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua revolusi yang mempengaruhi idea nasionalisme di Barat.",
+       "m": 2,
+       "scheme": [
+        "Revolusi Keagungan",
+        "Revolusi Amerika",
+        "Revolusi Perancis"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan perkembangan nasionalisme di Indonesia.",
+       "m": 4,
+       "scheme": [
+        "Kartini dan pendidikan wanita",
+        "Muhammadiyah",
+        "Sarekat Islam, PKI, PNI",
+        "Soekarno dan PNI",
+        "Sumpah Pemuda 1928"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah ikrar seperti Sumpah Pemuda penting kepada sesebuah negara?",
+       "m": 4,
+       "scheme": [
+        "Menyatukan rakyat",
+        "Identiti bersama",
+        "Bahasa perpaduan",
+        "Semangat cinta akan negara"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Revolusi yang berlaku tanpa pertumpahan darah ialah…",
+     "o": [
+      "Revolusi Keagungan",
+      "Revolusi Perancis",
+      "Revolusi Amerika",
+      "Revolusi Filipina"
+     ],
+     "w": "1688 (hlm. 24)."
+    },
+    {
+     "q": "Slogan \"tiada cukai tanpa perwakilan\" dikaitkan dengan…",
+     "o": [
+      "Revolusi Amerika",
+      "Revolusi Perancis",
+      "Revolusi Thai",
+      "Dahagi India"
+     ],
+     "w": "Hlm. 25."
+    },
+    {
+     "q": "Tiga asas Sumpah Pemuda 1928 ialah…",
+     "o": [
+      "satu tanah air, satu bangsa, satu bahasa",
+      "kebebasan, persamaan, persaudaraan",
+      "agama, raja, negara",
+      "tanah, emas, rempah"
+     ],
+     "w": "Hlm. 30."
+    },
+    {
+     "q": "Mengapakah nasionalisme di Thailand berbeza daripada negara Asia Tenggara lain?",
+     "o": [
+      "Thailand tidak dijajah dan mempertahankan kedaulatan",
+      "Thailand dijajah British",
+      "Thailand bergabung dengan China",
+      "Thailand menolak raja"
+     ],
+     "w": "Hlm. 31."
+    },
+    {
+     "q": "Isu kasut digunakan untuk membangkitkan nasionalisme di…",
+     "o": [
+      "Burma",
+      "Filipina",
+      "Vietnam",
+      "India"
+     ],
+     "w": "Persatuan Belia Buddha (hlm. 29)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Maksud",
+      "f": [
+       "F1"
+      ]
+     },
+     {
+      "t": "Barat",
+      "f": [
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Asia",
+      "f": [
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Asia Tenggara",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "hati dalam peta",
+     "F2": "mahkota diberi kepada parlimen",
+     "F3": "buku \"Two Treatises\"",
+     "F4": "cawan teh + \"1776\"",
+     "F5": "tiga perkataan + \"1789\"",
+     "F6": "roda pemintal Gandhi",
+     "F7": "bulan sabit + buku",
+     "F8": "pena Rizal + \"1896\"",
+     "F9": "kasut di depan kuil",
+     "F10": "tiga tangan berikrar \"1928\"",
+     "F11": "mahkota Thai berjabat tangan",
+     "F12": "mahkota + perlembagaan \"1932\""
+    }
+   }
+  },
+  {
+   "id": "t4-b02-k2",
+   "title": "Kesedaran dan faktor nasionalisme di negara kita",
+   "sub": "2.4 – 2.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kesedaran untuk mempertahankan tanah air bukan perkara baharu. Sultan Mahmud Shah menyerang Portugis tiga kali untuk merebut kembali Melaka."
+     },
+     {
+      "t": "Penghulu Dol Said, Dato' Maharaja Lela, Dato' Bahaman, Rentap, Mat Salleh, Tok Janggut: semuanya bangkit secara setempat.",
+      "ask": {
+       "q": "Apakah persamaan perjuangan mereka dengan nasionalisme?",
+       "o": [
+        "Menuntut kebebasan daripada ancaman luar dan mendaulatkan wilayah",
+        "Mahu menubuhkan parti politik",
+        "Menyokong British"
+       ],
+       "w": "Hlm. 33."
+      }
+     },
+     {
+      "t": "Abad ke-20: lepasan Mesir membawa idea Islah, akhbar Al-Imam terbit 1906, SITC melahirkan guru dan penulis, dan Jepun menewaskan Rusia.",
+      "ask": {
+       "q": "Kemenangan Jepun ke atas Rusia menyedarkan penduduk tempatan bahawa…",
+       "o": [
+        "orang Asia juga mampu menewaskan kuasa Eropah",
+        "Jepun akan menjajah",
+        "Eropah tidak boleh dikalahkan"
+       ],
+       "w": "Hlm. 35."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Kesedaran nasionalisme dapat ditelusuri sejak Kesultanan Melayu Melaka",
+     "page": 32,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Sultan Mahmud Shah menyerang Portugis tiga kali untuk mendapatkan Melaka kembali",
+     "page": 32,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Sultan Abdullah Mukarram Shah berusaha mendapatkan Pulau Pinang kembali daripada SHTI",
+     "page": 32,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Penentangan setempat: Dol Said, Maharaja Lela, Bahaman, Rentap, Mat Salleh, Tok Janggut, Haji Abdul Rahman Limbong",
+     "page": 33,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Faktor agama: gerakan Islah dari Mesir (al-Afghani, Muhammad Abduh, Rashid Rida) dibawa pelajar lepasan Mesir",
+     "page": 34,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Faktor penulisan kreatif: novel dan cerpen seperti karya Ishak Haji Muhammad (Pak Sako) dan Abdul Rahim Kajai",
+     "page": 34,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Faktor media cetak: akhbar Jawi Peranakan, Al-Imam, Neracha, Pengasuh",
+     "page": 34,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Faktor pendidikan: Raffles Institution, MCKK dan SITC melahirkan golongan pemimpin",
+     "page": 35,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Golongan intelektual seperti Syed Sheikh al-Hadi, Mohammad Eunos Abdullah dan Ibrahim Haji Yaakob",
+     "page": 35,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Pengaruh luar: Pan-Islamisme, Islah di Mesir, kemenangan Jepun ke atas Rusia",
+     "page": 35,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Pengaruh luar: Revolusi China pimpinan Dr. Sun Yat Sen",
+     "page": 35,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Akhbar Al-Imam diterbitkan pada 13 Julai 1906, menyeru umat Islam kembali kepada al-Quran dan Hadis",
+     "page": 36,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Serangan Sultan Mahmud Shah ke atas Portugis",
+     "date": "1515-01-01",
+     "show": "selepas 1511"
+    },
+    {
+     "id": "E2",
+     "label": "Kebangkitan Tok Janggut",
+     "date": "1915-04-29",
+     "show": "1915"
+    },
+    {
+     "id": "E3",
+     "label": "Al-Imam diterbitkan",
+     "date": "1906-07-13",
+     "show": "13 Jul 1906"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pelbagai faktor mendorong kemunculan nasionalisme di negara kita.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua akhbar awal yang menyemarakkan nasionalisme.",
+       "m": 2,
+       "scheme": [
+        "Jawi Peranakan",
+        "Al-Imam",
+        "Neracha",
+        "Pengasuh",
+        "Utusan Melayu"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan faktor kemunculan gerakan nasionalisme di negara kita.",
+       "m": 4,
+       "scheme": [
+        "Agama: gerakan Islah",
+        "Penulisan kreatif",
+        "Media cetak",
+        "Pendidikan: MCKK, SITC",
+        "Golongan intelektual",
+        "Pengaruh luar: Jepun kalahkan Rusia, Revolusi China"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, bagaimanakah media hari ini boleh memupuk semangat cinta akan negara?",
+       "m": 4,
+       "scheme": [
+        "Berita yang tepat",
+        "Kandungan patriotik",
+        "Menangkis berita palsu",
+        "Menyatukan rakyat"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Siapakah yang menyerang Portugis tiga kali untuk mendapatkan Melaka kembali?",
+     "o": [
+      "Sultan Mahmud Shah",
+      "Sultan Muzaffar Shah",
+      "Sultan Abdullah Mukarram Shah",
+      "Tok Janggut"
+     ],
+     "w": "Hlm. 32."
+    },
+    {
+     "q": "Akhbar Al-Imam diterbitkan pada…",
+     "o": [
+      "13 Julai 1906",
+      "1926",
+      "1938",
+      "1 Februari 1948"
+     ],
+     "w": "Hlm. 36."
+    },
+    {
+     "q": "Gerakan Islah dibawa ke Tanah Melayu oleh…",
+     "o": [
+      "pelajar lepasan Mesir",
+      "pegawai British",
+      "pedagang Cina",
+      "tentera Jepun"
+     ],
+     "w": "Hlm. 34."
+    },
+    {
+     "q": "Peristiwa luar yang membuka mata penduduk tempatan ialah…",
+     "o": [
+      "Jepun menewaskan Rusia",
+      "Revolusi Keagungan",
+      "Perjanjian Versailles",
+      "Persidangan Calcutta"
+     ],
+     "w": "Hlm. 35."
+    },
+    {
+     "q": "Sultan Abdullah Mukarram Shah berusaha mendapatkan kembali…",
+     "o": [
+      "Pulau Pinang",
+      "Melaka",
+      "Singapura",
+      "Dinding"
+     ],
+     "w": "Daripada SHTI (hlm. 32)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Kesedaran awal",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Faktor dalam negeri",
+      "f": [
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Faktor luar",
+      "f": [
+       "F10",
+       "F11"
+      ]
+     },
+     {
+      "t": "Contoh akhbar",
+      "f": [
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "mahkota Melaka",
+     "F2": "tiga anak panah ke kapal Portugis",
+     "F3": "pulau Pinang + tangan meminta",
+     "F4": "enam keris",
+     "F5": "piramid + buku",
+     "F6": "buku novel + pena",
+     "F7": "surat khabar bertindan",
+     "F8": "topi graduasi + bangunan SITC",
+     "F9": "tiga wajah berfikir",
+     "F10": "Jepun menang ke atas Rusia",
+     "F11": "bintang China",
+     "F12": "akhbar \"Al-Imam 1906\""
+    }
+   }
+  },
+  {
+   "id": "t4-b02-k3",
+   "title": "Perkembangan dan kesan nasionalisme",
+   "sub": "2.6 – 2.7",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kaum Muda berdebat dengan Kaum Tua dalam akhbar. Di Tanjung Malim, SITC menjadi taman ilmu bagi bakal guru."
+     },
+     {
+      "t": "1926, Kesatuan Melayu Singapura ditubuhkan. 1938, KMM didaftarkan dengan gagasan Melayu Raya.",
+      "ask": {
+       "q": "Kenapa British menganggap KMM radikal?",
+       "o": [
+        "Berani menentang kerajaan kolonial secara terbuka melalui penulisan",
+        "KMM bekerjasama dengan British",
+        "KMM hanya aktiviti sukan"
+       ],
+       "w": "Hlm. 40."
+      }
+     },
+     {
+      "t": "1941, British menangkap Ibrahim Haji Yaakob, Ishak Haji Muhammad dan Ahmad Boestamam.",
+      "ask": {
+       "q": "Apakah kesan politik perjuangan KMS dan intelektual berpendidikan Inggeris?",
+       "o": [
+        "Bilangan orang Melayu dalam MCS bertambah",
+        "Tanah Melayu merdeka 1941",
+        "British keluar serta-merta"
+       ],
+       "w": "Daripada 7 orang (1930) kepada 20 orang (1937) (hlm. 42)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Kaum Muda (Sheikh Tahir Jalaluddin, Syed Sheikh al-Hadi, Haji Abbas Mohd Taha) menyebarkan idea Islah",
+     "page": 36,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "MCKK (1905) melahirkan intelektual berpendidikan Inggeris seperti Raja Chulan yang menuntut peluang kerja untuk orang Melayu",
+     "page": 37,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "SITC (1922) melahirkan kesedaran bangsa melalui guru seperti O.T. Dussek dan Pejabat Karang Mengarang (Za'ba)",
+     "page": 37,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Ikatan Pemuda Pelajar dan Ikatan Semenanjung Borneo (1929) di SITC membawa kepada KMM",
+     "page": 37,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Akhbar dan majalah: Utusan Melayu (Eunos Abdullah), Majlis, Warta Malaya, Fajar Sarawak",
+     "page": 38,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Karya kreatif seperti novel Mari Kita Berjuang (Abdullah Sidek) dan cerpen Abdul Rahim Kajai",
+     "page": 39,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Kesatuan Melayu Singapura (KMS) ditubuhkan 1926, diikuti persatuan Melayu negeri",
+     "page": 40,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "PASPAM (Persaudaraan Sahabat Pena) bermula di Pulau Pinang (1934) dan berkembang ke Sarawak dan Sabah",
+     "page": 40,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "KMM digagaskan Ibrahim Haji Yaakob, didaftarkan 1938, memperjuangkan Melayu Raya",
+     "page": 40,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Masyarakat Cina (SCBA, Tan Cheng Lock) dan India (CIAM, 1936) juga menubuhkan persatuan",
+     "page": 41,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Kesan politik: orang Melayu dalam MCS bertambah daripada 7 (1930) kepada 20 (1937)",
+     "page": 42,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kesan: British menangkap Ibrahim Haji Yaakob, Ishak Haji Muhammad dan Ahmad Boestamam pada 1941",
+     "page": 42,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "MCKK ditubuhkan",
+     "date": "1905-01-01",
+     "show": "1905"
+    },
+    {
+     "id": "E2",
+     "label": "SITC ditubuhkan",
+     "date": "1922-01-01",
+     "show": "1922"
+    },
+    {
+     "id": "E3",
+     "label": "KMS ditubuhkan",
+     "date": "1926-05-01",
+     "show": "1926"
+    },
+    {
+     "id": "E4",
+     "label": "KMM didaftarkan",
+     "date": "1938-01-01",
+     "show": "1938"
+    },
+    {
+     "id": "E5",
+     "label": "Pemimpin KMM ditangkap British",
+     "date": "1941-12-01",
+     "show": "1941"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Nasionalisme di negara kita berkembang melalui golongan intelektual, penulisan dan persatuan.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua persatuan yang ditubuhkan sebelum Perang Dunia Kedua.",
+       "m": 2,
+       "scheme": [
+        "KMS 1926",
+        "PASPAM",
+        "KMM 1938",
+        "Persatuan Melayu negeri",
+        "SCBA",
+        "CIAM"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peranan SITC dalam perkembangan nasionalisme.",
+       "m": 4,
+       "scheme": [
+        "Guru seperti O.T. Dussek",
+        "Pejabat Karang Mengarang",
+        "Bahan bacaan Timur Tengah dan Indonesia",
+        "Kurikulum Sejarah",
+        "Melahirkan KMM"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, bagaimanakah pelajar hari ini boleh menyumbang kepada negara?",
+       "m": 4,
+       "scheme": [
+        "Berilmu",
+        "Menulis dengan bertanggungjawab",
+        "Berpersatuan",
+        "Berbakti kepada masyarakat"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "KMM didaftarkan pada tahun…",
+     "o": [
+      "1938",
+      "1926",
+      "1946",
+      "1922"
+     ],
+     "w": "Hlm. 40."
+    },
+    {
+     "q": "Persatuan awal yang ditubuhkan pada 1926 ialah…",
+     "o": [
+      "Kesatuan Melayu Singapura",
+      "KMM",
+      "UMNO",
+      "PASPAM"
+     ],
+     "w": "Hlm. 40."
+    },
+    {
+     "q": "Gagasan Melayu Raya diperjuangkan oleh…",
+     "o": [
+      "KMM",
+      "KMS",
+      "SCBA",
+      "MCKK"
+     ],
+     "w": "Gabungan Tanah Melayu dan Indonesia (hlm. 40)."
+    },
+    {
+     "q": "Pejabat Karang Mengarang di SITC diketuai oleh…",
+     "o": [
+      "Za'ba",
+      "O.T. Dussek",
+      "Harun Aminurrashid",
+      "Abdul Rahim Kajai"
+     ],
+     "w": "Hlm. 37."
+    },
+    {
+     "q": "Pemimpin yang ditangkap British pada 1941 termasuk…",
+     "o": [
+      "Ibrahim Haji Yaakob",
+      "Dato' Onn Jaafar",
+      "Tunku Abdul Rahman",
+      "Tan Cheng Lock"
+     ],
+     "w": "Hlm. 42."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Golongan intelektual",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Penulisan",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Persatuan",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Kesan",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "kitab + \"Kaum Muda\"",
+     "F2": "bangunan MCKK \"1905\"",
+     "F3": "bangunan SITC + pena",
+     "F4": "dua ikatan menjadi satu",
+     "F5": "surat khabar \"Utusan\"",
+     "F6": "buku \"Mari Kita Berjuang\"",
+     "F7": "bendera \"KMS 1926\"",
+     "F8": "sampul surat",
+     "F9": "peta Melayu Raya + \"1938\"",
+     "F10": "dua persatuan lain",
+     "F11": "graf 7 → 20",
+     "F12": "pintu penjara \"1941\""
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan perkembangan nasionalisme di Barat.",
+     "m": 6,
+     "scheme": [
+      [
+       "Revolusi Keagungan",
+       "Kedaulatan parlimen secara aman.",
+       "1688."
+      ],
+      [
+       "John Locke",
+       "Raja berperlembagaan.",
+       ""
+      ],
+      [
+       "Revolusi Amerika",
+       "Menentang cukai tanpa perwakilan.",
+       "1776."
+      ],
+      [
+       "Revolusi Perancis",
+       "Kebebasan, persamaan, persaudaraan.",
+       "1789."
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan faktor kemunculan gerakan nasionalisme di negara kita.",
+     "m": 10,
+     "scheme": [
+      [
+       "Peranan agama",
+       "Gerakan Islah dari Mesir.",
+       "Kaum Muda."
+      ],
+      [
+       "Penulisan kreatif",
+       "Menyindir penjajah.",
+       "Pak Sako, Abdul Rahim Kajai."
+      ],
+      [
+       "Media cetak",
+       "Menyebarkan idea.",
+       "Al-Imam 1906."
+      ],
+      [
+       "Sistem pendidikan",
+       "Melahirkan pemimpin.",
+       "MCKK, SITC."
+      ],
+      [
+       "Golongan intelektual",
+       "Menuntut hak orang Melayu.",
+       "Eunos Abdullah."
+      ],
+      [
+       "Kemenangan Jepun ke atas Rusia",
+       "Asia boleh mengalahkan Eropah.",
+       ""
+      ],
+      [
+       "Revolusi China",
+       "Mempengaruhi masyarakat Cina.",
+       "Dr. Sun Yat Sen."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah iktibar daripada perjuangan tokoh nasionalis sebelum perang?",
+     "m": 4,
+     "scheme": [
+      [
+       "Ilmu sebagai senjata",
+       "Pendidikan membebaskan bangsa.",
+       ""
+      ],
+      [
+       "Berani bersuara",
+       "Menulis untuk menyedarkan.",
+       ""
+      ],
+      [
+       "Bersatu dalam persatuan",
+       "Suara lebih kuat.",
+       ""
+      ],
+      [
+       "Sanggup berkorban",
+       "Ditangkap demi bangsa.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: lima faktor kemunculan nasionalisme, satu contoh setiap satu.",
+  "Bandingkan nasionalisme di Indonesia dengan di Thailand.",
+  "Kenapa SITC dan KMM penting? (Rantaian ke Bab 3: KMM dan Jepun.)"
+ ]
+}
