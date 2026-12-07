@@ -1,5 +1,5 @@
 /* JEJAK service worker: cache-first app shell so the app works offline. No data is sent anywhere. */
-const C = "jejak-v4";
+const C = "jejak-v5";
 const SHELL = ["./", "index.html", "style.css", "engine.js", "app.js", "manifest.webmanifest", "icon.svg", "content/t4-b04.json", "content/t4-b06.json"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

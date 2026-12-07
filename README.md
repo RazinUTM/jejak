@@ -42,3 +42,14 @@ State and images live in IndexedDB on the device; data leaves only through the m
 ## Daily modules (7 Dec 2026)
 
 The day is split into short modules of at most about 15 minutes: a warm-up (Kilat and reviews), then the new card in three modules (Hook + Lukis, Susun + Ingat, Jawab). After each module a calm break screen offers "Sambung" or "Rehat dulu"; stopping costs nothing, and the work is saved. The Boss is an optional bonus outside the modules. To fit one module, the drawing timer is now 12 minutes (was 14 for Form 4, 18 for Form 5). Kilat appears only from cards learned before today, so the modules do not change once the day has started. The scheduler, XP and spaced retrieval are unchanged.
+
+## Guided learning and moods (7 Dec 2026)
+
+- **Guidance level** follows the level (a parent can fix it under Ibu bapa): Level 1–3 *Panduan penuh*, 4–6 *separa*, 7+ *ringan*.
+  - **Lukis:** a drawing plan, faint boxes per part of the card with a time line drawn on the pad, and an icon idea under every fact (full). Partial keeps the boxes and puts the icon ideas behind a tap; light starts blank, with the plan one tap away. Each card carries `guide.panels` and `guide.sketch` in its content pack.
+  - **Ingat:** a recall frame (parts and fact numbers). Tapping a number gives that fact's icon idea as a clue. Free clues: 3 / 1 / 0, plus 1 with the L3 Petunjuk power. Beyond those, a clue is a lifeline: that fact counts half (`c` may be fractional, e.g. 3.5/12).
+  - **Jawab:** how many points each part needs and a sentence starter (full). Clues reveal the start of a scheme point: free 2 / 1 / 0, then −1 mark in that part.
+- **Ikut mood** on Home:
+  - **Baca:** story, time line and an infographic of each card's parts, with icon ideas.
+  - **Jawab:** untimed objective practice with explanations (no XP), and the structured items of learned cards (the usual Jawab XP rule).
+  - **Main:** *Susun Masa* and *Padan Tarikh*, with no XP and only a best record.

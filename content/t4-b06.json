@@ -1,164 +1,1011 @@
 {
-  "schema": "jejak-pack/1",
-  "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 6. page = textbook page; null until checked against the school textbook.",
-  "chapter": { "id": "t4-b06", "form": 4, "no": 6, "title": "Ancaman Komunis dan Perisytiharan Darurat", "era": "1930 – 1960" },
-  "cards": [
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 6. page = textbook page; null until checked against the school textbook.",
+ "chapter": {
+  "id": "t4-b06",
+  "form": 4,
+  "no": 6,
+  "title": "Ancaman Komunis dan Perisytiharan Darurat",
+  "era": "1930 – 1960"
+ },
+ "cards": [
+  {
+   "id": "t4-b06-k1",
+   "title": "Kemasukan dan ancaman komunis",
+   "sub": "6.1 – 6.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Ideologi komunis menyusup ke Tanah Melayu sejak 1920-an. Pada 1930, Parti Komunis Malaya ditubuhkan. Semasa perang, sayap bersenjatanya, MPAJA, bekerjasama dengan British menentang Jepun.",
+      "ask": {
+       "q": "Mengapakah British pernah bekerjasama dengan MPAJA?",
+       "o": [
+        "Mereka berkongsi musuh yang sama, Jepun",
+        "British menyokong komunis",
+        "MPAJA dipimpin pegawai British"
+       ],
+       "w": "Musuh kepada musuh menjadi rakan sementara. Selepas Jepun kalah, matlamat PKM dan British bercanggah."
+      }
+     },
+     {
+      "t": "16 Jun 1948, Sungai Siput, Perak. Tiga pengurus ladang Eropah dibunuh. British mengisytiharkan Darurat. Pada 23 Februari 1950, Balai Polis Bukit Kepong diserang; anggotanya bertahan dipimpin Sarjan Jamil Mohd Shah."
+     },
+     {
+      "t": "Pengganas di hutan bergantung kepada Min Yuen untuk makanan, ubat dan maklumat. Pada 6 Oktober 1951, Pesuruhjaya Tinggi Sir Henry Gurney dibunuh dalam serangan hendap.",
+      "ask": {
+       "q": "Jika kamu pemimpin British, apa cara paling berkesan melemahkan pengganas di hutan?",
+       "o": [
+        "Putuskan bekalan mereka daripada penduduk pinggir hutan",
+        "Bakar seluruh hutan",
+        "Tunggu mereka menyerah sendiri"
+       ],
+       "w": "Inilah idea Rancangan Briggs (kad seterusnya)."
+      }
+     }
+    ]
+   },
+   "facts": [
     {
-      "id": "t4-b06-k1", "title": "Kemasukan dan ancaman komunis", "sub": "6.1 – 6.2",
-      "hook": { "type": "text", "scenes": [
-        { "t": "Ideologi komunis menyusup ke Tanah Melayu sejak 1920-an. Pada 1930, Parti Komunis Malaya ditubuhkan. Semasa perang, sayap bersenjatanya, MPAJA, bekerjasama dengan British menentang Jepun.",
-          "ask": { "q": "Mengapakah British pernah bekerjasama dengan MPAJA?", "o": ["Mereka berkongsi musuh yang sama, Jepun", "British menyokong komunis", "MPAJA dipimpin pegawai British"], "w": "Musuh kepada musuh menjadi rakan sementara. Selepas Jepun kalah, matlamat PKM dan British bercanggah." } },
-        { "t": "16 Jun 1948, Sungai Siput, Perak. Tiga pengurus ladang Eropah dibunuh. British mengisytiharkan Darurat. Pada 23 Februari 1950, Balai Polis Bukit Kepong diserang; anggotanya bertahan dipimpin Sarjan Jamil Mohd Shah." },
-        { "t": "Pengganas di hutan bergantung kepada Min Yuen untuk makanan, ubat dan maklumat. Pada 6 Oktober 1951, Pesuruhjaya Tinggi Sir Henry Gurney dibunuh dalam serangan hendap.",
-          "ask": { "q": "Jika kamu pemimpin British, apa cara paling berkesan melemahkan pengganas di hutan?", "o": ["Putuskan bekalan mereka daripada penduduk pinggir hutan", "Bakar seluruh hutan", "Tunggu mereka menyerah sendiri"], "w": "Inilah idea Rancangan Briggs (kad seterusnya)." } }
-      ] },
-      "facts": [
-        { "id": "F1", "text": "Pengaruh komunis masuk ke Tanah Melayu sejak 1920-an", "page": null, "tags": ["tarikh"] },
-        { "id": "F2", "text": "Parti Komunis Malaya (PKM) ditubuhkan pada 1930", "page": null, "tags": ["tarikh"] },
-        { "id": "F3", "text": "PKM menyusup melalui kesatuan sekerja, sekolah dan akhbar", "page": null, "tags": ["cara"] },
-        { "id": "F4", "text": "PKM menganjurkan mogok untuk melumpuhkan ekonomi", "page": null, "tags": ["cara"] },
-        { "id": "F5", "text": "MPAJA menentang Jepun semasa perang dan pernah dibantu British", "page": null, "tags": [] },
-        { "id": "F6", "text": "Selepas perang, PKM mahu menubuhkan republik komunis melalui perjuangan bersenjata", "page": null, "tags": ["matlamat"] },
-        { "id": "F7", "text": "16 Jun 1948: tiga pengurus ladang Eropah dibunuh di Sungai Siput, Perak", "page": null, "tags": ["tarikh", "tempat"] },
-        { "id": "F8", "text": "Darurat diisytiharkan Jun 1948, bermula di Perak dan Johor, kemudian seluruh Tanah Melayu", "page": null, "tags": ["tarikh"] },
-        { "id": "F9", "text": "Min Yuen membekalkan makanan, ubat, wang dan maklumat kepada pengganas", "page": null, "tags": [] },
-        { "id": "F10", "text": "23 Februari 1950: serangan Balai Polis Bukit Kepong, Johor", "page": null, "tags": ["tarikh", "tempat"] },
-        { "id": "F11", "text": "Sarjan Jamil Mohd Shah memimpin pertahanan Bukit Kepong", "page": null, "tags": ["tokoh"] },
-        { "id": "F12", "text": "6 Oktober 1951: Sir Henry Gurney dibunuh dalam serangan hendap ke Bukit Fraser", "page": null, "tags": ["tarikh", "tokoh"] }
-      ],
-      "sequence": [
-        { "id": "E1", "label": "Parti Komunis Malaya ditubuhkan", "date": "1930-04-30", "show": "1930" },
-        { "id": "E2", "label": "MPAJA menentang Jepun", "date": "1942-03-01", "show": "1942" },
-        { "id": "E3", "label": "Peristiwa Sungai Siput; Darurat diisytiharkan", "date": "1948-06-16", "show": "Jun 1948" },
-        { "id": "E4", "label": "Serangan Balai Polis Bukit Kepong", "date": "1950-02-23", "show": "23 Feb 1950" },
-        { "id": "E5", "label": "Sir Henry Gurney dibunuh", "date": "1951-10-06", "show": "6 Okt 1951" }
-      ],
-      "applyItems": [
-        { "id": "A1", "marks": 10, "stem": "Parti Komunis Malaya menjadi ancaman besar selepas Perang Dunia Kedua.", "parts": [
-          { "q": "(a) Nyatakan dua cara PKM menyebarkan pengaruhnya.", "m": 2, "scheme": ["Menyusup ke kesatuan sekerja", "Menganjurkan mogok", "Melalui sekolah dan akhbar", "Menubuhkan MPAJA semasa perang"] },
-          { "q": "(b) Jelaskan peristiwa yang membawa kepada perisytiharan Darurat.", "m": 4, "scheme": ["PKM beralih kepada perjuangan bersenjata", "Keganasan dan pembunuhan meningkat", "Tiga pengurus ladang dibunuh di Sungai Siput, 16 Jun 1948", "Darurat diisytiharkan di Perak dan Johor, kemudian seluruh negara"] },
-          { "q": "(c) Pada pendapat anda, apakah nilai yang ditunjukkan oleh anggota polis di Bukit Kepong?", "m": 4, "scheme": ["Berani", "Setia kepada negara", "Sanggup berkorban nyawa", "Bertanggungjawab melindungi rakyat"] }
-        ] }
-      ],
-      "mcq": [
-        { "q": "Parti Komunis Malaya ditubuhkan pada tahun…", "o": ["1930", "1925", "1941", "1948"], "w": "PKM ditubuhkan pada 1930." },
-        { "q": "Antara berikut, yang manakah cara PKM menyebarkan pengaruh sebelum perang?", "o": ["Menyusup ke kesatuan sekerja dan menganjurkan mogok", "Bertanding dalam pilihan raya", "Berunding dengan Raja-raja Melayu", "Menubuhkan bank"], "w": "Kesatuan sekerja, sekolah dan akhbar dijadikan saluran." },
-        { "q": "Peristiwa yang mendorong British mengisytiharkan Darurat pada 1948 ialah…", "o": ["pembunuhan tiga pengurus ladang Eropah di Sungai Siput", "serangan Bukit Kepong", "pembunuhan Sir Henry Gurney", "kegagalan Rundingan Baling"], "w": "Sungai Siput (Jun 1948). Bukit Kepong 1950, Gurney 1951, Baling 1955." },
-        { "q": "Siapakah yang memimpin pertahanan Balai Polis Bukit Kepong?", "o": ["Sarjan Jamil Mohd Shah", "Rosli Dhobi", "Chin Peng", "Tan Cheng Lock"], "w": "23 Februari 1950." },
-        { "q": "Apakah peranan Min Yuen?", "o": ["Membekalkan makanan, ubat dan maklumat kepada pengganas", "Mengawal kampung baru", "Mengetuai rundingan", "Menyebarkan risalah kerajaan"], "w": "Min Yuen ialah rangkaian sokongan orang awam kepada pengganas." }
-      ]
+     "id": "F1",
+     "text": "Pengaruh komunis masuk ke Tanah Melayu sejak 1920-an",
+     "page": null,
+     "tags": [
+      "tarikh"
+     ]
     },
     {
-      "id": "t4-b06-k2", "title": "Usaha menangani ancaman komunis", "sub": "6.3",
-      "hook": { "type": "text", "scenes": [
-        { "t": "Pada 1950, Lt. Jen. Sir Harold Briggs memperkenalkan Rancangan Briggs. Penduduk pinggir hutan dipindahkan ke kampung baru yang berpagar dan berkawal." },
-        { "t": "Selepas Gurney dibunuh, Jeneral Sir Gerald Templer tiba pada 1952 dengan strategi 'memenangi hati dan fikiran rakyat'.",
-          "ask": { "q": "Apakah maksud strategi itu?", "o": ["Mendapat sokongan rakyat melalui kebajikan, ganjaran dan perang saraf", "Menambah tentera semata-mata", "Menghukum semua penduduk kampung"], "w": "Templer guna risalah, radio, pengampunan, ganjaran dan kawasan putih." } },
-        { "t": "Disember 1955, Rundingan Baling. Tunku Abdul Rahman, David Marshall dan Tan Cheng Lock bersemuka dengan Chin Peng.",
-          "ask": { "q": "Mengapakah rundingan itu gagal?", "o": ["Kerajaan enggan mengiktiraf PKM sebagai parti yang sah", "Tunku tidak hadir", "Darurat sudah tamat"], "w": "Tunku menawarkan pengampunan tetapi PKM mesti dibubarkan. Chin Peng enggan." } }
-      ] },
-      "facts": [
-        { "id": "F1", "text": "Undang-undang Darurat: PKM diharamkan", "page": null, "tags": ["langkah"] },
-        { "id": "F2", "text": "Undang-undang Darurat membenarkan tahanan tanpa bicara dan perintah berkurung", "page": null, "tags": ["langkah"] },
-        { "id": "F3", "text": "Pendaftaran kebangsaan dan kad pengenalan diwajibkan", "page": null, "tags": ["langkah"] },
-        { "id": "F4", "text": "Rancangan Briggs, 1950, oleh Lt. Jen. Sir Harold Briggs", "page": null, "tags": ["tarikh", "tokoh"] },
-        { "id": "F5", "text": "Kampung baru: penduduk pinggir hutan dipindahkan supaya bekalan Min Yuen terputus", "page": null, "tags": ["langkah"] },
-        { "id": "F6", "text": "Sir Gerald Templer menjadi Pesuruhjaya Tinggi pada 1952", "page": null, "tags": ["tarikh", "tokoh"] },
-        { "id": "F7", "text": "Strategi Templer: memenangi hati dan fikiran rakyat", "page": null, "tags": ["langkah"] },
-        { "id": "F8", "text": "Perang saraf: risalah, siaran radio, pengampunan dan ganjaran kepada yang menyerah", "page": null, "tags": ["langkah"] },
-        { "id": "F9", "text": "Kawasan putih: bebas komunis, sekatan dilonggarkan; Melaka yang pertama, 1953", "page": null, "tags": ["langkah", "tarikh"] },
-        { "id": "F10", "text": "Kawasan hitam: kawasan ancaman komunis dengan kawalan ketat", "page": null, "tags": ["langkah"] },
-        { "id": "F11", "text": "Pasukan keselamatan ditambah: Home Guard, polis khas dan tentera Komanwel", "page": null, "tags": ["langkah"] },
-        { "id": "F12", "text": "Rundingan Baling, Disember 1955: gagal kerana kerajaan enggan mengiktiraf PKM", "page": null, "tags": ["tarikh"] }
-      ],
-      "sequence": [
-        { "id": "E1", "label": "Undang-undang Darurat dikuatkuasakan", "date": "1948-06-18", "show": "1948" },
-        { "id": "E2", "label": "Rancangan Briggs dilaksanakan", "date": "1950-06-01", "show": "1950" },
-        { "id": "E3", "label": "Templer menjadi Pesuruhjaya Tinggi", "date": "1952-02-07", "show": "1952" },
-        { "id": "E4", "label": "Melaka diisytiharkan kawasan putih pertama", "date": "1953-09-03", "show": "1953" },
-        { "id": "E5", "label": "Rundingan Baling", "date": "1955-12-28", "show": "Dis 1955" }
-      ],
-      "applyItems": [
-        { "id": "A1", "marks": 10, "stem": "Pelbagai langkah diambil untuk menangani ancaman komunis semasa Darurat.", "parts": [
-          { "q": "(a) Nyatakan dua peruntukan Undang-undang Darurat.", "m": 2, "scheme": ["PKM diharamkan", "Tahanan tanpa bicara", "Perintah berkurung", "Pendaftaran / kad pengenalan"] },
-          { "q": "(b) Jelaskan langkah-langkah Sir Gerald Templer.", "m": 4, "scheme": ["Perang saraf: risalah dan siaran radio", "Memenangi hati dan fikiran rakyat", "Kawasan putih dan kawasan hitam", "Pengampunan dan ganjaran", "Menambah pasukan keselamatan / Home Guard"] },
-          { "q": "(c) Pada pendapat anda, mengapakah sokongan rakyat penting dalam menamatkan Darurat?", "m": 4, "scheme": ["Pengganas bergantung kepada bekalan rakyat", "Maklumat rakyat membantu pasukan keselamatan", "Rakyat bersatu sukar dipengaruhi propaganda", "Mempercepat pemulihan keamanan"] }
-        ] }
-      ],
-      "mcq": [
-        { "q": "Tujuan utama Rancangan Briggs ialah…", "o": ["memutuskan bekalan kepada pengganas komunis", "melatih pemimpin tempatan", "merangka perlembagaan", "membina jalan kereta api"], "w": "Penduduk pinggir hutan dipindahkan ke kampung baru." },
-        { "q": "Strategi 'memenangi hati dan fikiran rakyat' diperkenalkan oleh…", "o": ["Sir Gerald Templer", "Sir Harold Briggs", "Sir Henry Gurney", "Sir Edward Gent"], "w": "Templer, Pesuruhjaya Tinggi dari 1952." },
-        { "q": "Apakah maksud 'kawasan putih'?", "o": ["Kawasan bebas komunis yang sekatannya dilonggarkan", "Kawasan yang dikuasai PKM", "Kawasan larangan orang awam", "Kawasan tentera Komanwel"], "w": "Melaka ialah yang pertama (1953)." },
-        { "q": "Mengapakah Rundingan Baling 1955 gagal?", "o": ["Kerajaan enggan mengiktiraf PKM sebagai parti yang sah", "Tunku tidak hadir", "British menolak pengampunan", "Darurat sudah tamat"], "w": "Chin Peng enggan membubarkan PKM." },
-        { "q": "Antara berikut, yang manakah Undang-undang Darurat?", "o": ["Pendaftaran dan kad pengenalan diwajibkan", "Pilihan raya setiap tahun", "Kampung baru dibubarkan", "PKM diiktiraf"], "w": "Juga tahanan tanpa bicara dan perintah berkurung." }
-      ]
+     "id": "F2",
+     "text": "Parti Komunis Malaya (PKM) ditubuhkan pada 1930",
+     "page": null,
+     "tags": [
+      "tarikh"
+     ]
     },
     {
-      "id": "t4-b06-k3", "title": "Kesan zaman Darurat", "sub": "6.4",
-      "hook": { "type": "text", "scenes": [
-        { "t": "Darurat berlangsung 12 tahun dan tamat pada 31 Julai 1960. Ia mengubah politik, ekonomi dan kehidupan seharian rakyat.",
-          "ask": { "q": "Bagaimana Darurat mempengaruhi langkah ke arah kemerdekaan?", "o": ["British mempercepat pemerintahan sendiri untuk menarik sokongan rakyat", "British membatalkan rancangan kemerdekaan selama-lamanya", "Tiada kaitan langsung"], "w": "Pemimpin tempatan yang bersatu dan anti-komunis diberi lebih peranan (lihat juga Bab 7)." } }
-      ] },
-      "facts": [
-        { "id": "F1", "text": "Politik: British mempercepat langkah ke arah pemerintahan sendiri untuk menarik sokongan rakyat", "page": null, "tags": ["kesan", "politik"] },
-        { "id": "F2", "text": "Politik: kerjasama antara kaum digalakkan, contohnya Jawatankuasa Hubungan Antara Kaum (CLC) 1949", "page": null, "tags": ["kesan", "politik"] },
-        { "id": "F3", "text": "Politik: pemimpin tempatan dilatih, contohnya Sistem Ahli 1951", "page": null, "tags": ["kesan", "politik"] },
-        { "id": "F4", "text": "Politik: pilihan raya tempatan diadakan, contohnya Majlis Perbandaran Kuala Lumpur 1952", "page": null, "tags": ["kesan", "politik"] },
-        { "id": "F5", "text": "Ekonomi: perbelanjaan keselamatan sangat tinggi", "page": null, "tags": ["kesan", "ekonomi"] },
-        { "id": "F6", "text": "Ekonomi: ladang dan lombong disabotaj; pembangunan terganggu", "page": null, "tags": ["kesan", "ekonomi"] },
-        { "id": "F7", "text": "Sosial: kampung baru dilengkapi kemudahan asas seperti air, elektrik, sekolah dan klinik", "page": null, "tags": ["kesan", "sosial"] },
-        { "id": "F8", "text": "Sosial: ratusan ribu penduduk ditempatkan semula", "page": null, "tags": ["kesan", "sosial"] },
-        { "id": "F9", "text": "Sosial: kehidupan dikawal melalui perintah berkurung dan catuan makanan", "page": null, "tags": ["kesan", "sosial"] },
-        { "id": "F10", "text": "Sosial: kehilangan nyawa anggota keselamatan dan orang awam", "page": null, "tags": ["kesan", "sosial"] },
-        { "id": "F11", "text": "Perpaduan kaum meningkat untuk menghadapi musuh bersama", "page": null, "tags": ["kesan"] },
-        { "id": "F12", "text": "Darurat tamat pada 31 Julai 1960, selepas 12 tahun", "page": null, "tags": ["tarikh"] }
-      ],
-      "sequence": [
-        { "id": "E1", "label": "Jawatankuasa Hubungan Antara Kaum (CLC)", "date": "1949-01-10", "show": "1949" },
-        { "id": "E2", "label": "Sistem Ahli diperkenalkan", "date": "1951-04-01", "show": "1951" },
-        { "id": "E3", "label": "Pilihan raya Majlis Perbandaran Kuala Lumpur", "date": "1952-02-16", "show": "1952" },
-        { "id": "E4", "label": "Kemerdekaan Persekutuan Tanah Melayu", "date": "1957-08-31", "show": "31 Ogos 1957" },
-        { "id": "E5", "label": "Darurat ditamatkan", "date": "1960-07-31", "show": "31 Jul 1960" }
-      ],
-      "applyItems": [
-        { "id": "A1", "marks": 10, "stem": "Darurat meninggalkan pelbagai kesan kepada negara.", "parts": [
-          { "q": "(a) Nyatakan dua kesan Darurat dari segi ekonomi.", "m": 2, "scheme": ["Perbelanjaan keselamatan tinggi", "Ladang dan lombong disabotaj", "Pembangunan terganggu"] },
-          { "q": "(b) Jelaskan kesan Darurat dari segi sosial.", "m": 4, "scheme": ["Kampung baru dan kemudahan asas", "Penempatan semula penduduk", "Perintah berkurung dan catuan makanan", "Kehilangan nyawa", "Perpaduan kaum meningkat"] },
-          { "q": "(c) Pada pendapat anda, bagaimanakah Darurat mempercepat kemerdekaan?", "m": 4, "scheme": ["British perlu sokongan rakyat", "Kerjasama kaum dibuktikan", "Pemimpin tempatan dilatih", "Pilihan raya diadakan"] }
-        ] }
-      ],
-      "mcq": [
-        { "q": "Kesan Darurat dari segi politik ialah…", "o": ["mendorong kerjasama kaum dan mempercepat kemerdekaan", "Malayan Union dilaksanakan semula", "PKM membentuk kerajaan", "Sarawak diserahkan kepada British"], "w": "British mahu menyerahkan kuasa kepada pemimpin tempatan yang bersatu." },
-        { "q": "Bilakah Darurat ditamatkan?", "o": ["31 Julai 1960", "31 Ogos 1957", "16 Jun 1948", "28 Disember 1955"], "w": "Darurat berlangsung 12 tahun." },
-        { "q": "Antara berikut, yang manakah kesan sosial Darurat?", "o": ["Kampung baru dilengkapi kemudahan asas", "Perbelanjaan keselamatan tinggi", "Pilihan raya tempatan diadakan", "Sistem Ahli diperkenalkan"], "w": "Perbelanjaan ialah kesan ekonomi; pilihan raya dan Sistem Ahli ialah kesan politik." }
-      ]
+     "id": "F3",
+     "text": "PKM menyusup melalui kesatuan sekerja, sekolah dan akhbar",
+     "page": null,
+     "tags": [
+      "cara"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "PKM menganjurkan mogok untuk melumpuhkan ekonomi",
+     "page": null,
+     "tags": [
+      "cara"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "MPAJA menentang Jepun semasa perang dan pernah dibantu British",
+     "page": null,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Selepas perang, PKM mahu menubuhkan republik komunis melalui perjuangan bersenjata",
+     "page": null,
+     "tags": [
+      "matlamat"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "16 Jun 1948: tiga pengurus ladang Eropah dibunuh di Sungai Siput, Perak",
+     "page": null,
+     "tags": [
+      "tarikh",
+      "tempat"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Darurat diisytiharkan Jun 1948, bermula di Perak dan Johor, kemudian seluruh Tanah Melayu",
+     "page": null,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Min Yuen membekalkan makanan, ubat, wang dan maklumat kepada pengganas",
+     "page": null,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "23 Februari 1950: serangan Balai Polis Bukit Kepong, Johor",
+     "page": null,
+     "tags": [
+      "tarikh",
+      "tempat"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Sarjan Jamil Mohd Shah memimpin pertahanan Bukit Kepong",
+     "page": null,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "6 Oktober 1951: Sir Henry Gurney dibunuh dalam serangan hendap ke Bukit Fraser",
+     "page": null,
+     "tags": [
+      "tarikh",
+      "tokoh"
+     ]
     }
-  ],
-  "boss": [
-    { "id": "B1", "marks": 20, "parts": [
-      { "q": "(a) Jelaskan ancaman komunis yang membawa kepada perisytiharan Darurat.", "m": 6, "scheme": [
-        ["PKM mahu menubuhkan republik komunis", "Menggunakan perjuangan bersenjata.", ""],
-        ["Keganasan dan pembunuhan", "Menakutkan rakyat dan pelabur.", "Sungai Siput, 16 Jun 1948."],
-        ["Mogok dan sabotaj ekonomi", "Melumpuhkan ladang dan lombong.", ""],
-        ["Darurat diisytiharkan", "Bermula di Perak dan Johor.", "Jun 1948."]] },
-      { "q": "(b) Huraikan usaha kerajaan menangani ancaman komunis.", "m": 10, "scheme": [
-        ["Undang-undang Darurat", "Mengawal pergerakan dan mengenal pasti penduduk.", "Tahanan tanpa bicara, kad pengenalan."],
-        ["Rancangan Briggs", "Memutuskan bekalan Min Yuen.", "Kampung baru, 1950."],
-        ["Perang saraf Templer", "Memenangi hati dan fikiran rakyat.", "Risalah, radio."],
-        ["Kawasan putih dan hitam", "Ganjaran untuk kawasan yang bekerjasama.", "Melaka, 1953."],
-        ["Pengampunan dan ganjaran", "Menggalakkan pengganas menyerah.", ""],
-        ["Pasukan keselamatan", "Menambah kekuatan.", "Home Guard, tentera Komanwel."],
-        ["Rundingan Baling", "Usaha aman menamatkan Darurat.", "Dis 1955."]] },
-      { "q": "(c) Apakah pengajaran daripada pengorbanan pasukan keselamatan semasa Darurat?", "m": 4, "scheme": [
-        ["Menghargai jasa perwira", "Keamanan hari ini hasil pengorbanan.", "Bukit Kepong."],
-        ["Semangat patriotisme", "Sanggup berkorban demi negara.", ""],
-        ["Keamanan perlu dijaga", "Elak ideologi ekstrem.", ""],
-        ["Bekerjasama dengan pihak berkuasa", "Menyalurkan maklumat.", ""]] }
-    ] }
-  ],
-  "teach": [
-    "Lakonkan Templer: terangkan 'hati dan fikiran' seolah-olah berucap kepada penduduk kampung.",
-    "Kenapa kampung baru melemahkan komunis? (Mesti sebut Min Yuen.)",
-    "Susun 5 peristiwa Darurat ikut tahun tanpa tengok skrin."
-  ]
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Parti Komunis Malaya ditubuhkan",
+     "date": "1930-04-30",
+     "show": "1930"
+    },
+    {
+     "id": "E2",
+     "label": "MPAJA menentang Jepun",
+     "date": "1942-03-01",
+     "show": "1942"
+    },
+    {
+     "id": "E3",
+     "label": "Peristiwa Sungai Siput; Darurat diisytiharkan",
+     "date": "1948-06-16",
+     "show": "Jun 1948"
+    },
+    {
+     "id": "E4",
+     "label": "Serangan Balai Polis Bukit Kepong",
+     "date": "1950-02-23",
+     "show": "23 Feb 1950"
+    },
+    {
+     "id": "E5",
+     "label": "Sir Henry Gurney dibunuh",
+     "date": "1951-10-06",
+     "show": "6 Okt 1951"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Parti Komunis Malaya menjadi ancaman besar selepas Perang Dunia Kedua.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua cara PKM menyebarkan pengaruhnya.",
+       "m": 2,
+       "scheme": [
+        "Menyusup ke kesatuan sekerja",
+        "Menganjurkan mogok",
+        "Melalui sekolah dan akhbar",
+        "Menubuhkan MPAJA semasa perang"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peristiwa yang membawa kepada perisytiharan Darurat.",
+       "m": 4,
+       "scheme": [
+        "PKM beralih kepada perjuangan bersenjata",
+        "Keganasan dan pembunuhan meningkat",
+        "Tiga pengurus ladang dibunuh di Sungai Siput, 16 Jun 1948",
+        "Darurat diisytiharkan di Perak dan Johor, kemudian seluruh negara"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, apakah nilai yang ditunjukkan oleh anggota polis di Bukit Kepong?",
+       "m": 4,
+       "scheme": [
+        "Berani",
+        "Setia kepada negara",
+        "Sanggup berkorban nyawa",
+        "Bertanggungjawab melindungi rakyat"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Parti Komunis Malaya ditubuhkan pada tahun…",
+     "o": [
+      "1930",
+      "1925",
+      "1941",
+      "1948"
+     ],
+     "w": "PKM ditubuhkan pada 1930."
+    },
+    {
+     "q": "Antara berikut, yang manakah cara PKM menyebarkan pengaruh sebelum perang?",
+     "o": [
+      "Menyusup ke kesatuan sekerja dan menganjurkan mogok",
+      "Bertanding dalam pilihan raya",
+      "Berunding dengan Raja-raja Melayu",
+      "Menubuhkan bank"
+     ],
+     "w": "Kesatuan sekerja, sekolah dan akhbar dijadikan saluran."
+    },
+    {
+     "q": "Peristiwa yang mendorong British mengisytiharkan Darurat pada 1948 ialah…",
+     "o": [
+      "pembunuhan tiga pengurus ladang Eropah di Sungai Siput",
+      "serangan Bukit Kepong",
+      "pembunuhan Sir Henry Gurney",
+      "kegagalan Rundingan Baling"
+     ],
+     "w": "Sungai Siput (Jun 1948). Bukit Kepong 1950, Gurney 1951, Baling 1955."
+    },
+    {
+     "q": "Siapakah yang memimpin pertahanan Balai Polis Bukit Kepong?",
+     "o": [
+      "Sarjan Jamil Mohd Shah",
+      "Rosli Dhobi",
+      "Chin Peng",
+      "Tan Cheng Lock"
+     ],
+     "w": "23 Februari 1950."
+    },
+    {
+     "q": "Apakah peranan Min Yuen?",
+     "o": [
+      "Membekalkan makanan, ubat dan maklumat kepada pengganas",
+      "Mengawal kampung baru",
+      "Mengetuai rundingan",
+      "Menyebarkan risalah kerajaan"
+     ],
+     "w": "Min Yuen ialah rangkaian sokongan orang awam kepada pengganas."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Asal komunis",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Darurat bermula",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Serangan besar",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "bintang merah + \"1920-an\"",
+     "F2": "bendera bintang \"PKM 1930\"",
+     "F3": "sekolah, kilang dan akhbar",
+     "F4": "kilang dengan tanda berhenti",
+     "F5": "senapang melawan matahari terbit",
+     "F6": "penumbuk + bintang",
+     "F7": "pokok getah + \"16/6/48\"",
+     "F8": "siren amaran \"DARURAT\"",
+     "F9": "bakul makanan dihulur ke hutan",
+     "F10": "balai polis terbakar \"23/2/50\"",
+     "F11": "lencana polis + nama Jamil",
+     "F12": "kereta di jalan bukit berliku \"6/10/51\""
+    }
+   }
+  },
+  {
+   "id": "t4-b06-k2",
+   "title": "Usaha menangani ancaman komunis",
+   "sub": "6.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Pada 1950, Lt. Jen. Sir Harold Briggs memperkenalkan Rancangan Briggs. Penduduk pinggir hutan dipindahkan ke kampung baru yang berpagar dan berkawal."
+     },
+     {
+      "t": "Selepas Gurney dibunuh, Jeneral Sir Gerald Templer tiba pada 1952 dengan strategi 'memenangi hati dan fikiran rakyat'.",
+      "ask": {
+       "q": "Apakah maksud strategi itu?",
+       "o": [
+        "Mendapat sokongan rakyat melalui kebajikan, ganjaran dan perang saraf",
+        "Menambah tentera semata-mata",
+        "Menghukum semua penduduk kampung"
+       ],
+       "w": "Templer guna risalah, radio, pengampunan, ganjaran dan kawasan putih."
+      }
+     },
+     {
+      "t": "Disember 1955, Rundingan Baling. Tunku Abdul Rahman, David Marshall dan Tan Cheng Lock bersemuka dengan Chin Peng.",
+      "ask": {
+       "q": "Mengapakah rundingan itu gagal?",
+       "o": [
+        "Kerajaan enggan mengiktiraf PKM sebagai parti yang sah",
+        "Tunku tidak hadir",
+        "Darurat sudah tamat"
+       ],
+       "w": "Tunku menawarkan pengampunan tetapi PKM mesti dibubarkan. Chin Peng enggan."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Undang-undang Darurat: PKM diharamkan",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Undang-undang Darurat membenarkan tahanan tanpa bicara dan perintah berkurung",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Pendaftaran kebangsaan dan kad pengenalan diwajibkan",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Rancangan Briggs, 1950, oleh Lt. Jen. Sir Harold Briggs",
+     "page": null,
+     "tags": [
+      "tarikh",
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Kampung baru: penduduk pinggir hutan dipindahkan supaya bekalan Min Yuen terputus",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Sir Gerald Templer menjadi Pesuruhjaya Tinggi pada 1952",
+     "page": null,
+     "tags": [
+      "tarikh",
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Strategi Templer: memenangi hati dan fikiran rakyat",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Perang saraf: risalah, siaran radio, pengampunan dan ganjaran kepada yang menyerah",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Kawasan putih: bebas komunis, sekatan dilonggarkan; Melaka yang pertama, 1953",
+     "page": null,
+     "tags": [
+      "langkah",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Kawasan hitam: kawasan ancaman komunis dengan kawalan ketat",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Pasukan keselamatan ditambah: Home Guard, polis khas dan tentera Komanwel",
+     "page": null,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Rundingan Baling, Disember 1955: gagal kerana kerajaan enggan mengiktiraf PKM",
+     "page": null,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Undang-undang Darurat dikuatkuasakan",
+     "date": "1948-06-18",
+     "show": "1948"
+    },
+    {
+     "id": "E2",
+     "label": "Rancangan Briggs dilaksanakan",
+     "date": "1950-06-01",
+     "show": "1950"
+    },
+    {
+     "id": "E3",
+     "label": "Templer menjadi Pesuruhjaya Tinggi",
+     "date": "1952-02-07",
+     "show": "1952"
+    },
+    {
+     "id": "E4",
+     "label": "Melaka diisytiharkan kawasan putih pertama",
+     "date": "1953-09-03",
+     "show": "1953"
+    },
+    {
+     "id": "E5",
+     "label": "Rundingan Baling",
+     "date": "1955-12-28",
+     "show": "Dis 1955"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pelbagai langkah diambil untuk menangani ancaman komunis semasa Darurat.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua peruntukan Undang-undang Darurat.",
+       "m": 2,
+       "scheme": [
+        "PKM diharamkan",
+        "Tahanan tanpa bicara",
+        "Perintah berkurung",
+        "Pendaftaran / kad pengenalan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan langkah-langkah Sir Gerald Templer.",
+       "m": 4,
+       "scheme": [
+        "Perang saraf: risalah dan siaran radio",
+        "Memenangi hati dan fikiran rakyat",
+        "Kawasan putih dan kawasan hitam",
+        "Pengampunan dan ganjaran",
+        "Menambah pasukan keselamatan / Home Guard"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah sokongan rakyat penting dalam menamatkan Darurat?",
+       "m": 4,
+       "scheme": [
+        "Pengganas bergantung kepada bekalan rakyat",
+        "Maklumat rakyat membantu pasukan keselamatan",
+        "Rakyat bersatu sukar dipengaruhi propaganda",
+        "Mempercepat pemulihan keamanan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Tujuan utama Rancangan Briggs ialah…",
+     "o": [
+      "memutuskan bekalan kepada pengganas komunis",
+      "melatih pemimpin tempatan",
+      "merangka perlembagaan",
+      "membina jalan kereta api"
+     ],
+     "w": "Penduduk pinggir hutan dipindahkan ke kampung baru."
+    },
+    {
+     "q": "Strategi 'memenangi hati dan fikiran rakyat' diperkenalkan oleh…",
+     "o": [
+      "Sir Gerald Templer",
+      "Sir Harold Briggs",
+      "Sir Henry Gurney",
+      "Sir Edward Gent"
+     ],
+     "w": "Templer, Pesuruhjaya Tinggi dari 1952."
+    },
+    {
+     "q": "Apakah maksud 'kawasan putih'?",
+     "o": [
+      "Kawasan bebas komunis yang sekatannya dilonggarkan",
+      "Kawasan yang dikuasai PKM",
+      "Kawasan larangan orang awam",
+      "Kawasan tentera Komanwel"
+     ],
+     "w": "Melaka ialah yang pertama (1953)."
+    },
+    {
+     "q": "Mengapakah Rundingan Baling 1955 gagal?",
+     "o": [
+      "Kerajaan enggan mengiktiraf PKM sebagai parti yang sah",
+      "Tunku tidak hadir",
+      "British menolak pengampunan",
+      "Darurat sudah tamat"
+     ],
+     "w": "Chin Peng enggan membubarkan PKM."
+    },
+    {
+     "q": "Antara berikut, yang manakah Undang-undang Darurat?",
+     "o": [
+      "Pendaftaran dan kad pengenalan diwajibkan",
+      "Pilihan raya setiap tahun",
+      "Kampung baru dibubarkan",
+      "PKM diiktiraf"
+     ],
+     "w": "Juga tahanan tanpa bicara dan perintah berkurung."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Undang-undang",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Rancangan Briggs",
+      "f": [
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Templer",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Lain-lain",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "bintang merah dipangkah",
+     "F2": "bulan + mangga (perintah berkurung)",
+     "F3": "kad pengenalan",
+     "F4": "nama Briggs + \"1950\"",
+     "F5": "pagar kawat keliling kampung",
+     "F6": "topi Templer + \"1952\"",
+     "F7": "hati + otak",
+     "F8": "risalah + radio",
+     "F9": "peta Melaka berwarna putih \"1953\"",
+     "F10": "kawasan hitam berpagar",
+     "F11": "tiga topi keledar",
+     "F12": "meja Baling dipangkah \"Dis 1955\""
+    }
+   }
+  },
+  {
+   "id": "t4-b06-k3",
+   "title": "Kesan zaman Darurat",
+   "sub": "6.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Darurat berlangsung 12 tahun dan tamat pada 31 Julai 1960. Ia mengubah politik, ekonomi dan kehidupan seharian rakyat.",
+      "ask": {
+       "q": "Bagaimana Darurat mempengaruhi langkah ke arah kemerdekaan?",
+       "o": [
+        "British mempercepat pemerintahan sendiri untuk menarik sokongan rakyat",
+        "British membatalkan rancangan kemerdekaan selama-lamanya",
+        "Tiada kaitan langsung"
+       ],
+       "w": "Pemimpin tempatan yang bersatu dan anti-komunis diberi lebih peranan (lihat juga Bab 7)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Politik: British mempercepat langkah ke arah pemerintahan sendiri untuk menarik sokongan rakyat",
+     "page": null,
+     "tags": [
+      "kesan",
+      "politik"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Politik: kerjasama antara kaum digalakkan, contohnya Jawatankuasa Hubungan Antara Kaum (CLC) 1949",
+     "page": null,
+     "tags": [
+      "kesan",
+      "politik"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Politik: pemimpin tempatan dilatih, contohnya Sistem Ahli 1951",
+     "page": null,
+     "tags": [
+      "kesan",
+      "politik"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Politik: pilihan raya tempatan diadakan, contohnya Majlis Perbandaran Kuala Lumpur 1952",
+     "page": null,
+     "tags": [
+      "kesan",
+      "politik"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Ekonomi: perbelanjaan keselamatan sangat tinggi",
+     "page": null,
+     "tags": [
+      "kesan",
+      "ekonomi"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Ekonomi: ladang dan lombong disabotaj; pembangunan terganggu",
+     "page": null,
+     "tags": [
+      "kesan",
+      "ekonomi"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Sosial: kampung baru dilengkapi kemudahan asas seperti air, elektrik, sekolah dan klinik",
+     "page": null,
+     "tags": [
+      "kesan",
+      "sosial"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Sosial: ratusan ribu penduduk ditempatkan semula",
+     "page": null,
+     "tags": [
+      "kesan",
+      "sosial"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Sosial: kehidupan dikawal melalui perintah berkurung dan catuan makanan",
+     "page": null,
+     "tags": [
+      "kesan",
+      "sosial"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Sosial: kehilangan nyawa anggota keselamatan dan orang awam",
+     "page": null,
+     "tags": [
+      "kesan",
+      "sosial"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Perpaduan kaum meningkat untuk menghadapi musuh bersama",
+     "page": null,
+     "tags": [
+      "kesan"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Darurat tamat pada 31 Julai 1960, selepas 12 tahun",
+     "page": null,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Jawatankuasa Hubungan Antara Kaum (CLC)",
+     "date": "1949-01-10",
+     "show": "1949"
+    },
+    {
+     "id": "E2",
+     "label": "Sistem Ahli diperkenalkan",
+     "date": "1951-04-01",
+     "show": "1951"
+    },
+    {
+     "id": "E3",
+     "label": "Pilihan raya Majlis Perbandaran Kuala Lumpur",
+     "date": "1952-02-16",
+     "show": "1952"
+    },
+    {
+     "id": "E4",
+     "label": "Kemerdekaan Persekutuan Tanah Melayu",
+     "date": "1957-08-31",
+     "show": "31 Ogos 1957"
+    },
+    {
+     "id": "E5",
+     "label": "Darurat ditamatkan",
+     "date": "1960-07-31",
+     "show": "31 Jul 1960"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Darurat meninggalkan pelbagai kesan kepada negara.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua kesan Darurat dari segi ekonomi.",
+       "m": 2,
+       "scheme": [
+        "Perbelanjaan keselamatan tinggi",
+        "Ladang dan lombong disabotaj",
+        "Pembangunan terganggu"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kesan Darurat dari segi sosial.",
+       "m": 4,
+       "scheme": [
+        "Kampung baru dan kemudahan asas",
+        "Penempatan semula penduduk",
+        "Perintah berkurung dan catuan makanan",
+        "Kehilangan nyawa",
+        "Perpaduan kaum meningkat"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, bagaimanakah Darurat mempercepat kemerdekaan?",
+       "m": 4,
+       "scheme": [
+        "British perlu sokongan rakyat",
+        "Kerjasama kaum dibuktikan",
+        "Pemimpin tempatan dilatih",
+        "Pilihan raya diadakan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Kesan Darurat dari segi politik ialah…",
+     "o": [
+      "mendorong kerjasama kaum dan mempercepat kemerdekaan",
+      "Malayan Union dilaksanakan semula",
+      "PKM membentuk kerajaan",
+      "Sarawak diserahkan kepada British"
+     ],
+     "w": "British mahu menyerahkan kuasa kepada pemimpin tempatan yang bersatu."
+    },
+    {
+     "q": "Bilakah Darurat ditamatkan?",
+     "o": [
+      "31 Julai 1960",
+      "31 Ogos 1957",
+      "16 Jun 1948",
+      "28 Disember 1955"
+     ],
+     "w": "Darurat berlangsung 12 tahun."
+    },
+    {
+     "q": "Antara berikut, yang manakah kesan sosial Darurat?",
+     "o": [
+      "Kampung baru dilengkapi kemudahan asas",
+      "Perbelanjaan keselamatan tinggi",
+      "Pilihan raya tempatan diadakan",
+      "Sistem Ahli diperkenalkan"
+     ],
+     "w": "Perbelanjaan ialah kesan ekonomi; pilihan raya dan Sistem Ahli ialah kesan politik."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Politik",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Ekonomi",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Sosial",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tangga menuju \"pemerintahan sendiri\"",
+     "F2": "tangan bersalam pelbagai warna",
+     "F3": "orang tempatan dengan tag \"Ahli\"",
+     "F4": "peti undi \"KL 1952\"",
+     "F5": "beg duit dengan anak panah keluar",
+     "F6": "ladang dengan api",
+     "F7": "paip air, mentol dan sekolah",
+     "F8": "rumah dengan anak panah berpindah",
+     "F9": "jam + sukatan beras",
+     "F10": "batu nisan",
+     "F11": "tangan berpegangan",
+     "F12": "kalendar \"31/7/1960\""
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan ancaman komunis yang membawa kepada perisytiharan Darurat.",
+     "m": 6,
+     "scheme": [
+      [
+       "PKM mahu menubuhkan republik komunis",
+       "Menggunakan perjuangan bersenjata.",
+       ""
+      ],
+      [
+       "Keganasan dan pembunuhan",
+       "Menakutkan rakyat dan pelabur.",
+       "Sungai Siput, 16 Jun 1948."
+      ],
+      [
+       "Mogok dan sabotaj ekonomi",
+       "Melumpuhkan ladang dan lombong.",
+       ""
+      ],
+      [
+       "Darurat diisytiharkan",
+       "Bermula di Perak dan Johor.",
+       "Jun 1948."
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan usaha kerajaan menangani ancaman komunis.",
+     "m": 10,
+     "scheme": [
+      [
+       "Undang-undang Darurat",
+       "Mengawal pergerakan dan mengenal pasti penduduk.",
+       "Tahanan tanpa bicara, kad pengenalan."
+      ],
+      [
+       "Rancangan Briggs",
+       "Memutuskan bekalan Min Yuen.",
+       "Kampung baru, 1950."
+      ],
+      [
+       "Perang saraf Templer",
+       "Memenangi hati dan fikiran rakyat.",
+       "Risalah, radio."
+      ],
+      [
+       "Kawasan putih dan hitam",
+       "Ganjaran untuk kawasan yang bekerjasama.",
+       "Melaka, 1953."
+      ],
+      [
+       "Pengampunan dan ganjaran",
+       "Menggalakkan pengganas menyerah.",
+       ""
+      ],
+      [
+       "Pasukan keselamatan",
+       "Menambah kekuatan.",
+       "Home Guard, tentera Komanwel."
+      ],
+      [
+       "Rundingan Baling",
+       "Usaha aman menamatkan Darurat.",
+       "Dis 1955."
+      ]
+     ]
+    },
+    {
+     "q": "(c) Apakah pengajaran daripada pengorbanan pasukan keselamatan semasa Darurat?",
+     "m": 4,
+     "scheme": [
+      [
+       "Menghargai jasa perwira",
+       "Keamanan hari ini hasil pengorbanan.",
+       "Bukit Kepong."
+      ],
+      [
+       "Semangat patriotisme",
+       "Sanggup berkorban demi negara.",
+       ""
+      ],
+      [
+       "Keamanan perlu dijaga",
+       "Elak ideologi ekstrem.",
+       ""
+      ],
+      [
+       "Bekerjasama dengan pihak berkuasa",
+       "Menyalurkan maklumat.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Lakonkan Templer: terangkan 'hati dan fikiran' seolah-olah berucap kepada penduduk kampung.",
+  "Kenapa kampung baru melemahkan komunis? (Mesti sebut Min Yuen.)",
+  "Susun 5 peristiwa Darurat ikut tahun tanpa tengok skrin."
+ ]
 }
