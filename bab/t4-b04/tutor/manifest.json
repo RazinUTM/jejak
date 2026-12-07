@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b04",
+ "title": "Tingkatan 4 Bab 4: Era Peralihan Kuasa British di Negara Kita",
+ "folder": "bab/t4-b04",
+ "sections": [
+  {
+   "id": "t4-b04-k1",
+   "view": "kad",
+   "anchor": "t4-b04-k1",
+   "title_en": "BMA dan gagasan Malayan Union",
+   "title_ms": "BMA dan gagasan Malayan Union"
+  },
+  {
+   "id": "t4-b04-k2",
+   "view": "kad",
+   "anchor": "t4-b04-k2",
+   "title_en": "Reaksi terhadap Malayan Union",
+   "title_ms": "Reaksi terhadap Malayan Union"
+  },
+  {
+   "id": "t4-b04-k3",
+   "view": "kad",
+   "anchor": "t4-b04-k3",
+   "title_en": "Penyerahan Sarawak dan Sabah",
+   "title_ms": "Penyerahan Sarawak dan Sabah"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+{ "name": "JEJAK Sejarah SPM", "short_name": "JEJAK", "start_url": "./#hari-ini", "display": "fullscreen", "background_color": "#0F1226", "theme_color": "#0F1226",
+  "icons": [ { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" } ] }

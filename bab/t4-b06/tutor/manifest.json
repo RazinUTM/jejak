@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "b06",
+ "title": "Tingkatan 4 Bab 6: Ancaman Komunis dan Perisytiharan Darurat",
+ "folder": "bab/t4-b06",
+ "sections": [
+  {
+   "id": "t4-b06-k1",
+   "view": "kad",
+   "anchor": "t4-b06-k1",
+   "title_en": "Kemasukan dan ancaman komunis",
+   "title_ms": "Kemasukan dan ancaman komunis"
+  },
+  {
+   "id": "t4-b06-k2",
+   "view": "kad",
+   "anchor": "t4-b06-k2",
+   "title_en": "Usaha menangani ancaman komunis",
+   "title_ms": "Usaha menangani ancaman komunis"
+  },
+  {
+   "id": "t4-b06-k3",
+   "view": "kad",
+   "anchor": "t4-b06-k3",
+   "title_en": "Kesan zaman Darurat",
+   "title_ms": "Kesan zaman Darurat"
+  }
+ ]
+}

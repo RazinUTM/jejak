@@ -1,0 +1,167 @@
+{
+  "schema": "jejak-pack/1",
+  "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 4 Bab 4. page = textbook page; null until checked against the school textbook.",
+  "chapter": { "id": "t4-b04", "form": 4, "no": 4, "title": "Era Peralihan Kuasa British di Negara Kita", "era": "1945 – 1949" },
+  "cards": [
+    {
+      "id": "t4-b04-k1", "title": "BMA dan gagasan Malayan Union", "sub": "4.1 – 4.2",
+      "hook": { "type": "text", "scenes": [
+        { "t": "Ogos 1945. Jepun menyerah kalah. Sebelum British tiba, Bintang Tiga (MPAJA) bertindak sesuka hati selama kira-kira dua minggu. Ramai yang dituduh tali barut Jepun dihukum tanpa bicara, dan ketegangan kaum memuncak." },
+        { "t": "September 1945, British kembali dan menubuhkan BMA, pentadbiran tentera sementara. Makanan tak cukup, harga melambung, dan duit Jepun tak laku lagi.",
+          "ask": { "q": "BMA ialah pentadbiran yang bersifat…", "o": ["sementara, sehingga pentadbiran awam baharu diwujudkan", "kekal, menggantikan semua Raja-raja Melayu", "dipilih melalui pilihan raya umum"], "w": "BMA mentadbir dari September 1945 hingga 1 April 1946, tarikh Malayan Union bermula." } },
+        { "t": "Di London, British sudah merancang Malayan Union sejak perang. Oktober 1945, Sir Harold MacMichael tiba dengan satu misi: dapatkan tandatangan setiap Raja Melayu, dan dia berjaya, dengan tekanan.",
+          "ask": { "q": "Agak-agak, apa reaksi orang Melayu bila tahu kuasa Raja dihadkan kepada hal agama dan adat sahaja?", "o": ["Marah dan bangkit bersatu menentang", "Gembira kerana pentadbiran lebih mudah", "Tidak ambil peduli"], "w": "Kedaulatan Raja ialah lambang kedudukan orang Melayu. Itulah sebabnya penentangan meletus (kad seterusnya)." } }
+      ] },
+      "facts": [
+        { "id": "F1", "text": "Jepun menyerah kalah pada Ogos 1945", "page": null, "tags": ["tarikh"] },
+        { "id": "F2", "text": "Zaman Bintang Tiga: kira-kira 14 hari MPAJA menghukum mereka yang dituduh tali barut Jepun", "page": null, "tags": [] },
+        { "id": "F3", "text": "Ketegangan kaum meningkat semasa zaman Bintang Tiga", "page": null, "tags": ["kesan"] },
+        { "id": "F4", "text": "BMA (British Military Administration) ditubuhkan September 1945 sebagai pentadbiran tentera sementara", "page": null, "tags": ["tarikh"] },
+        { "id": "F5", "text": "BMA berakhir pada 1 April 1946 apabila Malayan Union bermula", "page": null, "tags": ["tarikh"] },
+        { "id": "F6", "text": "Masalah BMA: kekurangan makanan dan inflasi", "page": null, "tags": [] },
+        { "id": "F7", "text": "Duit Jepun (duit pisang) tidak laku lagi", "page": null, "tags": [] },
+        { "id": "F8", "text": "Malayan Union dirancang di London semasa perang", "page": null, "tags": ["sebab"] },
+        { "id": "F9", "text": "Negeri-negeri Melayu, Pulau Pinang dan Melaka disatukan; Singapura diasingkan", "page": null, "tags": ["ciri"] },
+        { "id": "F10", "text": "Diketuai Gabenor British; kuasa Raja hanya dalam hal agama Islam dan adat istiadat Melayu", "page": null, "tags": ["ciri"] },
+        { "id": "F11", "text": "Kerakyatan jus soli (ikut tempat lahir) dan hak sama rata untuk semua warganegara", "page": null, "tags": ["ciri"] },
+        { "id": "F12", "text": "Sir Harold MacMichael tiba Oktober 1945 dan mendapatkan tandatangan Raja-raja Melayu dengan tekanan dan ugutan", "page": null, "tags": ["tokoh", "tarikh"] }
+      ],
+      "sequence": [
+        { "id": "E1", "label": "Jepun menyerah kalah; zaman Bintang Tiga", "date": "1945-08-15", "show": "Ogos 1945" },
+        { "id": "E2", "label": "BMA mula mentadbir", "date": "1945-09-12", "show": "Sept 1945" },
+        { "id": "E3", "label": "MacMichael tiba untuk mendapatkan tandatangan Raja", "date": "1945-10-11", "show": "Okt 1945" },
+        { "id": "E4", "label": "Malayan Union bermula; BMA tamat", "date": "1946-04-01", "show": "1 Apr 1946" }
+      ],
+      "applyItems": [
+        { "id": "A1", "marks": 10, "stem": "Selepas Perang Dunia Kedua, British kembali mentadbir Tanah Melayu dan memperkenalkan gagasan baharu.", "parts": [
+          { "q": "(a) Nyatakan dua masalah yang dihadapi oleh BMA.", "m": 2, "scheme": ["Kekurangan makanan", "Inflasi / harga barang tinggi", "Duit Jepun tidak laku", "Jenayah dan penyakit", "Ketegangan kaum"] },
+          { "q": "(b) Jelaskan ciri-ciri Malayan Union.", "m": 4, "scheme": ["Negeri-negeri Melayu, Pulau Pinang dan Melaka disatukan", "Singapura diasingkan", "Diketuai Gabenor British", "Kuasa Raja terhad kepada agama Islam dan adat", "Kerakyatan jus soli", "Hak sama rata semua warganegara"] },
+          { "q": "(c) Pada pendapat anda, mengapakah cara MacMichael mendapatkan tandatangan Raja-raja Melayu tidak wajar?", "m": 4, "scheme": ["Raja tidak diberi masa berunding dengan pembesar", "Menggunakan tekanan dan ugutan", "Tidak menghormati kedaulatan Raja", "Rakyat tidak dirunding"] }
+        ] }
+      ],
+      "mcq": [
+        { "q": "Antara berikut, yang manakah masalah yang dihadapi BMA?", "o": ["Kekurangan makanan dan inflasi", "Penentangan bersenjata Raja-raja Melayu", "Serangan semula tentera Jepun", "Kemasukan buruh India secara besar-besaran"], "w": "Selepas perang, bekalan makanan terputus dan harga melambung. Duit Jepun juga tidak laku." },
+        { "q": "Selepas Jepun menyerah kalah, siapakah yang bertindak sesuka hati selama kira-kira 14 hari?", "o": ["Bintang Tiga (MPAJA)", "Askar Melayu", "Force 136", "Home Guard"], "w": "Sebelum British tiba, MPAJA menghukum ramai yang dituduh bekerjasama dengan Jepun." },
+        { "q": "Apakah ketua pentadbiran dalam Malayan Union?", "o": ["Gabenor British", "Pesuruhjaya Tinggi British", "Residen Jeneral", "Yang di-Pertuan Agong"], "w": "Gabenor. Jawatan Pesuruhjaya Tinggi ialah ciri Persekutuan Tanah Melayu 1948." },
+        { "q": "Wilayah manakah yang TIDAK dimasukkan ke dalam Malayan Union?", "o": ["Singapura", "Pulau Pinang", "Melaka", "Johor"], "w": "Singapura diasingkan sebagai tanah jajahan berasingan." },
+        { "q": "Prinsip jus soli bermaksud kerakyatan berdasarkan…", "o": ["tempat lahir", "keturunan bapa", "agama", "tempoh bermastautin"], "w": "Jus soli = tempat lahir." },
+        { "q": "Mengapakah cara MacMichael mendapatkan tandatangan Raja-raja Melayu dibantah?", "o": ["Raja-raja ditekan dan diugut tanpa masa berunding", "Beliau membayar wang kepada pembesar", "Beliau menandatangani bagi pihak Raja", "Beliau berunding dengan Jepun dahulu"], "w": "Raja-raja Melayu ditekan, termasuk ugutan diturunkan takhta kerana dikatakan bekerjasama dengan Jepun." }
+      ]
+    },
+    {
+      "id": "t4-b04-k2", "title": "Reaksi terhadap Malayan Union", "sub": "4.3",
+      "hook": { "type": "text", "scenes": [
+        { "t": "Orang Melayu berhimpun di seluruh negeri. Ada yang melilit kain putih pada songkok sebagai tanda berkabung. Akhbar Melayu menyalakan semangat." },
+        { "t": "Mac 1946, Kongres Melayu Se-Malaya di Kelab Sultan Sulaiman, Kuala Lumpur. Pada 11 Mei 1946, UMNO ditubuhkan di Johor Bahru, dipimpin Dato' Onn Jaafar.",
+          "ask": { "q": "Apakah fungsi utama UMNO pada tahun 1946?", "o": ["Menyatukan orang Melayu menentang Malayan Union", "Menuntut kemerdekaan Singapura", "Bertanding dalam pilihan raya umum"], "w": "UMNO lahir sebagai wadah bersatu untuk menentang Malayan Union secara tersusun." } },
+        { "t": "1 April 1946, Sir Edward Gent dilantik Gabenor, tetapi Raja-raja Melayu memulaukan istiadat itu. Di Britain, bekas pegawai seperti Swettenham dan Winstedt turut mengkritik.",
+          "ask": { "q": "Apa yang akhirnya dilakukan British?", "o": ["Berunding semula dan menggantikan Malayan Union dengan Persekutuan Tanah Melayu 1948", "Meneruskan Malayan Union dengan kekerasan", "Menyerahkan Tanah Melayu kepada Jepun"], "w": "Penentangan bersatu memaksa British berunding dengan Raja-raja Melayu dan UMNO." } }
+      ] },
+      "facts": [
+        { "id": "F1", "text": "Orang Melayu menentang kerana kedaulatan Raja-raja Melayu terhakis", "page": null, "tags": ["sebab"] },
+        { "id": "F2", "text": "Kerakyatan jus soli terlalu longgar; kedudukan orang Melayu terancam", "page": null, "tags": ["sebab"] },
+        { "id": "F3", "text": "Cara MacMichael mendesak Raja-raja Melayu dibantah", "page": null, "tags": ["sebab"] },
+        { "id": "F4", "text": "Rapat umum dan demonstrasi diadakan di seluruh negeri", "page": null, "tags": ["reaksi"] },
+        { "id": "F5", "text": "Kain putih dililit pada songkok sebagai tanda berkabung", "page": null, "tags": ["reaksi"] },
+        { "id": "F6", "text": "Akhbar Melayu menyebarkan bantahan dan kesedaran", "page": null, "tags": ["reaksi"] },
+        { "id": "F7", "text": "Kongres Melayu Se-Malaya, Mac 1946, di Kelab Sultan Sulaiman, Kuala Lumpur", "page": null, "tags": ["tarikh", "tempat"] },
+        { "id": "F8", "text": "UMNO ditubuhkan 11 Mei 1946 di Johor Bahru; Yang Dipertua pertama Dato' Onn Jaafar", "page": null, "tags": ["tarikh", "tokoh"] },
+        { "id": "F9", "text": "Raja-raja Melayu memulaukan istiadat pelantikan Gabenor Sir Edward Gent, 1 April 1946", "page": null, "tags": ["reaksi", "tarikh"] },
+        { "id": "F10", "text": "Bekas pegawai British seperti Frank Swettenham dan Richard Winstedt mengkritik Malayan Union", "page": null, "tags": ["tokoh"] },
+        { "id": "F11", "text": "British berunding semula dengan Raja-raja Melayu dan UMNO", "page": null, "tags": ["kesan"] },
+        { "id": "F12", "text": "Malayan Union digantikan oleh Persekutuan Tanah Melayu pada 1 Februari 1948", "page": null, "tags": ["kesan", "tarikh"] }
+      ],
+      "sequence": [
+        { "id": "E1", "label": "Kongres Melayu Se-Malaya", "date": "1946-03-01", "show": "Mac 1946" },
+        { "id": "E2", "label": "Pelantikan Gabenor Gent dipulaukan Raja-raja Melayu", "date": "1946-04-01", "show": "1 Apr 1946" },
+        { "id": "E3", "label": "UMNO ditubuhkan", "date": "1946-05-11", "show": "11 Mei 1946" },
+        { "id": "E4", "label": "Persekutuan Tanah Melayu menggantikan Malayan Union", "date": "1948-02-01", "show": "1 Feb 1948" }
+      ],
+      "applyItems": [
+        { "id": "A1", "marks": 10, "stem": "Malayan Union mendapat tentangan hebat daripada orang Melayu.", "parts": [
+          { "q": "(a) Nyatakan dua bentuk penentangan orang Melayu terhadap Malayan Union.", "m": 2, "scheme": ["Rapat umum / demonstrasi", "Lilit kain putih pada songkok", "Kongres Melayu Se-Malaya", "Penubuhan UMNO", "Memulaukan pelantikan Gabenor", "Bantahan melalui akhbar"] },
+          { "q": "(b) Mengapakah orang Melayu menentang Malayan Union?", "m": 4, "scheme": ["Kedaulatan Raja-raja Melayu terhakis", "Kerakyatan jus soli terlalu longgar", "Cara MacMichael mendesak Raja", "Hak keistimewaan orang Melayu terancam", "Orang Melayu tidak dirunding"] },
+          { "q": "(c) Pada pendapat anda, apakah iktibar daripada penentangan terhadap Malayan Union?", "m": 4, "scheme": ["Perpaduan membawa kejayaan", "Mempertahankan kedaulatan negara", "Menyuarakan pendapat secara aman", "Pemimpin berwibawa dan bersatu dengan rakyat"] }
+        ] }
+      ],
+      "mcq": [
+        { "q": "UMNO ditubuhkan pada 11 Mei 1946 dengan matlamat utama untuk…", "o": ["menentang Malayan Union", "menentang pendudukan Jepun", "menuntut kemerdekaan Singapura", "membentuk Malaysia"], "w": "UMNO lahir hasil Kongres Melayu sebagai wadah bersatu menentang Malayan Union." },
+        { "q": "Tindakan Raja-raja Melayu yang menunjukkan bantahan terhadap Malayan Union ialah…", "o": ["memulaukan istiadat pelantikan Gabenor", "menyertai Bintang Tiga", "menubuhkan parti politik", "berpindah ke London"], "w": "Raja-raja Melayu tidak hadir ke istiadat pelantikan Sir Edward Gent pada 1 April 1946." },
+        { "q": "Siapakah bekas pegawai British yang turut menentang Malayan Union?", "o": ["Frank Swettenham", "Harold Briggs", "Gerald Templer", "Edward Gent"], "w": "Swettenham dan Winstedt antara bekas pegawai yang mengkritik di Britain." },
+        { "q": "Di manakah Kongres Melayu Se-Malaya diadakan pada Mac 1946?", "o": ["Kelab Sultan Sulaiman, Kuala Lumpur", "Istana Besar, Johor Bahru", "Stadium Merdeka", "Padang Bandar Hilir, Melaka"], "w": "Kongres menghimpunkan pertubuhan Melayu di Kelab Sultan Sulaiman." },
+        { "q": "Malayan Union digantikan oleh…", "o": ["Persekutuan Tanah Melayu 1948", "Malaysia 1963", "BMA", "Negeri-negeri Melayu Bersekutu"], "w": "Persekutuan Tanah Melayu bermula 1 Februari 1948." }
+      ]
+    },
+    {
+      "id": "t4-b04-k3", "title": "Penyerahan Sarawak dan Sabah", "sub": "4.4 – 4.7",
+      "hook": { "type": "text", "scenes": [
+        { "t": "1 Julai 1946. Rajah Charles Vyner Brooke menyerahkan Sarawak kepada Kerajaan British. Ramai rakyat Sarawak membantah, dipimpin Datu Patinggi Abang Haji Abdillah." },
+        { "t": "British mengeluarkan Pekeliling No. 9 melarang kakitangan kerajaan menyertai gerakan antipenyerahan. Ratusan kakitangan meletak jawatan. Pada 3 Disember 1949 di Sibu, Rosli Dhobi dari Rukun 13 menikam Gabenor Sir Duncan Stewart.",
+          "ask": { "q": "Apa kesan tindakan Rosli Dhobi terhadap gerakan antipenyerahan?", "o": ["Gerakan menjadi lemah kerana British bertindak keras", "Sarawak terus merdeka", "Rajah Brooke kembali memerintah"], "w": "British mengharamkan pertubuhan antipenyerahan dan menghukum gantung Rosli Dhobi serta beberapa ahli Rukun 13." } },
+        { "t": "15 Julai 1946. Syarikat Berpiagam Borneo Utara menyerahkan Sabah kepada British kerana kos membangun semula selepas perang terlalu tinggi.",
+          "ask": { "q": "Berbanding Sarawak, adakah rakyat Sabah menentang hebat?", "o": ["Tidak, penentangan kecil sahaja", "Ya, lebih hebat daripada Sarawak", "Ya, sehingga Gabenor dibunuh"], "w": "Masyarakat berbilang etnik sukar bersatu, pertubuhan lemah, dan pemimpin ditawarkan jawatan." } }
+      ] },
+      "facts": [
+        { "id": "F1", "text": "Charles Vyner Brooke menyerahkan Sarawak kepada British pada 1 Julai 1946", "page": null, "tags": ["tarikh", "tokoh"] },
+        { "id": "F2", "text": "Sarawak menjadi tanah jajahan mahkota British", "page": null, "tags": ["kesan"] },
+        { "id": "F3", "text": "Penentangan di Sarawak dipimpin Datu Patinggi Abang Haji Abdillah", "page": null, "tags": ["tokoh"] },
+        { "id": "F4", "text": "Pertubuhan antipenyerahan: Persatuan Kebangsaan Melayu Sarawak, Pergerakan Pemuda Melayu, Barisan Pemuda Sarawak", "page": null, "tags": ["pertubuhan"] },
+        { "id": "F5", "text": "Pekeliling No. 9 melarang kakitangan kerajaan menyertai gerakan; ratusan kakitangan meletak jawatan", "page": null, "tags": ["reaksi"] },
+        { "id": "F6", "text": "Wanita turut berjuang, contohnya Cikgu Lily Eberwein dan Cikgu Ajibah Abol", "page": null, "tags": ["tokoh"] },
+        { "id": "F7", "text": "Rukun 13 ialah kumpulan rahsia antipenyerahan di Sibu", "page": null, "tags": ["pertubuhan"] },
+        { "id": "F8", "text": "3 Disember 1949: Rosli Dhobi menikam Gabenor Sir Duncan Stewart di Sibu", "page": null, "tags": ["tarikh", "tokoh"] },
+        { "id": "F9", "text": "British mengharamkan pertubuhan antipenyerahan; Rosli Dhobi dihukum gantung; gerakan menjadi lemah", "page": null, "tags": ["kesan"] },
+        { "id": "F10", "text": "15 Julai 1946: Syarikat Berpiagam Borneo Utara menyerahkan Sabah kerana kos pembangunan semula terlalu tinggi", "page": null, "tags": ["tarikh", "sebab"] },
+        { "id": "F11", "text": "Tiada penentangan besar di Sabah: masyarakat berbilang etnik sukar bersatu dan pertubuhan lemah dari segi kewangan dan pemimpin", "page": null, "tags": ["sebab"] },
+        { "id": "F12", "text": "Pertubuhan di Sabah seperti BARIP dan PASPAS; pemimpinnya ditawarkan jawatan atau latihan oleh British", "page": null, "tags": ["pertubuhan"] }
+      ],
+      "sequence": [
+        { "id": "E1", "label": "Malayan Union bermula di Tanah Melayu", "date": "1946-04-01", "show": "1 Apr 1946" },
+        { "id": "E2", "label": "Sarawak diserahkan kepada British", "date": "1946-07-01", "show": "1 Jul 1946" },
+        { "id": "E3", "label": "Sabah diserahkan kepada British", "date": "1946-07-15", "show": "15 Jul 1946" },
+        { "id": "E4", "label": "Rosli Dhobi menikam Gabenor Duncan Stewart di Sibu", "date": "1949-12-03", "show": "3 Dis 1949" }
+      ],
+      "applyItems": [
+        { "id": "A1", "marks": 10, "stem": "Sarawak dan Sabah diserahkan kepada Kerajaan British pada tahun 1946.", "parts": [
+          { "q": "(a) Nyatakan dua pertubuhan yang menentang penyerahan Sarawak.", "m": 2, "scheme": ["Persatuan Kebangsaan Melayu Sarawak", "Pergerakan Pemuda Melayu", "Barisan Pemuda Sarawak", "Rukun 13"] },
+          { "q": "(b) Mengapakah tiada penentangan besar terhadap penyerahan Sabah?", "m": 4, "scheme": ["Masyarakat berbilang etnik sukar bersatu", "Pertubuhan lemah dari segi kewangan", "Kekurangan pemimpin", "Pemimpin ditawarkan jawatan / dipindahkan", "Kurang pengalaman pentadbiran Barat"] },
+          { "q": "(c) Pada pendapat anda, apakah semangat yang boleh dicontohi daripada pejuang antipenyerahan Sarawak?", "m": 4, "scheme": ["Cinta akan tanah air", "Berani mempertahankan hak", "Sanggup berkorban (contoh: kakitangan meletak jawatan)", "Wanita turut berjuang / semua lapisan bersatu"] }
+        ] }
+      ],
+      "mcq": [
+        { "q": "Sarawak diserahkan kepada Kerajaan British oleh…", "o": ["Charles Vyner Brooke", "Syarikat Berpiagam Borneo Utara", "Sultan Brunei", "Sir Duncan Stewart"], "w": "Rajah Putih ketiga, Charles Vyner Brooke, menyerahkannya pada 1 Julai 1946." },
+        { "q": "Apakah tujuan Pekeliling No. 9 dikeluarkan di Sarawak?", "o": ["Melarang kakitangan kerajaan menyertai gerakan antipenyerahan", "Mengisytiharkan darurat", "Menubuhkan sekolah Melayu", "Mengadakan pilihan raya"], "w": "Sebagai protes, ratusan kakitangan kerajaan meletak jawatan." },
+        { "q": "Rukun 13 ialah…", "o": ["kumpulan rahsia antipenyerahan di Sibu", "undang-undang baharu British", "persatuan wanita Sarawak", "majlis penasihat Rajah Brooke"], "w": "Ahlinya, Rosli Dhobi, menikam Gabenor Duncan Stewart pada 3 Disember 1949." },
+        { "q": "Mengapakah Syarikat Berpiagam Borneo Utara menyerahkan Sabah kepada British?", "o": ["Kos membangun semula selepas perang terlalu tinggi", "Desakan rakyat Sabah", "Arahan Raja-raja Melayu", "Sabah mahu menyertai Malayan Union"], "w": "Kemusnahan perang menyebabkan syarikat tidak mampu menanggung kos." },
+        { "q": "Antara berikut, yang manakah sebab tiada penentangan besar terhadap penyerahan Sabah?", "o": ["Pertubuhan tempatan lemah dari segi kewangan dan kepimpinan", "Rakyat Sabah menyokong Malayan Union", "British memberi kemerdekaan serta-merta", "Tiada pertubuhan langsung di Sabah"], "w": "Pertubuhan wujud (BARIP, PASPAS) tetapi lemah, dan pemimpinnya ditawarkan jawatan." }
+      ]
+    }
+  ],
+  "boss": [
+    { "id": "B1", "marks": 20, "parts": [
+      { "q": "(a) Jelaskan latar belakang pengenalan Malayan Union.", "m": 6, "scheme": [
+        ["Dirancang semasa perang", "Gagasan dirangka di London sebelum British kembali.", ""],
+        ["Memudahkan pentadbiran", "Satu kerajaan pusat lebih cekap.", "Negeri-negeri Melayu, Pulau Pinang dan Melaka disatukan."],
+        ["Mengurangkan kos", "Satu pentadbiran lebih murah daripada banyak pentadbiran negeri.", ""],
+        ["MacMichael dihantar", "Mendapatkan tandatangan Raja-raja Melayu.", "Oktober 1945."]] },
+      { "q": "(b) Huraikan reaksi penduduk tempatan terhadap Malayan Union.", "m": 10, "scheme": [
+        ["Rapat umum dan demonstrasi", "Orang Melayu berhimpun membantah.", "Di seluruh negeri."],
+        ["Tanda berkabung", "Menunjukkan kesedihan atas hilangnya kedaulatan Raja.", "Kain putih dililit pada songkok."],
+        ["Kongres Melayu Se-Malaya", "Menyatukan pertubuhan Melayu.", "Mac 1946, Kelab Sultan Sulaiman."],
+        ["Penubuhan UMNO", "Menentang secara tersusun.", "11 Mei 1946, Dato' Onn Jaafar."],
+        ["Raja-raja memulaukan istiadat", "Bantahan terbuka oleh Raja-raja.", "Pelantikan Gabenor Gent, 1 April 1946."],
+        ["Peranan akhbar", "Menyebarkan kesedaran.", "Akhbar Melayu."],
+        ["Sokongan bekas pegawai British", "Menambah tekanan di Britain.", "Swettenham, Winstedt."]] },
+      { "q": "(c) Sebagai remaja, bagaimanakah anda boleh mempertahankan kedaulatan negara?", "m": 4, "scheme": [
+        ["Menghormati institusi Raja", "Memahami peranan Raja Berperlembagaan.", ""],
+        ["Memupuk perpaduan", "Bekerjasama dengan semua kaum.", ""],
+        ["Mendalami sejarah negara", "Tidak mudah dipengaruhi maklumat palsu.", ""],
+        ["Mematuhi undang-undang", "Warganegara bertanggungjawab.", ""]] }
+    ] }
+  ],
+  "teach": [
+    "Terangkan dalam 2 minit dari lukisan kamu: kenapa Malayan Union gagal? (Sasaran: 3 sebab.)",
+    "Apa beza reaksi Sarawak dan Sabah terhadap penyerahan 1946?",
+    "Lepas Malayan Union, apa yang berlaku? (Rantaian ke Bab 5.)"
+  ]
+}

@@ -1,0 +1,40 @@
+# JEJAK · SPM Sejarah web app (MVP)
+
+Build of *JEJAK design proposal v1.0* (MVP scope, Section 8.3). Static, local-first PWA: no backend, no account, no analytics.
+State and images live in IndexedDB on the device; data leaves only through the manual backup file.
+
+## Files
+- `index.html`, `style.css`, `app.js` — UI (Peta · Hari Ini · Galeri · Saya · Ibu bapa behind PIN)
+- `engine.js` — scheduler (6.3), XP rules (6.4), levels (6.5); pure functions
+- `content/t4-b04.json`, `content/t4-b06.json` — content packs (3 cards × 12 facts each)
+- `sw.js`, `manifest.webmanifest`, `icon.svg` — offline / installable when served over HTTPS (e.g. GitHub Pages)
+- `test_engine.js` — `node test_engine.js` reproduces the worked example (70, 130, 0, 0, 100 XP)
+
+## Acceptance (8.3) status, 6 Dec 2026
+| Criterion | Status |
+| --- | --- |
+| Status green → amber → grey per 6.3 | Pass (engine test + parent "date test mode") |
+| Hari Ini: due first, ≤1 new card, total minutes | Pass |
+| Lukis: hard timer stops input; drawing saved and shown on map | Pass |
+| Susun: adjacent-pair score, dates revealed | Pass |
+| Ingat: checklist locked until photo | Pass |
+| Worked example 70/130/0/0/100 | Pass (node test and browser E2E) |
+| Export → import → export byte-identical | Pass (browser E2E) |
+| All facts carry a textbook page | **Open**: `page` is null; fill via Ibu bapa → Semakan fakta |
+
+## Build decisions not in the proposal
+- A review before the due date earns no XP **and does not move the schedule**.
+- Jawab and Boss give XP only for marks above the previous best (anti-farming).
+- Boss marks are saved only after the parent PIN is entered ("marked with the parent").
+- Susun uses tap-to-place instead of drag (more reliable on phones).
+
+## v3 (7 Dec 2026): modern look and GURU-AI
+
+- **Look**: light-first (dark one tap away), a gradient hero on the new Home tab with search across the cards, today's mission card, a carousel of territory cards, round gradient icon tiles, and a bottom bar of five with a raised GURU-AI button in the middle. The map, flows, scheduler and XP are unchanged; acceptance 8.3 still passes (70/130 XP, backup round trip, no page errors).
+- **GURU-AI** (`#guru`): a chat for Sejarah questions.
+  - Off by default. While off, or when the Worker cannot be reached, it searches the cards on the device and offers "Open card" buttons; nothing leaves the device.
+  - On only when a parent ticks it under Ibu bapa (behind the PIN) and enters the Worker address and the GURU-AI code. The child sees a one-time notice before the first question.
+  - Only the typed question, the chapter id and a random session id are sent; drawings, marks and records are not. **This is the one exception to "no child data leaves the device"**, and it exists only after the parent switches it on.
+  - The API key never enters the app. It lives in the owner's Cloudflare Worker (`RazinUTM/rz-tutor-worker`, branch `jejak-guru-ai`: app `jejak`, prompt `prompts/guru-ai-sejarah.txt`, golden set `examples/jejak/golden.jsonl`).
+- **Tutor files** for the Worker: `python3 tools/build_tutor.py` writes `tutor/course.json` and `bab/<chapter>/tutor/{manifest,blocks-*}.json` from the content packs. They carry the facts, time lines and opening stories, never the Jawab or Boss answer schemes or MCQ keys.
+- **Go-live order for GURU-AI**: publish the app on GitHub Pages (`https://razinutm.github.io/jejak/`, the address in `apps.json`) → Console workspace with a spend limit and a key → Worker secrets `ANTHROPIC_KEY_JEJAK`, `CODE_JEJAK` (leave `AI_JEJAK` unset) → golden set → set `AI_JEJAK=on` → in the app, Ibu bapa → GURU-AI: tick, Worker address, code, "Simpan dan uji".
