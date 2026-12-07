@@ -38,3 +38,7 @@ State and images live in IndexedDB on the device; data leaves only through the m
   - The API key never enters the app. It lives in the owner's Cloudflare Worker (`RazinUTM/rz-tutor-worker`, branch `jejak-guru-ai`: app `jejak`, prompt `prompts/guru-ai-sejarah.txt`, golden set `examples/jejak/golden.jsonl`).
 - **Tutor files** for the Worker: `python3 tools/build_tutor.py` writes `tutor/course.json` and `bab/<chapter>/tutor/{manifest,blocks-*}.json` from the content packs. They carry the facts, time lines and opening stories, never the Jawab or Boss answer schemes or MCQ keys.
 - **Go-live order for GURU-AI**: publish the app on GitHub Pages (`https://razinutm.github.io/jejak/`, the address in `apps.json`) → Console workspace with a spend limit and a key → Worker secrets `ANTHROPIC_KEY_JEJAK`, `CODE_JEJAK` (leave `AI_JEJAK` unset) → golden set → set `AI_JEJAK=on` → in the app, Ibu bapa → GURU-AI: tick, Worker address, code, "Simpan dan uji".
+
+## Daily modules (7 Dec 2026)
+
+The day is split into short modules of at most about 15 minutes: a warm-up (Kilat and reviews), then the new card in three modules (Hook + Lukis, Susun + Ingat, Jawab). After each module a calm break screen offers "Sambung" or "Rehat dulu"; stopping costs nothing, and the work is saved. The Boss is an optional bonus outside the modules. To fit one module, the drawing timer is now 12 minutes (was 14 for Form 4, 18 for Form 5). Kilat appears only from cards learned before today, so the modules do not change once the day has started. The scheduler, XP and spaced retrieval are unchanged.

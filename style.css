@@ -519,3 +519,23 @@ body.in-chat main { max-width: 760px; padding-top: 10px; padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } .fcard, .tic, .fabb { transition: none; } }
 
 .sres[hidden] { display: none; }
+
+/* daily modules (7 Dec 2026): several short modules instead of one long list */
+.mods { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.mod { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-s); padding: 12px 14px; border: 2px solid transparent; }
+.mod.next { border-color: var(--primary); }
+.mod.done { opacity: .75; }
+.mod-h { display: flex; align-items: center; gap: 12px; }
+.mod-n { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font: 800 16px "Plus Jakarta Sans", sans-serif; background: var(--surface2); color: var(--muted); flex: none; }
+.mod.next .mod-n { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; }
+.mod.done .mod-n { background: color-mix(in srgb, var(--green) 18%, var(--surface)); color: var(--green); }
+.mod-t { flex: 1; display: grid; }
+.mod-h .btn { min-height: 40px; padding: 6px 16px; }
+.mod-h .btn.sm { box-shadow: none; }
+.mod-i { list-style: none; margin: 10px 0 0; padding: 0 0 0 4px; display: grid; gap: 6px; }
+.mod-i li { display: flex; align-items: center; gap: 10px; font-size: .94em; }
+.mod-i li > span:nth-child(2) { flex: 1; display: grid; }
+.mod-i li.ok { opacity: .6; }
+.mod-i .qi { width: 30px; height: 30px; border-radius: 10px; }
+.mod-i .qi svg { width: 16px; height: 16px; }
+.brk { display: grid; justify-items: center; gap: 10px; text-align: center; }

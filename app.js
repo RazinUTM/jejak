@@ -14,8 +14,9 @@ const CATALOG = [
   [5, 5, "Pembentukan Malaysia"], [5, 6, "Cabaran Selepas Pembentukan Malaysia"], [5, 7, "Membina Kesejahteraan Negara"], [5, 8, "Membina Kemakmuran Negara"],
   [5, 9, "Dasar Luar Malaysia"], [5, 10, "Kecemerlangan Malaysia di Persada Dunia"]
 ].map(([f, n, t]) => ({ id: "t" + f + "-b" + String(n).padStart(2, "0"), form: f, no: n, title: t }));
-const MIN = { kilat: 5, review: 6, new4: 40, new5: 50, boss: 30 };
-const DRAW_MIN = { 4: 14, 5: 18 };
+const MIN = { kilat: 5, review: 6, hl: 15, si: 10, jawab: 12, boss: 25 };
+const MOD_MAX = 15; // a module is at most ~15 minutes (owner, 7 Dec 2026): he may stop after any module or carry on
+const DRAW_MIN = { 4: 12, 5: 12 }; // drawing fits one module with the hook (was 14 / 18 before modules)
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -216,9 +217,8 @@ function cardArt(k, i) {
     '<text x="148" y="88" text-anchor="end" class="fc-no">' + n + "</text></svg>";
 }
 function missionInfo() {
-  const t = today(), q = buildQueue(), done = S.today.date === t ? S.today.done.filter((k) => k !== "end") : [];
-  const todo = q.filter((x) => !done.includes(x.key)), all = todo.length + done.filter((k) => !q.some((x) => x.key === k)).length;
-  return { todo, mins: todo.reduce((s, x) => s + x.min, 0), all, doneN: all - todo.length };
+  const mods = buildModules(), next = mods.find((m) => !m.done), doneN = mods.filter((m) => m.done).length;
+  return { todo: mods.filter((m) => !m.done), next, mins: next ? next.left : 0, all: mods.length, doneN };
 }
 async function viewUtama() {
   const lv = lvl(), xp = xpTotal(), pct = lv.next ? (xp - lv.base) / (lv.next - lv.base) : 1, m = missionInfo(), ids = cardOrder(), b = brightness();
@@ -231,7 +231,7 @@ async function viewUtama() {
     '<div class="hchips"><a href="#hari-ini" class="hchip">' + svgI("hari") + "<span>" + L("Hari Ini", "Today") + "</span>" + (m.todo.length ? "<b>" + m.todo.length + "</b>" : "") + '</a><button class="hchip" data-go="kilat">' + svgI("kilat") + '<span>Kilat</span></button><a href="#peta" class="hchip">' + svgI("peta") + "<span>" + L("Peta", "Map") + '</span></a><a href="#guru" class="hchip">' + svgI("guru") + "<span>GURU-AI</span></a></div></section>" +
     '<div id="sres" class="sres" hidden></div>' +
     (!S.profile.startChapter ? '<div class="card pick"><b>' + L("Mula dari bab mana?", "Start from which chapter?") + '</b><p class="small muted">' + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.") + '</p><div class="row">' + Object.values(PACKS).map((p) => '<button class="btn ghost" data-start="' + p.chapter.id + '">T' + p.chapter.form + " Bab " + p.chapter.no + "</button>").join("") + "</div></div>" : "") +
-    '<a class="mission" href="#hari-ini"><span class="ms-ic">' + svgI("hari") + '</span><span class="ms-t"><span class="small">' + L("Misi hari ini", "Today's mission") + "</span><b>" + (m.todo.length ? m.todo.length + L(" perkara · ~", " items · ~") + m.mins + " min" : L("Cukup untuk hari ni", "Enough for today")) + '</b><span class="ms-bar"><i style="width:' + (m.all ? Math.round((m.doneN / m.all) * 100) : 0) + '%"></i></span></span><span class="ms-go">' + (m.todo.length ? L("Mula", "Start") : "✓") + "</span></a>" +
+    '<a class="mission" href="#hari-ini"><span class="ms-ic">' + svgI("hari") + '</span><span class="ms-t"><span class="small">' + L("Misi hari ini", "Today's mission") + "</span><b>" + (m.next ? L("Modul ", "Module ") + m.next.n + L(" daripada ", " of ") + m.all + " · ~" + m.mins + " min" : L("Cukup untuk hari ni", "Enough for today")) + '</b><span class="ms-bar"><i style="width:' + (m.all ? Math.round((m.doneN / m.all) * 100) : 0) + '%"></i></span></span><span class="ms-go">' + (m.todo.length ? L("Mula", "Start") : "✓") + "</span></a>" +
     '<div class="sec-h"><h2>' + L("Kad wilayah", "Territory cards") + '</h2><a href="#galeri">' + L("Lihat semua", "See all") + "</a></div>" +
     '<div class="carousel" id="car"></div>' +
     '<div class="sec-h"><h2>' + L("Teroka", "Explore") + "</h2><span class='small muted'>" + b.pct + L("% peta cerah", "% of map bright") + "</span></div>" +
@@ -448,36 +448,97 @@ let mapW = 0; const mapRO = new ResizeObserver(() => { const w = view.clientWidt
 /* =====================================================================
    S2 · HARI INI (today's queue)
    ===================================================================== */
-function buildQueue() {
-  const q = [], t = today();
-  const lrn = Object.keys(CARDS).filter(learned);
-  if (lrn.some((id) => CARDS[id].mcq.length)) q.push({ key: "kilat", kind: "kilat", title: "Kilat", sub: L("Pemanasan Kertas 1, tiada XP", "Paper 1 warm-up, no XP"), min: MIN.kilat });
-  const due = lrn.filter((id) => ["amber", "grey"].includes(status(id))).sort((a, b) => (status(a) === "grey" ? -1 : 0) - (status(b) === "grey" ? -1 : 0) || JE.dayOf(S.cards[a].due) - JE.dayOf(S.cards[b].due));
-  due.forEach((id) => q.push({ key: "rev:" + id, kind: "review", id, title: CARDS[id].title, sub: status(id) === "grey" ? L("Tawan semula", "Reclaim") : L("Ulang", "Review"), min: MIN.review }));
-  Object.values(PACKS).forEach((p) => { const k = "boss:" + p.chapter.id; if (p.cards.every((c) => learned(c.id)) && !(S.boss[p.chapter.id] && S.boss[p.chapter.id].best != null)) q.push({ key: k, kind: "boss", id: p.chapter.id, title: "Boss · Bab " + p.chapter.no, sub: L("Esei 20 markah, semak bersama ibu atau ayah", "20-mark essay, mark with a parent"), min: MIN.boss }); });
-  const order = cardOrder(), inProg = order.find((id) => !learned(id) && S.cards[id] && Object.keys(S.cards[id].flow || {}).length);
-  let nw = inProg || (S.profile.nextCard && !learned(S.profile.nextCard) ? S.profile.nextCard : order.find((id) => !learned(id)));
-  const doneNewToday = S.today.date === t && S.today.done.some((k) => k.indexOf("new:") === 0);
-  if (nw && (!doneNewToday || inProg)) q.push({ key: "new:" + nw, kind: "new", id: nw, title: CARDS[nw].title, sub: (inProg ? L("Sambung wilayah baharu", "Continue new territory") : L("Wilayah baharu", "New territory")) + " · T" + CARDS[nw].chapter.form + " Bab " + CARDS[nw].chapter.no, min: CARDS[nw].chapter.form === 5 ? MIN.new5 : MIN.new4 });
-  return q;
+/* Today's work as steps, packed into modules of at most MOD_MAX minutes, in a fixed order for the day:
+   warm-up (Kilat + reviews), then the new card in three modules (Hook + Lukis, Susun + Ingat, Jawab).
+   Steps finished earlier today stay in the list as done, so the modules do not reshuffle during the day.
+   The Boss is an optional bonus outside the modules. Stopping after any module costs nothing. */
+const doneToday = (key) => S.today.date === today() && S.today.done.includes(key);
+function stepDone(st) {
+  if (st.kind === "kilat") return doneToday("kilat");
+  if (st.kind === "review") return doneToday("rev:" + st.id);
+  if (st.kind === "boss") return doneToday(st.key);
+  const c = S.cards[st.id] || { flow: {} }, f = c.flow || {};
+  return st.part === "hl" ? !!f.lukis : st.part === "si" ? !!c.stage : c.jawabBest != null || !!f.jawabSkip;
 }
+function buildSteps() {
+  const st = [], t = today(), lrn = Object.keys(CARDS).filter(learned);
+  // Kilat only from cards learned before today, so the day's modules do not change once he starts
+  const before = (id) => { const a = (S.cards[id].attempts || [])[0]; return a && JE.dayOf(a.date) < tday(); };
+  if (lrn.some((id) => before(id) && CARDS[id].mcq.length) || doneToday("kilat")) st.push({ key: "kilat", kind: "kilat", title: "Kilat", sub: L("Pemanasan Kertas 1, tiada XP", "Paper 1 warm-up, no XP"), min: MIN.kilat });
+  const due = lrn.filter((id) => ["amber", "grey"].includes(status(id))).sort((a, b) => (status(a) === "grey" ? -1 : 0) - (status(b) === "grey" ? -1 : 0) || JE.dayOf(S.cards[a].due) - JE.dayOf(S.cards[b].due));
+  const revDone = S.today.date === t ? S.today.done.filter((k) => k.indexOf("rev:") === 0).map((k) => k.slice(4)).filter((id) => CARDS[id]) : [];
+  [...revDone, ...due.filter((id) => !revDone.includes(id))].forEach((id) => st.push({ key: "rev:" + id, kind: "review", id, title: CARDS[id].title, sub: status(id) === "grey" ? L("Tawan semula", "Reclaim") : L("Ulang", "Review"), min: MIN.review }));
+  const order = cardOrder(), inProg = order.find((id) => !learned(id) && S.cards[id] && Object.keys(S.cards[id].flow || {}).length);
+  const doneNewToday = S.today.date === t ? S.today.done.find((k) => /^new:[^:]+$/.test(k)) : null;
+  const flowToday = S.today.date === t ? (S.today.done.find((k) => /^new:.+:(hl|si|jawab)$/.test(k)) || "").split(":")[1] : null;
+  const nw = flowToday || inProg || (doneNewToday ? null : S.profile.nextCard && !learned(S.profile.nextCard) ? S.profile.nextCard : order.find((id) => !learned(id)));
+  if (nw && CARDS[nw]) {
+    const k = CARDS[nw], ch = " · T" + k.chapter.form + " Bab " + k.chapter.no;
+    [["hl", L("Hook + Lukis", "Hook + Draw"), MIN.hl], ["si", L("Susun + Ingat", "Order + Recall"), MIN.si], ["jawab", L("Jawab soalan struktur", "Structured answer"), MIN.jawab]].forEach(([part, nm, min]) => {
+      const s2 = { key: "new:" + nw + ":" + part, kind: "new", part, id: nw, title: k.title, sub: nm + ch, min };
+      if (!stepDone(s2) || doneToday(s2.key)) st.push(s2);
+    });
+  }
+  st.forEach((x) => (x.done = stepDone(x)));
+  return st;
+}
+function buildModules() {
+  const mods = []; let cur = null;
+  for (const x of buildSteps()) {
+    const solo = x.kind === "new"; // each part of a new card is its own module
+    if (!cur || solo || cur.solo || cur.min + x.min > MOD_MAX) { cur = { items: [], min: 0, solo }; mods.push(cur); }
+    cur.items.push(x); cur.min += x.min;
+  }
+  mods.forEach((m, i) => { m.n = i + 1; m.done = m.items.every((x) => x.done); m.left = m.items.filter((x) => !x.done).reduce((a, x) => a + x.min, 0);
+    m.name = m.items[0].kind === "new" ? m.items[0].sub.split(" · ")[0] : m.items.some((x) => x.kind === "review") ? L("Pemanasan + ulang kaji", "Warm-up + reviews") : L("Pemanasan", "Warm-up"); });
+  return mods;
+}
+function bossBonus() {
+  return Object.values(PACKS).filter((p) => p.cards.every((c) => learned(c.id)) && !(S.boss[p.chapter.id] && S.boss[p.chapter.id].best != null)).map((p) => ({ key: "boss:" + p.chapter.id, kind: "boss", id: p.chapter.id, title: "Boss · Bab " + p.chapter.no, sub: L("Esei 20 markah, semak bersama ibu atau ayah", "20-mark essay, mark with a parent"), min: MIN.boss }));
+}
+/* remaining steps (badge, map card): the modules' unfinished steps */
+function buildQueue() { return buildModules().flatMap((m) => m.items.filter((x) => !x.done)); }
+let MOD = null; // the module being played: { n, cur } (memory only)
+function runStep(x) {
+  snd("tap"); if (MOD) MOD.cur = x;
+  if (x.kind === "kilat") runKilat(); else if (x.kind === "review") runIngat(x.id, false, true); else if (x.kind === "boss") { MOD = null; runBoss(x.id); } else runNew(x.id);
+}
+function startModule(n) { const m = buildModules()[n - 1]; if (!m) return route(); MOD = { n }; const x = m.items.find((y) => !y.done); if (x) runStep(x); else viewHari(); }
+const backToDay = () => { location.hash = "hari-ini"; route(); };
 function markDone(key) { const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] }; if (!S.today.done.includes(key)) S.today.done.push(key); save(); }
 function viewHari() {
   const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] };
-  const q = buildQueue(), done = S.today.done.filter((k) => k !== "end");
-  const doneItems = done.filter((k) => !q.some((x) => x.key === k)).map((k) => ({ key: k, kind: k.split(":")[0] === "rev" ? "review" : k.split(":")[0], title: k === "kilat" ? "Kilat" : k.indexOf(":") > 0 ? (CARDS[k.split(":")[1]] || { title: "Boss · Bab " + Number(k.split("-b")[1]) }).title : k }));
-  const todo = q.filter((x) => !done.includes(x.key));
-  if (!todo.length && done.length) return endScreen();
-  const mins = todo.reduce((s, x) => s + x.min, 0), all = doneItems.length + todo.length;
-  view.innerHTML = '<div style="max-width:640px;margin:0 auto"><div class="dayhead"><div><h1 style="margin:0">' + L("Hari Ini", "Today") + '</h1><span class="muted">' + (todo.length ? L("~" + mins + " minit, kemudian berhenti.", "~" + mins + " minutes, then stop.") : "") + "</span></div>" +
-    '<div class="dayring">' + ring(all ? doneItems.length / all : 0, 64, 7, '<text x="32" y="38" text-anchor="middle" class="lvn" style="font-size:17px">' + doneItems.length + "/" + all + "</text>") + "</div></div>" +
-    '<ol class="quests">' + doneItems.map((x) => '<li class="q done">' + qIcon(x.kind === "rev" ? "review" : x.kind) + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + L("Selesai", "Done") + '</span></span><span class="tick">✓</span></li>').join("") +
-    todo.map((x, i) => '<li><button class="q' + (i === 0 ? " next" : "") + (x.kind === "boss" ? " boss" : "") + '" data-k="' + esc(x.key) + '">' + qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">' + x.min + " min</span></button></li>").join("") + "</ol>" +
-    (todo.length ? '<p class="small muted" style="text-align:center">' + L("Lepas ni: cukup untuk hari ni.", "After this: done for today.") + "</p>" : '<p class="muted">' + L("Tiada apa-apa lagi untuk hari ini.", "Nothing more for today.") + "</p>") +
-    (todo.length ? '<div class="cta"><button class="btn wide big3d" id="go">' + L("Mula: ", "Start: ") + esc(todo[0].title) + "</button></div>" : "") + "</div>";
-  const run = (key) => { snd("tap"); const x = q.find((y) => y.key === key); if (!x) return; if (x.kind === "kilat") runKilat(); else if (x.kind === "review") runIngat(x.id, false, true); else if (x.kind === "new") runNew(x.id); else if (x.kind === "boss") runBoss(x.id); };
-  $$("[data-k]").forEach((b) => b.addEventListener("click", () => run(b.dataset.k)));
-  if ($("#go")) $("#go").addEventListener("click", () => run(todo[0].key));
+  const mods = buildModules(), bonus = bossBonus();
+  if (MOD) { // playing a module: next step, or the break screen when it is finished
+    const m = mods[MOD.n - 1], x = m && m.items.find((y) => !y.done);
+    if (x) return runStep(x);
+    const n = MOD.n; MOD = null; if (m) return breakScreen(m, mods);
+  }
+  const next = mods.find((m) => !m.done);
+  if (!next && mods.length && !bonus.length) return endScreen();
+  const doneN = mods.filter((m) => m.done).length;
+  view.innerHTML = '<div style="max-width:640px;margin:0 auto"><div class="dayhead"><div><h1 style="margin:0">' + L("Hari Ini", "Today") + '</h1><span class="muted">' + (mods.length ? L(mods.length + " modul pendek. Berhenti selepas mana-mana modul pun okay.", mods.length + " short modules. Stopping after any of them is fine.") : L("Tiada apa-apa lagi untuk hari ini.", "Nothing more for today.")) + "</span></div>" +
+    (mods.length ? '<div class="dayring">' + ring(doneN / mods.length, 64, 7, '<text x="32" y="38" text-anchor="middle" class="lvn" style="font-size:17px">' + doneN + "/" + mods.length + "</text>") + "</div>" : "") + "</div>" +
+    '<ol class="mods">' + mods.map((m) => '<li class="mod' + (m.done ? " done" : m === next ? " next" : "") + '"><div class="mod-h"><span class="mod-n">' + (m.done ? "✓" : m.n) + '</span><span class="mod-t"><b>' + L("Modul ", "Module ") + m.n + " · " + esc(m.name) + '</b><span class="small muted">' + (m.done ? L("Selesai", "Done") : "~" + m.left + " min") + "</span></span>" +
+      (m === next ? '<button class="btn" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : !m.done ? '<button class="btn ghost sm" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : "") + "</div>" +
+      '<ul class="mod-i">' + m.items.map((x) => '<li class="' + (x.done ? "ok" : "") + '">' + qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + '<span><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="small muted">' + (x.done ? "✓" : x.min + " min") + "</span></li>").join("") + "</ul></li>").join("") + "</ol>" +
+    (bonus.length ? '<h3 style="margin-top:18px">' + L("Bonus (pilihan)", "Bonus (optional)") + '</h3><ol class="quests">' + bonus.map((x) => '<li><button class="q boss" data-boss="' + x.id + '">' + qIcon("boss") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + "</ol>" : "") +
+    (next ? '<div class="cta"><button class="btn wide big3d" id="go">' + L("Mula Modul ", "Start Module ") + next.n + " · ~" + next.left + " min</button></div>" : "") + "</div>";
+  $$("[data-mod]").forEach((b) => b.addEventListener("click", () => startModule(+b.dataset.mod)));
+  $$("[data-boss]").forEach((b) => b.addEventListener("click", () => { snd("tap"); runBoss(b.dataset.boss); }));
+  if ($("#go")) $("#go").addEventListener("click", () => startModule(next.n));
+}
+/* between modules: calm, no guilt, progress already saved */
+function breakScreen(m, mods) {
+  const next = mods.find((y) => !y.done), doneN = mods.filter((y) => y.done).length;
+  if (!next && !bossBonus().length) return endScreen();
+  view.innerHTML = '<div class="endcard brk">' + ring(doneN / mods.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + doneN + "/" + mods.length + "</text>") +
+    "<h1>" + L("Modul " + m.n + " selesai.", "Module " + m.n + " done.") + "</h1>" +
+    '<p class="muted">' + (next ? L("Kerja kamu dah disimpan. Nak rehat dulu pun okay; Modul " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) tunggu bila-bila masa hari ni.", "Your work is saved. Taking a break is fine; Module " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) waits for you any time today.") : L("Semua modul selesai. Boss ialah bonus pilihan.", "All modules done. The Boss is an optional bonus.")) + "</p>" +
+    '<div class="stack" style="width:100%;max-width:360px">' + (next ? '<button class="btn wide big3d" id="cont">' + L("Sambung Modul ", "Continue to Module ") + next.n + "</button>" : '<a class="btn wide" href="#hari-ini" id="cont">' + L("Lihat bonus", "See the bonus") + "</a>") +
+    '<a class="btn ghost wide" href="#utama" id="rest">' + L("Rehat dulu", "Take a break") + "</a></div></div>";
+  fx.pop($(".brk .ring")); snd("ok");
+  if (next) $("#cont").addEventListener("click", () => startModule(next.n));
 }
 function endScreen() {
   const b = brightness(), dues = Object.keys(CARDS).filter(learned).map((id) => S.cards[id].due).sort();
@@ -495,16 +556,19 @@ function head(title, sub, stepIdx, onBack, right) {
   return '<div class="flowhead"><button class="back" id="bk" aria-label="' + L("Kembali", "Back") + '">‹</button><div class="t"><b>' + esc(title) + '</b><span class="small muted">' + esc(sub) + "</span></div>" + (right || "") + "</div>" +
     (stepIdx != null ? '<div class="steps">' + FLOW.map((_, i) => '<i class="' + (i <= stepIdx ? "on" : "") + '"></i>').join("") + "</div>" : "");
 }
-function bindBack(fn) { $("#bk").addEventListener("click", fn || (() => route())); }
+function bindBack(fn) { $("#bk").addEventListener("click", () => { MOD = null; (fn || route)(); }); }
 function runNew(id) {
   const c = cs(id); if (!S.profile.start) { S.profile.start = today(); save(); }
-  const f = c.flow;
+  const f = c.flow, allDone = () => c.stage && (c.jawabBest != null || f.jawabSkip);
+  const finishAll = () => { markDone("new:" + id); if (S.profile.nextCard === id) S.profile.nextCard = null; save(); };
+  // inside a module: stop at the module's end (the step that was started is now done)
+  if (MOD && MOD.cur && MOD.cur.kind === "new" && MOD.cur.id === id && stepDone(MOD.cur)) { markDone(MOD.cur.key); MOD.cur = null; if (allDone()) finishAll(); return backToDay(); }
   if (!f.hook) return stepHook(id);
   if (!f.lukis) return stepLukis(id);
   if (!f.susun) return stepSusun(id);
   if (!c.stage) return runIngat(id, true);
   if (c.jawabBest == null && !f.jawabSkip) return stepJawab(id, true);
-  markDone("new:" + id); if (S.profile.nextCard === id) S.profile.nextCard = null; save(); location.hash = "hari-ini"; route();
+  finishAll(); backToDay();
 }
 const advance = (id, key) => { cs(id).flow[key] = 1; save(); runNew(id); };
 
@@ -922,9 +986,10 @@ function guide() {
 /* ---------------- router + boot ---------------- */
 function route() {
   stopTimer();
+  if (MOD && (location.hash || "#utama").slice(1) !== "hari-ini") MOD = null;
   const h = (location.hash || "#utama").slice(1);
   $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === h || (h === "ibu-bapa" && a.dataset.r === "saya") || (h === "hari-ini" && a.dataset.r === "utama")));
-  const q = buildQueue().filter((x) => !(S.today.date === today() && S.today.done.includes(x.key))), bd = $("#badge"); bd.hidden = !q.length; bd.textContent = q.length;
+  const q = buildModules().filter((m) => !m.done), bd = $("#badge"); bd.hidden = !q.length; bd.textContent = q.length;
   $("#appname").textContent = S.profile.appName || "JEJAK"; refreshChip();
   document.body.classList.toggle("in-chat", h === "guru");
   if (h === "hari-ini") viewHari(); else if (h === "galeri") viewGaleri(); else if (h === "saya") viewSaya(); else if (h === "ibu-bapa") viewParent(); else if (h === "peta") viewPeta(); else if (h === "guru") viewGuru(); else viewUtama();
