@@ -208,6 +208,14 @@ const TILE_IC = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'
 };
 const svgI = (k, cls) => '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + TILE_IC[k] + "</svg>";
+/* Cikgu, the face of GURU-AI: ten poses (img/cikgu-*.webp), chosen by context. Decorative, so alt="" */
+const PASTEL = ["p-sage", "p-peach", "p-lilac", "p-blush", "p-blue", "p-butter"];
+const pastel = (i) => PASTEL[((i % PASTEL.length) + PASTEL.length) % PASTEL.length];
+const cikgu = (pose, cls) => '<img class="cikgu ' + (cls || "") + '" src="img/cikgu-' + pose + '.webp" alt="" decoding="async">';
+const coach = (pose, html, cls) => '<div class="coach ' + (cls || "") + '">' + cikgu(pose) + '<div class="bubble">' + html + "</div></div>";
+const cface = (pose) => '<span class="cface">' + cikgu(pose) + "</span>";
+const whyBox = (ok, text) => '<div class="why coachy">' + cface(ok ? "bagus" : "fikir") + "<div>" + (ok ? "<b>" + L("Betul. ", "Right. ") + "</b>" : "<b>" + L("Hampir. ", "Close. ") + "</b>") + esc(text) + "</div></div>";
+const MOOD_POSE = { "m-baca": "baca", "m-jawab": "tulis", "m-main": "kad" };
 /* a small scene per chapter for the featured cards: hills, a flag and the chapter number (no photos of real people) */
 function cardArt(k, i) {
   const n = k.chapter.no;
@@ -223,21 +231,36 @@ function missionInfo() {
 async function viewUtama() {
   const lv = lvl(), xp = xpTotal(), pct = lv.next ? (xp - lv.base) / (lv.next - lv.base) : 1, m = missionInfo(), ids = cardOrder(), b = brightness();
   const hasBoss = Object.values(PACKS).find((p) => p.cards.every((c) => learned(c.id)));
-  const nextNew = ids.find((id) => !learned(id));
+  const nextNew = ids.find((id) => !learned(id)), nLearned = ids.filter(learned).length;
+  const dueN = ids.filter((id) => learned(id) && ["amber", "grey"].includes(status(id))).length;
+  const say = !S.profile.startChapter ? L("Pilih bab di bawah untuk mula. Saya tunjuk jalan.", "Pick a chapter below to begin. I'll show the way.")
+    : !m.next ? L("Cukup untuk hari ni. Esok kita sambung.", "That's enough for today. We continue tomorrow.")
+    : dueN ? L(dueN + " kad perlu diulang. Modul " + m.next.n + " ambil ~" + m.mins + " min.", dueN + " cards need review. Module " + m.next.n + " takes ~" + m.mins + " min.")
+    : L("Modul " + m.next.n + " ambil ~" + m.mins + " min. Lepas tu boleh rehat.", "Module " + m.next.n + " takes ~" + m.mins + " min. Then you can rest.");
+  const forms = [...new Set(Object.values(PACKS).map((p) => p.chapter.form))];
+  const chBars = (f) => Object.values(PACKS).filter((p) => p.chapter.form === f).map((p, i) => {
+    const n = p.cards.length, d = p.cards.filter((c) => learned(c.id)).length, h = n ? d / n : 0;
+    return '<button class="cbar ' + pastel(i) + '" data-ch="' + p.chapter.id + '" aria-label="T' + f + " Bab " + p.chapter.no + ": " + d + L(" daripada ", " of ") + n + L(" kad", " cards") + '" title="' + esc(p.chapter.title) + '"><span class="cb-t"><i style="height:' + Math.max(6, Math.round(h * 100)) + '%"></i></span><span class="cb-n">' + p.chapter.no + '</span><span class="cb-v">' + d + "/" + n + "</span></button>";
+  }).join("");
   view.innerHTML = '<div class="home">' +
-    '<section class="hhero"><div class="hh-top"><div><span class="hi">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Pelukis Arkib", "Archive Artist")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + "</h1></div>" +
-    '<a class="hh-lv" href="#saya" aria-label="Level ' + lv.level + '">' + ring(pct, 58, 6, '<text x="29" y="35" text-anchor="middle" class="lvn" style="font-size:19px">' + lv.level + "</text>") + "</a></div>" +
+    '<section class="hhero2"><div class="hh-txt"><span class="hi">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Pelukis Arkib", "Archive Artist")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + '</h1><p class="hh-say">' + say + "</p>" +
+    (m.next && S.profile.startChapter ? '<a class="hh-cta" href="#hari-ini">' + L("Mula Modul ", "Start Module ") + m.next.n + " · ~" + m.mins + " min</a>" : "") + "</div>" + cikgu(m.next || !S.profile.startChapter ? "tunjuk" : "tepuk", "hh-av") + "</section>" +
     '<label class="search">' + svgI("search") + '<input id="srch" type="search" autocomplete="off" placeholder="' + L("Cari fakta, tokoh atau tarikh…", "Search facts, people or dates…") + '"></label>' +
-    '<div class="hchips"><a href="#hari-ini" class="hchip">' + svgI("hari") + "<span>" + L("Hari Ini", "Today") + "</span>" + (m.todo.length ? "<b>" + m.todo.length + "</b>" : "") + '</a><button class="hchip" data-go="kilat">' + svgI("kilat") + '<span>Kilat</span></button><a href="#peta" class="hchip">' + svgI("peta") + "<span>" + L("Peta", "Map") + '</span></a><a href="#guru" class="hchip">' + svgI("guru") + "<span>GURU-AI</span></a></div></section>" +
     '<div id="sres" class="sres" hidden></div>' +
-    (!S.profile.startChapter ? '<div class="card pick"><b>' + L("Mula dari bab mana?", "Start from which chapter?") + '</b><p class="small muted">' + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.") + '</p><div class="row">' + Object.values(PACKS).map((p) => '<button class="btn ghost" data-start="' + p.chapter.id + '">T' + p.chapter.form + " Bab " + p.chapter.no + "</button>").join("") + "</div></div>" : "") +
-    '<a class="mission" href="#hari-ini"><span class="ms-ic">' + svgI("hari") + '</span><span class="ms-t"><span class="small">' + L("Misi hari ini", "Today's mission") + "</span><b>" + (m.next ? L("Modul ", "Module ") + m.next.n + L(" daripada ", " of ") + m.all + " · ~" + m.mins + " min" : L("Cukup untuk hari ni", "Enough for today")) + '</b><span class="ms-bar"><i style="width:' + (m.all ? Math.round((m.doneN / m.all) * 100) : 0) + '%"></i></span></span><span class="ms-go">' + (m.todo.length ? L("Mula", "Start") : "✓") + "</span></a>" +
+    '<div class="stats">' +
+      '<a class="stat p-lilac" href="#saya"><span class="st-h">' + L("Level", "Level") + '</span><span class="st-row"><b class="num">' + lv.level + '</b>' + ring(pct, 34, 4, "") + '</span><span class="st-s">' + (lv.next ? (lv.next - xp) + L(" XP lagi", " XP to go") : L("Tahap tertinggi", "Top level")) + "</span></a>" +
+      '<a class="stat p-sage" href="#galeri"><span class="st-h">' + L("Kad dibuka", "Cards opened") + '</span><span class="st-row"><b class="num">' + nLearned + '</b><small>/ ' + ids.length + '</small></span><span class="st-s">' + (dueN ? dueN + L(" perlu ulang", " to review") : L("Semua terkawal", "All on track")) + "</span></a>" +
+      '<a class="stat p-butter" href="#peta"><span class="st-h">' + L("Peta cerah", "Map bright") + '</span><span class="st-row"><b class="num">' + b.pct + '</b><small>%</small></span><span class="st-s">' + b.ok + L(" wilayah", " territories") + "</span></a></div>" +
+    (!S.profile.startChapter ? '<div class="card pick2">' + coach("satu", "<b>" + L("Mula dari bab mana?", "Start from which chapter?") + "</b><br>" + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.")) +
+      forms.map((f) => "<h3>" + L("Tingkatan ", "Form ") + f + '</h3><div class="chgrid">' + Object.values(PACKS).filter((p) => p.chapter.form === f).map((p, i) => '<button class="chb ' + pastel(i) + '" data-start="' + p.chapter.id + '"><span class="chb-n">Bab ' + p.chapter.no + "</span><b>" + esc(p.chapter.title) + "</b></button>").join("") + "</div>").join("") + "</div>" : "") +
     '<div class="sec-h"><h2>' + L("Ikut mood kamu", "Pick your mood") + '</h2></div><div class="moods">' +
-      '<a class="moodc m-baca" href="#baca"><b>' + L("Baca", "Read") + "</b><span>" + L("Infografik dan cerita", "Infographics and stories") + "</span></a>" +
-      '<a class="moodc m-jawab" href="#jawab"><b>' + L("Jawab", "Answer") + "</b><span>" + L("Latihan soalan", "Practice questions") + "</span></a>" +
-      '<a class="moodc m-main" href="#main"><b>' + L("Main", "Play") + "</b><span>" + L("Game Sejarah", "History games") + "</span></a></div>" +
+      '<a class="moodc2 p-blue" href="#baca"><b>' + L("Baca", "Read") + "</b><span>" + L("Infografik dan cerita", "Infographics and stories") + "</span>" + cikgu("baca") + "</a>" +
+      '<a class="moodc2 p-peach" href="#jawab"><b>' + L("Jawab", "Answer") + "</b><span>" + L("Latihan soalan", "Practice questions") + "</span>" + cikgu("tulis") + "</a>" +
+      '<a class="moodc2 p-sage" href="#main"><b>' + L("Main", "Play") + "</b><span>" + L("Game Sejarah", "History games") + "</span>" + cikgu("kad") + "</a></div>" +
     '<div class="sec-h"><h2>' + L("Kad wilayah", "Territory cards") + '</h2><a href="#galeri">' + L("Lihat semua", "See all") + "</a></div>" +
     '<div class="carousel" id="car"></div>' +
+    '<div class="sec-h"><h2>' + L("Kemajuan bab", "Chapter progress") + '</h2><span class="small muted">' + L("kad dibuka setiap bab", "cards opened per chapter") + "</span></div>" +
+    '<div class="card chart">' + forms.map((f) => '<div class="ch-row"><span class="ch-f">T' + f + '</span><div class="cbars">' + chBars(f) + "</div></div>").join("") + "</div>" +
     '<div class="sec-h"><h2>' + L("Teroka", "Explore") + "</h2><span class='small muted'>" + b.pct + L("% peta cerah", "% of map bright") + "</span></div>" +
     '<div class="tiles">' + [
       ["hari", "#hari-ini", L("Hari Ini", "Today"), "t-y"], ["kilat", "kilat", "Kilat", "t-g"], ["peta", "#peta", L("Peta Masa", "Time Map"), "t-b"],
@@ -259,6 +282,7 @@ async function viewUtama() {
     else cardSheet(id);
   }));
   $$("[data-start]").forEach((x) => x.addEventListener("click", () => { S.profile.startChapter = x.dataset.start; save(); route(); }));
+  $$("[data-ch]").forEach((x) => x.addEventListener("click", () => chapterSheet(x.dataset.ch)));
   $$("[data-go]").forEach((x) => x.addEventListener("click", () => {
     if (x.dataset.go === "kilat") { if (Object.keys(CARDS).some((id) => learned(id) && CARDS[id].mcq.length)) runKilat(); else toast(L("Kilat dibuka selepas kad pertama.", "Kilat opens after your first card.")); }
     else if (hasBoss) chapterSheet(hasBoss.chapter.id); else toast(L("Boss dibuka selepas ketiga-tiga kad satu bab.", "The Boss opens after all three cards of a chapter."));
@@ -321,7 +345,7 @@ function chChips(onPick) {
   return '<div class="chips2" role="group" aria-label="Bab">' + Object.values(PACKS).map((p) => '<button class="c2' + (p.chapter.id === moodCh() ? " on" : "") + '" data-mch="' + p.chapter.id + '">T' + p.chapter.form + " Bab " + p.chapter.no + "</button>").join("") + "</div>";
 }
 function bindChips(again) { $$("[data-mch]").forEach((b) => b.addEventListener("click", () => { MOOD_CH = b.dataset.mch; again(); })); }
-const moodHead = (title, sub, ic) => '<div class="moodhead ' + ic + '"><a class="back2" href="#utama" aria-label="' + L("Kembali", "Back") + '">‹</a><div><h1>' + title + '</h1><span>' + sub + "</span></div></div>";
+const moodHead = (title, sub, ic) => '<div class="moodhead ' + ic + '"><a class="back2" href="#utama" aria-label="' + L("Kembali", "Back") + '">‹</a><div><h1>' + title + '</h1><span>' + sub + "</span></div>" + (MOOD_POSE[ic] ? cikgu(MOOD_POSE[ic], "mh-av") : "") + "</div>";
 
 /* ---------- Baca ---------- */
 function viewBaca(cardId) {
@@ -334,12 +358,12 @@ function viewBaca(cardId) {
   const k = CARDS[cardId], seq = k.sequence || [], P = panelsOf(k), fx2 = Object.fromEntries(k.facts.map((f) => [f.id, f]));
   const W = 640, gap = W / (seq.length + 1);
   view.innerHTML = '<div class="home infog">' +
-    '<div class="ig-hero ' + chTone(k.chapter.id) + '"><button class="back2 lt" id="rb" aria-label="' + L("Kembali", "Back") + '">‹</button><span class="small">T' + k.chapter.form + " Bab " + k.chapter.no + " · " + esc(k.chapter.era) + "</span><h1>" + esc(k.title) + '</h1><span class="small">' + L("Subtopik ", "Subtopic ") + esc(k.sub) + "</span></div>" +
-    (k.hook && k.hook.scenes ? '<div class="card story"><h2>' + L("Cerita ringkas", "The story") + "</h2>" + k.hook.scenes.map((s) => "<p>" + esc(s.t) + "</p>").join("") + "</div>" : "") +
-    '<div class="card"><h2>' + L("Garis masa", "Time line") + '</h2><div class="tlwrap"><svg viewBox="0 0 ' + W + ' 150" role="img" aria-label="' + L("Garis masa", "Time line") + '"><line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" class="tl-line"/>' +
+    '<div class="ig-hero p-lilac"><button class="back2 lt" id="rb" aria-label="' + L("Kembali", "Back") + '">‹</button><span class="small">T' + k.chapter.form + " Bab " + k.chapter.no + " · " + esc(k.chapter.era) + "</span><h1>" + esc(k.title) + '</h1><span class="small">' + L("Subtopik ", "Subtopic ") + esc(k.sub) + "</span>" + cikgu("baca", "ig-av") + "</div>" +
+    (k.hook && k.hook.scenes ? '<div class="card story p-butter"><h2>' + L("Cerita ringkas", "The story") + "</h2>" + k.hook.scenes.map((s) => "<p>" + esc(s.t) + "</p>").join("") + "</div>" : "") +
+    '<div class="card tlcard p-blue"><h2>' + L("Garis masa", "Time line") + '</h2><div class="tlwrap"><svg viewBox="0 0 ' + W + ' 150" role="img" aria-label="' + L("Garis masa", "Time line") + '"><line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" class="tl-line"/>' +
       seq.map((e, i) => { const x = gap * (i + 1); return '<circle cx="' + x + '" cy="60" r="9" class="tl-dot"/><text x="' + x + '" y="38" text-anchor="middle" class="tl-d">' + esc(e.show) + "</text>" + wrapSvg(e.label, x, 86, 18, Math.max(12, Math.floor(gap / 7.2))); }).join("") + "</svg></div></div>" +
-    P.map((pn, i) => '<div class="card ig-panel"><div class="ig-ph"><span class="ig-no">' + (i + 1) + "</span><h2>" + esc(pn.t) + "</h2></div><ul>" + pn.f.map((fid) => "<li><b>" + esc(fx2[fid].text) + "</b>" + (sketchOf(k, fid) ? '<span class="small muted">' + L("Idea lukisan: ", "Sketch idea: ") + esc(sketchOf(k, fid)) + "</span>" : "") + "</li>").join("") + "</ul></div>").join("") +
-    '<div class="card tip"><b>' + L("Cuba sekarang", "Try now") + '</b><p class="small" style="margin:4px 0 0">' + L("Tutup skrin, kemudian sebut 3 fakta yang kamu ingat. Bila sedia, lukis kad ini dalam Hari Ini.", "Close the screen and say 3 facts you remember. When ready, draw this card in Today.") + "</p></div></div>";
+    P.map((pn, i) => '<div class="card ig-panel ' + pastel(i) + '"><div class="ig-ph"><span class="ig-no">' + (i + 1) + "</span><h2>" + esc(pn.t) + "</h2></div><ul>" + pn.f.map((fid) => "<li><b>" + esc(fx2[fid].text) + "</b>" + (sketchOf(k, fid) ? '<span class="small muted">' + L("Idea lukisan: ", "Sketch idea: ") + esc(sketchOf(k, fid)) + "</span>" : "") + "</li>").join("") + "</ul></div>").join("") +
+    coach("satu", "<b>" + L("Cuba sekarang", "Try now") + "</b><br>" + L("Tutup skrin, kemudian sebut 3 fakta yang kamu ingat. Bila sedia, lukis kad ini dalam Hari Ini.", "Close the screen and say 3 facts you remember. When ready, draw this card in Today."), "card") + "</div>";
   $("#rb").addEventListener("click", () => viewBaca()); window.scrollTo(0, 0);
 }
 function wrapSvg(text, x, y, lh, max) {
@@ -443,7 +467,7 @@ const GURU_FACE = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" c
 async function viewGuru() {
   const parts = Object.values(PACKS).map((p) => p.chapter);
   if (!G.part) { const nxt = cardOrder().find((id) => !learned(id)); G.part = (nxt ? CARDS[nxt].chapter.id : (S.profile.startChapter || parts[0].id)); }
-  view.innerHTML = '<div class="chat"><div class="chat-h"><span class="gface">' + GURU_FACE + '</span><div class="chat-t"><b>GURU-AI</b><span class="small" id="gst">…</span></div></div>' +
+  view.innerHTML = '<div class="chat"><div class="chat-h"><span class="gface" id="gface">' + cikgu("phone") + '</span><div class="chat-t"><b>GURU-AI</b><span class="small" id="gst">…</span></div></div>' +
     '<div class="chips2" role="group" aria-label="Bab">' + parts.map((c) => '<button class="c2' + (c.id === G.part ? " on" : "") + '" data-part="' + c.id + '">T' + c.form + " Bab " + c.no + "</button>").join("") + "</div>" +
     '<div class="msgs" id="msgs" aria-live="polite"></div><div class="sugg" id="sugg"></div>' +
     '<form class="composer" id="gform"><input id="gq" maxlength="1000" autocomplete="off" placeholder="' + L("Tanya soalan Sejarah…", "Ask a History question…") + '"><button class="send" aria-label="' + L("Hantar", "Send") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-7z"/><path d="m12 13 8-9"/></svg></button></form></div>';
@@ -462,10 +486,11 @@ function renderSugg() {
 function renderMsgs() {
   const box = $("#msgs"); if (!box) return;
   const intro = { role: "assistant", content: L("Assalamualaikum! Saya GURU-AI. Tanya apa-apa tentang bab yang kamu pilih. Saya akan bantu kamu faham dan tunjuk kad mana untuk diulang, bukan bagi jawapan untuk disalin.", "Hi! I'm GURU-AI. Ask anything about the chapter you picked. I'll help you understand and point you to the right card, not hand you answers to copy.") };
-  box.innerHTML = [intro, ...G.hist].map((m) => '<div class="bub ' + (m.role === "user" ? "me" : "ai") + (m.local ? " local" : "") + '">' + (m.role === "user" ? "" : '<span class="bf">' + GURU_FACE + "</span>") + '<div class="bt">' + esc(m.content).replace(/\n/g, "<br>") +
+  box.innerHTML = [intro, ...G.hist].map((m) => '<div class="bub ' + (m.role === "user" ? "me" : "ai") + (m.local ? " local" : "") + '">' + (m.role === "user" ? "" : cface("satu")) + '<div class="bt">' + esc(m.content).replace(/\n/g, "<br>") +
     (m.targets && m.targets.length ? '<div class="tg">' + m.targets.map((t) => '<button class="tgb" data-card="' + esc(t.id) + '">' + L("Buka kad: ", "Open card: ") + esc(t.label) + "</button>").join("") + "</div>" : "") + "</div></div>").join("") +
-    (G.busy ? '<div class="bub ai"><span class="bf">' + GURU_FACE + '</span><div class="bt typing"><i></i><i></i><i></i></div></div>' : "");
+    (G.busy ? '<div class="bub ai">' + cface("fikir") + '<div class="bt typing"><i></i><i></i><i></i></div></div>' : "");
   $$("[data-card]", box).forEach((b) => b.addEventListener("click", () => { if (CARDS[b.dataset.card]) cardSheet(b.dataset.card); }));
+  const gf = $("#gface"); if (gf) gf.innerHTML = cikgu(G.busy ? "fikir" : "phone");
   box.scrollTop = box.scrollHeight; const last = box.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: "end", behavior: RM() ? "auto" : "smooth" });
 }
 function localAnswer(q, why) {
@@ -662,9 +687,10 @@ function viewHari() {
   const next = mods.find((m) => !m.done);
   if (!next && mods.length && !bonus.length) return endScreen();
   const doneN = mods.filter((m) => m.done).length;
-  view.innerHTML = '<div style="max-width:640px;margin:0 auto"><div class="dayhead"><div><h1 style="margin:0">' + L("Hari Ini", "Today") + '</h1><span class="muted">' + (mods.length ? L(mods.length + " modul pendek. Berhenti selepas mana-mana modul pun okay.", mods.length + " short modules. Stopping after any of them is fine.") : L("Tiada apa-apa lagi untuk hari ini.", "Nothing more for today.")) + "</span></div>" +
+  view.innerHTML = '<div style="max-width:640px;margin:0 auto"><div class="dayhead"><div><h1 style="margin:0">' + L("Hari Ini", "Today") + "</h1></div>" +
     (mods.length ? '<div class="dayring">' + ring(doneN / mods.length, 64, 7, '<text x="32" y="38" text-anchor="middle" class="lvn" style="font-size:17px">' + doneN + "/" + mods.length + "</text>") + "</div>" : "") + "</div>" +
-    '<ol class="mods">' + mods.map((m) => '<li class="mod' + (m.done ? " done" : m === next ? " next" : "") + '"><div class="mod-h"><span class="mod-n">' + (m.done ? "✓" : m.n) + '</span><span class="mod-t"><b>' + L("Modul ", "Module ") + m.n + " · " + esc(m.name) + '</b><span class="small muted">' + (m.done ? L("Selesai", "Done") : "~" + m.left + " min") + "</span></span>" +
+    coach(doneN ? "bagus" : "doa", mods.length ? (doneN ? L("Bagus, " + doneN + " modul selesai. Berhenti selepas mana-mana modul pun okay.", "Nice, " + doneN + " done. Stopping after any module is fine.") : L("Bismillah. " + mods.length + " modul pendek hari ini. Berhenti selepas mana-mana modul pun okay.", mods.length + " short modules today. Stopping after any of them is fine.")) : L("Tiada apa-apa lagi untuk hari ini.", "Nothing more for today."), "daycoach") +
+    '<ol class="mods">' + mods.map((m, mi) => '<li class="mod ' + pastel(mi) + (m.done ? " done" : m === next ? " next" : "") + '"><div class="mod-h"><span class="mod-n">' + (m.done ? "✓" : m.n) + '</span><span class="mod-t"><b>' + L("Modul ", "Module ") + m.n + " · " + esc(m.name) + '</b><span class="small muted">' + (m.done ? L("Selesai", "Done") : "~" + m.left + " min") + "</span></span>" +
       (m === next ? '<button class="btn" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : !m.done ? '<button class="btn ghost sm" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : "") + "</div>" +
       '<ul class="mod-i">' + m.items.map((x) => '<li class="' + (x.done ? "ok" : "") + '">' + qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + '<span><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="small muted">' + (x.done ? "✓" : x.min + " min") + "</span></li>").join("") + "</ul></li>").join("") + "</ol>" +
     (bonus.length ? '<h3 style="margin-top:18px">' + L("Bonus (pilihan)", "Bonus (optional)") + '</h3><ol class="quests">' + bonus.map((x) => '<li><button class="q boss" data-boss="' + x.id + '">' + qIcon("boss") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + "</ol>" : "") +
@@ -678,7 +704,7 @@ function breakScreen(m, mods) {
   const next = mods.find((y) => !y.done), doneN = mods.filter((y) => y.done).length;
   if (!next && !bossBonus().length) return endScreen();
   view.innerHTML = '<div class="endcard brk">' + ring(doneN / mods.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + doneN + "/" + mods.length + "</text>") +
-    "<h1>" + L("Modul " + m.n + " selesai.", "Module " + m.n + " done.") + "</h1>" +
+    cikgu("tepuk", "end-av") + "<h1>" + L("Modul " + m.n + " selesai.", "Module " + m.n + " done.") + "</h1>" +
     '<p class="muted">' + (next ? L("Kerja kamu dah disimpan. Nak rehat dulu pun okay; Modul " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) tunggu bila-bila masa hari ni.", "Your work is saved. Taking a break is fine; Module " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) waits for you any time today.") : L("Semua modul selesai. Boss ialah bonus pilihan.", "All modules done. The Boss is an optional bonus.")) + "</p>" +
     '<div class="stack" style="width:100%;max-width:360px">' + (next ? '<button class="btn wide big3d" id="cont">' + L("Sambung Modul ", "Continue to Module ") + next.n + "</button>" : '<a class="btn wide" href="#hari-ini" id="cont">' + L("Lihat bonus", "See the bonus") + "</a>") +
     '<a class="btn ghost wide" href="#utama" id="rest">' + L("Rehat dulu", "Take a break") + "</a></div></div>";
@@ -688,7 +714,7 @@ function breakScreen(m, mods) {
 function endScreen() {
   const b = brightness(), dues = Object.keys(CARDS).filter(learned).map((id) => S.cards[id].due).sort();
   view.innerHTML = '<div class="endcard"><svg viewBox="0 0 200 120" class="moon" aria-hidden="true"><circle cx="150" cy="38" r="22" fill="var(--gold)"/><circle cx="160" cy="32" r="20" fill="var(--night)"/><g fill="var(--text)" opacity=".7"><circle cx="30" cy="20" r="1.5"/><circle cx="70" cy="44" r="1"/><circle cx="110" cy="14" r="1.2"/><circle cx="18" cy="70" r="1"/><circle cx="186" cy="88" r="1.3"/></g><path d="M0 120 C40 86 80 96 110 100 S170 84 200 96 V120Z" fill="var(--surface)"/></svg>' +
-    "<h1>" + L("Cukup untuk hari ni.", "That's enough for today.") + '</h1><p class="bigline"><span class="big">' + b.pct + "%</span> " + L("peta cerah", "of the map bright") + "</p>" +
+    cikgu("doa", "end-av") + "<h1>" + L("Cukup untuk hari ni.", "That's enough for today.") + '</h1><p class="bigline"><span class="big">' + b.pct + "%</span> " + L("peta cerah", "of the map bright") + "</p>" +
     (dues.length ? '<p class="muted">' + L("Ulang kaji seterusnya: ", "Next review: ") + esc(dues[0]) + "</p>" : "") + '<a class="btn ghost" href="#utama">' + L("Kembali ke Utama", "Back to Home") + "</a></div>";
 }
 
@@ -723,11 +749,11 @@ function stepHook(id) {
   const show = () => {
     const s = sc[i], last = i === sc.length - 1;
     view.innerHTML = '<div style="max-width:680px;margin:0 auto">' + head(k.title, FLOWN.hook[0] + " · " + (i + 1) + "/" + sc.length, 0) +
-      '<div class="card"><p class="scene">' + esc(s.t) + "</p>" +
+      '<div class="card hookcard">' + cikgu(s.ask ? "fikir" : "tunjuk", "hook-av") + '<p class="scene">' + esc(s.t) + "</p>" +
       (s.ask ? '<div class="why" style="background:transparent;padding:0"><b>' + L("Teka dulu: ", "Predict: ") + "</b>" + esc(s.ask.q) + '<div class="opts">' + shuffle(s.ask.o.map((o, j) => ({ o, ok: j === 0 }))).map((x) => '<button class="opt" data-ok="' + (x.ok ? 1 : 0) + '">' + esc(x.o) + "</button>").join("") + '</div><div id="why"></div></div>' : "") + "</div>" +
       '<div class="cta row"><button class="btn ghost" id="skip">' + L("Langkau cerita", "Skip story") + '</button><button class="btn" style="flex:1" id="nx"' + (s.ask ? " disabled" : "") + ">" + (last ? L("Mula lukis", "Start drawing") : L("Seterusnya", "Next")) + "</button></div></div>";
     bindBack();
-    $$(".opt").forEach((b) => b.addEventListener("click", () => { $$(".opt").forEach((x) => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("ok"); }); if (b.dataset.ok !== "1") { b.classList.add("no"); fx.shake(b); snd("no"); } else { fx.pop(b); snd("ok"); } $("#why").innerHTML = '<div class="why">' + esc(s.ask.w) + "</div>"; $("#nx").disabled = false; }));
+    $$(".opt").forEach((b) => b.addEventListener("click", () => { $$(".opt").forEach((x) => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("ok"); }); if (b.dataset.ok !== "1") { b.classList.add("no"); fx.shake(b); snd("no"); } else { fx.pop(b); snd("ok"); } $("#why").innerHTML = whyBox(b.dataset.ok === "1", s.ask.w); $("#nx").disabled = false; }));
     $("#nx").addEventListener("click", () => { if (last) advance(id, "hook"); else { i++; show(); } });
     $("#skip").addEventListener("click", () => advance(id, "hook"));
   };
@@ -879,7 +905,7 @@ function runIngat(id, isNew, fromQueue) {
     if ($("#frm")) $("#frm").addEventListener("click", () => { showFrame = true; show(); });
     $$("[data-clue]").forEach((b) => b.addEventListener("click", () => {
       const fid = b.dataset.clue, used = Object.keys(clued).length;
-      if (used >= free && !b.dataset.sure) { b.dataset.sure = 1; b.classList.add("warn"); toast(L("Talian hayat: klu ini menjadikan fakta " + fid + " dikira separuh. Ketik sekali lagi untuk guna.", "Lifeline: this clue makes " + fid + " count as half. Tap again to use it.")); return; }
+      if (used >= free && !b.dataset.sure) { b.dataset.sure = 1; b.classList.add("warn"); toast(cface("fikir") + L("Talian hayat: klu ini menjadikan fakta " + fid + " dikira separuh. Ketik sekali lagi untuk guna.", "Lifeline: this clue makes " + fid + " count as half. Tap again to use it.")); return; }
       clued[fid] = used >= free ? "paid" : "free"; snd("tap"); show();
     }));
     $("#ph").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; photo = await shrink(f, 1100, "image/jpeg", 0.75); show(); });
@@ -916,7 +942,7 @@ async function result(id, res, mult, prevStatus, isNew) {
     '<div class="scorering">' + ring(p, 150, 12, '<text x="75" y="80" text-anchor="middle" class="lvn" style="font-size:44px"><tspan id="sc">0</tspan></text><text x="75" y="104" text-anchor="middle" class="lvt">' + L("daripada ", "of ") + a.n + "</text>") + "</div>" +
     (prev ? '<div class="delta"><span>' + prev.c + "<small>" + esc(prev.date) + '</small></span><span class="arrow">→</span><span>' + a.c + "<small>" + L("hari ni", "today") + "</small></span></div>" : "") +
     '<p class="row chips" style="justify-content:center">' + (res.parts.length ? res.parts.map(([ev, xp]) => '<span class="chip xpchip">+' + xp * mult + " " + esc(names[ev] || ev) + "</span>").join("") : '<span class="chip">0 XP</span>') + (mult > 1 ? '<span class="chip st-gold">× 2 Gandaan</span>' : "") + "</p>" +
-    '<p class="resmsg">' + esc(msg) + "</p>" + (a.missed && a.missed.length ? '<p class="muted small">' + L("Belum lekat: ", "Not yet: ") + a.missed.join(", ") + "</p>" : "") + stLabel(status(id)) + "</div>" +
+    coach(res.early ? "satu" : improved || p >= 0.9 ? "tepuk" : p >= JE.CFG.PASS ? "bagus" : "fikir", esc(msg), "rescoach") + (a.missed && a.missed.length ? '<p class="muted small">' + L("Belum lekat: ", "Not yet: ") + a.missed.join(", ") + "</p>" : "") + stLabel(status(id)) + "</div>" +
     '<div class="cta"><button class="btn wide big3d" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
   fx.count($("#sc"), a.c, 800);
   const arc = $(".scorering .arc"); if (arc && !RM()) arc.animate([{ strokeDasharray: "0 999" }, { strokeDasharray: arc.getAttribute("stroke-dasharray") }], { duration: 900, easing: "cubic-bezier(.3,0,.2,1)" });
@@ -943,7 +969,7 @@ function stepJawab(id, inFlow) {
   $$("textarea[data-j]").forEach((x, i) => { if (vals[i]) x.value = vals[i]; });
   $$("[data-jk]").forEach((b) => b.addEventListener("click", () => {
     const j = +b.dataset.jk, q = it.parts[j], paid = usedJ >= freeJ;
-    if (paid && !b.dataset.sure) { b.dataset.sure = 1; b.classList.add("warn"); toast(L("Talian hayat: klu ini menolak 1 markah untuk bahagian ini. Ketik sekali lagi untuk guna.", "Lifeline: this clue takes 1 mark off this part. Tap again to use it.")); return; }
+    if (paid && !b.dataset.sure) { b.dataset.sure = 1; b.classList.add("warn"); toast(cface("fikir") + L("Talian hayat: klu ini menolak 1 markah untuk bahagian ini. Ketik sekali lagi untuk guna.", "Lifeline: this clue takes 1 mark off this part. Tap again to use it.")); return; }
     const sc = q.scheme[hints[j].length], words = String(sc).split(" "); hints[j].push({ text: words.slice(0, Math.min(4, Math.max(2, Math.ceil(words.length / 3)))).join(" ") + " …", paid }); usedJ++; snd("tap"); paint();
   }));
   if ($("#later")) $("#later").addEventListener("click", () => { c.flow.jawabSkip = 1; save(); runNew(id); });
@@ -977,13 +1003,13 @@ function runKilat() {
     $$(".opt").forEach((b) => b.addEventListener("click", () => {
       const j = +b.dataset.j, ok = o[j].ok; if (ok) { right++; combo++; snd("ok"); fx.pop(b); } else { combo = 0; miss.push(it.id + "#" + it.j); snd("no"); fx.shake(b); }
       $$(".opt").forEach((x, i) => { x.disabled = true; if (o[i].ok) x.classList.add("ok"); else if (i === j) x.classList.add("no"); });
-      $("#why").innerHTML = '<div class="why">' + esc(it.q.w) + '</div><div class="row" style="margin-top:10px"><button class="btn" id="nq">' + L("Seterusnya", "Next") + "</button></div>";
+      $("#why").innerHTML = whyBox(ok, it.q.w) + '<div class="row" style="margin-top:10px"><button class="btn" id="nq">' + L("Seterusnya", "Next") + "</button></div>";
       $("#nq").focus(); $("#nq").addEventListener("click", () => { n++; one(); });
     }));
   };
   const fin = () => {
     stopTimer(); S.kilat.push({ date: today(), right, total: n, miss }); markDone("kilat"); save();
-    view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><h2>Kilat</h2><div class="big">' + right + " / " + n + '</div><p class="muted">' + L("Pemanasan sahaja; tiada XP.", "Warm-up only; no XP.") + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+    view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result">' + cikgu(n && right / n >= 0.8 ? "tepuk" : "kad", "end-av") + '<h2>Kilat</h2><div class="big">' + right + " / " + n + '</div><p class="muted">' + L("Pemanasan sahaja; tiada XP.", "Warm-up only; no XP.") + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
     $("#nx").addEventListener("click", () => { location.hash = "hari-ini"; route(); });
   };
   one();

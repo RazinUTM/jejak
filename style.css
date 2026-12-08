@@ -591,3 +591,130 @@ body.in-chat main { max-width: 760px; padding-top: 10px; padding-bottom: 0; }
 .mt.d { font-weight: 800; color: var(--primary); text-align: center; }
 .mt.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
 .mt.ok { border-color: var(--green); opacity: .55; }
+
+/* =====================================================================
+   v9: pastel surfaces drawn from Cikgu's clothes, plus Cikgu herself.
+   Saturated gradients stay only on small art (card thumbnails, explore icons); big surfaces are pastel with dark ink.
+   ===================================================================== */
+.p-sage   { --pb: #E3F0DF; --pi: #2F5E37; --pd: #7FB98A; }
+.p-peach  { --pb: #FCE6D6; --pi: #8A3F15; --pd: #F0A37A; }
+.p-lilac  { --pb: #ECE4F8; --pi: #4F338A; --pd: #A88BDB; }
+.p-blush  { --pb: #FAE1EA; --pi: #8E2852; --pd: #E68AAE; }
+.p-blue   { --pb: #E0EAF8; --pi: #24508A; --pd: #7FA6DD; }
+.p-butter { --pb: #FBF2CF; --pi: #6B4E00; --pd: #E3C35A; }
+:root:not([data-theme="light"]) .p-sage   { --pb: #22392f; --pi: #BFE6C6; --pd: #5FA36C; }
+:root:not([data-theme="light"]) .p-peach  { --pb: #3d2b2a; --pi: #FFD3B8; --pd: #D7845A; }
+:root:not([data-theme="light"]) .p-lilac  { --pb: #2f2a55; --pi: #DCCDFB; --pd: #8F72CC; }
+:root:not([data-theme="light"]) .p-blush  { --pb: #3b2540; --pi: #FFC9DD; --pd: #CF6E96; }
+:root:not([data-theme="light"]) .p-blue   { --pb: #1f2f52; --pi: #C9DCFA; --pd: #5F8BCB; }
+:root:not([data-theme="light"]) .p-butter { --pb: #393420; --pi: #F7E4A1; --pd: #C7A43C; }
+
+.cikgu { display: block; height: auto; user-select: none; pointer-events: none; }
+
+/* hero */
+.hhero2 { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: 200px; border-radius: 28px; padding: 20px 0 0 20px; color: #2a2150;
+  background: radial-gradient(120% 90% at 100% 0%, #FBE3EC 0%, transparent 55%), linear-gradient(140deg, #EDE6FB 0%, #E3ECFB 55%, #FCEBDD 100%); box-shadow: var(--shadow-s); }
+:root:not([data-theme="light"]) .hhero2 { color: #F1ECFF; background: radial-gradient(120% 90% at 100% 0%, #4a2d55 0%, transparent 55%), linear-gradient(140deg, #2c2758 0%, #1f2f58 60%, #3c2c3a 100%); }
+.hhero2 .hh-txt { position: relative; z-index: 1; flex: 1; display: grid; gap: 6px; align-content: start; padding-bottom: 20px; max-width: 58%; }
+.hhero2 .hi { font-weight: 600; opacity: .8; font-size: .95em; }
+.hhero2 h1 { color: inherit; font-size: 1.5em; margin: 0; }
+.hh-say { margin: 2px 0 6px; font-size: .93em; line-height: 1.45; opacity: .9; }
+.hh-cta { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: #241d47; color: #fff; font-weight: 700; text-decoration: none; font-size: .95em; }
+:root:not([data-theme="light"]) .hh-cta { background: #F1ECFF; color: #241d47; }
+.hh-cta:hover { filter: brightness(1.12); }
+.hh-av { position: absolute; right: -6px; bottom: 0; width: auto; height: 190px; }
+@media (max-width: 380px) { .hhero2 .hh-txt { max-width: 62%; } .hh-av { height: 160px; right: -18px; } }
+
+/* stat tiles */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { display: grid; gap: 2px; padding: 12px; border-radius: 20px; background: var(--pb); color: var(--pi); text-decoration: none; }
+.stat .st-h { font-size: 12px; font-weight: 600; opacity: .85; }
+.stat .st-row { display: flex; align-items: baseline; gap: 4px; }
+.stat .st-row .num { font-size: 1.9em; line-height: 1; }
+.stat .st-row small { font-weight: 600; opacity: .8; }
+.stat .st-row .ring { margin-left: auto; align-self: center; }
+.stat .st-s { font-size: 11.5px; opacity: .85; line-height: 1.3; }
+
+/* chapter picker */
+.pick2 { display: grid; gap: 10px; }
+.pick2 h3 { margin: 8px 2px 0; }
+.chgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.chb { display: grid; gap: 2px; text-align: left; border: 0; padding: 10px 12px; border-radius: 16px; background: var(--pb); color: var(--pi); cursor: pointer; min-height: 72px; align-content: start; }
+.chb .chb-n { font-size: 12px; font-weight: 700; opacity: .8; }
+.chb b { font-size: .9em; line-height: 1.3; font-weight: 600; }
+.chb:hover { outline: 2px solid var(--pd); }
+
+/* coach: Cikgu + speech bubble */
+.coach { display: flex; align-items: flex-end; gap: 6px; }
+.coach .cikgu { width: 74px; flex: none; margin-bottom: -2px; }
+.coach .bubble { position: relative; flex: 1; padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--surface); box-shadow: var(--shadow-s); font-size: .93em; line-height: 1.45; margin-bottom: 14px; }
+.coach .bubble::before { content: ""; position: absolute; left: -6px; bottom: 10px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.card .coach .bubble, .coach.card .bubble { background: var(--surface2); box-shadow: none; }
+.coach.card { padding: 12px 14px 0; }
+.daycoach { margin: 4px 0 6px; }
+.rescoach { justify-content: center; text-align: left; margin: 10px 0 4px; }
+.rescoach .cikgu { width: 84px; }
+
+/* mood cards with Cikgu */
+.moodc2 { position: relative; overflow: hidden; display: grid; gap: 2px; align-content: start; min-height: 132px; padding: 12px; border-radius: 20px; background: var(--pb); color: var(--pi); text-decoration: none; }
+.moodc2 b { font-size: 1.15em; font-family: "Space Grotesk", Inter, sans-serif; position: relative; z-index: 1; }
+.moodc2 span { font-size: 12px; line-height: 1.3; position: relative; z-index: 1; max-width: 80%; }
+.moodc2 .cikgu { position: absolute; right: -10px; bottom: -6px; height: 92px; width: auto; transition: transform .2s; }
+.moodc2:hover .cikgu { transform: translateY(-4px); }
+
+/* chapter progress bars */
+.chart { display: grid; gap: 14px; }
+.ch-row { display: grid; grid-template-columns: 28px 1fr; gap: 6px; align-items: end; }
+.ch-f { font-weight: 700; font-size: 13px; color: var(--muted); padding-bottom: 30px; }
+.cbars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+.cbar { display: grid; gap: 3px; justify-items: center; border: 0; background: none; padding: 0; cursor: pointer; color: var(--text); }
+.cb-t { position: relative; width: 100%; height: 74px; border-radius: 10px; background: var(--pb); overflow: hidden; }
+.cb-t i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--pd); border-radius: 10px; }
+.cb-n { font-size: 12px; font-weight: 700; }
+.cb-v { font-size: 10px; color: var(--muted); }
+.cbar:hover .cb-t { outline: 2px solid var(--pd); }
+
+/* mood heads + infographic hero: pastel with Cikgu peeking */
+.moodhead { position: relative; overflow: hidden; min-height: 96px; padding-right: 110px; color: var(--pi); }
+.moodhead.m-baca { --pb: #E0EAF8; --pi: #24508A; } .moodhead.m-jawab { --pb: #FCE6D6; --pi: #8A3F15; } .moodhead.m-main { --pb: #E3F0DF; --pi: #2F5E37; }
+:root:not([data-theme="light"]) .moodhead.m-baca { --pb: #1f2f52; --pi: #C9DCFA; }
+:root:not([data-theme="light"]) .moodhead.m-jawab { --pb: #3d2b2a; --pi: #FFD3B8; }
+:root:not([data-theme="light"]) .moodhead.m-main { --pb: #22392f; --pi: #BFE6C6; }
+.moodhead.m-baca, .moodhead.m-jawab, .moodhead.m-main { background: var(--pb); }
+.moodhead h1 { color: var(--pi); }
+.moodhead .back2, .ig-hero .back2 { background: color-mix(in srgb, var(--pi) 12%, transparent); color: var(--pi); }
+.mh-av { position: absolute; right: 4px; bottom: -4px; height: 112px; width: auto; }
+.ig-hero { overflow: hidden; background: var(--pb); color: var(--pi); padding-right: 118px; min-height: 150px; }
+.ig-hero h1 { color: var(--pi); }
+.ig-av { position: absolute; right: 0; bottom: -4px; height: 150px; width: auto; }
+
+/* tinted reading cards */
+.story.p-butter, .tlcard, .ig-panel[class*="p-"] { background: var(--pb); box-shadow: none; }
+.story.p-butter h2, .tlcard h2, .ig-panel[class*="p-"] h2 { color: var(--pi); }
+.ig-panel[class*="p-"] .ig-no { background: var(--pd); color: #fff; }
+:root:not([data-theme="light"]) .ig-panel[class*="p-"] .ig-no { color: #12142a; }
+.tlcard .tl-dot { fill: var(--pd); }
+.ig-panel[class*="p-"] .muted { color: color-mix(in srgb, var(--pi) 70%, var(--text)); }
+
+/* Hari Ini modules: a pastel number badge per module */
+.mod[class*="p-"] .mod-n { background: var(--pb); color: var(--pi); }
+.mod.next[class*="p-"] { border-color: var(--pd); }
+.mod.next[class*="p-"] .mod-n { background: var(--pd); color: #fff; }
+.mod.done .mod-n { background: color-mix(in srgb, var(--green) 18%, var(--surface)); color: var(--green); }
+
+/* answer feedback with Cikgu's face */
+.cface { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; background: var(--surface2); display: block; }
+.cface .cikgu, .gface .cikgu { width: 175%; max-width: none; height: auto; margin: -30% 0 0 -37.5%; }
+.why.coachy { display: flex; gap: 10px; align-items: flex-start; }
+.bub.ai .cface { width: 32px; height: 32px; }
+.gface { width: 52px; height: 52px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #E3ECFB, #EDE6FB); flex: none; display: block; }
+:root:not([data-theme="light"]) .gface { background: linear-gradient(160deg, #1f2f58, #2c2758); }
+.end-av { height: 150px; width: auto; margin: 0 auto 6px; }
+.endcard .end-av + h1 { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) { .moodc2 .cikgu { transition: none; } .moodc2:hover .cikgu { transform: none; } }
+.hookcard { position: relative; }
+.hook-av { float: right; height: 120px; width: auto; margin: -6px -8px 4px 8px; shape-outside: margin-box; }
+#toast .cface { width: 30px; height: 30px; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.hh-cta { white-space: nowrap; }
+@media (max-width: 380px) { .hh-cta { padding: 8px 14px; font-size: .88em; } .hh-av { height: 150px; right: -22px; } .moodc2 .cikgu { height: 74px; right: -14px; } .moodc2 span { max-width: 72%; } .moodc2 { min-height: 124px; } }
