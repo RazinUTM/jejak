@@ -882,3 +882,7 @@ h1, h2, h3 { letter-spacing: 0; }
 .qrseg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 .qrrow { justify-content: center; margin-top: 12px; }
 @media print { #btn-qr { display: none; } }
+
+/* "new version ready" bar (service worker update) */
+.swnew { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); padding: 10px 12px 10px 16px; border-radius: 16px; background: var(--surface); color: var(--text); border: 1px solid var(--primary); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); font-size: .9em; }
+.swnew .btn { padding: 8px 14px; white-space: nowrap; }
