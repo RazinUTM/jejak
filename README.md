@@ -60,6 +60,7 @@ Second group of the owner's improvement brief.
 - **Baca** ends with an activity for the card just read: the review if it is due, free recall if it is learned, the day's module if it is next, otherwise five free questions on that card (free practice marks nothing and logs nothing).
 - **Galeri** shows the pupil's drawings first and the undrawn cards below.
 - **GURU-AI in context** (`openGuru()`): from a practice question, a wrong answer or the structured answer, the card travels with the question and "Kembali" returns to the task where it was (the draft is kept by the task). Offline, a hint names the card, the part and the page instead of giving the fact; a search puts the chosen chapter first, shows pages and labels results from other chapters. Online, the card id is sent as `where.anchor`.
+- **Objective explanations.** 187 of the 221 questions whose explanation was only a page number now quote the card fact that supports the right answer, with its page. Only a fact containing every significant word of the right answer was used; the other 34 still show the page alone and need a sentence written from the textbook.
 - **Malam Arkib** (parents): one of the child's own drawings each week, an opening question and a follow-up about one part of the card (a part with facts missed in the last recall, when there is one). The longer list only covers chapters he has started.
 
 ## v3 (7 Dec 2026): modern look and GURU-AI
