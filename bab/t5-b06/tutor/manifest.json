@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b06",
+ "title": "Tingkatan 5 Bab 6: Cabaran Selepas Pembentukan Malaysia",
+ "folder": "bab/t5-b06",
+ "sections": [
+  {
+   "id": "t5-b06-k1",
+   "view": "kad",
+   "anchor": "t5-b06-k1",
+   "title_en": "Cabaran dalaman dan pemisahan Singapura",
+   "title_ms": "Cabaran dalaman dan pemisahan Singapura"
+  },
+  {
+   "id": "t5-b06-k2",
+   "view": "kad",
+   "anchor": "t5-b06-k2",
+   "title_en": "Menangani ancaman komunis selepas 1963",
+   "title_ms": "Menangani ancaman komunis selepas 1963"
+  },
+  {
+   "id": "t5-b06-k3",
+   "view": "kad",
+   "anchor": "t5-b06-k3",
+   "title_en": "Pembangunan ekonomi dan Peristiwa 13 Mei 1969",
+   "title_ms": "Pembangunan ekonomi dan Peristiwa 13 Mei 1969"
+  }
+ ]
+}

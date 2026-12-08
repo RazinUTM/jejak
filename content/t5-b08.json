@@ -1,0 +1,996 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 8. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b08",
+  "form": 5,
+  "no": 8,
+  "title": "Membina Kemakmuran Negara",
+  "era": "1970 – 2000"
+ },
+ "cards": [
+  {
+   "id": "t5-b08-k1",
+   "title": "Dasar Ekonomi Baru: matlamat dan pelaksanaan",
+   "sub": "8.1 – 8.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "1970. Selepas 13 Mei, MAPEN dan pakar ekonomi dari Malaysia, Norway dan Britain duduk semeja. Lahirlah satu dasar untuk 20 tahun.",
+      "ask": {
+       "q": "Strategi serampang dua mata DEB ialah…",
+       "o": [
+        "membasmi kemiskinan dan menyusun semula masyarakat",
+        "menaikkan cukai dan menutup kilang",
+        "mengeksport getah dan bijih timah sahaja"
+       ],
+       "w": "Hlm. 167."
+      }
+     },
+     {
+      "t": "20 Disember 1974. Tun Abdul Razak melancarkan rancangan untuk memastikan setiap inci tanah dikerjakan.",
+      "ask": {
+       "q": "Apakah nama rancangan itu?",
+       "o": [
+        "Rancangan Buku Hijau",
+        "Rancangan Briggs",
+        "Operasi Hammer"
+       ],
+       "w": "Hlm. 169."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "DEB dilaksanakan 20 tahun (1970 hingga 1990) melalui Rangka Rancangan Jangka Panjang Pertama (RRJP1)",
+     "page": 166,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "MAPEN ditubuhkan Januari 1970; pakar DEB termasuk Dr. Rais Saniman, Dr. Just Faaland dan Dr. Jack R. Parkinson",
+     "page": 166,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Matlamat DEB: perpaduan melalui strategi serampang dua mata, membasmi kemiskinan dan menyusun semula masyarakat",
+     "page": 167,
+     "tags": [
+      "matlamat"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Luar bandar: penerokaan tanah, bantuan peralatan, subsidi benih dan baja, kredit melalui Gerakan Koperasi",
+     "page": 168,
+     "tags": [
+      "pelaksanaan"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Rancangan Buku Hijau dilancarkan Tun Abdul Razak pada 20 Disember 1974 untuk menggunakan tanah sepenuhnya",
+     "page": 169,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "LKIM (1971) memodenkan perikanan; LPN (1971) menstabilkan harga padi dan menjadi BERNAS pada 1994",
+     "page": 169,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Peneroka FELDA diberi 10 ekar tanah dan rumah; FELDA bekerjasama dengan Yayasan Sabah dan SALCRA (1976)",
+     "page": 170,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "Felda Lurah Bilut (1957) menerima peneroka pelbagai kaum: 400 Melayu dan 169 Cina pada peringkat awal",
+     "page": 171,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Pembangunan wilayah: KEJORA, KETENGAH, DARA dan KESEDAR; UDA (1971) membangunkan bandar baharu",
+     "page": 171,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "PNB ditubuhkan 17 Mac 1978; ASN dan ASB memudahkan bumiputera memiliki saham",
+     "page": 172,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Industri Kecil dan Sederhana (IKS) seperti kraf tangan, makanan, pakaian dan inap desa digalakkan",
+     "page": 172,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Tenaga kerja mahir dilatih melalui sekolah teknik dan vokasional, politeknik, UTM dan ITM",
+     "page": 173,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Felda Lurah Bilut",
+     "date": "1957",
+     "show": "1957"
+    },
+    {
+     "id": "E2",
+     "label": "DEB bermula",
+     "date": "1970",
+     "show": "1970"
+    },
+    {
+     "id": "E3",
+     "label": "LKIM, LPN dan UDA ditubuhkan",
+     "date": "1971",
+     "show": "1971"
+    },
+    {
+     "id": "E4",
+     "label": "Rancangan Buku Hijau",
+     "date": "1974-12-20",
+     "show": "20 Dis 1974"
+    },
+    {
+     "id": "E5",
+     "label": "PNB ditubuhkan",
+     "date": "1978-03-17",
+     "show": "17 Mac 1978"
+    },
+    {
+     "id": "E6",
+     "label": "DEB berakhir",
+     "date": "1990",
+     "show": "1990"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Dasar Ekonomi Baru dilancarkan pada tahun 1970.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua strategi DEB.",
+       "m": 2,
+       "scheme": [
+        "Membasmi kemiskinan tanpa mengira kaum",
+        "Menyusun semula masyarakat",
+        "Menghapuskan pengenalan kaum mengikut fungsi ekonomi"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peranan agensi kerajaan dalam pelaksanaan DEB.",
+       "m": 4,
+       "scheme": [
+        "FELDA membuka tanah baharu",
+        "LKIM memodenkan perikanan",
+        "LPN menstabilkan harga padi",
+        "UDA membangunkan bandar baharu",
+        "PNB menambah pemilikan saham bumiputera"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah DEB penting untuk perpaduan kaum? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Kurangkan jurang ekonomi",
+        "Peluang adil kepada semua kaum",
+        "Elak ketegangan seperti 1969",
+        "Kemakmuran dikongsi"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "DEB dilaksanakan dalam tempoh…",
+     "o": [
+      "1970 hingga 1990",
+      "1957 hingga 1970",
+      "1991 hingga 2000",
+      "1966 hingga 1970"
+     ],
+     "w": "Hlm. 166."
+    },
+    {
+     "q": "Rancangan Buku Hijau dilancarkan pada…",
+     "o": [
+      "20 Disember 1974",
+      "17 Mac 1978",
+      "31 Ogos 1970",
+      "17 Jun 1991"
+     ],
+     "w": "Hlm. 169."
+    },
+    {
+     "q": "Agensi yang ditubuhkan untuk meningkatkan taraf hidup nelayan ialah…",
+     "o": [
+      "LKIM",
+      "LPN",
+      "UDA",
+      "KEJORA"
+     ],
+     "w": "Hlm. 169."
+    },
+    {
+     "q": "Permodalan Nasional Berhad (PNB) ditubuhkan pada…",
+     "o": [
+      "17 Mac 1978",
+      "20 Disember 1974",
+      "1971",
+      "1983"
+     ],
+     "w": "Hlm. 172."
+    },
+    {
+     "q": "Felda Lurah Bilut terletak di…",
+     "o": [
+      "Pahang",
+      "Johor",
+      "Negeri Sembilan",
+      "Kedah"
+     ],
+     "w": "Hlm. 171."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Pembentukan DEB",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Taraf hidup dan agensi",
+      "f": [
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Saham, IKS dan kemahiran",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "jalan 20 tahun",
+     "F2": "meja pakar tiga bendera",
+     "F3": "serampang dua mata",
+     "F4": "koperasi + baja",
+     "F5": "buku hijau + cangkul",
+     "F6": "bot nelayan + guni beras",
+     "F7": "rumah peneroka + 10 ekar",
+     "F8": "dua kaum di ladang getah",
+     "F9": "peta wilayah + bandar baru",
+     "F10": "sijil saham",
+     "F11": "gerai kraf",
+     "F12": "topi keledar politeknik"
+    }
+   }
+  },
+  {
+   "id": "t5-b08-k2",
+   "title": "Dasar Pembangunan Nasional",
+   "sub": "8.3 – 8.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "17 Jun 1991. DEB sudah tamat. Tun Dr. Mahathir melancarkan dasar baharu untuk sepuluh tahun seterusnya.",
+      "ask": {
+       "q": "DPN merupakan…",
+       "o": [
+        "kesinambungan DEB menuju Wawasan 2020",
+        "pengganti Rukun Negara",
+        "dasar luar negara"
+       ],
+       "w": "Hlm. 174."
+      }
+     },
+     {
+      "t": "Seorang belia kampung belajar kimpalan di ILP dan memasak di Giatmara. Kemahiran itu membawanya keluar dari kemiskinan.",
+      "ask": {
+       "q": "Ini contoh usaha DPN untuk…",
+       "o": [
+        "membasmi kemiskinan",
+        "menghapuskan pertanian",
+        "mengurangkan sekolah"
+       ],
+       "w": "Hlm. 176."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "DPN dilancarkan Tun Dr. Mahathir Mohamad pada 17 Jun 1991 sebagai kesinambungan DEB",
+     "page": 174,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "DPN dilaksanakan 10 tahun (1991 hingga 2000) melalui RRJP2 untuk menjadikan Malaysia negara maju berdasarkan Wawasan 2020",
+     "page": 174,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Matlamat DPN: perpaduan negara melalui pengagihan kekayaan dan pembangunan seimbang; dilaksanakan melalui RMK6 dan RMK7",
+     "page": 174,
+     "tags": [
+      "matlamat"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Objektif DPN: masyarakat bersatu padu, kestabilan sosial dan politik, pembangunan ekonomi berterusan",
+     "page": 175,
+     "tags": [
+      "objektif"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Strategi ekonomi DPN: penglibatan swasta, sains dan teknologi, tanam semula dan pemilikan saham bumiputera",
+     "page": 175,
+     "tags": [
+      "strategi"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Strategi sosial dan fizikal: pendidikan untuk golongan miskin, kemudahan asas dan pembangunan mapan",
+     "page": 175,
+     "tags": [
+      "strategi"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Pembasmian kemiskinan: subsidi kepada penanam padi dan nelayan; latihan belia di Giatmara dan Institut Latihan Perindustrian (ILP)",
+     "page": 176,
+     "tags": [
+      "pelaksanaan"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Penyusunan semula masyarakat melalui Masyarakat Perdagangan dan Perindustrian Bumiputera (MPPB), selaras Perkara 153",
+     "page": 177,
+     "tags": [
+      "pelaksanaan"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Kontrak, kuota, lesen dan usaha sama bumiputera dengan bukan bumiputera digalakkan",
+     "page": 177,
+     "tags": [
+      "pelaksanaan"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Sasaran sekurang-kurangnya 30 peratus pemilikan bumiputera dalam sektor moden melalui MARA, PERNAS dan PKEN",
+     "page": 178,
+     "tags": [
+      "pelaksanaan"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Dasar penswastaan dilancarkan Tun Dr. Mahathir pada Mac 1983 untuk meningkatkan produktiviti",
+     "page": 178,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Pembangunan wilayah DPN: MARDI dan pertanian pintar, kilang di negeri kurang maju sebagai pusat pertumbuhan baharu",
+     "page": 179,
+     "tags": [
+      "pelaksanaan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Dasar penswastaan",
+     "date": "1983-03",
+     "show": "Mac 1983"
+    },
+    {
+     "id": "E2",
+     "label": "DEB dan RRJP1 berakhir",
+     "date": "1990",
+     "show": "1990"
+    },
+    {
+     "id": "E3",
+     "label": "DPN dilancarkan",
+     "date": "1991-06-17",
+     "show": "17 Jun 1991"
+    },
+    {
+     "id": "E4",
+     "label": "DPN berakhir",
+     "date": "2000",
+     "show": "2000"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Dasar Pembangunan Nasional meneruskan usaha DEB.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua objektif DPN.",
+       "m": 2,
+       "scheme": [
+        "Masyarakat bersatu padu",
+        "Kestabilan sosial dan politik",
+        "Pembangunan ekonomi berterusan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan pelaksanaan DPN untuk membasmi kemiskinan dan menyusun semula masyarakat.",
+       "m": 4,
+       "scheme": [
+        "Subsidi kepada penanam padi dan nelayan",
+        "Latihan di Giatmara dan ILP",
+        "MPPB selaras Perkara 153",
+        "Sasaran 30 peratus saham bumiputera",
+        "Penswastaan melalui MARA, PERNAS dan PKEN"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah latihan kemahiran penting untuk belia hari ini? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Pekerjaan berpendapatan tinggi",
+        "Keperluan industri",
+        "Keluar daripada kemiskinan",
+        "Keusahawanan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "DPN dilancarkan oleh…",
+     "o": [
+      "Tun Dr. Mahathir Mohamad",
+      "Tun Abdul Razak",
+      "Tun Hussein Onn",
+      "Tunku Abdul Rahman"
+     ],
+     "w": "17 Jun 1991 (hlm. 174)."
+    },
+    {
+     "q": "DPN dilaksanakan melalui…",
+     "o": [
+      "RRJP2",
+      "RRJP1",
+      "Rancangan Buku Hijau",
+      "Rancangan Malaysia Pertama"
+     ],
+     "w": "Hlm. 174."
+    },
+    {
+     "q": "Sasaran pemilikan bumiputera dalam sektor moden ialah sekurang-kurangnya…",
+     "o": [
+      "30 peratus",
+      "10 peratus",
+      "50 peratus",
+      "70 peratus"
+     ],
+     "w": "Hlm. 178."
+    },
+    {
+     "q": "Pusat latihan kemahiran belia di bawah DPN termasuk…",
+     "o": [
+      "Giatmara",
+      "PNB",
+      "LKIM",
+      "UDA"
+     ],
+     "w": "Hlm. 176."
+    },
+    {
+     "q": "Dasar penswastaan dilancarkan pada…",
+     "o": [
+      "Mac 1983",
+      "Jun 1991",
+      "Mac 1978",
+      "Disember 1974"
+     ],
+     "w": "Hlm. 178."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Latar dan matlamat",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Strategi",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Pelaksanaan",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tongkat DEB diserahkan \"1991\"",
+     "F2": "tangga ke \"2020\"",
+     "F3": "kek dibahagi rata",
+     "F4": "tiga tiang",
+     "F5": "mikroskop + sijil saham",
+     "F6": "buku + pokok hijau",
+     "F7": "topeng kimpalan + topi cef",
+     "F8": "beg bimbit + \"153\"",
+     "F9": "jabat tangan perniagaan",
+     "F10": "carta pai 30%",
+     "F11": "kunci diserahkan swasta",
+     "F12": "dron di sawah"
+    }
+   }
+  },
+  {
+   "id": "t5-b08-k3",
+   "title": "Pencapaian DEB dan DPN",
+   "sub": "8.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "1970: hampir separuh rakyat miskin. 2000: kurang daripada satu dalam sepuluh.",
+      "ask": {
+       "q": "Kadar kemiskinan pada 1970 ialah…",
+       "o": [
+        "49.3 peratus",
+        "17.1 peratus",
+        "7.2 peratus"
+       ],
+       "w": "Hlm. 180."
+      }
+     },
+     {
+      "t": "1 September 1985. Proton Saga, kereta nasional pertama, keluar dari kilang.",
+      "ask": {
+       "q": "PROTON ditubuhkan pada…",
+       "o": [
+        "7 Mei 1983",
+        "1993",
+        "1980"
+       ],
+       "w": "Hlm. 187."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Pencapaian DEB dan DPN dilihat dari aspek sosial dan aspek ekonomi",
+     "page": 180,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Kadar kemiskinan turun daripada 49.3 peratus (1970) kepada 17.1 peratus (1990) di bawah DEB",
+     "page": 180,
+     "tags": [
+      "sosial"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Di bawah DPN, kadar kemiskinan turun kepada 7.2 peratus pada tahun 2000",
+     "page": 180,
+     "tags": [
+      "sosial"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Muncul golongan pertengahan: profesional, pemodal, teknikal, pentadbiran dan pengurusan",
+     "page": 181,
+     "tags": [
+      "sosial"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Masyarakat Perdagangan dan Perindustrian Bumiputera melahirkan tokoh perbankan, korporat dan usahawan",
+     "page": 182,
+     "tags": [
+      "sosial"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Selepas 1990, institusi pendidikan kerajaan dan swasta berkembang dan lahir graduan sains dan teknologi",
+     "page": 182,
+     "tags": [
+      "sosial"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Pengangkutan moden seperti MRT dan Lebuhraya Pantai Timur memudahkan ekonomi dan integrasi Semenanjung dengan Borneo",
+     "page": 183,
+     "tags": [
+      "sosial"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Felda Segitiga Jengka berkembang menjadi Bandar Tun Abdul Razak pada 7 Julai 2011",
+     "page": 184,
+     "tags": [
+      "sosial",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "HICOM ditubuhkan 1980 untuk industri berat seperti limbungan Pasir Gudang, keluli Perai dan loji gas Bintulu",
+     "page": 185,
+     "tags": [
+      "ekonomi",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Kawasan perindustrian baharu: estet perindustrian, Zon Perindustrian Bebas dan taman teknologi perindustrian",
+     "page": 186,
+     "tags": [
+      "ekonomi"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "PROTON ditubuhkan 7 Mei 1983 dan PERODUA pada 1993; MODENAS mengeluarkan motosikal nasional",
+     "page": 187,
+     "tags": [
+      "ekonomi",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Proton Saga, kereta nasional pertama, dilancarkan pada 1 September 1985",
+     "page": 187,
+     "tags": [
+      "ekonomi",
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Kemiskinan 49.3%",
+     "date": "1970",
+     "show": "1970"
+    },
+    {
+     "id": "E2",
+     "label": "HICOM ditubuhkan",
+     "date": "1980",
+     "show": "1980"
+    },
+    {
+     "id": "E3",
+     "label": "PROTON ditubuhkan",
+     "date": "1983-05-07",
+     "show": "7 Mei 1983"
+    },
+    {
+     "id": "E4",
+     "label": "Proton Saga dilancarkan",
+     "date": "1985-09-01",
+     "show": "1 Sep 1985"
+    },
+    {
+     "id": "E5",
+     "label": "Kemiskinan 17.1%",
+     "date": "1990",
+     "show": "1990"
+    },
+    {
+     "id": "E6",
+     "label": "PERODUA ditubuhkan",
+     "date": "1993",
+     "show": "1993"
+    },
+    {
+     "id": "E7",
+     "label": "Kemiskinan 7.2%",
+     "date": "2000",
+     "show": "2000"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "DEB dan DPN membawa perubahan besar kepada ekonomi dan taraf hidup rakyat.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua pencapaian sosial DEB dan DPN.",
+       "m": 2,
+       "scheme": [
+        "Kadar kemiskinan menurun",
+        "Kualiti hidup meningkat",
+        "Golongan pertengahan muncul",
+        "Pendidikan berkembang",
+        "Pengangkutan moden",
+        "Bandar baharu"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan pencapaian ekonomi DEB dan DPN.",
+       "m": 4,
+       "scheme": [
+        "HICOM dan industri berat",
+        "Kawasan perindustrian baharu",
+        "Zon Perindustrian Bebas",
+        "PROTON dan PERODUA",
+        "Proton Saga 1985"
+       ]
+      },
+      {
+       "q": "(c) Bagaimanakah anda boleh menyumbang kepada kemakmuran negara pada masa depan?",
+       "m": 4,
+       "scheme": [
+        "Belajar bersungguh-sungguh",
+        "Kuasai sains dan teknologi",
+        "Menjadi usahawan",
+        "Menjaga harta awam"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Kadar kemiskinan pada tahun 1990 ialah…",
+     "o": [
+      "17.1 peratus",
+      "49.3 peratus",
+      "7.2 peratus",
+      "30 peratus"
+     ],
+     "w": "Hlm. 180."
+    },
+    {
+     "q": "HICOM ditubuhkan untuk mengendalikan…",
+     "o": [
+      "industri berat berteknologi tinggi",
+      "perikanan",
+      "padi dan beras",
+      "pelancongan"
+     ],
+     "w": "1980 (hlm. 185)."
+    },
+    {
+     "q": "Kereta nasional pertama ialah…",
+     "o": [
+      "Proton Saga",
+      "Perodua Kancil",
+      "Proton Wira",
+      "Perodua Myvi"
+     ],
+     "w": "1 September 1985 (hlm. 187)."
+    },
+    {
+     "q": "Felda Segitiga Jengka kini dikenali sebagai…",
+     "o": [
+      "Bandar Tun Abdul Razak",
+      "Bandar Baru Uda",
+      "Bandar Tun Hussein Onn",
+      "Putrajaya"
+     ],
+     "w": "Hlm. 184."
+    },
+    {
+     "q": "PERODUA ditubuhkan pada…",
+     "o": [
+      "1993",
+      "1983",
+      "1985",
+      "1980"
+     ],
+     "w": "Hlm. 187."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Aspek sosial",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Aspek ekonomi",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "dua jalan: sosial dan ekonomi",
+     "F2": "graf menurun 49.3 ke 17.1",
+     "F3": "graf terus turun ke 7.2",
+     "F4": "jurutera, doktor, arkitek",
+     "F5": "beg bimbit usahawan",
+     "F6": "topi graduan",
+     "F7": "kereta api MRT",
+     "F8": "papan tanda Bandar Tun Abdul Razak",
+     "F9": "kapal + keluli + gas",
+     "F10": "pagar zon bebas cukai",
+     "F11": "dua kereta + motosikal",
+     "F12": "Proton Saga \"1/9/85\""
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan latar belakang dan matlamat DEB.",
+     "m": 6,
+     "scheme": [
+      [
+       "Latar belakang",
+       "selepas 13 Mei 1969",
+       "MAPEN Januari 1970"
+      ],
+      [
+       "Tempoh",
+       "20 tahun",
+       "RRJP1 1970 hingga 1990"
+      ],
+      [
+       "Matlamat",
+       "serampang dua mata",
+       "membasmi kemiskinan dan menyusun semula masyarakat"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan pelaksanaan DEB dan DPN.",
+     "m": 8,
+     "scheme": [
+      [
+       "Taraf hidup",
+       "Rancangan Buku Hijau",
+       "FELDA 10 ekar"
+      ],
+      [
+       "Agensi",
+       "LKIM dan LPN",
+       "KEJORA, DARA, UDA"
+      ],
+      [
+       "Saham",
+       "PNB, ASN, ASB",
+       "sasaran 30 peratus"
+      ],
+      [
+       "Kemahiran",
+       "politeknik dan ILP",
+       "Giatmara"
+      ]
+     ]
+    },
+    {
+     "q": "(c) DEB dan DPN berjaya mengubah taraf hidup rakyat. Bincangkan.",
+     "m": 6,
+     "scheme": [
+      [
+       "Kemiskinan",
+       "49.3 ke 7.2 peratus",
+       "1970 hingga 2000"
+      ],
+      [
+       "Golongan pertengahan",
+       "profesional",
+       "usahawan bumiputera"
+      ],
+      [
+       "Perindustrian",
+       "HICOM",
+       "PROTON dan PERODUA"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: serampang dua mata DEB dan tiga contoh pelaksanaannya.",
+  "Apakah beza DEB dan DPN dari segi tempoh, rangka rancangan dan matlamat?",
+  "Gunakan angka 49.3, 17.1 dan 7.2 untuk menerangkan kejayaan DEB dan DPN."
+ ]
+}

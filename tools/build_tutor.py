@@ -14,11 +14,11 @@ Usage: python3 tools/build_tutor.py   (run from the app folder)
 import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACKS = ["content/t4-b01.json", "content/t4-b02.json", "content/t4-b03.json", "content/t4-b04.json", "content/t4-b05.json", "content/t4-b06.json", "content/t4-b07.json", "content/t4-b08.json", "content/t4-b09.json", "content/t4-b10.json"]
+PACKS = ["content/t4-b01.json", "content/t4-b02.json", "content/t4-b03.json", "content/t4-b04.json", "content/t4-b05.json", "content/t4-b06.json", "content/t4-b07.json", "content/t4-b08.json", "content/t4-b09.json", "content/t4-b10.json", "content/t5-b01.json", "content/t5-b02.json", "content/t5-b03.json", "content/t5-b04.json", "content/t5-b05.json", "content/t5-b06.json", "content/t5-b07.json", "content/t5-b08.json", "content/t5-b09.json", "content/t5-b10.json"]
 
 
-def part_id(ch):          # "t4-b04" -> "b04" (rz-tutor-worker part pattern ^[a-z0-9]{1,8}$)
-    return ch["id"].split("-")[1]
+def part_id(ch):          # "t4-b04" -> "b04", "t5-b04" -> "t5b04" (rz-tutor-worker part pattern ^[a-z0-9]{1,8}$)
+    return ch["id"].split("-")[1] if ch["id"].startswith("t4-") else ch["id"].replace("-", "")
 
 
 def card_block(ch, c):

@@ -231,6 +231,226 @@
      "title_ms": "Kesan kemerdekaan dan prinsip kedaulatan"
     }
    ]
+  },
+  {
+   "part": "t5b01",
+   "folder": "bab/t5-b01",
+   "title": "Tingkatan 5 Bab 1: Kedaulatan Negara",
+   "sections": [
+    {
+     "id": "t5-b01-k1",
+     "title_en": "Konsep dan jenis kedaulatan",
+     "title_ms": "Konsep dan jenis kedaulatan"
+    },
+    {
+     "id": "t5-b01-k2",
+     "title_en": "Ciri dan kepentingan negara berdaulat",
+     "title_ms": "Ciri dan kepentingan negara berdaulat"
+    },
+    {
+     "id": "t5-b01-k3",
+     "title_en": "Langkah mempertahankan kedaulatan",
+     "title_ms": "Langkah mempertahankan kedaulatan"
+    }
+   ]
+  },
+  {
+   "part": "t5b02",
+   "folder": "bab/t5-b02",
+   "title": "Tingkatan 5 Bab 2: Perlembagaan Persekutuan",
+   "sections": [
+    {
+     "id": "t5-b02-k1",
+     "title_en": "Asas dan sejarah penggubalan perlembagaan",
+     "title_ms": "Asas dan sejarah penggubalan perlembagaan"
+    },
+    {
+     "id": "t5-b02-k2",
+     "title_en": "Ciri utama Perlembagaan Persekutuan",
+     "title_ms": "Ciri utama Perlembagaan Persekutuan"
+    },
+    {
+     "id": "t5-b02-k3",
+     "title_en": "Pindaan Perlembagaan 1963 dan 1965",
+     "title_ms": "Pindaan Perlembagaan 1963 dan 1965"
+    }
+   ]
+  },
+  {
+   "part": "t5b03",
+   "folder": "bab/t5-b03",
+   "title": "Tingkatan 5 Bab 3: Raja Berperlembagaan dan Demokrasi Berparlimen",
+   "sections": [
+    {
+     "id": "t5-b03-k1",
+     "title_en": "Pemerintahan beraja dari Melaka hingga merdeka",
+     "title_ms": "Pemerintahan beraja dari Melaka hingga merdeka"
+    },
+    {
+     "id": "t5-b03-k2",
+     "title_en": "Majlis Raja-Raja dan Yang di-Pertuan Agong",
+     "title_ms": "Majlis Raja-Raja dan Yang di-Pertuan Agong"
+    },
+    {
+     "id": "t5-b03-k3",
+     "title_en": "Demokrasi, pengasingan kuasa dan keunikannya",
+     "title_ms": "Demokrasi, pengasingan kuasa dan keunikannya"
+    }
+   ]
+  },
+  {
+   "part": "t5b04",
+   "folder": "bab/t5-b04",
+   "title": "Tingkatan 5 Bab 4: Sistem Persekutuan",
+   "sections": [
+    {
+     "id": "t5-b04-k1",
+     "title_en": "Sejarah sistem persekutuan 1895 hingga 1963",
+     "title_ms": "Sejarah sistem persekutuan 1895 hingga 1963"
+    },
+    {
+     "id": "t5-b04-k2",
+     "title_en": "Pembahagian kuasa dan faktor pengukuh",
+     "title_ms": "Pembahagian kuasa dan faktor pengukuh"
+    },
+    {
+     "id": "t5-b04-k3",
+     "title_en": "Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri",
+     "title_ms": "Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri"
+    }
+   ]
+  },
+  {
+   "part": "t5b05",
+   "folder": "bab/t5-b05",
+   "title": "Tingkatan 5 Bab 5: Pembentukan Malaysia",
+   "sections": [
+    {
+     "id": "t5-b05-k1",
+     "title_en": "Idea dan rasional pembentukan Malaysia",
+     "title_ms": "Idea dan rasional pembentukan Malaysia"
+    },
+    {
+     "id": "t5-b05-k2",
+     "title_en": "Reaksi dan langkah pembentukan Malaysia",
+     "title_ms": "Reaksi dan langkah pembentukan Malaysia"
+    },
+    {
+     "id": "t5-b05-k3",
+     "title_en": "Perjanjian Malaysia, pengisytiharan dan konfrontasi",
+     "title_ms": "Perjanjian Malaysia, pengisytiharan dan konfrontasi"
+    }
+   ]
+  },
+  {
+   "part": "t5b06",
+   "folder": "bab/t5-b06",
+   "title": "Tingkatan 5 Bab 6: Cabaran Selepas Pembentukan Malaysia",
+   "sections": [
+    {
+     "id": "t5-b06-k1",
+     "title_en": "Cabaran dalaman dan pemisahan Singapura",
+     "title_ms": "Cabaran dalaman dan pemisahan Singapura"
+    },
+    {
+     "id": "t5-b06-k2",
+     "title_en": "Menangani ancaman komunis selepas 1963",
+     "title_ms": "Menangani ancaman komunis selepas 1963"
+    },
+    {
+     "id": "t5-b06-k3",
+     "title_en": "Pembangunan ekonomi dan Peristiwa 13 Mei 1969",
+     "title_ms": "Pembangunan ekonomi dan Peristiwa 13 Mei 1969"
+    }
+   ]
+  },
+  {
+   "part": "t5b07",
+   "folder": "bab/t5-b07",
+   "title": "Tingkatan 5 Bab 7: Membina Kesejahteraan Negara",
+   "sections": [
+    {
+     "id": "t5-b07-k1",
+     "title_en": "Perpaduan, integrasi dan Dasar Pendidikan Kebangsaan",
+     "title_ms": "Perpaduan, integrasi dan Dasar Pendidikan Kebangsaan"
+    },
+    {
+     "id": "t5-b07-k2",
+     "title_en": "Bahasa Melayu dan Dasar Kebudayaan Kebangsaan",
+     "title_ms": "Bahasa Melayu dan Dasar Kebudayaan Kebangsaan"
+    },
+    {
+     "id": "t5-b07-k3",
+     "title_en": "Sukan dan Rukun Negara",
+     "title_ms": "Sukan dan Rukun Negara"
+    }
+   ]
+  },
+  {
+   "part": "t5b08",
+   "folder": "bab/t5-b08",
+   "title": "Tingkatan 5 Bab 8: Membina Kemakmuran Negara",
+   "sections": [
+    {
+     "id": "t5-b08-k1",
+     "title_en": "Dasar Ekonomi Baru: matlamat dan pelaksanaan",
+     "title_ms": "Dasar Ekonomi Baru: matlamat dan pelaksanaan"
+    },
+    {
+     "id": "t5-b08-k2",
+     "title_en": "Dasar Pembangunan Nasional",
+     "title_ms": "Dasar Pembangunan Nasional"
+    },
+    {
+     "id": "t5-b08-k3",
+     "title_en": "Pencapaian DEB dan DPN",
+     "title_ms": "Pencapaian DEB dan DPN"
+    }
+   ]
+  },
+  {
+   "part": "t5b09",
+   "folder": "bab/t5-b09",
+   "title": "Tingkatan 5 Bab 9: Dasar Luar Malaysia",
+   "sections": [
+    {
+     "id": "t5-b09-k1",
+     "title_en": "Latar belakang dan asas dasar luar",
+     "title_ms": "Latar belakang dan asas dasar luar"
+    },
+    {
+     "id": "t5-b09-k2",
+     "title_en": "PBB, Komanwel dan cabaran dasar luar",
+     "title_ms": "PBB, Komanwel dan cabaran dasar luar"
+    },
+    {
+     "id": "t5-b09-k3",
+     "title_en": "ASEAN, NAM dan OIC",
+     "title_ms": "ASEAN, NAM dan OIC"
+    }
+   ]
+  },
+  {
+   "part": "t5b10",
+   "folder": "bab/t5-b10",
+   "title": "Tingkatan 5 Bab 10: Kecemerlangan Malaysia di Persada Dunia",
+   "sections": [
+    {
+     "id": "t5-b10-k1",
+     "title_en": "Isu global dan ekonomi antarabangsa",
+     "title_ms": "Isu global dan ekonomi antarabangsa"
+    },
+    {
+     "id": "t5-b10-k2",
+     "title_en": "Kemanusiaan, keamanan dan kelestarian",
+     "title_ms": "Kemanusiaan, keamanan dan kelestarian"
+    },
+    {
+     "id": "t5-b10-k3",
+     "title_en": "Wawasan Malaysia menuju masa hadapan",
+     "title_ms": "Wawasan Malaysia menuju masa hadapan"
+    }
+   ]
   }
  ]
 }

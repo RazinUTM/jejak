@@ -1,0 +1,1025 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 9. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b09",
+  "form": 5,
+  "no": 9,
+  "title": "Dasar Luar Malaysia",
+  "era": "424 M – 2016"
+ },
+ "cards": [
+  {
+   "id": "t5-b09-k1",
+   "title": "Latar belakang dan asas dasar luar",
+   "sub": "9.1 – 9.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Tahun 424 Masihi. Sebuah kapal dari kerajaan P'an-p'an belayar ke China membawa utusan dan hadiah.",
+      "ask": {
+       "q": "Apakah yang dibuktikan oleh penghantaran utusan ini?",
+       "o": [
+        "Hubungan luar sudah wujud sebelum Melaka",
+        "Kerajaan itu dijajah China",
+        "Perdagangan dengan Eropah"
+       ],
+       "w": "Hlm. 194."
+      }
+     },
+     {
+      "t": "1974. Tun Abdul Razak berjabat tangan dengan Zhou Enlai di Beijing. Malaysia tidak lagi memilih kawan ikut ideologi.",
+      "ask": {
+       "q": "Apakah perubahan dasar luar pada zaman Tun Abdul Razak?",
+       "o": [
+        "Tidak memihak dan berbaik dengan semua negara",
+        "Probarat dan antikomunis",
+        "Menutup semua kedutaan"
+       ],
+       "w": "Hlm. 195."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "P'an-p'an menghantar utusan ke China pada 424 M, Langkasuka pada 523 M dan Chih-t'u pada 608 M",
+     "page": 194,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Kesultanan Melayu Melaka menjalin dua bentuk hubungan luar: diplomatik melalui utusan dan perdagangan",
+     "page": 194,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Kepentingan hubungan luar Melaka: kestabilan dan keselamatan, kemakmuran perdagangan, perakuan kedaulatan, pusat penyebaran Islam",
+     "page": 195,
+     "tags": [
+      "kepentingan"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Zaman British, hal ehwal luar negeri Melayu, NNS, Sarawak dan Sabah dikawal Pejabat Tanah Jajahan di London",
+     "page": 195,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Zaman Tunku Abdul Rahman dasar luar probarat dan antikomunis; zaman Tun Abdul Razak tidak memihak",
+     "page": 195,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Persediaan Kementerian Hal Ehwal Luar bermula 1956; dinamakan Kementerian Luar Negeri pada 1966",
+     "page": 196,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Wisma Putra mula beroperasi di Putrajaya pada 17 September 2001; nama \"Putra\" sempena Tunku Abdul Rahman Putra al-Haj",
+     "page": 196,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Matlamat dasar luar: pertahankan kemerdekaan dan kedaulatan, lindungi kepentingan nasional, pupuk hubungan baik, hadapi cabaran",
+     "page": 196,
+     "tags": [
+      "matlamat"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Empat faktor penggubalan dasar luar: ikatan sejarah, keperluan nasional, kepimpinan, persekitaran luar",
+     "page": 197,
+     "tags": [
+      "faktor"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Ikatan sejarah dan agama: hubungan rapat dengan negara serantau dan dengan Arab Saudi, Mesir, Yaman dan Turki",
+     "page": 197,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Kepimpinan: tahun 1990-an Malaysia beralih menjalin hubungan dengan negara sedang membangun di Afrika dan Pasifik Selatan",
+     "page": 197,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Perang Dingin ialah konflik Blok Barat (Amerika Syarikat) dengan Blok Timur (Kesatuan Soviet); tahun 1970-an Malaysia beralih kepada tidak berpihak",
+     "page": 197,
+     "tags": [
+      "maksud"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Utusan P'an-p'an ke China",
+     "date": "0424",
+     "show": "424 M"
+    },
+    {
+     "id": "E2",
+     "label": "Utusan Langkasuka",
+     "date": "0523",
+     "show": "523 M"
+    },
+    {
+     "id": "E3",
+     "label": "Utusan Chih-t'u",
+     "date": "0608",
+     "show": "608 M"
+    },
+    {
+     "id": "E4",
+     "label": "Kementerian Hal Ehwal Luar mula disediakan",
+     "date": "1956",
+     "show": "1956"
+    },
+    {
+     "id": "E5",
+     "label": "Nama Kementerian Luar Negeri",
+     "date": "1966",
+     "show": "1966"
+    },
+    {
+     "id": "E6",
+     "label": "Lawatan Tun Abdul Razak ke China",
+     "date": "1974",
+     "show": "1974"
+    },
+    {
+     "id": "E7",
+     "label": "Wisma Putra di Putrajaya",
+     "date": "2001-09-17",
+     "show": "17 Sep 2001"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Dasar luar negara ialah tindakan kerajaan menjalin hubungan dengan negara lain.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua matlamat penggubalan dasar luar Malaysia.",
+       "m": 2,
+       "scheme": [
+        "Mempertahankan kemerdekaan dan kedaulatan",
+        "Melindungi kepentingan nasional",
+        "Memupuk hubungan baik dengan negara luar",
+        "Menghadapi cabaran politik, ekonomi dan sosial"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan faktor yang mempengaruhi penggubalan dasar luar Malaysia.",
+       "m": 4,
+       "scheme": [
+        "Ikatan sejarah",
+        "Keperluan nasional",
+        "Kepimpinan",
+        "Persekitaran luar seperti Perang Dingin",
+        "Ikatan agama"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah hubungan baik dengan negara luar perlu diperkukuh? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Menjaga kedaulatan",
+        "Peluang perdagangan dan pelaburan",
+        "Melindungi rakyat di luar negara",
+        "Keamanan serantau"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Kerajaan awal yang menghantar utusan ke China pada 424 Masihi ialah…",
+     "o": [
+      "P'an-p'an",
+      "Langkasuka",
+      "Chih-t'u",
+      "Srivijaya"
+     ],
+     "w": "Hlm. 194."
+    },
+    {
+     "q": "Pada zaman British, hal ehwal luar negeri dikawal oleh…",
+     "o": [
+      "Pejabat Tanah Jajahan di London",
+      "Majlis Mesyuarat Negeri",
+      "Residen Jeneral",
+      "Raja-Raja Melayu"
+     ],
+     "w": "Hlm. 195."
+    },
+    {
+     "q": "Dasar luar zaman Tunku Abdul Rahman berbentuk…",
+     "o": [
+      "Probarat dan antikomunis",
+      "Berkecuali",
+      "Antibarat",
+      "Pro-Kesatuan Soviet"
+     ],
+     "w": "Hlm. 195."
+    },
+    {
+     "q": "Wisma Putra memulakan operasi di Putrajaya pada…",
+     "o": [
+      "17 September 2001",
+      "31 Ogos 1957",
+      "16 September 1963",
+      "1 Februari 2001"
+     ],
+     "w": "Hlm. 196."
+    },
+    {
+     "q": "Faktor penggubalan dasar luar yang merujuk keutamaan kepada kepentingan negara ialah…",
+     "o": [
+      "Keperluan nasional",
+      "Ikatan sejarah",
+      "Persekitaran luar",
+      "Ikatan agama"
+     ],
+     "w": "Hlm. 197."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Hubungan luar dahulu",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Selepas merdeka",
+      "f": [
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Asas penggubalan",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tiga kapal ke China",
+     "F2": "utusan + kapal dagang",
+     "F3": "perisai dan syiling",
+     "F4": "surat dari London",
+     "F5": "dua jalan: Barat dan tengah",
+     "F6": "papan nama kementerian",
+     "F7": "bangunan Wisma Putra",
+     "F8": "empat anak panah sasaran",
+     "F9": "empat tiang",
+     "F10": "masjid dan peta",
+     "F11": "peta Afrika dan Pasifik",
+     "F12": "dua blok bertembung"
+    }
+   }
+  },
+  {
+   "id": "t5-b09-k2",
+   "title": "PBB, Komanwel dan cabaran dasar luar",
+   "sub": "9.3 – 9.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "New York, 1957. Dr. Ismail Abdul Rahman masuk ke Perhimpunan Agung PBB berpakaian kebangsaan, dengan keris di pinggang.",
+      "ask": {
+       "q": "Apakah jawatan Dr. Ismail di PBB?",
+       "o": [
+        "Wakil tetap Malaysia ke PBB",
+        "Setiausaha Agung PBB",
+        "Pemerintah tentera PBB"
+       ],
+       "w": "Hlm. 198."
+      }
+     },
+     {
+      "t": "1994, Somalia. Seorang jeneral Malaysia diberi tugas memimpin semua tentera PBB di negara itu.",
+      "ask": {
+       "q": "Siapakah dia?",
+       "o": [
+        "Tan Sri Aboo Samah Aboo Bakar",
+        "Dr. Ismail Abdul Rahman",
+        "Tun Abdul Razak"
+       ],
+       "w": "Hlm. 205."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "PBB ditubuhkan 1945; Malaysia menjadi anggota sejak merdeka dan Dr. Ismail Abdul Rahman wakil tetap pertama",
+     "page": 198,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Empat bentuk pelibatan dalam PBB: dukung Piagam PBB, agensi PBB, misi pengaman, rakyat Malaysia dalam agensi PBB",
+     "page": 198,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Tapak Warisan Dunia UNESCO: Gunung Mulu dan Kinabalu (2000), Melaka dan George Town (2008), Lembah Lenggong (2012)",
+     "page": 199,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Malaysia anggota tidak tetap Majlis Keselamatan PBB empat kali: 1965, 1989–1990, 1999–2000 dan 2015–2016",
+     "page": 199,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Misi pengaman PBB antaranya di Congo (UNOC 1960–1964), Kemboja, Somalia, Bosnia, Timor Leste dan Lubnan",
+     "page": 200,
+     "tags": [
+      "contoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Tan Sri Aboo Samah Aboo Bakar, Pemerintah Tertinggi UNOSOM II 1994, warga Malaysia pertama memimpin tentera PBB",
+     "page": 205,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Tokoh PBB lain: Datuk Maimunah Mohd Sharif (UN-Habitat) dan Tan Sri Dr. Jemilah Mahmood",
+     "page": 204,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Komanwel dianggotai bekas tanah jajahan British; Rancangan Colombo sejak 1951 menangani kemiskinan anggota",
+     "page": 206,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Perjanjian pertahanan Britain–Tanah Melayu ditandatangani 12 Oktober 1957; Malaysia tuan rumah CHOGM 1989 dan Sukan Komanwel 1998",
+     "page": 206,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Malaysia lantang menentang dasar Aparteid di Afrika Selatan melalui Komanwel",
+     "page": 207,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Cabaran politik: Tun Abdul Razak melawat China 1974; Sidang Kemuncak ASEAN di Bali 1976 bincang pergolakan Indochina",
+     "page": 208,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "AMDA tamat 1971 dan diganti FPDA (15–16 April 1971): Malaysia, Singapura, Britain, New Zealand, Australia; PETRONAS ditubuhkan 1974",
+     "page": 209,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "PBB ditubuhkan",
+     "date": "1945",
+     "show": "1945"
+    },
+    {
+     "id": "E2",
+     "label": "Rancangan Colombo",
+     "date": "1951",
+     "show": "1951"
+    },
+    {
+     "id": "E3",
+     "label": "Perjanjian pertahanan dengan Britain",
+     "date": "1957-10-12",
+     "show": "12 Okt 1957"
+    },
+    {
+     "id": "E4",
+     "label": "FPDA ditandatangani",
+     "date": "1971-04-15",
+     "show": "15 Apr 1971"
+    },
+    {
+     "id": "E5",
+     "label": "PETRONAS ditubuhkan",
+     "date": "1974",
+     "show": "1974"
+    },
+    {
+     "id": "E6",
+     "label": "Malaysia tuan rumah CHOGM",
+     "date": "1989",
+     "show": "1989"
+    },
+    {
+     "id": "E7",
+     "label": "Aboo Samah pimpin UNOSOM II",
+     "date": "1994",
+     "show": "1994"
+    },
+    {
+     "id": "E8",
+     "label": "Sukan Komanwel di Kuala Lumpur",
+     "date": "1998",
+     "show": "1998"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia aktif dalam PBB dan Komanwel sejak merdeka.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua bentuk pelibatan Malaysia dalam PBB.",
+       "m": 2,
+       "scheme": [
+        "Mendukung Piagam PBB",
+        "Terlibat dalam agensi PBB",
+        "Misi pengaman",
+        "Rakyat Malaysia dalam agensi PBB"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan manfaat penyertaan Malaysia dalam Komanwel.",
+       "m": 4,
+       "scheme": [
+        "Rancangan Colombo",
+        "Kerjasama pertahanan",
+        "Kerjasama ekonomi dan cukai rendah",
+        "Sukan Komanwel",
+        "Pentas suarakan isu seperti Aparteid"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah penyertaan dalam misi pengaman PBB penting kepada Malaysia?",
+       "m": 4,
+       "scheme": [
+        "Nama negara dihormati",
+        "Tanggungjawab keamanan dunia",
+        "Pengalaman tentera",
+        "Sifat kemanusiaan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Wakil tetap pertama Malaysia ke PBB ialah…",
+     "o": [
+      "Dr. Ismail Abdul Rahman",
+      "Tun Abdul Razak",
+      "Tan Sri Ghazali Shafie",
+      "Tun Hussein Onn"
+     ],
+     "w": "Hlm. 198."
+    },
+    {
+     "q": "Rancangan Komanwel untuk menangani kemiskinan anggotanya ialah…",
+     "o": [
+      "Rancangan Colombo",
+      "Rancangan Briggs",
+      "Pelan Marshall",
+      "Rancangan Malaysia Pertama"
+     ],
+     "w": "Hlm. 206."
+    },
+    {
+     "q": "FPDA melibatkan Malaysia, Singapura, Britain, Australia dan…",
+     "o": [
+      "New Zealand",
+      "Amerika Syarikat",
+      "Indonesia",
+      "Thailand"
+     ],
+     "w": "Hlm. 209."
+    },
+    {
+     "q": "Malaysia menjadi tuan rumah CHOGM pada tahun…",
+     "o": [
+      "1989",
+      "1998",
+      "2003",
+      "1971"
+     ],
+     "w": "Hlm. 206."
+    },
+    {
+     "q": "Tapak Warisan Dunia yang diiktiraf pada 2012 ialah…",
+     "o": [
+      "Lembah Lenggong",
+      "Gunung Mulu",
+      "Bandar Melaka",
+      "Taman Kinabalu"
+     ],
+     "w": "Hlm. 199."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Malaysia dalam PBB",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Malaysia dalam Komanwel",
+      "f": [
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Cabaran dasar luar",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "keris di dewan PBB",
+     "F2": "empat kotak semak",
+     "F3": "gunung, bandar, lembah",
+     "F4": "empat kerusi",
+     "F5": "topi biru di peta",
+     "F6": "pingat jeneral",
+     "F7": "dua wanita tokoh",
+     "F8": "buku Colombo 1951",
+     "F9": "perisai + obor sukan",
+     "F10": "tanda larang hitam-putih",
+     "F11": "jabat tangan Beijing",
+     "F12": "lima bendera + tong minyak"
+    }
+   }
+  },
+  {
+   "id": "t5-b09-k3",
+   "title": "ASEAN, NAM dan OIC",
+   "sub": "9.6 – 9.8",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Bangkok, 8 Ogos 1967. Lima menteri luar menandatangani satu deklarasi. Sepuluh tangkai padi kemudian menjadi logonya.",
+      "ask": {
+       "q": "Apakah pertubuhan yang lahir?",
+       "o": [
+        "ASEAN",
+        "MAPHILINDO",
+        "ASA"
+       ],
+       "w": "Hlm. 210."
+      }
+     },
+     {
+      "t": "Kuala Lumpur, 2003. Pemimpin dunia berkumpul untuk Sidang Kemuncak NAM ke-13. Malaysia menjadi pengerusi.",
+      "ask": {
+       "q": "Siapakah Perdana Menteri yang memegang jawatan Pengerusi NAM ketika itu?",
+       "o": [
+        "Tun Abdullah Ahmad Badawi",
+        "Tun Hussein Onn",
+        "Tunku Abdul Rahman"
+       ],
+       "w": "Hlm. 212."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "ASA ditubuhkan 1961 (Malaysia, Filipina, Thailand); MAPHILINDO 1963 gagal mencapai matlamat",
+     "page": 210,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "ASEAN ditubuhkan 8 Ogos 1967 oleh Malaysia, Indonesia, Singapura, Filipina dan Thailand; kini 10 anggota",
+     "page": 210,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Deklarasi ZOPFAN (Zon Aman, Bebas dan Berkecuali) diumumkan 1971 di Kuala Lumpur atas usaha Malaysia",
+     "page": 210,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Isu Kemboja selesai melalui pilihan raya 1993; Malaysia menghantar pasukan pengaman UNTAC",
+     "page": 210,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Kerjasama ekonomi ASEAN: Projek Industri ASEAN 1978 (baja urea) dan Skim Keutamaan Perdagangan dilaksanakan 1978",
+     "page": 211,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Kerjasama sosial ASEAN: SEAMEO, RECSAM di Pulau Pinang, Tabung Kebudayaan ASEAN dan Sukan SEA",
+     "page": 211,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Penyertaan NAM bermula dengan Muhammad Ghazali Shafie di mesyuarat persediaan Dar es Salam, April 1970",
+     "page": 212,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Malaysia tuan rumah Sidang Kemuncak NAM ke-13 pada 2003 dan Pengerusi NAM 2003–2006 di bawah Tun Abdullah",
+     "page": 212,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Melalui NAM Malaysia menentang Aparteid dan membangkitkan isu Bosnia di Jakarta 1992 sehingga Yugoslavia digantung",
+     "page": 213,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "OIC ditubuhkan 25 September 1969 di Rabat, Maghribi, selepas serangan terhadap Masjid al-Aqsa; kini 57 anggota",
+     "page": 214,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Tunku Abdul Rahman Setiausaha Agung pertama OIC (1970–1974); Tun Abdullah Pengerusi OIC 2003",
+     "page": 214,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Malaysia menyertai IsDB 1974; UIAM dibina dan Bank Islam Malaysia Berhad ditubuhkan 1983",
+     "page": 217,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "ASA ditubuhkan",
+     "date": "1961",
+     "show": "1961"
+    },
+    {
+     "id": "E2",
+     "label": "MAPHILINDO",
+     "date": "1963",
+     "show": "1963"
+    },
+    {
+     "id": "E3",
+     "label": "ASEAN ditubuhkan",
+     "date": "1967-08-08",
+     "show": "8 Ogos 1967"
+    },
+    {
+     "id": "E4",
+     "label": "OIC ditubuhkan",
+     "date": "1969-09-25",
+     "show": "25 Sep 1969"
+    },
+    {
+     "id": "E5",
+     "label": "Malaysia sertai persediaan NAM",
+     "date": "1970-04",
+     "show": "Apr 1970"
+    },
+    {
+     "id": "E6",
+     "label": "Deklarasi ZOPFAN",
+     "date": "1971",
+     "show": "1971"
+    },
+    {
+     "id": "E7",
+     "label": "Bank Islam Malaysia Berhad",
+     "date": "1983",
+     "show": "1983"
+    },
+    {
+     "id": "E8",
+     "label": "Sidang Kemuncak NAM di Kuala Lumpur",
+     "date": "2003",
+     "show": "2003"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia memainkan peranan penting dalam ASEAN, NAM dan OIC.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua negara pengasas ASEAN selain Malaysia.",
+       "m": 2,
+       "scheme": [
+        "Indonesia",
+        "Singapura",
+        "Filipina",
+        "Thailand"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peranan Malaysia dalam OIC.",
+       "m": 4,
+       "scheme": [
+        "Tunku Setiausaha Agung pertama",
+        "Pengerusi OIC 2003",
+        "Pendidikan: UIAM dan biasiswa",
+        "Isu Palestin, Afghanistan, Iran-Iraq",
+        "IsDB dan perbankan Islam"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah ZOPFAN penting kepada negara ASEAN?",
+       "m": 4,
+       "scheme": [
+        "Elak campur tangan kuasa besar",
+        "Keamanan serantau",
+        "Kebebasan menentukan dasar",
+        "Fokus pembangunan ekonomi"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "ASEAN ditubuhkan pada…",
+     "o": [
+      "8 Ogos 1967",
+      "31 Ogos 1957",
+      "25 September 1969",
+      "16 September 1963"
+     ],
+     "w": "Hlm. 210."
+    },
+    {
+     "q": "Deklarasi ZOPFAN diumumkan di…",
+     "o": [
+      "Kuala Lumpur",
+      "Bangkok",
+      "Bali",
+      "Jakarta"
+     ],
+     "w": "Hlm. 210."
+    },
+    {
+     "q": "Setiausaha Agung pertama OIC ialah…",
+     "o": [
+      "Tunku Abdul Rahman Putra al-Haj",
+      "Tun Abdul Razak",
+      "Tun Abdullah Ahmad Badawi",
+      "Dr. Ismail Abdul Rahman"
+     ],
+     "w": "Hlm. 214."
+    },
+    {
+     "q": "Malaysia menjadi tuan rumah Sidang Kemuncak NAM ke-13 pada tahun…",
+     "o": [
+      "2003",
+      "1992",
+      "1970",
+      "1989"
+     ],
+     "w": "Hlm. 212."
+    },
+    {
+     "q": "Pusat serantau pendidikan sains dan matematik di Pulau Pinang ialah…",
+     "o": [
+      "RECSAM",
+      "SEAMEO",
+      "UNESCO",
+      "UIAM"
+     ],
+     "w": "Hlm. 211."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "ASEAN",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "NAM",
+      "f": [
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "OIC",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "ASA dan MAPHILINDO pudar",
+     "F2": "10 tangkai padi",
+     "F3": "perisai damai",
+     "F4": "peti undi Kemboja",
+     "F5": "guni baja urea",
+     "F6": "buku + obor Sukan SEA",
+     "F7": "tiket ke Dar es Salam",
+     "F8": "tukul pengerusi 2003",
+     "F9": "peta Bosnia",
+     "F10": "kubah al-Aqsa",
+     "F11": "kerusi Setiausaha Agung",
+     "F12": "bangunan bank + universiti"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan faktor penggubalan dasar luar Malaysia.",
+     "m": 6,
+     "scheme": [
+      [
+       "Ikatan sejarah",
+       "negara serantau",
+       "Komanwel"
+      ],
+      [
+       "Keperluan nasional",
+       "kedaulatan",
+       "kedudukan strategik"
+      ],
+      [
+       "Persekitaran luar",
+       "Perang Dingin",
+       "probarat ke tidak berpihak"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan sumbangan Malaysia dalam PBB dan Komanwel.",
+     "m": 8,
+     "scheme": [
+      [
+       "Misi pengaman",
+       "Congo, Somalia, Bosnia",
+       "diakui PBB"
+      ],
+      [
+       "Majlis Keselamatan",
+       "empat kali anggota tidak tetap",
+       "1965 hingga 2016"
+      ],
+      [
+       "Tokoh",
+       "Aboo Samah",
+       "Pemerintah Tertinggi UNOSOM II"
+      ],
+      [
+       "Komanwel",
+       "Rancangan Colombo",
+       "tentang Aparteid"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Bincangkan peranan Malaysia dalam ASEAN dan OIC.",
+     "m": 6,
+     "scheme": [
+      [
+       "ASEAN",
+       "pengasas 1967",
+       "ZOPFAN 1971"
+      ],
+      [
+       "OIC",
+       "Tunku Setiausaha Agung pertama",
+       "Pengerusi 2003"
+      ],
+      [
+       "Ekonomi",
+       "Projek Industri ASEAN",
+       "IsDB dan Bank Islam"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: perubahan dasar luar dari zaman Tunku hingga Tun Abdul Razak.",
+  "Sebut empat sumbangan Malaysia dalam PBB.",
+  "Bandingkan peranan Malaysia dalam ASEAN, NAM dan OIC."
+ ]
+}

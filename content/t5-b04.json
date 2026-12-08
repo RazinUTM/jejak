@@ -1,0 +1,1005 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 4. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b04",
+  "form": 5,
+  "no": 4,
+  "title": "Sistem Persekutuan",
+  "era": "1895 – kini"
+ },
+ "cards": [
+  {
+   "id": "t5-b04-k1",
+   "title": "Sejarah sistem persekutuan 1895 hingga 1963",
+   "sub": "4.1",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "1895. Yamtuan Besar Seri Menanti menandatangani perjanjian dengan empat Undang dan Tunku Besar Tampin. Lahirlah Negeri Sembilan, sebuah konfederasi.",
+      "ask": {
+       "q": "Konfederasi bermaksud…",
+       "o": [
+        "gabungan antara negeri yang bebas",
+        "sebuah negeri tanpa raja",
+        "tanah jajahan mahkota"
+       ],
+       "w": "Hlm. 66."
+      }
+     },
+     {
+      "t": "Pada tahun yang sama, Perak, Selangor, Negeri Sembilan dan Pahang bersetuju bersekutu. Tetapi kuasa sebenar ada pada Residen Jeneral di Kuala Lumpur.",
+      "ask": {
+       "q": "Apakah kelemahan Persekutuan 1896?",
+       "o": [
+        "Tiada agihan kuasa yang jelas antara pusat dengan negeri",
+        "Terlalu banyak raja",
+        "Tiada ibu kota"
+       ],
+       "w": "Hlm. 66."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Persekutuan ialah penyatuan beberapa buah negeri membentuk negara bersekutu dengan Kerajaan Persekutuan, Kerajaan Negeri dan pembahagian kuasa",
+     "page": 66,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "1889: Luak Tampin, Rembau dan Seri Menanti membentuk Konfederasi Seri Menanti dan menerima seorang Residen British",
+     "page": 66,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "1895: perjanjian Yamtuan Besar Seri Menanti dengan Undang Johol, Sungai Ujong, Jelebu, Rembau dan Tunku Besar Tampin membentuk Negeri Sembilan",
+     "page": 66,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Tuanku Muhammad dilantik Yang di-Pertuan Besar Negeri Sembilan pertama pada 1898; Martin Lister Residen pertama",
+     "page": 66,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Persekutuan 1896 (NNMB) berasaskan Perjanjian Persekutuan 1895; tiada agihan kuasa khusus, keputusan dibuat Residen Jeneral di Kuala Lumpur",
+     "page": 66,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Majlis Mesyuarat Persekutuan distruktur semula pada 1927 untuk memperkemas tadbir urus Persekutuan",
+     "page": 67,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Malayan Union 1946 berbentuk kesatuan dengan kerajaan pusat kuat di bawah Gabenor; gagal kerana bantahan raja dan orang Melayu",
+     "page": 67,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Persekutuan Tanah Melayu 1948 menggabungkan sembilan negeri Melayu dan dua NNS; agihan kuasa pusat dan negeri memulakan era moden persekutuan",
+     "page": 67,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "31 Ogos 1957: Persekutuan Tanah Melayu merdeka dengan Kerajaan Persekutuan yang kuat",
+     "page": 67,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "16 September 1963: Persekutuan Malaysia terdiri daripada 11 negeri Tanah Melayu, Singapura, Sarawak dan Sabah",
+     "page": 67,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Pentadbiran Malaysia tiga peringkat: Kerajaan Persekutuan, Kerajaan Negeri dan Kerajaan Tempatan",
+     "page": 68,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Pusat pentadbiran berpindah ke Putrajaya pada 1999; menjadi Wilayah Persekutuan melalui perjanjian dengan Selangor pada 2000",
+     "page": 68,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Konfederasi Seri Menanti",
+     "date": "1889",
+     "show": "1889"
+    },
+    {
+     "id": "E2",
+     "label": "Persekutuan 1896 (NNMB)",
+     "date": "1896",
+     "show": "1896"
+    },
+    {
+     "id": "E3",
+     "label": "Majlis Mesyuarat Persekutuan distruktur semula",
+     "date": "1927",
+     "show": "1927"
+    },
+    {
+     "id": "E4",
+     "label": "Persekutuan Tanah Melayu",
+     "date": "1948-02-01",
+     "show": "1948"
+    },
+    {
+     "id": "E5",
+     "label": "Persekutuan Malaysia",
+     "date": "1963-09-16",
+     "show": "16 Sep 1963"
+    },
+    {
+     "id": "E6",
+     "label": "Pentadbiran ke Putrajaya",
+     "date": "1999",
+     "show": "1999"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Sistem persekutuan di negara kita bermula pada tahun 1896 hingga 1963.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua unsur penting dalam sebuah negara persekutuan.",
+       "m": 2,
+       "scheme": [
+        "Kerajaan Persekutuan",
+        "Kerajaan Negeri",
+        "Pembahagian kuasa dalam pentadbiran"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan perkembangan sistem persekutuan dari 1896 hingga 1963.",
+       "m": 4,
+       "scheme": [
+        "1896 NNMB tanpa agihan kuasa",
+        "1927 Majlis Mesyuarat Persekutuan distruktur",
+        "1946 Malayan Union berbentuk kesatuan",
+        "1948 agihan kuasa pusat dan negeri",
+        "1963 Persekutuan Malaysia"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah Malayan Union yang berbentuk kesatuan gagal? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Menghapuskan kuasa raja",
+        "Bantahan orang Melayu",
+        "Tidak sesuai dengan tradisi negeri",
+        "Kerajaan pusat terlalu kuat"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Negeri Sembilan dibentuk sebagai konfederasi pada tahun…",
+     "o": [
+      "1895",
+      "1874",
+      "1909",
+      "1948"
+     ],
+     "w": "Hlm. 66."
+    },
+    {
+     "q": "Pusat pentadbiran NNMB terletak di…",
+     "o": [
+      "Kuala Lumpur",
+      "Taiping",
+      "Klang",
+      "Kuala Kangsar"
+     ],
+     "w": "Hlm. 66."
+    },
+    {
+     "q": "Era moden amalan persekutuan bermula dengan…",
+     "o": [
+      "Persekutuan Tanah Melayu 1948",
+      "Malayan Union 1946",
+      "Persekutuan 1896",
+      "Majlis Mesyuarat Persekutuan 1927"
+     ],
+     "w": "Hlm. 67."
+    },
+    {
+     "q": "Pusat pentadbiran Kerajaan Persekutuan berpindah ke Putrajaya pada…",
+     "o": [
+      "1999",
+      "2000",
+      "1990",
+      "2005"
+     ],
+     "w": "Hlm. 68."
+    },
+    {
+     "q": "Nama Putrajaya diambil sempena nama…",
+     "o": [
+      "Tunku Abdul Rahman Putra al-Haj",
+      "Tun Abdul Razak",
+      "Tun Hussein Onn",
+      "Sultan Salahuddin"
+     ],
+     "w": "Hlm. 68."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Konfederasi dan NNMB",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Dari 1927 hingga 1963",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Hari ini",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "beberapa rumah dalam satu pagar",
+     "F2": "tiga luak berpegang tangan",
+     "F3": "sembilan bintang",
+     "F4": "mahkota \"1898\"",
+     "F5": "empat negeri, satu kunci di KL",
+     "F6": "meja mesyuarat dibaiki",
+     "F7": "satu kerusi besar Gabenor dipangkah",
+     "F8": "kuasa dibahagi dua",
+     "F9": "bunga api 1957",
+     "F10": "14 kepingan peta",
+     "F11": "tangga tiga anak tangga",
+     "F12": "kubah Putrajaya"
+    }
+   }
+  },
+  {
+   "id": "t5-b04-k2",
+   "title": "Pembahagian kuasa dan faktor pengukuh",
+   "sub": "4.2, 4.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kerajaan negeri mahu membina jalan di tanah negeri. Tetapi polis yang mengawal lalu lintas di bawah Kerajaan Persekutuan.",
+      "ask": {
+       "q": "Tanah termasuk dalam senarai…",
+       "o": [
+        "Senarai Negeri",
+        "Senarai Persekutuan",
+        "Senarai Bersama"
+       ],
+       "w": "Hlm. 70."
+      }
+     },
+     {
+      "t": "17 Mac 2020. Wabak melanda. Perdana Menteri memanggil semua Menteri Besar dan Ketua Menteri untuk bermesyuarat khas.",
+      "ask": {
+       "q": "Mesyuarat ini menunjukkan…",
+       "o": [
+        "penyelarasan Kerajaan Persekutuan dengan Kerajaan Negeri",
+        "pertikaian sempadan",
+        "pilihan raya kecil"
+       ],
+       "w": "Hlm. 80."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Pembahagian kuasa bertujuan melicinkan sistem Persekutuan dan mengelakkan masalah antara kedua-dua peringkat kerajaan",
+     "page": 68,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Kuasa lebih besar diberi kepada Kerajaan Persekutuan untuk menjamin kestabilan dan kemajuan negara",
+     "page": 68,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Senarai Persekutuan: hal ehwal luar negeri, pertahanan, keselamatan dalam negeri, keadilan, kewarganegaraan, pendidikan, kesihatan",
+     "page": 69,
+     "tags": [
+      "senarai"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Senarai Negeri: undang-undang Islam, tanah, pertanian dan perhutanan, kerajaan tempatan, hari kelepasan negeri",
+     "page": 70,
+     "tags": [
+      "senarai"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Senarai Bersama: kebajikan awam, biasiswa, taman negara, perancangan bandar, kesihatan awam, perumahan; jika bercanggah, undang-undang Parlimen dipatuhi",
+     "page": 70,
+     "tags": [
+      "senarai"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Sarawak dan Sabah diberi peruntukan tambahan seperti undang-undang adat anak negeri, Mahkamah Anak Negeri dan kereta api di Sabah",
+     "page": 70,
+     "tags": [
+      "senarai"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Akta Imigresen 1963 memberi Sarawak dan Sabah kuasa mengawal kemasukan dan kediaman",
+     "page": 70,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Kerajaan Tempatan (PBT) di bawah Kerajaan Negeri; fungsinya digariskan Akta Kerajaan Tempatan 1976",
+     "page": 71,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Perkara 75: jika undang-undang Negeri tidak selaras dengan undang-undang Persekutuan, undang-undang Persekutuan mengatasi",
+     "page": 80,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Mesyuarat Menteri Besar dan Ketua Menteri dipengerusikan Perdana Menteri, contohnya mesyuarat khas 17 Mac 2020 tentang PKP",
+     "page": 80,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Majlis dalam perlembagaan: Majlis Kewangan Negara, Majlis Tanah Negara dan Majlis Negara bagi Kerajaan Tempatan",
+     "page": 81,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Jawatan Setiausaha Persekutuan bagi Sarawak dan Sabah diwujudkan 1963, dihapuskan 1982 dan diwujudkan semula 1990",
+     "page": 81,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Akta Imigresen dan Setiausaha Persekutuan",
+     "date": "1963",
+     "show": "1963"
+    },
+    {
+     "id": "E2",
+     "label": "Akta Kerajaan Tempatan",
+     "date": "1976",
+     "show": "1976"
+    },
+    {
+     "id": "E3",
+     "label": "Setiausaha Persekutuan dihapuskan",
+     "date": "1982",
+     "show": "1982"
+    },
+    {
+     "id": "E4",
+     "label": "Setiausaha Persekutuan diwujudkan semula",
+     "date": "1990",
+     "show": "1990"
+    },
+    {
+     "id": "E5",
+     "label": "Mesyuarat khas PKP",
+     "date": "2020-03-17",
+     "show": "17 Mac 2020"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Perlembagaan Persekutuan memperuntukkan pembahagian kuasa antara Kerajaan Persekutuan dengan Kerajaan Negeri.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua perkara dalam Senarai Negeri.",
+       "m": 2,
+       "scheme": [
+        "Undang-undang Islam",
+        "Tanah",
+        "Pertanian dan perhutanan",
+        "Kerajaan tempatan",
+        "Hari kelepasan negeri"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan faktor yang mengukuhkan sistem Persekutuan.",
+       "m": 4,
+       "scheme": [
+        "Keluhuran Perlembagaan",
+        "Perkara 75",
+        "Mesyuarat Menteri Besar dan Ketua Menteri",
+        "Majlis Kewangan Negara dan Majlis Tanah Negara",
+        "Majlis Keselamatan Negara"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah Sarawak dan Sabah diberi peruntukan tambahan? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Menyesuaikan kemasukan ke Malaysia",
+        "Menjaga adat anak negeri",
+        "Kawalan imigresen",
+        "Keadilan kepada rakyat Borneo"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Perkara dalam Senarai Persekutuan ialah…",
+     "o": [
+      "pertahanan",
+      "tanah",
+      "undang-undang Islam",
+      "hari kelepasan negeri"
+     ],
+     "w": "Hlm. 69."
+    },
+    {
+     "q": "Jika undang-undang Persekutuan dan Negeri bercanggah, yang mengatasi ialah…",
+     "o": [
+      "undang-undang Persekutuan",
+      "undang-undang Negeri",
+      "undang-undang adat",
+      "keputusan Kerajaan Tempatan"
+     ],
+     "w": "Perkara 75 (hlm. 80)."
+    },
+    {
+     "q": "Akta yang memberi Sarawak dan Sabah kuasa kawalan kemasukan ialah…",
+     "o": [
+      "Akta Imigresen 1963",
+      "Akta Kerajaan Tempatan 1976",
+      "Akta Hasutan 1948",
+      "Akta Pendidikan 1996"
+     ],
+     "w": "Hlm. 70."
+    },
+    {
+     "q": "Kerajaan Tempatan berada di bawah bidang kuasa…",
+     "o": [
+      "Kerajaan Negeri",
+      "Kerajaan Persekutuan",
+      "Majlis Raja-Raja",
+      "Parlimen"
+     ],
+     "w": "Hlm. 71."
+    },
+    {
+     "q": "Majlis yang termaktub dalam perlembagaan ialah…",
+     "o": [
+      "Majlis Tanah Negara",
+      "Majlis Air Negara",
+      "Majlis Perumahan Negara",
+      "Majlis Keselamatan Negara"
+     ],
+     "w": "Hlm. 81."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Kenapa kuasa dibahagi",
+      "f": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "t": "Tiga senarai",
+      "f": [
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Pengukuh persekutuan",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "jalan dua lorong",
+     "F2": "timbangan berat ke pusat",
+     "F3": "perisai, pasport, buku",
+     "F4": "tanah, pokok, kubah",
+     "F5": "gambarajah Venn",
+     "F6": "kereta api Sabah",
+     "F7": "pintu imigresen Borneo",
+     "F8": "tong sampah PBT",
+     "F9": "nombor 75 di atas",
+     "F10": "meja bulat bertopeng",
+     "F11": "tiga majlis",
+     "F12": "kerusi kosong 1982 penuh 1990"
+    }
+   }
+  },
+  {
+   "id": "t5-b04-k3",
+   "title": "Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri",
+   "sub": "4.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "1956. Tanah milik negeri, wang dan kepakaran dari pusat. Lahirlah FELDA, dan ribuan peneroka membuka tanah baharu.",
+      "ask": {
+       "q": "Kenapa Kerajaan Negeri perlu menyediakan tanah?",
+       "o": [
+        "Tanah di bawah bidang kuasa Kerajaan Negeri",
+        "Kerajaan Persekutuan tiada wang",
+        "FELDA syarikat swasta"
+       ],
+       "w": "Hlm. 72."
+      }
+     },
+     {
+      "t": "12 Februari 2013. Pengganas dari Kepulauan Sulu menceroboh Kampung Tanduo, Lahad Datu.",
+      "ask": {
+       "q": "Apakah yang ditubuhkan selepas pencerobohan itu?",
+       "o": [
+        "ESSCOM, Kawasan Keselamatan Khas Pantai Timur Sabah",
+        "RASCOM",
+        "FELCRA"
+       ],
+       "w": "Hlm. 79."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Kerajaan Persekutuan menyediakan bantuan kewangan dan kepakaran; Kerajaan Negeri menyediakan tanah",
+     "page": 72,
+     "tags": [
+      "kerjasama"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "FELDA ditubuhkan pada 1956 untuk menyalurkan bantuan bagi rancangan pembangunan tanah baharu",
+     "page": 72,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "FELCRA ditubuhkan pada 1966 untuk menyatukan dan memulihkan tanah negeri yang terbiar",
+     "page": 72,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Segitiga Jengka (1966) di Temerloh, Jerantut dan Maran ialah Rancangan Pembangunan Wilayah pertama FELDA, ilham Tun Abdul Razak",
+     "page": 72,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Pembangunan Koridor Wilayah sejak 2007: NCER, ECER, SCORE, SDC dan Iskandar Malaysia untuk imbangi pembangunan",
+     "page": 73,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Akta Perlindungan Hidupan Liar 1972 digantikan Akta Pemuliharaan Hidupan Liar 2010; PERHILITAN mengurus taman negara di Semenanjung",
+     "page": 74,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Taman Negara Kinabalu dan Taman Negara Mulu diiktiraf Tapak Warisan Dunia UNESCO pada tahun 2000",
+     "page": 74,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Sejak 1994, 42 pulau diwartakan sebagai taman laut; Jabatan Taman Laut Malaysia ditubuhkan pada 2007",
+     "page": 75,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Perumahan: negeri menjual tanah murah; Program Perumahan Rakyat (PPR) 1997; Majlis Perumahan Negara 2014 untuk rumah mampu milik",
+     "page": 77,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "26 Mac 1972: RASCOM (Pemerintahan Keselamatan Kawasan Rajang) diisytiharkan untuk menangani ancaman komunis di Sarawak",
+     "page": 78,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Ketua Menteri Sarawak menjadi Pengarah Operasi Negeri RASCOM; RASCOM dibubarkan pada 1995",
+     "page": 78,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "ESSCOM ditubuhkan 1 April 2013 selepas pencerobohan Lahad Datu, mengawasi 10 daerah Pantai Timur Sabah (ESSZONE)",
+     "page": 79,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "FELDA ditubuhkan",
+     "date": "1956",
+     "show": "1956"
+    },
+    {
+     "id": "E2",
+     "label": "FELCRA dan Segitiga Jengka",
+     "date": "1966",
+     "show": "1966"
+    },
+    {
+     "id": "E3",
+     "label": "RASCOM diisytiharkan",
+     "date": "1972-03-26",
+     "show": "26 Mac 1972"
+    },
+    {
+     "id": "E4",
+     "label": "Taman laut diwartakan",
+     "date": "1994",
+     "show": "1994"
+    },
+    {
+     "id": "E5",
+     "label": "PPR dilaksanakan",
+     "date": "1997",
+     "show": "1997"
+    },
+    {
+     "id": "E6",
+     "label": "ESSCOM ditubuhkan",
+     "date": "2013-04-01",
+     "show": "1 Apr 2013"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri penting untuk kesejahteraan rakyat.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua agensi pembangunan tanah yang ditubuhkan oleh Kerajaan Persekutuan.",
+       "m": 2,
+       "scheme": [
+        "FELDA 1956",
+        "FELCRA 1966",
+        "Lembaga Kemajuan Tanah Sarawak",
+        "SALCRA",
+        "Lembaga Kemajuan Tanah Sabah"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kerjasama menjamin keselamatan di Sarawak dan Sabah.",
+       "m": 4,
+       "scheme": [
+        "RASCOM 26 Mac 1972",
+        "Ketua Menteri Sarawak sebagai Pengarah Operasi",
+        "Menangani ancaman komunis",
+        "ESSCOM 2013 selepas pencerobohan Lahad Datu",
+        "Integrasi ATM, PDRM dan APMM"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah khazanah alam perlu dipulihara bersama? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Warisan untuk generasi akan datang",
+        "Biodiversiti",
+        "Pelancongan",
+        "Tanggungjawab bersama dalam Senarai Bersama"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "FELDA ditubuhkan pada tahun…",
+     "o": [
+      "1956",
+      "1966",
+      "1970",
+      "1957"
+     ],
+     "w": "Hlm. 72."
+    },
+    {
+     "q": "Rancangan Pembangunan Wilayah pertama FELDA ialah…",
+     "o": [
+      "Segitiga Jengka",
+      "KEJORA",
+      "Iskandar Malaysia",
+      "Felda Endau"
+     ],
+     "w": "1966 (hlm. 72)."
+    },
+    {
+     "q": "RASCOM ditubuhkan untuk menangani…",
+     "o": [
+      "ancaman komunis di Sarawak",
+      "pencerobohan di Lahad Datu",
+      "banjir di Pantai Timur",
+      "lanun di Selat Melaka"
+     ],
+     "w": "Hlm. 78."
+    },
+    {
+     "q": "ESSCOM bertanggungjawab ke atas…",
+     "o": [
+      "10 daerah di Pantai Timur Sabah",
+      "Bahagian Ketiga Sarawak",
+      "Selat Melaka",
+      "seluruh Borneo"
+     ],
+     "w": "Hlm. 79."
+    },
+    {
+     "q": "Tapak Warisan Dunia UNESCO pertama di Malaysia termasuk…",
+     "o": [
+      "Taman Negara Kinabalu",
+      "Taman Negara Pahang",
+      "Royal Belum",
+      "Endau-Rompin"
+     ],
+     "w": "2000 (hlm. 74)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Pembangunan sosioekonomi",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Khazanah negara",
+      "f": [
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Perumahan",
+      "f": [
+       "F9"
+      ]
+     },
+     {
+      "t": "Keselamatan",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tanah + beg wang",
+     "F2": "kelapa sawit \"1956\"",
+     "F3": "tanah terbiar jadi hijau",
+     "F4": "segitiga tiga daerah",
+     "F5": "koridor berpanah",
+     "F6": "harimau + buku akta",
+     "F7": "Gunung Kinabalu + gua Mulu",
+     "F8": "penyu di pulau",
+     "F9": "rumah flat",
+     "F10": "Sungai Rajang + perisai",
+     "F11": "Ketua Menteri memegang peta",
+     "F12": "bot peronda Lahad Datu"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan latar belakang sistem persekutuan di negara kita.",
+     "m": 6,
+     "scheme": [
+      [
+       "Persekutuan 1896",
+       "NNMB",
+       "tiada agihan kuasa"
+      ],
+      [
+       "Malayan Union 1946",
+       "kesatuan",
+       "gagal kerana bantahan"
+      ],
+      [
+       "Persekutuan 1948 hingga 1963",
+       "agihan kuasa pusat dan negeri",
+       "Persekutuan Malaysia 16 September 1963"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan pembahagian kuasa antara Kerajaan Persekutuan dengan Kerajaan Negeri.",
+     "m": 8,
+     "scheme": [
+      [
+       "Senarai Persekutuan",
+       "kuasa luas kepentingan nasional",
+       "pertahanan dan hal ehwal luar"
+      ],
+      [
+       "Senarai Negeri",
+       "kuasa DUN",
+       "tanah dan undang-undang Islam"
+      ],
+      [
+       "Senarai Bersama",
+       "Parlimen dan DUN",
+       "kebajikan, biasiswa, perumahan"
+      ],
+      [
+       "Peruntukan tambahan",
+       "Sarawak dan Sabah",
+       "Akta Imigresen 1963"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri membawa kesejahteraan. Bincangkan.",
+     "m": 6,
+     "scheme": [
+      [
+       "Sosioekonomi",
+       "FELDA dan FELCRA",
+       "Koridor Wilayah"
+      ],
+      [
+       "Khazanah",
+       "taman negara dan taman laut",
+       "Kinabalu dan Mulu"
+      ],
+      [
+       "Keselamatan",
+       "RASCOM dan ESSCOM",
+       "Sarawak dan Sabah aman"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: perjalanan sistem persekutuan dari 1896 hingga 1963.",
+  "Beri dua contoh untuk setiap satu: Senarai Persekutuan, Senarai Negeri dan Senarai Bersama.",
+  "Pilih satu kerjasama pusat dan negeri, dan terangkan kenapa ia berjaya."
+ ]
+}

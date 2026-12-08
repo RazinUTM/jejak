@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b03",
+ "title": "Tingkatan 5 Bab 3: Raja Berperlembagaan dan Demokrasi Berparlimen",
+ "folder": "bab/t5-b03",
+ "sections": [
+  {
+   "id": "t5-b03-k1",
+   "view": "kad",
+   "anchor": "t5-b03-k1",
+   "title_en": "Pemerintahan beraja dari Melaka hingga merdeka",
+   "title_ms": "Pemerintahan beraja dari Melaka hingga merdeka"
+  },
+  {
+   "id": "t5-b03-k2",
+   "view": "kad",
+   "anchor": "t5-b03-k2",
+   "title_en": "Majlis Raja-Raja dan Yang di-Pertuan Agong",
+   "title_ms": "Majlis Raja-Raja dan Yang di-Pertuan Agong"
+  },
+  {
+   "id": "t5-b03-k3",
+   "view": "kad",
+   "anchor": "t5-b03-k3",
+   "title_en": "Demokrasi, pengasingan kuasa dan keunikannya",
+   "title_ms": "Demokrasi, pengasingan kuasa dan keunikannya"
+  }
+ ]
+}

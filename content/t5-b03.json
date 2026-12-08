@@ -1,0 +1,952 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 3. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b03",
+  "form": 5,
+  "no": 3,
+  "title": "Raja Berperlembagaan dan Demokrasi Berparlimen",
+  "era": "1400 – kini"
+ },
+ "cards": [
+  {
+   "id": "t5-b03-k1",
+   "title": "Pemerintahan beraja dari Melaka hingga merdeka",
+   "sub": "3.1",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Melaka, abad ke-15. Pada sultan terletak semua kuasa: pentadbiran, perundangan dan kehakiman. Tetapi baginda memerintah ikut Hukum Kanun Melaka.",
+      "ask": {
+       "q": "Apakah yang memperkukuh pemerintahan Kesultanan Melayu Melaka?",
+       "o": [
+        "Konsep Islam, dengan raja sebagai ketua agama",
+        "Sokongan Portugis",
+        "Pilihan raya"
+       ],
+       "w": "Hlm. 38."
+      }
+     },
+     {
+      "t": "1946. Malayan Union merampas kuasa Raja-raja Melayu. Dua tahun kemudian, kuasa itu kembali.",
+      "ask": {
+       "q": "Apakah yang mengembalikan kedaulatan Raja-raja Melayu?",
+       "o": [
+        "Perjanjian Persekutuan Tanah Melayu 1948",
+        "Pendudukan Jepun",
+        "Sistem Residen"
+       ],
+       "w": "Hlm. 40."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Raja Kesultanan Melayu Melaka berkuasa mutlak dalam pentadbiran, perundangan dan kehakiman, berpandukan Hukum Kanun Melaka",
+     "page": 38,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Pemerintahan Melaka diperkukuh konsep Islam; raja menjadi ketua agama Islam",
+     "page": 38,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Legasi Melaka diteruskan Kesultanan Johor Riau, Pahang dan Perak; Kesultanan Kedah ialah kerajaan terawal di negara kita",
+     "page": 38,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Sebelum Perang Dunia Kedua, British melaksanakan Sistem Residen di NNMB dan Sistem Penasihat di NNMTB; raja kekal berdaulat",
+     "page": 39,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Undang-Undang Tubuh Kerajaan Johor 1895 dan Undang-Undang Bagi Diri Kerajaan Terengganu 1911 menyerlahkan ciri Raja Berperlembagaan",
+     "page": 39,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Perjanjian dengan British tidak memindahkan kedaulatan; negeri Melayu hanya negeri naungan",
+     "page": 39,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Januari 1943: Jepun mengiktiraf Raja-raja Melayu sebagai ketua agama Islam dalam persidangan di Singapura",
+     "page": 40,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Malayan Union 1946 menyerahkan kuasa pemerintahan kepada Raja England melalui Gabenor; raja kehilangan kuasa",
+     "page": 40,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Perjanjian Persekutuan Tanah Melayu 1948 mengembalikan kedaulatan Raja-raja Melayu",
+     "page": 40,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Undang-Undang Tubuh negeri mengangkat Raja-raja Melayu sebagai Raja Berperlembagaan",
+     "page": 40,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Kemerdekaan 1957 diperoleh melalui perundingan dan persetujuan Raja-raja Melayu; jawatan Yang di-Pertuan Agong diwujudkan",
+     "page": 41,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Istana Negara lama di Jalan Istana menjadi Muzium Diraja, dibuka kepada orang ramai mulai 2013",
+     "page": 41,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Undang-Undang Tubuh Kerajaan Johor",
+     "date": "1895",
+     "show": "1895"
+    },
+    {
+     "id": "E2",
+     "label": "Undang-Undang Bagi Diri Kerajaan Terengganu",
+     "date": "1911",
+     "show": "1911"
+    },
+    {
+     "id": "E3",
+     "label": "Jepun mengiktiraf raja sebagai ketua agama",
+     "date": "1943-01",
+     "show": "Jan 1943"
+    },
+    {
+     "id": "E4",
+     "label": "Malayan Union",
+     "date": "1946-04-01",
+     "show": "1946"
+    },
+    {
+     "id": "E5",
+     "label": "Persekutuan Tanah Melayu",
+     "date": "1948-02-01",
+     "show": "1948"
+    },
+    {
+     "id": "E6",
+     "label": "Merdeka",
+     "date": "1957-08-31",
+     "show": "31 Ogos 1957"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pemerintahan beraja menghadapi pelbagai cabaran tetapi tidak terhapus.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua undang-undang tubuh yang menyerlahkan ciri Raja Berperlembagaan sebelum Perang Dunia Kedua.",
+       "m": 2,
+       "scheme": [
+        "Undang-Undang Tubuh Kerajaan Johor 1895",
+        "Undang-Undang Bagi Diri Kerajaan Terengganu 1911"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kedudukan Raja-raja Melayu dari zaman Jepun hingga 1948.",
+       "m": 4,
+       "scheme": [
+        "Jepun mengiktiraf raja sebagai ketua agama Islam",
+        "Persidangan di Singapura Januari 1943",
+        "Malayan Union merampas kuasa raja",
+        "Raja bersepakat menentang Malayan Union",
+        "Perjanjian 1948 mengembalikan kedaulatan"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah institusi beraja perlu dipertahankan? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Lambang kedaulatan",
+        "Kesinambungan sejarah",
+        "Payung perpaduan",
+        "Tonggak kestabilan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Undang-Undang Tubuh Kerajaan Johor digubal pada…",
+     "o": [
+      "1895",
+      "1911",
+      "1948",
+      "1957"
+     ],
+     "w": "Hlm. 39."
+    },
+    {
+     "q": "Kesultanan terawal yang diasaskan di negara kita ialah…",
+     "o": [
+      "Kedah",
+      "Melaka",
+      "Perak",
+      "Pahang"
+     ],
+     "w": "Hlm. 38."
+    },
+    {
+     "q": "Di NNMTB, British melaksanakan…",
+     "o": [
+      "Sistem Penasihat",
+      "Sistem Residen",
+      "pemerintahan langsung",
+      "Sistem Ahli"
+     ],
+     "w": "Hlm. 39."
+    },
+    {
+     "q": "Kedaulatan Raja-raja Melayu dikembalikan melalui…",
+     "o": [
+      "Perjanjian Persekutuan Tanah Melayu 1948",
+      "Malayan Union",
+      "Perjanjian Pangkor",
+      "Perjanjian Bangkok"
+     ],
+     "w": "Hlm. 40."
+    },
+    {
+     "q": "Pengiktirafan Jepun terhadap Raja-raja Melayu diisytiharkan di…",
+     "o": [
+      "Singapura",
+      "Tokyo",
+      "Taiping",
+      "Kuala Lumpur"
+     ],
+     "w": "Januari 1943 (hlm. 40)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Zaman Melaka",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Zaman British",
+      "f": [
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Jepun hingga 1948",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Merdeka",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tiga kuasa di tangan sultan",
+     "F2": "mahkota + kubah",
+     "F3": "pokok keluarga kesultanan",
+     "F4": "penasihat berbisik",
+     "F5": "dua buku \"1895\" \"1911\"",
+     "F6": "payung naungan",
+     "F7": "bendera Jepun + kitab",
+     "F8": "mahkota dirampas",
+     "F9": "mahkota dipulangkan \"1948\"",
+     "F10": "raja memegang buku",
+     "F11": "jabat tangan raja dan Tunku",
+     "F12": "istana menjadi muzium"
+    }
+   }
+  },
+  {
+   "id": "t5-b03-k2",
+   "title": "Majlis Raja-Raja dan Yang di-Pertuan Agong",
+   "sub": "3.2 – 3.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kuala Kangsar, 1897. Durbar pertama bersidang. Empat raja Melayu duduk semeja dengan Pesuruhjaya Tinggi British.",
+      "ask": {
+       "q": "Durbar bermaksud…",
+       "o": [
+        "perjumpaan atau persidangan umum Raja Melayu dengan British",
+        "mahkamah tentera",
+        "pilihan raya negeri"
+       ],
+       "w": "Hlm. 42."
+      }
+     },
+     {
+      "t": "Setiap lima tahun, Majlis Raja-Raja bersidang untuk memilih Yang di-Pertuan Agong. Ada sultan yang dipilih dua kali.",
+      "ask": {
+       "q": "Siapakah yang pernah menjadi Yang di-Pertuan Agong dua kali?",
+       "o": [
+        "Tuanku Abdul Halim Mu'adzam Shah",
+        "Tuanku Abdul Rahman",
+        "Sultan Mizan Zainal Abidin"
+       ],
+       "w": "Agong V dan Agong XIV (hlm. 47)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Durbar NNMB dibentuk 1897; persidangan pertama di Kuala Kangsar, dipengerusikan Pesuruhjaya Tinggi British",
+     "page": 42,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Ahli Durbar: Raja-raja Melayu Perak, Selangor, Negeri Sembilan dan Pahang, Residen British dan Setiausaha NNMB",
+     "page": 42,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Majlis Sultan-Sultan dalam Malayan Union 1946 tidak pernah diwujudkan kerana Raja-raja Melayu menentang Malayan Union",
+     "page": 43,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Majlis Raja-Raja ditubuhkan secara rasmi pada 1948, diurus sepenuhnya oleh Raja-raja Melayu",
+     "page": 43,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Selepas merdeka, Yang di-Pertua Negeri Melaka dan Pulau Pinang, dan sejak 1963 Sarawak dan Sabah, menjadi ahli Majlis Raja-Raja",
+     "page": 44,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Fungsi Majlis Raja-Raja: memilih Yang di-Pertuan Agong dan Timbalannya, memperkenankan pindaan perlembagaan tertentu",
+     "page": 44,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Mohor Besar Raja-Raja dipersetujui pada 31 Ogos 1948 dan disimpan Penyimpan Mohor Besar Raja-Raja",
+     "page": 44,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Yang di-Pertuan Agong dipilih dalam kalangan raja sembilan negeri oleh Majlis Raja-Raja bagi tempoh lima tahun",
+     "page": 47,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "Perkara 32: Yang di-Pertuan Agong ialah Ketua Utama Negara, diberi keutamaan daripada segala orang",
+     "page": 47,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Kuasa eksekutif Agong: melantik Perdana Menteri, Jemaah Menteri, Peguam Negara; pemerintah tertinggi Angkatan Tentera",
+     "page": 48,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Agong memperkenankan rang undang-undang, memanggil, memberhentikan dan membubarkan Parlimen, serta boleh mengisytiharkan darurat",
+     "page": 49,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Agong melantik hakim Mahkamah Atasan dan berkuasa mengampun atas nasihat Lembaga Pengampunan",
+     "page": 49,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Durbar pertama di Kuala Kangsar",
+     "date": "1897",
+     "show": "1897"
+    },
+    {
+     "id": "E2",
+     "label": "Majlis Raja-Raja ditubuhkan",
+     "date": "1948-02-01",
+     "show": "1948"
+    },
+    {
+     "id": "E3",
+     "label": "Mohor Besar Raja-Raja dipersetujui",
+     "date": "1948-08-31",
+     "show": "31 Ogos 1948"
+    },
+    {
+     "id": "E4",
+     "label": "Yang di-Pertuan Agong pertama",
+     "date": "1957-08-31",
+     "show": "1957"
+    },
+    {
+     "id": "E5",
+     "label": "Tuanku Abdul Halim, Agong V",
+     "date": "1970-09-21",
+     "show": "21 Sep 1970"
+    },
+    {
+     "id": "E6",
+     "label": "Tuanku Abdul Halim, Agong XIV",
+     "date": "2011-12-13",
+     "show": "13 Dis 2011"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Majlis Raja-Raja bermula dengan pembentukan Durbar pada tahun 1897.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua fungsi Majlis Raja-Raja.",
+       "m": 2,
+       "scheme": [
+        "Memilih Yang di-Pertuan Agong",
+        "Memilih Timbalan Yang di-Pertuan Agong",
+        "Memperkenankan pindaan perlembagaan tertentu",
+        "Bersetuju atau tidak dengan undang-undang tertentu",
+        "Memberi nasihat tentang pelantikan jawatan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kuasa eksekutif Yang di-Pertuan Agong.",
+       "m": 4,
+       "scheme": [
+        "Bertindak atas nasihat Jemaah Menteri",
+        "Melantik Perdana Menteri",
+        "Melantik Peguam Negara dan Ketua Audit Negara",
+        "Pemerintah tertinggi Angkatan Tentera",
+        "Melantik diplomat Malaysia ke luar negara"
+       ]
+      },
+      {
+       "q": "(c) Bagaimanakah rakyat boleh menzahirkan taat setia kepada Yang di-Pertuan Agong?",
+       "m": 4,
+       "scheme": [
+        "Amalkan prinsip kedua Rukun Negara",
+        "Hormati lambang institusi beraja",
+        "Patuhi undang-undang",
+        "Tidak menghina institusi beraja"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Durbar yang pertama diadakan di…",
+     "o": [
+      "Kuala Kangsar",
+      "Kuala Lumpur",
+      "Klang",
+      "Seremban"
+     ],
+     "w": "1897 (hlm. 42)."
+    },
+    {
+     "q": "Kedudukan Yang di-Pertuan Agong sebagai Ketua Utama Negara termaktub dalam…",
+     "o": [
+      "Perkara 32",
+      "Perkara 152",
+      "Perkara 153",
+      "Perkara 75"
+     ],
+     "w": "Hlm. 47."
+    },
+    {
+     "q": "Yang di-Pertuan Agong dipilih bagi tempoh…",
+     "o": [
+      "lima tahun",
+      "empat tahun",
+      "enam tahun",
+      "seumur hidup"
+     ],
+     "w": "Hlm. 47."
+    },
+    {
+     "q": "Majlis Sultan-Sultan dalam Malayan Union tidak diwujudkan kerana…",
+     "o": [
+      "Raja-raja Melayu menentang Malayan Union",
+      "British membatalkannya",
+      "Jepun menghalangnya",
+      "tiada raja yang layak"
+     ],
+     "w": "Hlm. 43."
+    },
+    {
+     "q": "Kuasa pengampunan Yang di-Pertuan Agong dilaksanakan atas nasihat…",
+     "o": [
+      "Lembaga Pengampunan",
+      "Majlis Raja-Raja",
+      "Dewan Rakyat",
+      "Suruhanjaya Polis"
+     ],
+     "w": "Hlm. 49."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Dari Durbar ke Majlis Raja-Raja",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Yang di-Pertuan Agong",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "meja bulat \"1897\"",
+     "F2": "empat mahkota + topi British",
+     "F3": "kerusi kosong",
+     "F4": "pintu dewan dibuka \"1948\"",
+     "F5": "kerusi tambahan untuk empat Yang di-Pertua",
+     "F6": "tangan mengundi mahkota",
+     "F7": "cap mohor",
+     "F8": "jam pasir lima tahun",
+     "F9": "nombor 32 pada takhta",
+     "F10": "mahkota + topi tentera",
+     "F11": "tukul Parlimen",
+     "F12": "tukul hakim + surat ampun"
+    }
+   }
+  },
+  {
+   "id": "t5-b03-k3",
+   "title": "Demokrasi, pengasingan kuasa dan keunikannya",
+   "sub": "3.4 – 3.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Hari mengundi. Seorang pengundi menyemak namanya dalam daftar pemilih, kemudian memangkah kertas undi secara rahsia.",
+      "ask": {
+       "q": "Pilihan raya umum di Malaysia diadakan dalam tempoh…",
+       "o": [
+        "lima tahun",
+        "dua tahun",
+        "sepuluh tahun"
+       ],
+       "w": "Hlm. 50."
+      }
+     },
+     {
+      "t": "Parlimen menggubal undang-undang, Jemaah Menteri melaksanakannya, mahkamah mentafsirnya. Tiada satu pun badan yang memegang semua kuasa.",
+      "ask": {
+       "q": "Apakah tujuan pengasingan kuasa?",
+       "o": [
+        "Semak dan imbang supaya kuasa tidak dikuasai satu pihak",
+        "Mempercepat pilihan raya",
+        "Menghapuskan institusi beraja"
+       ],
+       "w": "Hlm. 55."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Pilihan raya umum diadakan dalam tempoh lima tahun; undi adalah rahsia dan bukti keabsahan kerajaan",
+     "page": 50,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Kebebasan asasi: kebebasan diri, kebebasan beragama, hak pendidikan tanpa diskriminasi, kebebasan bersuara, berhimpun dan berpersatuan",
+     "page": 51,
+     "tags": []
+    },
+    {
+     "id": "F3",
+     "text": "Kebebasan asasi tidak mutlak; tertakluk pada sekatan undang-undang yang digubal Parlimen",
+     "page": 51,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "SUHAKAM ditubuhkan di bawah Akta Suruhanjaya Hak Asasi Manusia Malaysia 1999 untuk melindungi hak asasi",
+     "page": 51,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Pengasingan kuasa: badan perundangan, eksekutif dan kehakiman; Yang di-Pertuan Agong punca kuasa ketiga-tiganya",
+     "page": 52,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Parlimen terdiri daripada Yang di-Pertuan Agong, Dewan Rakyat dan Dewan Negara; di negeri, Dewan Undangan Negeri",
+     "page": 53,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Jemaah Menteri diketuai Perdana Menteri dan berpegang pada prinsip tanggungjawab bersama kepada Parlimen",
+     "page": 54,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "Abad ke-19: Sultan Muhammad II membentuk Sistem Jemaah Menteri Kelantan dengan lapan jemaah, setiap satu empat pembesar",
+     "page": 54,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "Badan kehakiman diketuai Ketua Hakim Negara; hakim mesti bebas daripada pengaruh politik",
+     "page": 55,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Keunikan: gabungan unsur tradisional (raja) dengan unsur moden (Demokrasi Berparlimen model Westminster)",
+     "page": 56,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Kuasa budi bicara raja: melantik Perdana Menteri atau Menteri Besar dan tidak memperkenankan pembubaran Parlimen atau DUN",
+     "page": 57,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Kerjasama politik: Parti Perikatan 1954 menjadi Barisan Nasional pada 1974; perkongsian kuasa antara kaum",
+     "page": 57,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Parti Perikatan dibentuk",
+     "date": "1954",
+     "show": "1954"
+    },
+    {
+     "id": "E2",
+     "label": "Persidangan Parlimen pertama",
+     "date": "1959-09",
+     "show": "Sep 1959"
+    },
+    {
+     "id": "E3",
+     "label": "Perikatan menjadi Barisan Nasional",
+     "date": "1974",
+     "show": "1974"
+    },
+    {
+     "id": "E4",
+     "label": "Akta SUHAKAM",
+     "date": "1999",
+     "show": "1999"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia mengamalkan Demokrasi Berparlimen dengan pengasingan kuasa.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua kebebasan asasi dalam Perlembagaan Persekutuan.",
+       "m": 2,
+       "scheme": [
+        "Kebebasan diri",
+        "Kebebasan beragama",
+        "Hak berkenaan dengan pendidikan",
+        "Kebebasan bersuara, berhimpun dan berpersatuan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan pengasingan kuasa dalam pemerintahan negara.",
+       "m": 4,
+       "scheme": [
+        "Badan perundangan: Parlimen menggubal undang-undang",
+        "Badan eksekutif: Jemaah Menteri melaksanakan dasar",
+        "Badan kehakiman: mahkamah mentafsir undang-undang",
+        "Yang di-Pertuan Agong punca kuasa",
+        "Semak dan imbang"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah Demokrasi Berparlimen di Malaysia dikatakan unik? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Gabungan raja dan demokrasi",
+        "Kuasa budi bicara raja",
+        "Kerjasama politik antara kaum",
+        "Semak dan imbang"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Ketua badan kehakiman ialah…",
+     "o": [
+      "Ketua Hakim Negara",
+      "Peguam Negara",
+      "Perdana Menteri",
+      "Speaker Dewan Rakyat"
+     ],
+     "w": "Hlm. 55."
+    },
+    {
+     "q": "Parlimen terdiri daripada…",
+     "o": [
+      "Yang di-Pertuan Agong, Dewan Rakyat dan Dewan Negara",
+      "Dewan Rakyat sahaja",
+      "Jemaah Menteri dan Dewan Negara",
+      "Majlis Raja-Raja dan Dewan Rakyat"
+     ],
+     "w": "Hlm. 53."
+    },
+    {
+     "q": "SUHAKAM ditubuhkan di bawah akta tahun…",
+     "o": [
+      "1999",
+      "1984",
+      "1948",
+      "2008"
+     ],
+     "w": "Hlm. 51."
+    },
+    {
+     "q": "Sistem Jemaah Menteri abad ke-19 dibentuk oleh…",
+     "o": [
+      "Sultan Muhammad II, Kelantan",
+      "Sultan Abu Bakar, Johor",
+      "Sultan Zainal Abidin III, Terengganu",
+      "Sultan Abdul Samad, Selangor"
+     ],
+     "w": "Hlm. 54."
+    },
+    {
+     "q": "Parti Perikatan menukar nama kepada Barisan Nasional pada…",
+     "o": [
+      "1974",
+      "1955",
+      "1962",
+      "1990"
+     ],
+     "w": "Hlm. 57."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Amalan demokrasi",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Pengasingan kuasa",
+      "f": [
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Keunikan",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "peti undi + jam lima tahun",
+     "F2": "empat burung terbang",
+     "F3": "burung bertali",
+     "F4": "perisai SUHAKAM",
+     "F5": "tiga tiang di bawah mahkota",
+     "F6": "bangunan dua dewan",
+     "F7": "meja bulat menteri",
+     "F8": "lapan kumpulan empat orang",
+     "F9": "tukul hakim berdiri sendiri",
+     "F10": "mahkota + Big Ben",
+     "F11": "tangan raja memegang kunci",
+     "F12": "tangan berpaut \"1954\""
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan perkembangan pemerintahan beraja sebelum dan selepas Perang Dunia Kedua.",
+     "m": 6,
+     "scheme": [
+      [
+       "Sebelum perang",
+       "Sistem Residen dan Penasihat",
+       "raja kekal berdaulat"
+      ],
+      [
+       "Zaman Jepun",
+       "raja diiktiraf ketua agama Islam",
+       "persidangan di Singapura 1943"
+      ],
+      [
+       "Selepas perang",
+       "Malayan Union merampas kuasa",
+       "Perjanjian 1948 mengembalikan kedaulatan"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan kedudukan dan kuasa Yang di-Pertuan Agong.",
+     "m": 8,
+     "scheme": [
+      [
+       "Kedudukan",
+       "Ketua Utama Negara",
+       "Perkara 32"
+      ],
+      [
+       "Eksekutif",
+       "melantik Perdana Menteri",
+       "pemerintah tertinggi tentera"
+      ],
+      [
+       "Perundangan",
+       "memperkenankan rang undang-undang",
+       "membubarkan Parlimen"
+      ],
+      [
+       "Kehakiman",
+       "melantik hakim Mahkamah Atasan",
+       "kuasa pengampunan"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Pengasingan kuasa penting untuk keadilan. Bincangkan.",
+     "m": 6,
+     "scheme": [
+      [
+       "Semak dan imbang",
+       "kuasa tidak tertumpu",
+       "tiada pihak berkuasa mutlak"
+      ],
+      [
+       "Kehakiman bebas",
+       "hakim bebas pengaruh politik",
+       "keadilan sosial"
+      ],
+      [
+       "Tanggungjawab bersama",
+       "Jemaah Menteri kepada Parlimen",
+       "dasar dipertahankan bersama"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: bagaimana pemerintahan beraja bertahan dari Melaka hingga merdeka.",
+  "Apakah tiga kuasa Yang di-Pertuan Agong, dengan satu contoh setiap satu?",
+  "Kenapa pengasingan kuasa penting? Gunakan contoh Parlimen, Jemaah Menteri dan mahkamah."
+ ]
+}

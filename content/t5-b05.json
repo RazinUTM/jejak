@@ -1,0 +1,1024 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 5. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b05",
+  "form": 5,
+  "no": 5,
+  "title": "Pembentukan Malaysia",
+  "era": "1887 – 1966"
+ },
+ "cards": [
+  {
+   "id": "t5-b05-k1",
+   "title": "Idea dan rasional pembentukan Malaysia",
+   "sub": "5.1 – 5.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "London, 1887. Di Dewan Parlimen Britain, Lord Brassey mencadangkan Sarawak, Sabah, negeri Melayu dan NNS digabung menjadi satu tanah jajahan besar.",
+      "ask": {
+       "q": "Kenapa pegawai British berminat menggabungkan wilayah ini?",
+       "o": [
+        "Melihat potensi ekonomi dan memudahkan pentadbiran",
+        "Mahu memberi kemerdekaan segera",
+        "Atas desakan Jepun"
+       ],
+       "w": "Hlm. 90 hingga 91."
+      }
+     },
+     {
+      "t": "Singapura, 27 Mei 1961. Di Hotel Adelphi, Tunku Abdul Rahman berucap kepada wartawan asing tentang sebuah gagasan baharu.",
+      "ask": {
+       "q": "Apakah gagasan Tunku?",
+       "o": [
+        "Menggabungkan Persekutuan Tanah Melayu, Sarawak, Sabah, Singapura dan Brunei",
+        "Melayu Raya bersama Indonesia",
+        "Kesatuan Negeri-negeri Borneo"
+       ],
+       "w": "Hlm. 90 dan 94."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Gagasan Malaysia menggabungkan bekas tanah jajahan British di Asia Tenggara dalam satu sistem Kerajaan Persekutuan",
+     "page": 90,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Idea Melayu Raya oleh nasionalis sebelum Perang Dunia Kedua mahu wilayah Alam Melayu merdeka bersama, tetapi tidak berjaya",
+     "page": 90,
+     "tags": [
+      "idea"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "1887: Lord Brassey, Pengarah Syarikat Berpiagam Borneo Utara, mencadangkan penggabungan di Parlimen Britain",
+     "page": 91,
+     "tags": [
+      "tarikh",
+      "idea"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "1951: Sir Malcolm MacDonald berbincang dengan Dato' Onn Jaafar untuk menggabungkan Tanah Melayu, Singapura dan Borneo",
+     "page": 91,
+     "tags": [
+      "tarikh",
+      "idea"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "1952: Sir Gerald Templer meminta penggabungan disegerakan bagi tujuan keselamatan",
+     "page": 91,
+     "tags": [
+      "tarikh",
+      "idea"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "1906: majalah Al-Imam menggesa kemajuan orang Melayu dalam pendidikan dan ekonomi di Alam Melayu",
+     "page": 92,
+     "tags": [
+      "tarikh",
+      "idea"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Konsep Melayu Raya diperjuangkan Ibrahim Haji Yaakob, Ahmad Boestamam dan Dr. Burhanuddin al-Helmi; gagal apabila Indonesia merdeka sendiri pada 1945",
+     "page": 92,
+     "tags": [
+      "idea"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Oktober 1955: Tunku mencadangkan Singapura, Sarawak, Sabah dan Brunei menyertai Persekutuan Tanah Melayu",
+     "page": 92,
+     "tags": [
+      "tarikh",
+      "idea"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "1958: Datu Mustapha Datu Harun menyatakan minat membawa Sabah bergabung dengan Persekutuan Tanah Melayu",
+     "page": 92,
+     "tags": [
+      "tarikh",
+      "idea"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Rasional keselamatan: membendung komunis di Singapura dan Clandestine Communist Organization (CCO) di Sarawak",
+     "page": 93,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Rasional komposisi penduduk: penyertaan Sarawak, Sabah dan Brunei mengimbangi penduduk jika Singapura masuk",
+     "page": 93,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Rasional lain: mempercepat kemerdekaan Borneo melalui dekolonisasi dan pembangunan wilayah",
+     "page": 93,
+     "tags": [
+      "sebab"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Lord Brassey",
+     "date": "1887",
+     "show": "1887"
+    },
+    {
+     "id": "E2",
+     "label": "Majalah Al-Imam",
+     "date": "1906",
+     "show": "1906"
+    },
+    {
+     "id": "E3",
+     "label": "Sir Malcolm MacDonald dan Dato' Onn",
+     "date": "1951",
+     "show": "1951"
+    },
+    {
+     "id": "E4",
+     "label": "Sir Gerald Templer",
+     "date": "1952",
+     "show": "1952"
+    },
+    {
+     "id": "E5",
+     "label": "Ucapan Tunku di Persidangan Agung UMNO",
+     "date": "1955-10",
+     "show": "Okt 1955"
+    },
+    {
+     "id": "E6",
+     "label": "Ucapan Tunku di Hotel Adelphi",
+     "date": "1961-05-27",
+     "show": "27 Mei 1961"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Idea pembentukan Malaysia dikemukakan sejak akhir abad ke-19.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua pegawai British yang mengemukakan idea penggabungan.",
+       "m": 2,
+       "scheme": [
+        "Lord Brassey 1887",
+        "Sir Malcolm MacDonald 1951",
+        "Sir Gerald Templer 1952",
+        "Sir Geofroy Tory 1960"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan rasional pembentukan Malaysia.",
+       "m": 4,
+       "scheme": [
+        "Keselamatan daripada ancaman komunis",
+        "Komunis di Singapura dan CCO di Sarawak",
+        "Keseimbangan komposisi penduduk",
+        "Mempercepat kemerdekaan Borneo",
+        "Pembangunan wilayah"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah idea Melayu Raya tidak berjaya? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Indonesia merdeka sendiri 1945",
+        "Tanah Melayu tidak dilibatkan",
+        "Penjajah berbeza",
+        "Kurang sokongan menyeluruh"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Cadangan terawal penggabungan dikemukakan oleh…",
+     "o": [
+      "Lord Brassey",
+      "Sir Gerald Templer",
+      "Sir Malcolm MacDonald",
+      "Tunku Abdul Rahman"
+     ],
+     "w": "1887 (hlm. 91)."
+    },
+    {
+     "q": "Pertubuhan komunis di Sarawak ialah…",
+     "o": [
+      "Clandestine Communist Organization (CCO)",
+      "MPAJA",
+      "Bintang Tiga",
+      "Parti Rakyat Brunei"
+     ],
+     "w": "Hlm. 93."
+    },
+    {
+     "q": "Tunku mengumumkan cadangan Malaysia di Hotel Adelphi, Singapura pada…",
+     "o": [
+      "27 Mei 1961",
+      "16 September 1963",
+      "9 Julai 1963",
+      "31 Ogos 1957"
+     ],
+     "w": "Hlm. 94."
+    },
+    {
+     "q": "Pemimpin Sabah yang menyatakan minat bergabung pada 1958 ialah…",
+     "o": [
+      "Datu Mustapha Datu Harun",
+      "Donald Stephens",
+      "Temenggung Jugah",
+      "Stephen Kalong Ningkan"
+     ],
+     "w": "Hlm. 92."
+    },
+    {
+     "q": "Penggabungan Sarawak, Sabah dan Brunei bertujuan…",
+     "o": [
+      "mengimbangi komposisi penduduk",
+      "mengurangkan wilayah",
+      "menambah kuasa British",
+      "menghapuskan raja"
+     ],
+     "w": "Hlm. 93."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Idea gagasan",
+      "f": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "t": "Idea pegawai British",
+      "f": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Idea penduduk tempatan",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Kenapa Malaysia",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "kepingan peta bercantum",
+     "F2": "peta besar Alam Melayu retak",
+     "F3": "topi British \"1887\"",
+     "F4": "dua lelaki berbincang \"1951\"",
+     "F5": "perisai keselamatan",
+     "F6": "majalah \"1906\"",
+     "F7": "bendera Indonesia berjalan sendiri",
+     "F8": "Tunku di podium \"1955\"",
+     "F9": "jabat tangan Sabah",
+     "F10": "bintang merah dipangkah",
+     "F11": "timbangan seimbang",
+     "F12": "pintu kemerdekaan Borneo"
+    }
+   }
+  },
+  {
+   "id": "t5-b05-k2",
+   "title": "Reaksi dan langkah pembentukan Malaysia",
+   "sub": "5.3 – 5.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kuching, 1961. SUPP dan SNAP menolak. BARJASA, PANAS dan PESAKA menyokong. Sarawak berbelah bahagi.",
+      "ask": {
+       "q": "Apakah yang membuat SNAP berubah fikiran?",
+       "o": [
+        "Cadangan Jawatankuasa Setia Kawan Malaysia (JSKM)",
+        "Ugutan Indonesia",
+        "Arahan Brunei"
+       ],
+       "w": "Hlm. 95."
+      }
+     },
+     {
+      "t": "1962. Lima ahli Suruhanjaya Cobbold menjelajah 35 pusat di Sarawak dan Sabah, bertanya pendapat rakyat.",
+      "ask": {
+       "q": "Apakah dapatan utama Suruhanjaya Cobbold?",
+       "o": [
+        "Dua pertiga penduduk menyokong Malaysia",
+        "Semua penduduk menolak",
+        "Penduduk mahu bergabung dengan Filipina"
+       ],
+       "w": "Hlm. 100."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Di Sarawak, BARJASA, PANAS, PESAKA dan SCA menyokong; SUPP (Ong Kee Hui) dan SNAP (Stephen Kalong Ningkan) menentang pada awalnya",
+     "page": 95,
+     "tags": [
+      "reaksi"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Oktober 1962: parti Sarawak bergabung membentuk Parti Perikatan Sarawak untuk menyokong Malaysia",
+     "page": 95,
+     "tags": [
+      "tarikh",
+      "reaksi"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Pemimpin Borneo membentuk Barisan Bersatu (United Front) pada 9 Ogos 1961 untuk mencabar rancangan Malaysia",
+     "page": 96,
+     "tags": [
+      "tarikh",
+      "reaksi"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Di Sabah, USNO pimpinan Datu Mustapha menyokong; parti Sabah membentuk Alliance pada Oktober 1962",
+     "page": 96,
+     "tags": [
+      "reaksi"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Parti Rakyat Brunei pimpinan A.M. Azahari menentang kerana mahu kesatuan Brunei, Sarawak, Sabah dan Kalimantan Utara",
+     "page": 97,
+     "tags": [
+      "reaksi"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "16 Oktober 1961: usul pembentukan Malaysia dibentangkan di Dewan Rakyat dan mendapat sokongan majoriti",
+     "page": 98,
+     "tags": [
+      "tarikh",
+      "langkah"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Siri lawatan: Tunku ke Sarawak, Sabah dan Brunei (Julai 1961); pemimpin Borneo ke Tanah Melayu (Ogos 1962)",
+     "page": 98,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "JSKM menyakinkan penduduk Sarawak dan Sabah dan mengumpul pandangan; bermesyuarat di Kuala Lumpur 6 hingga 7 Januari 1962",
+     "page": 99,
+     "tags": [
+      "tarikh",
+      "langkah"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Referendum Singapura pada September 1962 menunjukkan rakyat bersetuju bergabung dalam Malaysia",
+     "page": 100,
+     "tags": [
+      "tarikh",
+      "langkah"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Suruhanjaya Cobbold (Januari 1962) melawat 35 pusat; dua pertiga penduduk menyokong; cadang autonomi dan jaminan khas Sarawak dan Sabah",
+     "page": 100,
+     "tags": [
+      "tarikh",
+      "langkah"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Jawatankuasa Antara Kerajaan (JAK) dipengerusikan Lord Lansdowne, timbalan Tun Abdul Razak; mesyuarat pertama di Jesselton 30 Ogos 1962",
+     "page": 102,
+     "tags": [
+      "tarikh",
+      "langkah"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "JAK mengusulkan 18 perkara bagi Sarawak dan 20 perkara bagi Sabah, contohnya Islam agama Persekutuan tetapi dikecualikan bagi Sarawak dan Sabah",
+     "page": 102,
+     "tags": [
+      "langkah"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Barisan Bersatu dibentuk",
+     "date": "1961-08-09",
+     "show": "9 Ogos 1961"
+    },
+    {
+     "id": "E2",
+     "label": "Usul di Dewan Rakyat",
+     "date": "1961-10-16",
+     "show": "16 Okt 1961"
+    },
+    {
+     "id": "E3",
+     "label": "Mesyuarat JSKM di Kuala Lumpur",
+     "date": "1962-01-06",
+     "show": "6 Jan 1962"
+    },
+    {
+     "id": "E4",
+     "label": "Mesyuarat pertama JAK di Jesselton",
+     "date": "1962-08-30",
+     "show": "30 Ogos 1962"
+    },
+    {
+     "id": "E5",
+     "label": "Referendum Singapura",
+     "date": "1962-09",
+     "show": "Sep 1962"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pelbagai langkah diambil untuk merealisasikan pembentukan Malaysia.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua tujuan penubuhan JSKM.",
+       "m": 2,
+       "scheme": [
+        "Menyakinkan penduduk Sarawak dan Sabah",
+        "Ruang perbincangan untuk kata sepakat",
+        "Mengumpul pandangan",
+        "Menyebarkan maklumat tentang Malaysia",
+        "Mempercepat pembentukan Malaysia"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peranan Suruhanjaya Cobbold.",
+       "m": 4,
+       "scheme": [
+        "Meninjau pendapat rakyat Sarawak dan Sabah",
+        "Melawat 35 pusat",
+        "Dua pertiga menyokong",
+        "Cadang Perlembagaan 1957 sebagai asas",
+        "Cadang autonomi dan jaminan khas"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah pandangan rakyat Sarawak dan Sabah perlu diambil kira? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Persetujuan rakyat",
+        "Kepentingan Borneo terjamin",
+        "Elak penentangan",
+        "Kestabilan jangka panjang"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Pengerusi Jawatankuasa Antara Kerajaan (JAK) ialah…",
+     "o": [
+      "Lord Lansdowne",
+      "Lord Cobbold",
+      "Tun Abdul Razak",
+      "Lord Reid"
+     ],
+     "w": "Hlm. 102."
+    },
+    {
+     "q": "Parti Rakyat Brunei yang menentang Malaysia dipimpin oleh…",
+     "o": [
+      "A.M. Azahari",
+      "Ong Kee Hui",
+      "Donald Stephens",
+      "Lee Kuan Yew"
+     ],
+     "w": "Hlm. 97."
+    },
+    {
+     "q": "Suruhanjaya Cobbold mendapati…",
+     "o": [
+      "dua pertiga penduduk menyokong Malaysia",
+      "semua penduduk menolak",
+      "separuh penduduk berkecuali",
+      "penduduk mahu British kekal"
+     ],
+     "w": "Hlm. 100."
+    },
+    {
+     "q": "Barisan Bersatu (United Front) dibentuk untuk…",
+     "o": [
+      "mencabar rancangan Malaysia",
+      "menyokong Malaysia",
+      "menentang komunis",
+      "menyertai pilihan raya"
+     ],
+     "w": "9 Ogos 1961 (hlm. 96)."
+    },
+    {
+     "q": "Mesyuarat pertama JAK diadakan di…",
+     "o": [
+      "Jesselton",
+      "Kuching",
+      "London",
+      "Singapura"
+     ],
+     "w": "30 Ogos 1962 (hlm. 102)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Reaksi tempatan",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Langkah pembentukan",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "jari ibu atas dan bawah",
+     "F2": "tangan bercantum Sarawak",
+     "F3": "barisan memegang perisai",
+     "F4": "tangan bercantum Sabah",
+     "F5": "peta Kalimantan Utara",
+     "F6": "tangan diangkat di Dewan",
+     "F7": "kapal terbang berulang-alik",
+     "F8": "meja bulat JSKM",
+     "F9": "peti undi Singapura",
+     "F10": "lima orang dan 35 bendera",
+     "F11": "meja mesyuarat di Jesselton",
+     "F12": "senarai 18 dan 20"
+    }
+   }
+  },
+  {
+   "id": "t5-b05-k3",
+   "title": "Perjanjian Malaysia, pengisytiharan dan konfrontasi",
+   "sub": "5.5 – 5.6",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "London, 9 Julai 1963. Wakil British, Persekutuan Tanah Melayu, Sarawak, Sabah dan Singapura menandatangani Perjanjian Malaysia. Tarikhnya ditetapkan 31 Ogos 1963.",
+      "ask": {
+       "q": "Kenapa Malaysia hanya diisytiharkan pada 16 September 1963?",
+       "o": [
+        "Menunggu laporan misi PBB (UNMM) yang siap 14 September",
+        "Hujan lebat di Kuala Lumpur",
+        "Singapura menarik diri"
+       ],
+       "w": "Hlm. 104."
+      }
+     },
+     {
+      "t": "20 Januari 1963. Menteri Luar Indonesia, Dr. Subandrio, mengumumkan dasar konfrontasi.",
+      "ask": {
+       "q": "Bagaimana Malaysia menghadapi konfrontasi?",
+       "o": [
+        "Melalui pendekatan diplomatik dan pertahanan",
+        "Menyerang Jakarta",
+        "Menarik diri daripada PBB"
+       ],
+       "w": "Hlm. 107 hingga 108."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Perjanjian Malaysia (MA63) ditandatangani di London pada 9 Julai 1963 oleh British, Persekutuan Tanah Melayu, Sarawak, Sabah dan Singapura",
+     "page": 103,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Inti pati: Malaysia dibentuk 31 Ogos 1963, British mengiktiraf kedaulatan Sarawak, Sabah dan Singapura dalam Malaysia",
+     "page": 103,
+     "tags": [
+      "inti"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Kerusi Parlimen: Singapura 15, Sarawak 24, Sabah 16; bumiputera Sarawak dan Sabah diiktiraf sama seperti orang Melayu",
+     "page": 103,
+     "tags": [
+      "inti"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "U Thant menubuhkan United Nations Malaysia Mission (UNMM) pada 12 Ogos 1963, diketuai Laurence Michelmore",
+     "page": 104,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Laporan PBB siap 14 September 1963: majoriti penduduk Sarawak dan Sabah menerima Malaysia",
+     "page": 104,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "16 September 1963: Malaysia diisytiharkan serentak di Kuala Lumpur, Sarawak dan Sabah",
+     "page": 104,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Datu Abang Haji Openg menjadi Yang di-Pertua Negeri Sarawak; Datu Mustapha Datu Harun Yang di-Pertua Negeri Sabah pertama",
+     "page": 105,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "20 Januari 1963: Dr. Subandrio mengumumkan dasar konfrontasi terhadap Malaysia",
+     "page": 106,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Serangan konfrontasi: Tebedu, Sarawak (12 April 1963), Kalabakan, Sabah (29 Disember 1963), Labis, Johor (2 September 1964)",
+     "page": 107,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Dr. Ismail Abdul Rahman membawa aduan serangan ke Majlis Keselamatan PBB",
+     "page": 107,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Rundingan Manila 1963 dan Bangkok 1964; Muhammad Ghazali Shafie memainkan peranan utama dalam diplomasi",
+     "page": 108,
+     "tags": []
+    },
+    {
+     "id": "F12",
+     "text": "Konfrontasi tamat: Indonesia mengumumkan penamatan 4 Ogos 1966; Persetujuan Normalisasi Hubungan ditandatangani di Jakarta 11 Ogos 1966",
+     "page": 109,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Dasar konfrontasi diumumkan",
+     "date": "1963-01-20",
+     "show": "20 Jan 1963"
+    },
+    {
+     "id": "E2",
+     "label": "Serangan di Tebedu",
+     "date": "1963-04-12",
+     "show": "12 Apr 1963"
+    },
+    {
+     "id": "E3",
+     "label": "Perjanjian Malaysia di London",
+     "date": "1963-07-09",
+     "show": "9 Jul 1963"
+    },
+    {
+     "id": "E4",
+     "label": "UNMM ditubuhkan",
+     "date": "1963-08-12",
+     "show": "12 Ogos 1963"
+    },
+    {
+     "id": "E5",
+     "label": "Malaysia diisytiharkan",
+     "date": "1963-09-16",
+     "show": "16 Sep 1963"
+    },
+    {
+     "id": "E6",
+     "label": "Pendaratan di Labis",
+     "date": "1964-09-02",
+     "show": "2 Sep 1964"
+    },
+    {
+     "id": "E7",
+     "label": "Persetujuan Normalisasi di Jakarta",
+     "date": "1966-08-11",
+     "show": "11 Ogos 1966"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia diisytiharkan pada 16 September 1963 walaupun ditentang oleh Indonesia.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua inti pati Perjanjian Malaysia 1963.",
+       "m": 2,
+       "scheme": [
+        "Malaysia dibentuk 31 Ogos 1963",
+        "British mengiktiraf kedaulatan Sarawak, Sabah dan Singapura",
+        "Kabinet negeri bagi Sarawak dan Sabah",
+        "Kerusi Parlimen 15, 24 dan 16",
+        "Bumiputera diiktiraf sama seperti orang Melayu"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan usaha Malaysia menamatkan konfrontasi.",
+       "m": 4,
+       "scheme": [
+        "Pendekatan diplomatik",
+        "Aduan ke Majlis Keselamatan PBB",
+        "Rundingan Manila 1963",
+        "Rundingan Bangkok 1964",
+        "Persetujuan Normalisasi 11 Ogos 1966"
+       ]
+      },
+      {
+       "q": "(c) Apakah iktibar daripada konfrontasi kepada rakyat Malaysia hari ini?",
+       "m": 4,
+       "scheme": [
+        "Bersatu padu",
+        "Utamakan diplomasi",
+        "Pertahanan kukuh",
+        "Hormati negara jiran"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Perjanjian Malaysia ditandatangani di…",
+     "o": [
+      "London",
+      "Kuala Lumpur",
+      "Jesselton",
+      "Manila"
+     ],
+     "w": "9 Julai 1963 (hlm. 103)."
+    },
+    {
+     "q": "Misi PBB ke Sarawak dan Sabah dikenali sebagai…",
+     "o": [
+      "UNMM",
+      "JSKM",
+      "JAK",
+      "ESSCOM"
+     ],
+     "w": "Hlm. 104."
+    },
+    {
+     "q": "Sarawak diperuntukkan berapa kerusi Parlimen?",
+     "o": [
+      "24",
+      "16",
+      "15",
+      "20"
+     ],
+     "w": "Hlm. 103."
+    },
+    {
+     "q": "Dasar konfrontasi diumumkan oleh…",
+     "o": [
+      "Dr. Subandrio",
+      "Adam Malik",
+      "Jeneral Suharto",
+      "Presiden Macapagal"
+     ],
+     "w": "20 Januari 1963 (hlm. 106)."
+    },
+    {
+     "q": "Persetujuan Normalisasi Hubungan Indonesia-Malaysia ditandatangani di…",
+     "o": [
+      "Jakarta",
+      "Bangkok",
+      "Manila",
+      "Kuala Lumpur"
+     ],
+     "w": "11 Ogos 1966 (hlm. 109)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Perjanjian Malaysia",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Misi PBB dan pengisytiharan",
+      "f": [
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Konfrontasi",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "pen di London \"9/7/63\"",
+     "F2": "kalendar 31 Ogos dipangkah",
+     "F3": "kerusi 15-24-16",
+     "F4": "bendera PBB ke Borneo",
+     "F5": "laporan \"14/9\"",
+     "F6": "tiga bendera berkibar serentak",
+     "F7": "dua tokoh bersumpah",
+     "F8": "mikrofon Jakarta",
+     "F9": "tiga titik serangan di peta",
+     "F10": "meja PBB",
+     "F11": "jabat tangan Manila dan Bangkok",
+     "F12": "merpati \"11/8/66\""
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan idea pembentukan Malaysia oleh pegawai British dan penduduk tempatan.",
+     "m": 6,
+     "scheme": [
+      [
+       "Lord Brassey",
+       "1887",
+       "potensi ekonomi"
+      ],
+      [
+       "Sir Malcolm MacDonald",
+       "1951",
+       "berbincang dengan Dato' Onn"
+      ],
+      [
+       "Tunku Abdul Rahman",
+       "Oktober 1955 dan 27 Mei 1961",
+       "gabungan lima wilayah"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan langkah pembentukan Malaysia.",
+     "m": 8,
+     "scheme": [
+      [
+       "Siri lawatan",
+       "Tunku ke Borneo",
+       "pemimpin Borneo ke Tanah Melayu"
+      ],
+      [
+       "JSKM",
+       "menyakinkan penduduk Borneo",
+       "mesyuarat Januari 1962"
+      ],
+      [
+       "Suruhanjaya Cobbold",
+       "35 pusat",
+       "dua pertiga menyokong"
+      ],
+      [
+       "JAK",
+       "18 perkara Sarawak dan 20 perkara Sabah",
+       "dimasukkan ke dalam perlembagaan"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Konfrontasi diselesaikan secara diplomatik. Bincangkan.",
+     "m": 6,
+     "scheme": [
+      [
+       "PBB",
+       "aduan ke Majlis Keselamatan",
+       "Dr. Ismail Abdul Rahman"
+      ],
+      [
+       "Rundingan serantau",
+       "Manila dan Bangkok",
+       "Muhammad Ghazali Shafie"
+      ],
+      [
+       "Normalisasi",
+       "perubahan kepimpinan Indonesia",
+       "Jakarta 11 Ogos 1966"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: idea Malaysia dari 1887 hingga ucapan Tunku pada 1961.",
+  "Susun langkah pembentukan Malaysia ikut urutan, dari lawatan hingga JAK.",
+  "Kenapa Malaysia diisytiharkan pada 16 September dan bukan 31 Ogos 1963?"
+ ]
+}

@@ -1,0 +1,991 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 7. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b07",
+  "form": 5,
+  "no": 7,
+  "title": "Membina Kesejahteraan Negara",
+  "era": "1956 – kini"
+ },
+ "cards": [
+  {
+   "id": "t5-b07-k1",
+   "title": "Perpaduan, integrasi dan Dasar Pendidikan Kebangsaan",
+   "sub": "7.1 – 7.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Zaman British. Orang Melayu di kampung, orang Cina di lombong dan bandar, orang India di ladang. Mereka jarang bertemu.",
+      "ask": {
+       "q": "Apakah kesan dasar ekonomi British terhadap hubungan kaum?",
+       "o": [
+        "Kaum terpisah dari segi ekonomi dan petempatan",
+        "Semua kaum tinggal bersama",
+        "Semua kaum bersekolah sama"
+       ],
+       "w": "Hlm. 141."
+      }
+     },
+     {
+      "t": "1960. Abdul Rahman Talib mengetuai jawatankuasa untuk menyemak Penyata Razak. Satu bahasa, satu kurikulum.",
+      "ask": {
+       "q": "Apakah cadangan Laporan Rahman Talib?",
+       "o": [
+        "Bahasa Melayu bahasa pengantar dan kurikulum yang sama",
+        "Menutup semua sekolah luar bandar",
+        "Bahasa Inggeris sahaja"
+       ],
+       "w": "Hlm. 145."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Integrasi nasional merapatkan hubungan antara negeri dan wilayah untuk membentuk satu bangsa berteraskan Perlembagaan dan Rukun Negara",
+     "page": 140,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Perpaduan kaum ialah rakyat pelbagai etnik, agama dan wilayah hidup aman dalam masyarakat yang bersatu",
+     "page": 140,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Faktor sejarah masalah perpaduan: pentadbiran British sejak 1874, kegiatan ekonomi dan petempatan, sistem pendidikan, fahaman politik",
+     "page": 141,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Majlis Muhibah Negara diwartakan 18 Julai 1969 dan Majlis Perundingan Negara ditubuhkan 29 Januari 1970",
+     "page": 142,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Usaha ekonomi: DEB dan DPN, pembangunan luar bandar dan Zon Perindustrian Bebas seperti Bayan Lepas, Pasir Gudang dan Pelabuhan Klang",
+     "page": 143,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Dasar Pendidikan Kebangsaan dilaksanakan melalui Penyata Razak 1956 dan dimaktubkan dalam Ordinan Pelajaran 1957",
+     "page": 144,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Laporan Rahman Talib 1960 menjadi asas Akta Pelajaran 1961: bahasa Melayu bahasa pengantar dan kurikulum berorientasikan negara",
+     "page": 145,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Cadangan tambahan Rahman Talib: penekanan mata pelajaran Sejarah dan mewajibkan Tatarakyat",
+     "page": 145,
+     "tags": []
+    },
+    {
+     "id": "F9",
+     "text": "Kajian Aminuddin Baki memperkenalkan sekolah aneka jurusan untuk pelajar yang tidak memasuki sekolah akademik",
+     "page": 145,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Jawatankuasa Kabinet ditubuhkan September 1974; laporannya diumumkan 1979 dan melahirkan KBSR dan KBSM (1989)",
+     "page": 146,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "KSSR dilaksanakan sepenuhnya 2011; KSSM bermula dengan Tingkatan 1 pada 2017",
+     "page": 146,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Akta Pendidikan 1996 menjadikan bahasa kebangsaan bahasa pengantar utama dan mata pelajaran wajib di semua sekolah",
+     "page": 147,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Penyata Razak",
+     "date": "1956",
+     "show": "1956"
+    },
+    {
+     "id": "E2",
+     "label": "Laporan Rahman Talib",
+     "date": "1960",
+     "show": "1960"
+    },
+    {
+     "id": "E3",
+     "label": "Majlis Muhibah Negara",
+     "date": "1969-07-18",
+     "show": "18 Jul 1969"
+    },
+    {
+     "id": "E4",
+     "label": "Majlis Perundingan Negara",
+     "date": "1970-01-29",
+     "show": "29 Jan 1970"
+    },
+    {
+     "id": "E5",
+     "label": "Laporan Jawatankuasa Kabinet",
+     "date": "1979",
+     "show": "1979"
+    },
+    {
+     "id": "E6",
+     "label": "Akta Pendidikan 1996",
+     "date": "1996",
+     "show": "1996"
+    },
+    {
+     "id": "E7",
+     "label": "KSSM bermula",
+     "date": "2017",
+     "show": "2017"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Perpaduan kaum dan integrasi nasional menjadi asas kekuatan negara.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua faktor sejarah yang menjejaskan perpaduan kaum.",
+       "m": 2,
+       "scheme": [
+        "Pentadbiran British",
+        "Kegiatan ekonomi dan petempatan berbeza",
+        "Sistem pendidikan berasingan",
+        "Fahaman politik"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan cadangan Laporan Rahman Talib untuk memupuk perpaduan.",
+       "m": 4,
+       "scheme": [
+        "Bahasa Melayu bahasa pengantar",
+        "Kurikulum sama dan berorientasikan negara",
+        "Penekanan mata pelajaran Sejarah",
+        "Tatarakyat diwajibkan",
+        "Asas Akta Pelajaran 1961"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah sekolah ialah tempat terbaik memupuk perpaduan? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Murid pelbagai kaum bertemu",
+        "Bahasa yang sama",
+        "Kurikulum sama",
+        "Aktiviti kokurikulum bersama"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Laporan Rahman Talib menjadi asas…",
+     "o": [
+      "Akta Pelajaran 1961",
+      "Akta Pendidikan 1996",
+      "Ordinan Pelajaran 1957",
+      "Akta Bahasa Kebangsaan"
+     ],
+     "w": "Hlm. 145."
+    },
+    {
+     "q": "Majlis Muhibah Negara diwartakan pada…",
+     "o": [
+      "18 Julai 1969",
+      "29 Januari 1970",
+      "31 Ogos 1970",
+      "13 Mei 1969"
+     ],
+     "w": "Hlm. 142."
+    },
+    {
+     "q": "Kurikulum Baru Sekolah Menengah (KBSM) dilaksanakan mulai…",
+     "o": [
+      "1989",
+      "1979",
+      "2011",
+      "2017"
+     ],
+     "w": "Hlm. 146."
+    },
+    {
+     "q": "Zon Perindustrian Bebas termasuk…",
+     "o": [
+      "Bayan Lepas",
+      "Cameron Highlands",
+      "Kuala Krai",
+      "Gua Musang"
+     ],
+     "w": "Hlm. 143."
+    },
+    {
+     "q": "Mata pelajaran yang diwajibkan oleh Laporan Rahman Talib untuk membentuk toleransi ialah…",
+     "o": [
+      "Tatarakyat",
+      "Geografi",
+      "Seni",
+      "Sains"
+     ],
+     "w": "Hlm. 145."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Maksud dan latar",
+      "f": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "t": "Memperkasakan perpaduan",
+      "f": [
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Dasar pendidikan",
+      "f": [
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "jambatan antara negeri",
+     "F2": "tangan pelbagai warna",
+     "F3": "kampung, lombong, ladang berasingan",
+     "F4": "dua papan tanda majlis",
+     "F5": "kilang di pelabuhan",
+     "F6": "buku \"Penyata Razak 1956\"",
+     "F7": "satu buku, satu bahasa",
+     "F8": "buku Sejarah + Tatarakyat",
+     "F9": "sekolah bercabang",
+     "F10": "beg sekolah KBSR KBSM",
+     "F11": "logo KSSR KSSM",
+     "F12": "buku Akta 550"
+    }
+   }
+  },
+  {
+   "id": "t5-b07-k2",
+   "title": "Bahasa Melayu dan Dasar Kebudayaan Kebangsaan",
+   "sub": "7.3 – 7.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Johor Bahru, 22 Jun 1956. Di Bukit Timbalan, sebuah balai kecil dibuka untuk memartabatkan bahasa Melayu.",
+      "ask": {
+       "q": "Apakah nama asal Dewan Bahasa dan Pustaka?",
+       "o": [
+        "Balai Pustaka",
+        "Pejabat Karang Mengarang",
+        "Institut Bahasa"
+       ],
+       "w": "Hlm. 149."
+      }
+     },
+     {
+      "t": "1971. Di Dewan Tunku Canselor, Tun Abdul Razak merasmikan Kongres Kebudayaan Kebangsaan.",
+      "ask": {
+       "q": "Apakah yang lahir daripada kongres itu?",
+       "o": [
+        "Dasar Kebudayaan Kebangsaan",
+        "Rukun Negara",
+        "Dasar Ekonomi Baru"
+       ],
+       "w": "Hlm. 150."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Akta Bahasa Kebangsaan (Akta 32) diperkenalkan 1967 di bawah Perkara 152 dan dikuatkuasakan 1 Julai 1971",
+     "page": 148,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Bahasa Melayu ialah bahasa rasmi pentadbiran; digunakan sepenuhnya di mahkamah pada 1990",
+     "page": 148,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "UKM ditubuhkan 18 Mei 1970 sebagai universiti pertama yang menawarkan pelbagai jurusan dalam bahasa Melayu",
+     "page": 149,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "IBKKM UKM ditubuhkan 1 Disember 1972 dan menjadi Institut Alam dan Tamadun Melayu (ATMA) pada 1992",
+     "page": 149,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "DBP ditubuhkan 22 Jun 1956 di Bukit Timbalan, Johor Bahru, hasil Kongres Bahasa dan Persuratan Melayu Ketiga",
+     "page": 149,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Nama asal DBP ialah Balai Pustaka; pengarah pertamanya Ungku Abdul Aziz",
+     "page": 149,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Dasar Kebudayaan Kebangsaan digubal melalui Kongres Kebudayaan Kebangsaan 1971, dirasmikan Tun Abdul Razak",
+     "page": 150,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Tiga prinsip: teras kebudayaan rakyat asal rantau ini, unsur kebudayaan lain yang sesuai, dan Islam sebagai unsur penting",
+     "page": 150,
+     "tags": [
+      "prinsip"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Tiga matlamat: kukuhkan perpaduan melalui kebudayaan, pupuk identiti kebangsaan, perkaya kualiti kehidupan",
+     "page": 151,
+     "tags": [
+      "matlamat"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Agensi pelaksana: Jabatan Kesenian dan Kebudayaan Negara, Majlis Kebudayaan Negeri, Istana Budaya dan ASWARA",
+     "page": 151,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Citrawarna Malaysia bermula 1999 di Dataran Merdeka setiap Mei, memperagakan budaya pelbagai kaum",
+     "page": 151,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Penggiat budaya pelbagai kaum seperti Azah Aziz (Mak Ungku), Hamzah Dolmat dan Lim Swee Tin",
+     "page": 151,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "DBP ditubuhkan",
+     "date": "1956-06-22",
+     "show": "22 Jun 1956"
+    },
+    {
+     "id": "E2",
+     "label": "Akta Bahasa Kebangsaan",
+     "date": "1967",
+     "show": "1967"
+    },
+    {
+     "id": "E3",
+     "label": "UKM ditubuhkan",
+     "date": "1970-05-18",
+     "show": "18 Mei 1970"
+    },
+    {
+     "id": "E4",
+     "label": "Kongres Kebudayaan Kebangsaan",
+     "date": "1971",
+     "show": "1971"
+    },
+    {
+     "id": "E5",
+     "label": "Bahasa Melayu sepenuhnya di mahkamah",
+     "date": "1990",
+     "show": "1990"
+    },
+    {
+     "id": "E6",
+     "label": "Citrawarna Malaysia bermula",
+     "date": "1999",
+     "show": "1999"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Bahasa Melayu dan kebudayaan menjadi alat perpaduan.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua langkah memartabatkan bahasa Melayu.",
+       "m": 2,
+       "scheme": [
+        "Akta Bahasa Kebangsaan",
+        "Bahasa rasmi pentadbiran",
+        "Bahasa pengantar sekolah",
+        "Penubuhan UKM",
+        "Peranan DBP"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan prinsip dan matlamat Dasar Kebudayaan Kebangsaan.",
+       "m": 4,
+       "scheme": [
+        "Teras kebudayaan rakyat asal",
+        "Unsur kebudayaan lain yang sesuai",
+        "Islam unsur penting",
+        "Kukuhkan perpaduan",
+        "Pupuk identiti kebangsaan"
+       ]
+      },
+      {
+       "q": "(c) Bagaimanakah anda boleh menyumbang kepada perpaduan melalui budaya?",
+       "m": 4,
+       "scheme": [
+        "Hadir perayaan kaum lain",
+        "Belajar tarian atau muzik tradisional",
+        "Hormati adat resam",
+        "Gunakan bahasa kebangsaan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Akta Bahasa Kebangsaan juga dikenali sebagai…",
+     "o": [
+      "Akta 32",
+      "Akta 550",
+      "Akta 171",
+      "Akta 597"
+     ],
+     "w": "Hlm. 148."
+    },
+    {
+     "q": "UKM ditubuhkan pada…",
+     "o": [
+      "18 Mei 1970",
+      "22 Jun 1956",
+      "1 Disember 1972",
+      "31 Ogos 1957"
+     ],
+     "w": "Hlm. 149."
+    },
+    {
+     "q": "Kongres Kebudayaan Kebangsaan 1971 dirasmikan oleh…",
+     "o": [
+      "Tun Abdul Razak",
+      "Tunku Abdul Rahman",
+      "Tun Hussein Onn",
+      "Ungku Abdul Aziz"
+     ],
+     "w": "Hlm. 150."
+    },
+    {
+     "q": "Program Citrawarna Malaysia diadakan setiap tahun pada bulan…",
+     "o": [
+      "Mei",
+      "Ogos",
+      "Disember",
+      "Januari"
+     ],
+     "w": "Hlm. 151."
+    },
+    {
+     "q": "DBP ditubuhkan di…",
+     "o": [
+      "Johor Bahru",
+      "Kuala Lumpur",
+      "Melaka",
+      "Pulau Pinang"
+     ],
+     "w": "22 Jun 1956 (hlm. 149)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Bahasa Melayu",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Dasar Kebudayaan Kebangsaan",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "buku Akta \"32\"",
+     "F2": "tukul hakim berbahasa Melayu",
+     "F3": "menara UKM",
+     "F4": "logo ATMA",
+     "F5": "balai di bukit",
+     "F6": "papan tanda Balai Pustaka",
+     "F7": "pentas kongres \"1971\"",
+     "F8": "tiga lapis akar pokok",
+     "F9": "tiga bintang matlamat",
+     "F10": "Istana Budaya",
+     "F11": "perarakan Dataran Merdeka",
+     "F12": "gendang, kecapi, pena"
+    }
+   }
+  },
+  {
+   "id": "t5-b07-k3",
+   "title": "Sukan dan Rukun Negara",
+   "sub": "7.5 – 7.6",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "1992. Malaysia menjuarai Piala Thomas. Seluruh negara menjerit dua perkataan yang sama.",
+      "ask": {
+       "q": "Apakah laungan itu?",
+       "o": [
+        "Malaysia Boleh",
+        "Merdeka",
+        "Hidup Melayu"
+       ],
+       "w": "Hlm. 155."
+      }
+     },
+     {
+      "t": "31 Ogos 1970. Sempena ulang tahun kemerdekaan ke-13, Yang di-Pertuan Agong IV mengisytiharkan lima prinsip.",
+      "ask": {
+       "q": "Rukun Negara dibentuk selepas…",
+       "o": [
+        "Peristiwa 13 Mei 1969",
+        "pemisahan Singapura",
+        "Konfrontasi"
+       ],
+       "w": "Hlm. 157."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Dasar 1 Murid 1 Sukan dan RIMUP menggalakkan murid pelbagai kaum bersukan bersama",
+     "page": 152,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "MASUM bermula 1974 untuk pertandingan sukan universiti tempatan",
+     "page": 153,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "SUKMA pertama di Kuala Lumpur, 19 hingga 26 April 1986, disertai 3849 atlet dari 13 negeri",
+     "page": 153,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Malaysia menganjurkan Hoki Piala Dunia, Sukan Komanwel, Piala Thomas, Sukan SEA, Formula 1 dan Le Tour de Langkawi",
+     "page": 153,
+     "tags": []
+    },
+    {
+     "id": "F5",
+     "text": "Pasukan bola sepak layak ke Sukan Olimpik Moscow 1980 selepas mengalahkan Korea Selatan 2-1",
+     "page": 154,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Laungan \"Malaysia Boleh\" bergema apabila Malaysia menjuarai Piala Thomas pada 1992",
+     "page": 155,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Rukun Negara ialah ideologi negara untuk menyatukan rakyat; dibentuk oleh MAPEN selepas 13 Mei 1969",
+     "page": 157,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "Rukun Negara diisytiharkan Yang di-Pertuan Agong IV pada 31 Ogos 1970; genap 50 tahun pada 2020",
+     "page": 157,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Lima matlamat: negara bersatu, masyarakat demokratik, masyarakat adil, masyarakat liberal, masyarakat progresif",
+     "page": 158,
+     "tags": [
+      "matlamat"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Prinsip 1 dan 2: Kepercayaan kepada Tuhan; Kesetiaan kepada Raja dan Negara",
+     "page": 159,
+     "tags": [
+      "prinsip"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Prinsip 3 dan 4: Keluhuran Perlembagaan; Kedaulatan Undang-undang",
+     "page": 159,
+     "tags": [
+      "prinsip"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Prinsip 5: Kesopanan dan Kesusilaan",
+     "page": 159,
+     "tags": [
+      "prinsip"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Rukun Negara diisytiharkan",
+     "date": "1970-08-31",
+     "show": "31 Ogos 1970"
+    },
+    {
+     "id": "E2",
+     "label": "MASUM bermula",
+     "date": "1974",
+     "show": "1974"
+    },
+    {
+     "id": "E3",
+     "label": "Bola sepak layak ke Olimpik Moscow",
+     "date": "1980",
+     "show": "1980"
+    },
+    {
+     "id": "E4",
+     "label": "SUKMA pertama",
+     "date": "1986-04-19",
+     "show": "19 Apr 1986"
+    },
+    {
+     "id": "E5",
+     "label": "Juara Piala Thomas",
+     "date": "1992",
+     "show": "1992"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Sukan dan Rukun Negara menjadi alat perpaduan rakyat Malaysia.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua prinsip Rukun Negara.",
+       "m": 2,
+       "scheme": [
+        "Kepercayaan kepada Tuhan",
+        "Kesetiaan kepada Raja dan Negara",
+        "Keluhuran Perlembagaan",
+        "Kedaulatan Undang-undang",
+        "Kesopanan dan Kesusilaan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan bagaimana sukan memupuk perpaduan kaum.",
+       "m": 4,
+       "scheme": [
+        "1 Murid 1 Sukan dan RIMUP",
+        "MASUM dan SUKMA",
+        "Penganjuran sukan antarabangsa",
+        "Pasukan pelbagai kaum",
+        "Laungan Malaysia Boleh"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah Rukun Negara masih relevan hari ini? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Panduan hidup bersama",
+        "Elak konflik kaum",
+        "Hormati perlembagaan",
+        "Membentuk warganegara beradab"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Rukun Negara diisytiharkan pada…",
+     "o": [
+      "31 Ogos 1970",
+      "13 Mei 1969",
+      "29 Januari 1970",
+      "16 September 1970"
+     ],
+     "w": "Hlm. 157."
+    },
+    {
+     "q": "Prinsip kelima Rukun Negara ialah…",
+     "o": [
+      "Kesopanan dan Kesusilaan",
+      "Kedaulatan Undang-undang",
+      "Keluhuran Perlembagaan",
+      "Kepercayaan kepada Tuhan"
+     ],
+     "w": "Hlm. 159."
+    },
+    {
+     "q": "SUKMA pertama diadakan di…",
+     "o": [
+      "Kuala Lumpur",
+      "Johor Bahru",
+      "Kuching",
+      "Kota Kinabalu"
+     ],
+     "w": "1986 (hlm. 153)."
+    },
+    {
+     "q": "Laungan \"Malaysia Boleh\" bergema apabila Malaysia menjuarai…",
+     "o": [
+      "Piala Thomas 1992",
+      "Piala Dunia Hoki 1975",
+      "Sukan SEA 1993",
+      "Sukan Olimpik 1980"
+     ],
+     "w": "Hlm. 155."
+    },
+    {
+     "q": "Badan yang membentuk Rukun Negara ialah…",
+     "o": [
+      "Majlis Perundingan Negara (MAPEN)",
+      "Majlis Raja-Raja",
+      "Dewan Bahasa dan Pustaka",
+      "MASUM"
+     ],
+     "w": "Hlm. 157."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Sukan menyatukan",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Rukun Negara",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "murid berlari bersama",
+     "F2": "jersi universiti",
+     "F3": "obor SUKMA",
+     "F4": "piala dan bendera F1",
+     "F5": "bola + \"2-1\"",
+     "F6": "raket + \"Malaysia Boleh\"",
+     "F7": "buku kecil Rukun Negara",
+     "F8": "kalendar 31/8/1970",
+     "F9": "lima bintang matlamat",
+     "F10": "tangan berdoa + mahkota",
+     "F11": "buku perlembagaan + tukul",
+     "F12": "tunduk hormat"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan latar belakang masalah hubungan kaum di negara kita.",
+     "m": 6,
+     "scheme": [
+      [
+       "Pentadbiran British",
+       "sejak 1874",
+       "pekerja dibawa dari luar"
+      ],
+      [
+       "Ekonomi dan petempatan",
+       "lombong, ladang, kampung",
+       "kurang berinteraksi"
+      ],
+      [
+       "Pendidikan",
+       "sekolah vernakular berasingan",
+       "kurikulum berbeza"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan peranan dasar pendidikan dan bahasa dalam membina perpaduan.",
+     "m": 8,
+     "scheme": [
+      [
+       "Penyata Razak dan Rahman Talib",
+       "bahasa pengantar sama",
+       "kurikulum berorientasikan negara"
+      ],
+      [
+       "Laporan Jawatankuasa Kabinet",
+       "KBSR dan KBSM",
+       "bahasa Melayu alat perpaduan"
+      ],
+      [
+       "Akta Bahasa Kebangsaan",
+       "Akta 32",
+       "Perkara 152"
+      ],
+      [
+       "UKM dan DBP",
+       "bahasa ilmu",
+       "memartabatkan bahasa Melayu"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Sukan dan Rukun Negara memupuk kesejahteraan negara. Bincangkan.",
+     "m": 6,
+     "scheme": [
+      [
+       "Sukan",
+       "Malaysia Boleh",
+       "pasukan pelbagai kaum"
+      ],
+      [
+       "Rukun Negara",
+       "lima prinsip",
+       "falsafah hidup rakyat"
+      ],
+      [
+       "Kebudayaan",
+       "Citrawarna",
+       "identiti kebangsaan"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: perjalanan dasar pendidikan dari Penyata Razak hingga KSSM.",
+  "Kenapa DBP dan UKM penting untuk bahasa Melayu?",
+  "Sebut lima prinsip Rukun Negara dan beri satu contoh amalan untuk setiap satu."
+ ]
+}

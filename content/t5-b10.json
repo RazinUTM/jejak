@@ -1,0 +1,1006 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 10. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b10",
+  "form": 5,
+  "no": 10,
+  "title": "Kecemerlangan Malaysia di Persada Dunia",
+  "era": "1983 – 2020"
+ },
+ "cards": [
+  {
+   "id": "t5-b10-k1",
+   "title": "Isu global dan ekonomi antarabangsa",
+   "sub": "10.1 – 10.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "The Hague, 2002. Mahkamah Antarabangsa membacakan keputusan tentang dua pulau kecil di perairan Sabah.",
+      "ask": {
+       "q": "Apakah keputusan Mahkamah Antarabangsa?",
+       "o": [
+        "Pulau Sipadan dan Ligitan milik Malaysia",
+        "Kedua-dua pulau milik Indonesia",
+        "Pulau dikongsi bersama"
+       ],
+       "w": "Hlm. 227."
+      }
+     },
+     {
+      "t": "1998. Nilai ringgit jatuh setiap hari. IMF menawarkan pelan bantuan, tetapi Malaysia memilih jalan sendiri.",
+      "ask": {
+       "q": "Apakah langkah utama Malaysia?",
+       "o": [
+        "Menambat ringgit pada RM3.80 bagi USD1",
+        "Menerima pelan IMF",
+        "Menukar mata wang kepada dolar"
+       ],
+       "w": "Hlm. 232."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Isu global yang dihadapi Malaysia: dadah, pertindihan sempadan, kempen antiminyak sawit, pemerdagangan orang, penyakit berjangkit",
+     "page": 226,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Tun Dr. Mahathir Mohamad dipilih Ketua Jawatankuasa Antidadah Antarabangsa PBB pada 1988; Malaysia turut bekerjasama dengan IDEC dan INTERPOL",
+     "page": 226,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Mahkamah Antarabangsa memutuskan Sipadan dan Ligitan milik Malaysia (2002) dan Pulau Batu Putih milik Singapura (2008)",
+     "page": 227,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Tuntutan Malaysia atas sebahagian Kepulauan Spratly bermula 1979 dan dibangkitkan dalam Forum ASEAN-China 1995",
+     "page": 227,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Kempen antiminyak sawit digerakkan American Soybean Association dan NGO alam sekitar Eropah; Malaysia menjawab melalui RSPO dan pensijilan MSPO",
+     "page": 228,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Malaysia menguatkuasakan Akta ATIPSOM 2007 dan menubuhkan MAPO pada 2008 untuk membanteras pemerdagangan orang",
+     "page": 229,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "AIDS dikesan di Malaysia pada 1986; WHO memperakukan kejayaan Malaysia mengurangkan jangkitan ibu kepada anak pada 2018",
+     "page": 229,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "AFTA dilahirkan pada 1992 untuk mengurangkan tarif dan cukai barangan antara negara ASEAN",
+     "page": 230,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Malaysia menentang dominasi ekonomi negara maju dan menuntut layanan saksama di PBB dan APEC",
+     "page": 230,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Kerjasama segi tiga pertumbuhan: IMT-GT, SIJORI-GT dan BIMP-EAGA",
+     "page": 231,
+     "tags": [
+      "contoh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Kemelesetan ekonomi 1997–1998: Malaysia menolak pelan IMF dan menambat ringgit pada RM3.80 bagi USD1",
+     "page": 232,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Malaysia membangunkan kewangan Islam sejak 2001, pasaran sukuk terbesar dunia, dan menubuhkan INCEIF",
+     "page": 232,
+     "tags": []
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Spratly dimasukkan dalam wilayah Malaysia",
+     "date": "1979",
+     "show": "1979"
+    },
+    {
+     "id": "E2",
+     "label": "AIDS dikesan di Malaysia",
+     "date": "1986",
+     "show": "1986"
+    },
+    {
+     "id": "E3",
+     "label": "Mahathir ketua jawatankuasa antidadah PBB",
+     "date": "1988",
+     "show": "1988"
+    },
+    {
+     "id": "E4",
+     "label": "AFTA dilahirkan",
+     "date": "1992",
+     "show": "1992"
+    },
+    {
+     "id": "E5",
+     "label": "Ringgit ditambat RM3.80",
+     "date": "1998",
+     "show": "1998"
+    },
+    {
+     "id": "E6",
+     "label": "Keputusan Sipadan dan Ligitan",
+     "date": "2002",
+     "show": "2002"
+    },
+    {
+     "id": "E7",
+     "label": "Keputusan Pulau Batu Putih",
+     "date": "2008",
+     "show": "2008"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia berdepan pelbagai isu global dan ekonomi antarabangsa.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua isu global kontemporari yang dihadapi Malaysia.",
+       "m": 2,
+       "scheme": [
+        "Penyalahgunaan dadah",
+        "Pertindihan sempadan",
+        "Kempen antiminyak sawit",
+        "Pemerdagangan orang",
+        "Penyakit berjangkit"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan langkah Malaysia menangani kemelesetan ekonomi 1997–1998.",
+       "m": 4,
+       "scheme": [
+        "Menolak pelan IMF",
+        "Menambat ringgit RM3.80 bagi USD1",
+        "Pendekatan sendiri",
+        "Ekonomi berjaya dipulihkan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah Malaysia menyelesaikan pertikaian sempadan melalui Mahkamah Antarabangsa?",
+       "m": 4,
+       "scheme": [
+        "Elak peperangan",
+        "Keputusan adil dan diiktiraf",
+        "Kekalkan hubungan baik jiran",
+        "Malaysia tidak guna kekerasan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Mahkamah Antarabangsa memutuskan Pulau Sipadan dan Ligitan milik Malaysia pada tahun…",
+     "o": [
+      "2002",
+      "2008",
+      "1979",
+      "1995"
+     ],
+     "w": "Hlm. 227."
+    },
+    {
+     "q": "Pulau Batu Putih diputuskan menjadi milik…",
+     "o": [
+      "Singapura",
+      "Malaysia",
+      "Indonesia",
+      "Filipina"
+     ],
+     "w": "Hlm. 227."
+    },
+    {
+     "q": "Kadar tambatan ringgit pada 1998 ialah…",
+     "o": [
+      "RM3.80 bagi USD1",
+      "RM2.50 bagi USD1",
+      "RM4.20 bagi USD1",
+      "RM1.00 bagi USD1"
+     ],
+     "w": "Hlm. 232."
+    },
+    {
+     "q": "Kawasan Perdagangan Bebas ASEAN (AFTA) dilahirkan pada tahun…",
+     "o": [
+      "1992",
+      "1967",
+      "1997",
+      "2015"
+     ],
+     "w": "Hlm. 230."
+    },
+    {
+     "q": "Pusat yang ditubuhkan untuk menyokong pendidikan kewangan Islam ialah…",
+     "o": [
+      "INCEIF",
+      "IsDB",
+      "RECSAM",
+      "MAPO"
+     ],
+     "w": "Hlm. 232."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Isu global",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Ekonomi antarabangsa",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "lima ikon isu",
+     "F2": "tanda larang dadah",
+     "F3": "tukul hakim + dua pulau",
+     "F4": "pulau karang Spratly",
+     "F5": "tandan sawit + cop MSPO",
+     "F6": "rantai putus",
+     "F7": "reben merah",
+     "F8": "pintu cukai terbuka",
+     "F9": "timbang dacing saksama",
+     "F10": "tiga segi tiga peta",
+     "F11": "ringgit diikat tali",
+     "F12": "sijil sukuk"
+    }
+   }
+  },
+  {
+   "id": "t5-b10-k2",
+   "title": "Kemanusiaan, keamanan dan kelestarian",
+   "sub": "10.3 – 10.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "26 Disember 2004. Tsunami melanda Aceh dan Sri Lanka. Dalam beberapa hari, doktor sukarelawan Malaysia sudah tiba.",
+      "ask": {
+       "q": "NGO perubatan manakah yang diasaskan oleh Tan Sri Dr. Jemilah Mahmood?",
+       "o": [
+        "MERCY Malaysia",
+        "ABIM",
+        "Aman Palestin"
+       ],
+       "w": "Hlm. 237."
+      }
+     },
+     {
+      "t": "Langkawi, Oktober 1989. Ketua-ketua negara Komanwel bersetuju tentang satu ancaman yang tidak mengenal sempadan.",
+      "ask": {
+       "q": "Apakah tumpuan Deklarasi Langkawi?",
+       "o": [
+        "Alam sekitar",
+        "Perdagangan bebas",
+        "Pertahanan bersama"
+       ],
+       "w": "Hlm. 238."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Perjuangan isu Palestin disuarakan oleh semua Perdana Menteri sejak Tunku Abdul Rahman",
+     "page": 234,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "NGO bantu Palestin: Aman Palestin (2006), MAPIM, Cinta Gaza Malaysia (2013) dan Muslim Care Malaysia",
+     "page": 234,
+     "tags": [
+      "contoh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Seramai 12 sukarelawan Malaysia di kapal Mavi Marmara ditawan Israel pada Mei 2010",
+     "page": 235,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Malaysia mengumumkan pada 1 Oktober 2015 kesediaan menerima 3000 pelarian Syria dalam tempoh tiga tahun",
+     "page": 236,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "NGO bantu Syria: MyCare (kempen i4Syria 2011), Cinta Syria Malaysia (Sekolah KITA) dan Global Peace Mission",
+     "page": 236,
+     "tags": [
+      "contoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Tsunami 2004 di Aceh dan Sri Lanka: MERCY Malaysia (1999), ABIM (1971) dan Yayasan Restu menghantar bantuan",
+     "page": 237,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Deklarasi Langkawi Oktober 1989 semasa CHOGM menangani kesan rumah hijau, penipisan ozon dan pencemaran",
+     "page": 238,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Anugerah Langkawi (1991), Dasar Alam Sekitar Negara (2002), Langkawi geopark (2006), Dasar Teknologi Hijau Negara (2009)",
+     "page": 238,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Malaysia menyertai Sidang Kemuncak Bumi di Rio de Janeiro 1992 yang melahirkan Agenda 21",
+     "page": 239,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Malaysia terlibat dalam Protokol Kyoto 1997 dan persidangan alam sekitar di Bali 2007",
+     "page": 239,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Sejak 1983 melalui NAM, Malaysia mendesak Antartika dijadikan warisan manusia sejagat di bawah PBB",
+     "page": 240,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Pusat Penyelidikan Antartika Kebangsaan di UM diterajui Dr. Azizan Abu Samah; Dr. Omar Abdul Rahman melawat Antartika 1985",
+     "page": 241,
+     "tags": [
+      "tokoh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Antartika dibangkitkan di NAM",
+     "date": "1983",
+     "show": "1983"
+    },
+    {
+     "id": "E2",
+     "label": "Dr. Omar Abdul Rahman ke Antartika",
+     "date": "1985",
+     "show": "1985"
+    },
+    {
+     "id": "E3",
+     "label": "Deklarasi Langkawi",
+     "date": "1989-10",
+     "show": "Okt 1989"
+    },
+    {
+     "id": "E4",
+     "label": "Sidang Kemuncak Bumi Rio",
+     "date": "1992",
+     "show": "1992"
+    },
+    {
+     "id": "E5",
+     "label": "Protokol Kyoto",
+     "date": "1997",
+     "show": "1997"
+    },
+    {
+     "id": "E6",
+     "label": "Tsunami Aceh dan Sri Lanka",
+     "date": "2004-12-26",
+     "show": "26 Dis 2004"
+    },
+    {
+     "id": "E7",
+     "label": "Mavi Marmara ditawan",
+     "date": "2010-05",
+     "show": "Mei 2010"
+    },
+    {
+     "id": "E8",
+     "label": "Malaysia terima pelarian Syria",
+     "date": "2015-10-01",
+     "show": "1 Okt 2015"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Rakyat Malaysia prihatin terhadap isu kemanusiaan dan alam sekitar.",
+     "parts": [
+      {
+       "q": "(a) Namakan dua NGO Malaysia yang membantu rakyat Palestin.",
+       "m": 2,
+       "scheme": [
+        "Aman Palestin",
+        "MAPIM",
+        "Cinta Gaza Malaysia",
+        "Muslim Care Malaysia"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan usaha Malaysia mengekalkan kelestarian global.",
+       "m": 4,
+       "scheme": [
+        "Deklarasi Langkawi 1989",
+        "Sidang Kemuncak Bumi dan Agenda 21",
+        "Protokol Kyoto",
+        "Dasar Teknologi Hijau Negara",
+        "Isu Antartika"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah semangat kesukarelawanan penting kepada generasi muda?",
+       "m": 4,
+       "scheme": [
+        "Sikap prihatin",
+        "Nama baik negara",
+        "Membantu yang memerlukan",
+        "Pengalaman dan kemahiran"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "NGO perubatan yang diasaskan oleh Tan Sri Dr. Jemilah Mahmood ialah…",
+     "o": [
+      "MERCY Malaysia",
+      "MyCare",
+      "ABIM",
+      "Yayasan Restu"
+     ],
+     "w": "Hlm. 237."
+    },
+    {
+     "q": "Deklarasi Langkawi diumumkan semasa…",
+     "o": [
+      "Mesyuarat Ketua-Ketua Negara Komanwel 1989",
+      "Sidang Kemuncak NAM 2003",
+      "Sidang Kemuncak Bumi 1992",
+      "Sukan Komanwel 1998"
+     ],
+     "w": "Hlm. 238."
+    },
+    {
+     "q": "Dokumen yang lahir daripada Sidang Kemuncak Bumi di Rio de Janeiro ialah…",
+     "o": [
+      "Agenda 21",
+      "Protokol Kyoto",
+      "Deklarasi ZOPFAN",
+      "Piagam PBB"
+     ],
+     "w": "Hlm. 239."
+    },
+    {
+     "q": "Malaysia mula membangkitkan isu Antartika melalui NAM pada tahun…",
+     "o": [
+      "1983",
+      "1959",
+      "1991",
+      "1999"
+     ],
+     "w": "Hlm. 240."
+    },
+    {
+     "q": "Kapal yang membawa 12 sukarelawan Malaysia ke Gaza pada Mei 2010 ialah…",
+     "o": [
+      "Mavi Marmara",
+      "Zaytouna-Oliva",
+      "Al-Awda",
+      "Freedom Star"
+     ],
+     "w": "Hlm. 235."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Isu kemanusiaan",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Kelestarian global",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "bendera Palestin + mikrofon",
+     "F2": "empat logo NGO",
+     "F3": "kapal di laut",
+     "F4": "\"3000\" di pintu",
+     "F5": "sekolah khemah",
+     "F6": "ombak + beg perubatan",
+     "F7": "pulau dan bumi berasap",
+     "F8": "empat batu loncatan",
+     "F9": "Rio + buku 21",
+     "F10": "cerobong + \"Kyoto\"",
+     "F11": "benua ais berbendera PBB",
+     "F12": "saintis di khemah salji"
+    }
+   }
+  },
+  {
+   "id": "t5-b10-k3",
+   "title": "Wawasan Malaysia menuju masa hadapan",
+   "sub": "10.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kuala Lumpur, 2015. Sidang Kemuncak ASEAN ke-27. Sepuluh pemimpin menandatangani satu deklarasi untuk membina satu komuniti.",
+      "ask": {
+       "q": "Apakah yang ditubuhkan?",
+       "o": [
+        "Komuniti ASEAN",
+        "ASEAN Tanpa Jerebu",
+        "AFTA"
+       ],
+       "w": "Hlm. 242."
+      }
+     },
+     {
+      "t": "2014. Kuala Lumpur diselubungi jerebu. Puncanya pembakaran hutan di luar sempadan negara.",
+      "ask": {
+       "q": "Apakah langkah serantau untuk menangani jerebu?",
+       "o": [
+        "Perjanjian ASEAN berkaitan Pencemaran Jerebu Merentas Sempadan",
+        "Menutup sempadan",
+        "Menghentikan semua kilang"
+       ],
+       "w": "Hlm. 243."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Wawasan masa hadapan ialah strategi jangka panjang sebagai panduan dasar dalam pelbagai aspek pembangunan negara",
+     "page": 242,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Komuniti ASEAN ditubuhkan 2015 melalui Deklarasi Kuala Lumpur semasa Sidang Kemuncak ASEAN ke-27",
+     "page": 242,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Tiga fokus Komuniti ASEAN: ekonomi, sosiobudaya dan keselamatan",
+     "page": 242,
+     "tags": []
+    },
+    {
+     "id": "F4",
+     "text": "Keselamatan makanan (UNC 1996): setiap orang pada setiap masa ada akses kepada makanan mencukupi, selamat dan berkhasiat",
+     "page": 242,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Rizab Sekuriti Makanan ASEAN dan Simpanan Beras Kecemasan ASEAN disediakan untuk kegunaan semasa kecemasan",
+     "page": 243,
+     "tags": []
+    },
+    {
+     "id": "F6",
+     "text": "Perjanjian ASEAN berkaitan Pencemaran Jerebu Merentas Sempadan ialah perjanjian serantau pertama di dunia; prinsip \"ASEAN Tanpa Jerebu 2020\"",
+     "page": 243,
+     "tags": []
+    },
+    {
+     "id": "F7",
+     "text": "Malaysia dan Singapura bekerjasama dalam penyelidikan pencegahan kebakaran tanah gambut",
+     "page": 243,
+     "tags": []
+    },
+    {
+     "id": "F8",
+     "text": "Malaysia menandatangani Perjanjian Zon Bebas Senjata Nuklear Asia Tenggara (SEANWFZ) pada 1995",
+     "page": 244,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Malaysia tidak membenarkan kapal bersenjata nuklear berlabuh atau berlatih di perairannya",
+     "page": 244,
+     "tags": []
+    },
+    {
+     "id": "F10",
+     "text": "Malaysia mencadangkan kuasa veto sah hanya jika dua negara veto dan tiga anggota bukan veto bersetuju",
+     "page": 244,
+     "tags": []
+    },
+    {
+     "id": "F11",
+     "text": "Sidang Kemuncak Kuala Lumpur 2019 melibatkan kira-kira 56 negara Islam dan 450 perwakilan",
+     "page": 244,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Malaysia ahli UNHCR 1993–1995 dan menubuhkan SUHAKAM pada 1999",
+     "page": 245,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Ahli UNHCR",
+     "date": "1993",
+     "show": "1993"
+    },
+    {
+     "id": "E2",
+     "label": "SEANWFZ ditandatangani",
+     "date": "1995",
+     "show": "1995"
+    },
+    {
+     "id": "E3",
+     "label": "Definisi keselamatan makanan UNC",
+     "date": "1996",
+     "show": "1996"
+    },
+    {
+     "id": "E4",
+     "label": "SUHAKAM ditubuhkan",
+     "date": "1999",
+     "show": "1999"
+    },
+    {
+     "id": "E5",
+     "label": "Komuniti ASEAN",
+     "date": "2015",
+     "show": "2015"
+    },
+    {
+     "id": "E6",
+     "label": "Sidang Kemuncak Kuala Lumpur",
+     "date": "2019",
+     "show": "2019"
+    },
+    {
+     "id": "E7",
+     "label": "Sasaran ASEAN Tanpa Jerebu",
+     "date": "2020",
+     "show": "2020"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia mempunyai wawasan yang jelas untuk menghadapi masa hadapan.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua fokus Komuniti ASEAN.",
+       "m": 2,
+       "scheme": [
+        "Ekonomi",
+        "Sosiobudaya",
+        "Keselamatan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan usaha Malaysia dan ASEAN menangani isu jerebu dan keselamatan makanan.",
+       "m": 4,
+       "scheme": [
+        "Perjanjian Pencemaran Jerebu Merentas Sempadan",
+        "ASEAN Tanpa Jerebu 2020",
+        "Penyelidikan tanah gambut dengan Singapura",
+        "Rizab Sekuriti Makanan ASEAN",
+        "Simpanan Beras Kecemasan ASEAN"
+       ]
+      },
+      {
+       "q": "(c) Sebagai generasi muda ASEAN, cadangkan usaha anda untuk mengekalkan keamanan serantau.",
+       "m": 4,
+       "scheme": [
+        "Program pertukaran pelajar",
+        "Belajar bahasa dan budaya jiran",
+        "Sukan SEA dan kebudayaan",
+        "Elak sentimen kebencian di media sosial"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Komuniti ASEAN ditubuhkan melalui Deklarasi Kuala Lumpur pada tahun…",
+     "o": [
+      "2015",
+      "1967",
+      "1992",
+      "2020"
+     ],
+     "w": "Hlm. 242."
+    },
+    {
+     "q": "Perjanjian Zon Bebas Senjata Nuklear Asia Tenggara ditandatangani pada tahun…",
+     "o": [
+      "1995",
+      "1971",
+      "1983",
+      "2007"
+     ],
+     "w": "Hlm. 244."
+    },
+    {
+     "q": "SUHAKAM ditubuhkan pada tahun…",
+     "o": [
+      "1999",
+      "1993",
+      "1988",
+      "2008"
+     ],
+     "w": "Hlm. 245."
+    },
+    {
+     "q": "Prinsip yang ditekankan dalam perjanjian jerebu ASEAN ialah…",
+     "o": [
+      "ASEAN Tanpa Jerebu 2020",
+      "Malaysia Boleh",
+      "Zon Aman, Bebas dan Berkecuali",
+      "Wawasan 2020"
+     ],
+     "w": "Hlm. 243."
+    },
+    {
+     "q": "Sidang Kemuncak Kuala Lumpur 2019 melibatkan kira-kira…",
+     "o": [
+      "56 negara Islam",
+      "10 negara ASEAN",
+      "120 negara NAM",
+      "5 negara FPDA"
+     ],
+     "w": "Hlm. 244."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Komuniti dan makanan",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "t": "Alam sekitar serantau",
+      "f": [
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Keamanan dan hak asasi",
+      "f": [
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "teropong ke depan",
+     "F2": "10 tangan + \"2015\"",
+     "F3": "tiga tiang",
+     "F4": "pinggan penuh",
+     "F5": "guni beras berkunci",
+     "F6": "awan jerebu dipangkah",
+     "F7": "tanah gambut + dua bendera",
+     "F8": "atom dipangkah",
+     "F9": "kapal ditolak dari pelabuhan",
+     "F10": "2 + 3 tangan diangkat",
+     "F11": "dewan 56 bendera",
+     "F12": "timbang keadilan SUHAKAM"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan cara Malaysia menangani isu pertindihan sempadan.",
+     "m": 6,
+     "scheme": [
+      [
+       "Sipadan dan Ligitan",
+       "Mahkamah Antarabangsa",
+       "milik Malaysia 2002"
+      ],
+      [
+       "Pulau Batu Putih",
+       "Mahkamah Antarabangsa",
+       "milik Singapura 2008"
+      ],
+      [
+       "Spratly",
+       "tuntutan sejak 1979",
+       "Forum ASEAN-China 1995"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan peranan Malaysia dalam ekonomi antarabangsa dan isu kemanusiaan.",
+     "m": 8,
+     "scheme": [
+      [
+       "AFTA",
+       "1992",
+       "kurangkan tarif"
+      ],
+      [
+       "Kemelesetan 1997–1998",
+       "tolak pelan IMF",
+       "tambat ringgit RM3.80"
+      ],
+      [
+       "Kewangan Islam",
+       "pasaran sukuk terbesar",
+       "INCEIF"
+      ],
+      [
+       "Kemanusiaan",
+       "Palestin, Syria, Aceh",
+       "NGO seperti MERCY Malaysia"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Bincangkan usaha Malaysia mengekalkan kelestarian global dan keamanan serantau.",
+     "m": 6,
+     "scheme": [
+      [
+       "Deklarasi Langkawi",
+       "1989",
+       "isu alam sekitar"
+      ],
+      [
+       "Antartika",
+       "warisan manusia sejagat",
+       "penyelidikan sejak 1999"
+      ],
+      [
+       "SEANWFZ",
+       "1995",
+       "Asia Tenggara bebas nuklear"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: bagaimana Malaysia selesaikan isu Sipadan, Ligitan dan Pulau Batu Putih.",
+  "Kenapa Malaysia menolak pelan IMF pada 1998, dan apa yang dibuat?",
+  "Sebut tiga sumbangan Malaysia kepada alam sekitar dunia."
+ ]
+}

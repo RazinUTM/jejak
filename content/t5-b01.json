@@ -1,0 +1,975 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 1. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b01",
+  "form": 5,
+  "no": 1,
+  "title": "Kedaulatan Negara",
+  "era": "1957 – kini"
+ },
+ "cards": [
+  {
+   "id": "t5-b01-k1",
+   "title": "Konsep dan jenis kedaulatan",
+   "sub": "1.1",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kuala Lumpur, 17 September 1957. Di New York, wakil Persekutuan Tanah Melayu duduk di Perhimpunan Agung PBB. Negara yang baru 17 hari merdeka diterima sebagai anggota dunia.",
+      "ask": {
+       "q": "Apakah maksud penerimaan ini?",
+       "o": [
+        "Dunia mengiktiraf negara kita bebas, merdeka dan berdaulat",
+        "Negara kita menjadi tanah jajahan PBB",
+        "PBB akan mentadbir negara kita"
+       ],
+       "w": "Itulah kedaulatan antarabangsa (hlm. 7)."
+      }
+     },
+     {
+      "t": "Kedaulatan berasal daripada perkataan \"daulat\". Orang Yunani menyebutnya supernus, orang Arab menyebutnya daulah.",
+      "ask": {
+       "q": "Dalam bahasa Arab, daulah bermaksud…",
+       "o": [
+        "kuasa pemerintahan sesebuah kerajaan",
+        "negara yang bebas dan merdeka",
+        "rakyat yang bersatu"
+       ],
+       "w": "Hlm. 4."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Kedaulatan ialah kekuasaan tertinggi dan kewibawaan negara yang bebas untuk melaksanakan pemerintahan dan pentadbiran",
+     "page": 4,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Kedaulatan negara kita jelas sejak Kesultanan Melayu Melaka, dikukuhkan oleh kemerdekaan 31 Ogos 1957 dan Malaysia 16 September 1963",
+     "page": 4,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Bahasa Yunani: supernus atau superanus bermaksud agung atau tertinggi",
+     "page": 4,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Bahasa Arab: daulah bermaksud kuasa pemerintahan sesebuah kerajaan; bahasa Melayu: daulat bermaksud kekuasaan tertinggi",
+     "page": 4,
+     "tags": [
+      "maksud"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Aristotle: kedaulatan ialah kuasa tertinggi; kerajaan terikat oleh undang-undang",
+     "page": 5,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Ibnu Khaldun: kedaulatan berasaskan semangat kekitaan bangsa yang diiringi semangat beragama",
+     "page": 5,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Jean Bodin: kedaulatan bersifat kekal dan berkuasa tidak terbatas untuk membuat, mentafsir dan melaksanakan undang-undang",
+     "page": 5,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Tun Dr. Mohamed Salleh Abas: kedaulatan ialah asas negara merdeka yang mengatur urusan dalam negeri tanpa telunjuk asing",
+     "page": 5,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Kedaulatan tradisional: kekuasaan mutlak; di negara kita berpaksi pada kedaulatan Raja-raja Melayu yang diperkukuh taat setia rakyat",
+     "page": 6,
+     "tags": [
+      "jenis"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Kedaulatan moden lahir selepas Revolusi Keagungan di England dan Revolusi Perancis, dikaitkan dengan hak rakyat dan kerajaan berperlembagaan",
+     "page": 6,
+     "tags": [
+      "jenis"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Kedaulatan undang-undang: kerajaan dan rakyat terikat oleh undang-undang; ia prinsip keempat Rukun Negara",
+     "page": 7,
+     "tags": [
+      "jenis"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kedaulatan antarabangsa: Persekutuan Tanah Melayu diterima sebagai anggota PBB pada 17 September 1957",
+     "page": 7,
+     "tags": [
+      "jenis",
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Merdeka",
+     "date": "1957-08-31",
+     "show": "31 Ogos 1957"
+    },
+    {
+     "id": "E2",
+     "label": "Diterima menjadi anggota PBB",
+     "date": "1957-09-17",
+     "show": "17 Sep 1957"
+    },
+    {
+     "id": "E3",
+     "label": "Malaysia dibentuk",
+     "date": "1963-09-16",
+     "show": "16 Sep 1963"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Kedaulatan merupakan konsep kenegaraan yang diamalkan sejak zaman tamadun Yunani.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua takrif kedaulatan mengikut bahasa.",
+       "m": 2,
+       "scheme": [
+        "Yunani: supernus, agung atau tertinggi",
+        "Arab: daulah, kuasa pemerintahan kerajaan",
+        "Melayu: daulat, kekuasaan tertinggi",
+        "Inggeris: sovereignty, kuasa tertinggi negara"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan jenis kedaulatan yang diamalkan oleh negara kita.",
+       "m": 4,
+       "scheme": [
+        "Tradisional: berpaksi pada Raja-raja Melayu",
+        "Moden: lahir daripada gabungan negeri 1957 dan 1963",
+        "Undang-undang: kerajaan dan rakyat terikat oleh undang-undang",
+        "Prinsip keempat Rukun Negara",
+        "Antarabangsa: anggota PBB sejak 17 September 1957"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah kedaulatan undang-undang penting kepada rakyat?",
+       "m": 4,
+       "scheme": [
+        "Menjamin keadilan",
+        "Negara aman dan stabil",
+        "Hak rakyat dilindungi",
+        "Badan kehakiman yang bebas"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Takrif kedaulatan dalam bahasa Arab ialah…",
+     "o": [
+      "kuasa pemerintahan sesebuah kerajaan",
+      "negara yang bebas dan merdeka",
+      "kekuasaan tertinggi terhadap rakyat",
+      "negara yang mempunyai sempadan"
+     ],
+     "w": "Daulah (hlm. 4)."
+    },
+    {
+     "q": "Tokoh yang mengaitkan kedaulatan dengan semangat kekitaan ialah…",
+     "o": [
+      "Ibnu Khaldun",
+      "Jean Bodin",
+      "Aristotle",
+      "Tunku Abdul Rahman"
+     ],
+     "w": "Hlm. 5."
+    },
+    {
+     "q": "Kedaulatan undang-undang menjadi prinsip Rukun Negara yang ke…",
+     "o": [
+      "empat",
+      "satu",
+      "dua",
+      "lima"
+     ],
+     "w": "Hlm. 7."
+    },
+    {
+     "q": "Bilakah Persekutuan Tanah Melayu diterima menjadi anggota PBB?",
+     "o": [
+      "17 September 1957",
+      "31 Ogos 1957",
+      "16 September 1963",
+      "1 Februari 1948"
+     ],
+     "w": "Hlm. 7."
+    },
+    {
+     "q": "Kedaulatan moden dikaitkan dengan…",
+     "o": [
+      "Revolusi Keagungan di England dan Revolusi Perancis",
+      "Kesultanan Melayu Melaka",
+      "Perang Dunia Kedua",
+      "Perjanjian Pangkor"
+     ],
+     "w": "Hlm. 6."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Maksud kedaulatan",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Pandangan tokoh",
+      "f": [
+       "F5",
+       "F6",
+       "F7",
+       "F8"
+      ]
+     },
+     {
+      "t": "Empat jenis",
+      "f": [
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "mahkota di atas peta",
+     "F2": "tiga tarikh pada tangga",
+     "F3": "tiang kuil Yunani",
+     "F4": "kitab \"daulah\"",
+     "F5": "timbangan undang-undang",
+     "F6": "tangan berpegang erat",
+     "F7": "tukul hakim kekal",
+     "F8": "jari asing dipangkah",
+     "F9": "raja di singgahsana",
+     "F10": "bendera revolusi",
+     "F11": "Rukun Negara nombor 4",
+     "F12": "bendera PBB"
+    }
+   }
+  },
+  {
+   "id": "t5-b01-k2",
+   "title": "Ciri dan kepentingan negara berdaulat",
+   "sub": "1.2 – 1.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Ada empat perkara yang menjadikan sebuah negara benar-benar berdaulat. Tanpa salah satu, negara itu pincang.",
+      "ask": {
+       "q": "Yang manakah bukan ciri negara berdaulat?",
+       "o": [
+        "Mempunyai pasukan bola sepak",
+        "Mempunyai sempadan",
+        "Mempunyai rakyat"
+       ],
+       "w": "Empat ciri: pemerintahan, sempadan, perundangan dan rakyat (hlm. 8)."
+      }
+     },
+     {
+      "t": "Kaherah, 1977. Tun Hussein Onn bertemu Presiden Anwar Sadat. Negara berdaulat bebas memilih kawannya sendiri.",
+      "ask": {
+       "q": "Pertemuan ini menunjukkan kepentingan kedaulatan dari segi…",
+       "o": [
+        "kecemerlangan hubungan luar negara",
+        "kemakmuran pertanian",
+        "pertahanan sempadan"
+       ],
+       "w": "Hlm. 11."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Empat ciri negara berdaulat: mempunyai pemerintahan, sempadan, perundangan dan rakyat",
+     "page": 8,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Malaysia mengamalkan Raja Berperlembagaan dan Demokrasi Berparlimen; Ketua Utama Negara ialah Yang di-Pertuan Agong, Ketua Kerajaan ialah Perdana Menteri",
+     "page": 8,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Tiga Institusi Beraja dalam Perlembagaan Persekutuan: Yang di-Pertuan Agong, Institusi Beraja negeri dan Majlis Raja-Raja",
+     "page": 8,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Malaysia berkongsi sempadan darat, air dan udara dengan Singapura, Thailand, Indonesia, Brunei dan Filipina; sempadan diakui PBB",
+     "page": 8,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Sistem perundangan berpandukan Perlembagaan Persekutuan; Parlimen menggubal undang-undang",
+     "page": 9,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Rakyat berbilang kaum disatukan melalui satu bahasa, kebudayaan, Rukun Negara dan identiti nasional",
+     "page": 9,
+     "tags": [
+      "ciri"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Kepentingan kedaulatan: keberkesanan pentadbiran, kemakmuran ekonomi, kesejahteraan sosial dan kecemerlangan hubungan luar",
+     "page": 10,
+     "tags": [
+      "kepentingan"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Pentadbiran berkesan melalui Jemaah Menteri dan pengagihan kuasa Kerajaan Persekutuan dengan Kerajaan Negeri",
+     "page": 10,
+     "tags": [
+      "kepentingan"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Kedaulatan membolehkan dasar pembangunan pertanian, perindustrian dan perdagangan untuk rakyat berbilang kaum",
+     "page": 10,
+     "tags": [
+      "kepentingan"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Kesejahteraan sosial: dasar bahasa, pendidikan, kebudayaan dan sukan memupuk perpaduan",
+     "page": 11,
+     "tags": [
+      "kepentingan"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Kedaulatan memberi hak menjalin hubungan diplomatik; contohnya Tun Hussein Onn bertemu Anwar Sadat di Mesir pada 1977",
+     "page": 11,
+     "tags": [
+      "kepentingan",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Keanggotaan dalam pertubuhan serantau dan antarabangsa meningkatkan imej negara",
+     "page": 11,
+     "tags": [
+      "kepentingan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Tun Hussein Onn ke Mesir",
+     "date": "1977",
+     "show": "1977"
+    },
+    {
+     "id": "E2",
+     "label": "Mesyuarat Jemaah Menteri dipengerusikan Tun Dr. Mahathir",
+     "date": "1990",
+     "show": "1990"
+    },
+    {
+     "id": "E3",
+     "label": "Pembukaan Penggal Ketiga Parlimen ke-14",
+     "date": "2020-05-18",
+     "show": "18 Mei 2020"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Malaysia ialah sebuah negara yang bebas dan berdaulat.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua ciri negara berdaulat.",
+       "m": 2,
+       "scheme": [
+        "Mempunyai pemerintahan",
+        "Mempunyai sempadan",
+        "Mempunyai perundangan",
+        "Mempunyai rakyat"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan kepentingan mewujudkan negara berdaulat.",
+       "m": 4,
+       "scheme": [
+        "Keberkesanan pentadbiran tanpa campur tangan luar",
+        "Kemakmuran ekonomi melalui dasar pembangunan",
+        "Kesejahteraan sosial melalui dasar bahasa, pendidikan dan sukan",
+        "Hubungan diplomatik dengan negara lain",
+        "Imej negara meningkat melalui keanggotaan pertubuhan antarabangsa"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah sempadan negara perlu diakui oleh masyarakat antarabangsa?",
+       "m": 4,
+       "scheme": [
+        "Memudahkan pemerintahan dan pentadbiran",
+        "Pertahanan lebih jelas",
+        "Elak pertikaian dengan jiran",
+        "Pembangunan ekonomi wilayah"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Ketua Kerajaan Malaysia ialah…",
+     "o": [
+      "Perdana Menteri",
+      "Yang di-Pertuan Agong",
+      "Ketua Hakim Negara",
+      "Speaker Dewan Rakyat"
+     ],
+     "w": "Hlm. 8."
+    },
+    {
+     "q": "Badan yang menggubal undang-undang negara ialah…",
+     "o": [
+      "Parlimen",
+      "Majlis Raja-Raja",
+      "Jemaah Menteri",
+      "Mahkamah Persekutuan"
+     ],
+     "w": "Hlm. 9."
+    },
+    {
+     "q": "Negara yang berkongsi sempadan dengan Malaysia ialah…",
+     "o": [
+      "Filipina",
+      "Vietnam",
+      "Kemboja",
+      "Myanmar"
+     ],
+     "w": "Hlm. 8."
+    },
+    {
+     "q": "Institusi Beraja dalam Perlembagaan Persekutuan termasuk…",
+     "o": [
+      "Majlis Raja-Raja",
+      "Dewan Rakyat",
+      "Suruhanjaya Pilihan Raya",
+      "Jemaah Menteri"
+     ],
+     "w": "Hlm. 8."
+    },
+    {
+     "q": "Pertemuan Tun Hussein Onn dengan Anwar Sadat pada 1977 menunjukkan…",
+     "o": [
+      "kecemerlangan hubungan luar negara",
+      "kemakmuran ekonomi luar bandar",
+      "keberkesanan Jemaah Menteri",
+      "perpaduan kaum"
+     ],
+     "w": "Hlm. 11."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Empat ciri",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Kenapa kedaulatan penting",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "empat tiang rumah",
+     "F2": "mahkota dan kerusi PM",
+     "F3": "tiga mahkota",
+     "F4": "peta dengan lima jiran",
+     "F5": "bangunan Parlimen",
+     "F6": "tangan pelbagai warna",
+     "F7": "empat anak panah",
+     "F8": "meja mesyuarat",
+     "F9": "padi, kilang, kapal",
+     "F10": "bola dan buku",
+     "F11": "jabat tangan \"1977\"",
+     "F12": "lencana pertubuhan"
+    }
+   }
+  },
+  {
+   "id": "t5-b01-k3",
+   "title": "Langkah mempertahankan kedaulatan",
+   "sub": "1.4",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "\"Kedaulatan negara bergantung pada warganya yang bersatu.\" Itulah titah Sultan Perak, Sultan Nazrin Muizzuddin Shah, pada 2018.",
+      "ask": {
+       "q": "Siapa yang bertanggungjawab mempertahankan kedaulatan?",
+       "o": [
+        "Pemerintah dan rakyat bersama-sama",
+        "Tentera sahaja",
+        "Raja sahaja"
+       ],
+       "w": "Hlm. 12 hingga 13."
+      }
+     },
+     {
+      "t": "Seorang nelayan nampak bot asing menceroboh perairan dan terus melapor kepada pihak berkuasa.",
+      "ask": {
+       "q": "Tindakannya termasuk dalam langkah…",
+       "o": [
+        "mengukuhkan pertahanan negara",
+        "memupuk kemakmuran ekonomi",
+        "mengekalkan adat warisan"
+       ],
+       "w": "Rakyat peka terhadap isu keselamatan (hlm. 15)."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Empat langkah: kestabilan politik dan kemakmuran ekonomi, perpaduan kaum, patriotisme dan pertahanan negara",
+     "page": 12,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Pemerintah: pentadbiran cekap, elak rasuah, agih kekayaan secara adil dan laksana undang-undang mengikut perlembagaan",
+     "page": 12,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Rakyat: setia kepada raja dan negara, sokong dasar kerajaan, bekerjasama antara kaum dan patuh undang-undang",
+     "page": 12,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Dr. Tan Chee Khoon menyarankan kaum bumiputera dibantu supaya kekayaan negara dinikmati semua",
+     "page": 12,
+     "tags": [
+      "tokoh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "Perpaduan oleh pemerintah: menggubal dasar dan undang-undang perpaduan, program, kempen dan peruntukan mencukupi",
+     "page": 13,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Perpaduan oleh rakyat: guna bahasa kebangsaan, hayati Rukun Negara, hormati agama dan budaya kaum lain",
+     "page": 13,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Titah Sultan Nazrin Muizzuddin Shah (2018): \"Kedaulatan negara bergantung pada warganya yang bersatu\"",
+     "page": 13,
+     "tags": [
+      "tokoh",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Patriotisme oleh pemerintah: sambutan Hari Kebangsaan dan Hari Pahlawan, Sejarah sebagai mata pelajaran teras",
+     "page": 14,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Patriotisme oleh rakyat: hormati Jalur Gemilang, Jata Negara dan lagu Negaraku serta hargai tokoh pelbagai kaum",
+     "page": 14,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "Pertahanan oleh pemerintah: dasar dan undang-undang keselamatan, perjanjian pertahanan, aset ketenteraan",
+     "page": 15,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Pertahanan oleh rakyat: peka isu keselamatan, elak kolaborasi dengan pihak luar, sertai pasukan keselamatan atau sukarelawan",
+     "page": 15,
+     "tags": [
+      "langkah"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Kerjasama pemerintah dan rakyat menghasilkan keamanan dan kesejahteraan; perpaduan menjadi teras kedaulatan",
+     "page": 15,
+     "tags": [
+      "kesan"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Merdeka",
+     "date": "1957-08-31",
+     "show": "31 Ogos 1957"
+    },
+    {
+     "id": "E2",
+     "label": "Malaysia dibentuk",
+     "date": "1963-09-16",
+     "show": "16 Sep 1963"
+    },
+    {
+     "id": "E3",
+     "label": "Titah Sultan Nazrin tentang warga bersatu",
+     "date": "2018-11-10",
+     "show": "10 Nov 2018"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Pemerintah dan rakyat memainkan peranan penting untuk mempertahankan kedaulatan negara.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua langkah pemerintah memupuk patriotisme.",
+       "m": 2,
+       "scheme": [
+        "Sambutan Hari Kebangsaan",
+        "Sambutan Hari Pahlawan",
+        "Sejarah mata pelajaran teras",
+        "Kempen melalui media",
+        "Mengabadikan nama tokoh pada bangunan dan jalan"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peranan rakyat untuk mengekalkan perpaduan kaum.",
+       "m": 4,
+       "scheme": [
+        "Menggunakan bahasa kebangsaan",
+        "Menghayati prinsip Rukun Negara",
+        "Menghormati agama dan budaya kaum lain",
+        "Bertoleransi dan saling menghormati",
+        "Menyertai program kemasyarakatan"
+       ]
+      },
+      {
+       "q": "(c) Sebagai pelajar, bagaimanakah anda boleh membantu mempertahankan kedaulatan negara?",
+       "m": 4,
+       "scheme": [
+        "Belajar bersungguh-sungguh",
+        "Berkawan dengan semua kaum",
+        "Menghormati lambang negara",
+        "Melapor perkara yang mengancam keselamatan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Antara langkah rakyat mengukuhkan pertahanan negara ialah…",
+     "o": [
+      "menyertai pasukan sukarelawan",
+      "mengelak membayar cukai",
+      "menjual maklumat kepada pihak luar",
+      "tidak mengundi"
+     ],
+     "w": "Hlm. 15."
+    },
+    {
+     "q": "Siapakah yang bertitah \"Kedaulatan negara bergantung pada warganya yang bersatu\"?",
+     "o": [
+      "Sultan Nazrin Muizzuddin Shah",
+      "Tunku Abdul Rahman",
+      "Tun Abdul Razak",
+      "Sultan Abu Bakar"
+     ],
+     "w": "Hlm. 13."
+    },
+    {
+     "q": "Langkah pemerintah untuk kestabilan politik termasuk…",
+     "o": [
+      "mengelakkan amalan rasuah",
+      "menghapuskan pilihan raya",
+      "menutup sempadan selama-lamanya",
+      "mengharamkan semua parti"
+     ],
+     "w": "Hlm. 12."
+    },
+    {
+     "q": "Mata pelajaran yang diwajibkan sebagai teras untuk memupuk patriotisme ialah…",
+     "o": [
+      "Sejarah",
+      "Geografi",
+      "Seni",
+      "Muzik"
+     ],
+     "w": "Hlm. 14."
+    },
+    {
+     "q": "Lambang negara yang perlu dihormati termasuk…",
+     "o": [
+      "Jata Negara",
+      "logo syarikat",
+      "bendera kelab",
+      "lencana sekolah"
+     ],
+     "w": "Hlm. 14."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Politik dan ekonomi",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "Perpaduan",
+      "f": [
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Patriotisme",
+      "f": [
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Pertahanan",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "empat perisai",
+     "F2": "tangan menolak sampul rasuah",
+     "F3": "tabik hormat",
+     "F4": "kek dibahagi sama",
+     "F5": "kempen \"Bersatu\"",
+     "F6": "buku Rukun Negara",
+     "F7": "mahkota + tangan bersatu",
+     "F8": "bunga api 31 Ogos",
+     "F9": "Jalur Gemilang",
+     "F10": "kapal perang",
+     "F11": "nelayan menelefon",
+     "F12": "merpati putih"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan konsep kedaulatan mengikut pandangan tokoh.",
+     "m": 6,
+     "scheme": [
+      [
+       "Aristotle",
+       "kuasa tertinggi dalam pemerintahan",
+       "kerajaan terikat oleh undang-undang"
+      ],
+      [
+       "Ibnu Khaldun",
+       "kekuatan berasaskan semangat kekitaan bangsa",
+       "diiringi semangat beragama"
+      ],
+      [
+       "Jean Bodin",
+       "kedaulatan bersifat kekal",
+       "kuasa tidak terbatas membuat undang-undang"
+      ],
+      [
+       "Tun Dr. Mohamed Salleh Abas",
+       "asas negara merdeka",
+       "mengatur urusan dalam negeri tanpa telunjuk asing"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan ciri negara berdaulat yang ada pada Malaysia.",
+     "m": 8,
+     "scheme": [
+      [
+       "Mempunyai pemerintahan",
+       "Raja Berperlembagaan dan Demokrasi Berparlimen",
+       "Yang di-Pertuan Agong dan Perdana Menteri"
+      ],
+      [
+       "Mempunyai sempadan",
+       "darat, air dan udara",
+       "diakui PBB"
+      ],
+      [
+       "Mempunyai perundangan",
+       "berpandukan Perlembagaan Persekutuan",
+       "Parlimen menggubal undang-undang"
+      ],
+      [
+       "Mempunyai rakyat",
+       "berbilang kaum",
+       "disatukan Rukun Negara dan identiti nasional"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Bagaimanakah pemerintah dan rakyat bekerjasama mempertahankan kedaulatan? Berikan pendapat anda.",
+     "m": 6,
+     "scheme": [
+      [
+       "Kestabilan politik",
+       "pentadbiran cekap",
+       "rakyat menyokong dasar kerajaan"
+      ],
+      [
+       "Perpaduan",
+       "dasar perpaduan",
+       "rakyat hormati budaya kaum lain"
+      ],
+      [
+       "Patriotisme",
+       "Hari Kebangsaan",
+       "rakyat hormati lambang negara"
+      ],
+      [
+       "Pertahanan",
+       "aset ketenteraan",
+       "rakyat sertai pasukan sukarelawan"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan kepada saya empat jenis kedaulatan, satu contoh untuk setiap satu.",
+  "Kenapa kedaulatan penting untuk negara kita? Beri dua sebab.",
+  "Apakah satu langkah pemerintah dan satu langkah rakyat untuk setiap cara mempertahankan kedaulatan?"
+ ]
+}

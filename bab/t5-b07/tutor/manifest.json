@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b07",
+ "title": "Tingkatan 5 Bab 7: Membina Kesejahteraan Negara",
+ "folder": "bab/t5-b07",
+ "sections": [
+  {
+   "id": "t5-b07-k1",
+   "view": "kad",
+   "anchor": "t5-b07-k1",
+   "title_en": "Perpaduan, integrasi dan Dasar Pendidikan Kebangsaan",
+   "title_ms": "Perpaduan, integrasi dan Dasar Pendidikan Kebangsaan"
+  },
+  {
+   "id": "t5-b07-k2",
+   "view": "kad",
+   "anchor": "t5-b07-k2",
+   "title_en": "Bahasa Melayu dan Dasar Kebudayaan Kebangsaan",
+   "title_ms": "Bahasa Melayu dan Dasar Kebudayaan Kebangsaan"
+  },
+  {
+   "id": "t5-b07-k3",
+   "view": "kad",
+   "anchor": "t5-b07-k3",
+   "title_en": "Sukan dan Rukun Negara",
+   "title_ms": "Sukan dan Rukun Negara"
+  }
+ ]
+}

@@ -1,0 +1,1015 @@
+{
+ "schema": "jejak-pack/1",
+ "note": "Original wording, aligned with DSKP KSSM Sejarah Tingkatan 5 Bab 6. page = page in the KSSM Sejarah Tingkatan 5 textbook (DBP), checked against the textbook text in Dec 2026; a page outside this chapter means the fact is taught in that other chapter.",
+ "chapter": {
+  "id": "t5-b06",
+  "form": 5,
+  "no": 6,
+  "title": "Cabaran Selepas Pembentukan Malaysia",
+  "era": "1963 – 1990"
+ },
+ "cards": [
+  {
+   "id": "t5-b06-k1",
+   "title": "Cabaran dalaman dan pemisahan Singapura",
+   "sub": "6.1 – 6.2",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Kuching, Jun 1966. Seramai 21 ahli Council Negri tidak lagi menyokong Ketua Menteri Stephen Kalong Ningkan. Gabenor memecatnya.",
+      "ask": {
+       "q": "Apakah yang berlaku selepas itu?",
+       "o": [
+        "Ningkan menang di mahkamah, kemudian kalah undi tidak percaya dan darurat diisytiharkan",
+        "Sarawak keluar daripada Malaysia",
+        "Ningkan menjadi Perdana Menteri"
+       ],
+       "w": "Hlm. 118."
+      }
+     },
+     {
+      "t": "Singapura, 21 Julai 1964. Rusuhan kaum meletus. Kempen \"Malaysian Malaysia\" semakin memanaskan suasana.",
+      "ask": {
+       "q": "Bagaimana Tunku menyelesaikan krisis dengan Singapura?",
+       "o": [
+        "Memisahkan Singapura melalui rundingan dan Parlimen",
+        "Menghantar tentera",
+        "Membubarkan Parlimen"
+       ],
+       "w": "Hlm. 120."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Cabaran selepas 1963: pembangunan dan sosioekonomi Sarawak dan Sabah, krisis politik Sarawak dan perpaduan kaum",
+     "page": 116,
+     "tags": [
+      "cabaran"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Sarawak dan Sabah bergantung pada pengangkutan sungai dan laut; kerajaan perlu membina perhubungan ke pedalaman",
+     "page": 117,
+     "tags": [
+      "cabaran"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Sarawak dan Sabah dimasukkan dalam Rancangan Malaysia Pertama yang bermula pada 1966",
+     "page": 117,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Krisis perlembagaan Sarawak 1966: Stephen Kalong Ningkan dipecat Gabenor pada Jun, menang di Mahkamah Tinggi, kemudian kalah undi tidak percaya",
+     "page": 118,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "September 1966: darurat diisytiharkan di Sarawak; Ningkan digantikan Tawi Sli",
+     "page": 118,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Penduduk pelbagai kaum dan jarak jauh Semenanjung dengan Borneo mencabar integrasi nasional",
+     "page": 118,
+     "tags": [
+      "cabaran"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Faktor politik pemisahan: konflik PAP dengan Perikatan dan kempen \"Malaysian Malaysia\" Lee Kuan Yew",
+     "page": 119,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "Faktor ekonomi: Singapura menuntut pasaran bersama disegerakan dan tidak berpuas hati dengan cukai serta pinjaman RM150 juta",
+     "page": 119,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Faktor sosial: rusuhan kaum di Singapura pada 21 Julai 1964",
+     "page": 119,
+     "tags": [
+      "sebab",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "29 Jun hingga 1 Julai 1965: rundingan Tun Abdul Razak dengan Lee Kuan Yew gagal",
+     "page": 120,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "7 Ogos 1965: Tunku dan Lee Kuan Yew menandatangani persetujuan Singapura keluar daripada Malaysia",
+     "page": 120,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "9 Ogos 1965: Parlimen meluluskan rang undang-undang pemisahan Singapura",
+     "page": 120,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Rusuhan kaum di Singapura",
+     "date": "1964-07-21",
+     "show": "21 Jul 1964"
+    },
+    {
+     "id": "E2",
+     "label": "Rundingan Razak-Lee gagal",
+     "date": "1965-06-29",
+     "show": "29 Jun 1965"
+    },
+    {
+     "id": "E3",
+     "label": "Persetujuan pemisahan ditandatangani",
+     "date": "1965-08-07",
+     "show": "7 Ogos 1965"
+    },
+    {
+     "id": "E4",
+     "label": "Parlimen lulus pemisahan",
+     "date": "1965-08-09",
+     "show": "9 Ogos 1965"
+    },
+    {
+     "id": "E5",
+     "label": "Ningkan dipecat",
+     "date": "1966-06",
+     "show": "Jun 1966"
+    },
+    {
+     "id": "E6",
+     "label": "Darurat di Sarawak",
+     "date": "1966-09",
+     "show": "Sep 1966"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Singapura berpisah daripada Malaysia pada tahun 1965.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua faktor politik pemisahan Singapura.",
+       "m": 2,
+       "scheme": [
+        "Lee Kuan Yew tidak berpuas hati dengan peranan terhad Singapura",
+        "Konflik PAP dengan Perikatan",
+        "Kempen Malaysian Malaysia"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peristiwa pemisahan Singapura daripada Malaysia.",
+       "m": 4,
+       "scheme": [
+        "Rundingan Tun Abdul Razak dengan Lee Kuan Yew gagal",
+        "Tunku mengarahkan perbincangan dengan menteri",
+        "Mesyuarat khas Kabinet bersetuju",
+        "7 Ogos 1965 persetujuan ditandatangani",
+        "9 Ogos 1965 Parlimen meluluskan"
+       ]
+      },
+      {
+       "q": "(c) Pada pendapat anda, mengapakah Tunku memilih jalan rundingan dan bukan kekerasan?",
+       "m": 4,
+       "scheme": [
+        "Elak pertumpahan darah",
+        "Jaga kepentingan kedua-dua negara",
+        "Kemakmuran rakyat",
+        "Hubungan baik jangka panjang"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Kempen \"Malaysian Malaysia\" dilancarkan oleh…",
+     "o": [
+      "Lee Kuan Yew",
+      "Tunku Abdul Rahman",
+      "Ong Kee Hui",
+      "Tan Siew Sin"
+     ],
+     "w": "Hlm. 119."
+    },
+    {
+     "q": "Parlimen meluluskan pemisahan Singapura pada…",
+     "o": [
+      "9 Ogos 1965",
+      "7 Ogos 1965",
+      "16 September 1963",
+      "21 Julai 1964"
+     ],
+     "w": "Hlm. 120."
+    },
+    {
+     "q": "Ketua Menteri Sarawak yang dipecat pada 1966 ialah…",
+     "o": [
+      "Stephen Kalong Ningkan",
+      "Tawi Sli",
+      "Abdul Rahman Ya'kub",
+      "Temenggung Jugah"
+     ],
+     "w": "Hlm. 118."
+    },
+    {
+     "q": "Rancangan Malaysia Pertama bermula pada…",
+     "o": [
+      "1966",
+      "1963",
+      "1970",
+      "1956"
+     ],
+     "w": "Hlm. 117."
+    },
+    {
+     "q": "Rusuhan kaum di Singapura berlaku pada…",
+     "o": [
+      "21 Julai 1964",
+      "13 Mei 1969",
+      "9 Ogos 1965",
+      "16 September 1963"
+     ],
+     "w": "Hlm. 119."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Cabaran dalaman",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Kenapa Singapura berpisah",
+      "f": [
+       "F7",
+       "F8",
+       "F9"
+      ]
+     },
+     {
+      "t": "Bagaimana berpisah",
+      "f": [
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "tiga beban di bahu",
+     "F2": "bot di sungai panjang",
+     "F3": "buku RMP \"1966\"",
+     "F4": "kerusi Ketua Menteri bergoyang",
+     "F5": "papan tanda darurat Sarawak",
+     "F6": "jambatan putus antara dua pulau",
+     "F7": "dua bendera parti bertembung",
+     "F8": "kantung wang RM150 juta",
+     "F9": "api di jalan \"21/7/64\"",
+     "F10": "meja rundingan kosong",
+     "F11": "dua pen \"7/8\"",
+     "F12": "tukul Parlimen \"9/8\""
+    }
+   }
+  },
+  {
+   "id": "t5-b06-k2",
+   "title": "Menangani ancaman komunis selepas 1963",
+   "sub": "6.3",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "Sarawak, 1965. Komunis membunuh orang awam di Bahagian Pertama. Ketua Polis, Sir Claude Fenner, berkata: \"We'll hammer them.\"",
+      "ask": {
+       "q": "Operasi Hammer berbentuk…",
+       "o": [
+        "memenangi hati rakyat seperti Rancangan Briggs",
+        "serangan udara besar-besaran",
+        "rundingan dengan Indonesia"
+       ],
+       "w": "Hlm. 122."
+      }
+     },
+     {
+      "t": "Kuala Lumpur, pagi 26 Ogos 1975. Letupan menggegarkan Tugu Negara.",
+      "ask": {
+       "q": "Siapakah yang mengebom Tugu Negara?",
+       "o": [
+        "Parti Komunis Malaya (PKM)",
+        "Tentera Indonesia",
+        "PARAKU"
+       ],
+       "w": "Hlm. 125."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Gerakan komunis di Sarawak bermula sejak pendudukan Jepun melalui CCO; sasaran utama Bahagian Pertama dan Ketiga",
+     "page": 121,
+     "tags": []
+    },
+    {
+     "id": "F2",
+     "text": "Komunis Sarawak membentuk Parti Komunis Kalimantan Utara (PKKU) dengan pasukan PARAKU; serangan di Batu Kitang 5 Ogos 1952",
+     "page": 121,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Kerajaan menggunakan perang saraf (perhimpunan, risalah) dan operasi ketenteraan",
+     "page": 121,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Operasi Hammer 1965 di Bahagian Pertama memindahkan penduduk ke kampung baru seperti Rancangan Briggs",
+     "page": 122,
+     "tags": [
+      "usaha",
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "RASCOM dibentuk 26 Mac 1972 di Bahagian Ketiga; Operasi Sri Aman dilancarkan 21 Oktober 1973",
+     "page": 123,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "21 Oktober 1973: Abdul Rahman Ya'kub menandatangani memorandum di Rumah Sri Aman; anggota CCO menyerah diri",
+     "page": 123,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "17 Oktober 1990: perjanjian damai antara komunis dengan kerajaan Sarawak menamatkan ancaman komunis",
+     "page": 123,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "PKM menyerang hendap pasukan keselamatan di Kroh, Perak pada 17 Jun 1968; 16 anggota terkorban",
+     "page": 124,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "PKM menembak mati Ketua Polis Negara Tan Sri Abdul Rahman Hashim (7 Jun 1974) dan Ketua Polis Perak Tan Sri Khoo Chong Kong (13 November 1975)",
+     "page": 124,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "26 Ogos 1975: PKM meletupkan Tugu Negara di Kuala Lumpur",
+     "page": 125,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Strategi Counterinsurgency (COIN) menggabungkan keselamatan dan pembangunan untuk memenangi hati rakyat",
+     "page": 125,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Perjanjian Kerjasama Sempadan dengan Thailand 1976; Perjanjian Hat Yai 2 Disember 1989 apabila PKM bersetuju membubarkan unit bersenjata",
+     "page": 125,
+     "tags": [
+      "tarikh"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Serangan di Batu Kitang",
+     "date": "1952-08-05",
+     "show": "5 Ogos 1952"
+    },
+    {
+     "id": "E2",
+     "label": "Operasi Hammer",
+     "date": "1965-07-06",
+     "show": "6 Jul 1965"
+    },
+    {
+     "id": "E3",
+     "label": "Serang hendap di Kroh",
+     "date": "1968-06-17",
+     "show": "17 Jun 1968"
+    },
+    {
+     "id": "E4",
+     "label": "RASCOM dibentuk",
+     "date": "1972-03-26",
+     "show": "26 Mac 1972"
+    },
+    {
+     "id": "E5",
+     "label": "Operasi Sri Aman",
+     "date": "1973-10-21",
+     "show": "21 Okt 1973"
+    },
+    {
+     "id": "E6",
+     "label": "Tugu Negara dibom",
+     "date": "1975-08-26",
+     "show": "26 Ogos 1975"
+    },
+    {
+     "id": "E7",
+     "label": "Perjanjian Hat Yai",
+     "date": "1989-12-02",
+     "show": "2 Dis 1989"
+    },
+    {
+     "id": "E8",
+     "label": "Perjanjian damai Sarawak",
+     "date": "1990-10-17",
+     "show": "17 Okt 1990"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Ancaman komunis berterusan selepas pembentukan Malaysia.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua operasi ketenteraan di Sarawak.",
+       "m": 2,
+       "scheme": [
+        "Operasi Hammer",
+        "Operasi RASCOM",
+        "Operasi Sri Aman",
+        "Operasi Jala Raja",
+        "Operasi Ngayau"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan usaha kerajaan mengatasi ancaman PKM di Semenanjung.",
+       "m": 4,
+       "scheme": [
+        "Strategi COIN",
+        "Memenangi hati dan fikiran rakyat",
+        "Memperkukuh perisikan",
+        "Perjanjian Kerjasama Sempadan 1976",
+        "Perjanjian Hat Yai 1989"
+       ]
+      },
+      {
+       "q": "(c) Mengapakah memenangi hati rakyat lebih berkesan daripada kekerasan semata-mata? Berikan pendapat anda.",
+       "m": 4,
+       "scheme": [
+        "Komunis hilang sokongan",
+        "Rakyat memberi maklumat",
+        "Pembangunan mengurangkan ketidakpuasan",
+        "Keamanan berkekalan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Tugu Negara dibom oleh PKM pada…",
+     "o": [
+      "26 Ogos 1975",
+      "13 Mei 1969",
+      "7 Jun 1974",
+      "17 Jun 1968"
+     ],
+     "w": "Hlm. 125."
+    },
+    {
+     "q": "Ketua Polis Negara yang ditembak mati PKM pada 1974 ialah…",
+     "o": [
+      "Tan Sri Abdul Rahman Hashim",
+      "Tan Sri Khoo Chong Kong",
+      "Sir Claude Fenner",
+      "Haniff Omar"
+     ],
+     "w": "Hlm. 124."
+    },
+    {
+     "q": "Perjanjian Hat Yai ditandatangani pada…",
+     "o": [
+      "2 Disember 1989",
+      "17 Oktober 1990",
+      "21 Oktober 1973",
+      "26 Mac 1972"
+     ],
+     "w": "Hlm. 125."
+    },
+    {
+     "q": "Pasukan bersenjata PKKU di Sarawak dikenali sebagai…",
+     "o": [
+      "PARAKU",
+      "MPAJA",
+      "RASCOM",
+      "CCO"
+     ],
+     "w": "Hlm. 121."
+    },
+    {
+     "q": "Memorandum di Rumah Sri Aman ditandatangani oleh…",
+     "o": [
+      "Abdul Rahman Ya'kub",
+      "Stephen Kalong Ningkan",
+      "Tun Abdul Razak",
+      "Bong Kee Chok sahaja"
+     ],
+     "w": "21 Oktober 1973 (hlm. 123)."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Sarawak",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     },
+     {
+      "t": "Semenanjung",
+      "f": [
+       "F8",
+       "F9",
+       "F10"
+      ]
+     },
+     {
+      "t": "Cara menang",
+      "f": [
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "bintang merah di Bahagian 1 dan 3",
+     "F2": "hutan Kalimantan",
+     "F3": "risalah dan pembesar suara",
+     "F4": "tukul + kampung baru",
+     "F5": "perisai RASCOM",
+     "F6": "pen di Rumah Sri Aman",
+     "F7": "merpati \"1990\"",
+     "F8": "jalan Kroh",
+     "F9": "dua topi polis",
+     "F10": "Tugu Negara retak",
+     "F11": "hati + perisai",
+     "F12": "pagar sempadan Thailand"
+    }
+   }
+  },
+  {
+   "id": "t5-b06-k3",
+   "title": "Pembangunan ekonomi dan Peristiwa 13 Mei 1969",
+   "sub": "6.4 – 6.5",
+   "hook": {
+    "type": "text",
+    "scenes": [
+     {
+      "t": "1966. Di bilik Gerakan Pembangunan Negara, Tun Abdul Razak membentangkan Rancangan Malaysia Pertama.",
+      "ask": {
+       "q": "Apakah masalah utama ekonomi ketika itu?",
+       "o": [
+        "Terlalu bergantung pada eksport getah dan bijih timah",
+        "Terlalu banyak kilang",
+        "Kekurangan tanah"
+       ],
+       "w": "Hlm. 127."
+      }
+     },
+     {
+      "t": "Kuala Lumpur, 13 Mei 1969. Beberapa hari selepas Pilihan Raya Umum Ketiga, perarakan kemenangan menjadi rusuhan.",
+      "ask": {
+       "q": "Siapakah yang mengetuai MAGERAN?",
+       "o": [
+        "Tun Abdul Razak",
+        "Tunku Abdul Rahman",
+        "Dr. Ismail Abdul Rahman"
+       ],
+       "w": "Hlm. 130."
+      }
+     }
+    ]
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "text": "Rancangan Malaysia Pertama (1966 hingga 1970) menangani pendapatan rendah dan taraf pendidikan rendah",
+     "page": 126,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F2",
+     "text": "Isu ekonomi: terlalu bergantung pada getah dan bijih timah, harga bahan mentah jatuh, petani berpendapatan rendah",
+     "page": 127,
+     "tags": [
+      "isu"
+     ]
+    },
+    {
+     "id": "F3",
+     "text": "Usaha: mempelbagaikan pertanian seperti kelapa sawit dan koko, cari pasaran baharu, industri pemprosesan",
+     "page": 127,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F4",
+     "text": "Usaha lain: pusat latihan vokasional dan teknikal, kawasan perindustrian baharu, bantuan Bank Dunia, program perancang keluarga",
+     "page": 128,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F5",
+     "text": "13 Mei 1969: rusuhan kaum berlaku beberapa hari selepas Pilihan Raya Umum Ketiga, tertumpu di Kuala Lumpur dan Selangor",
+     "page": 129,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F6",
+     "text": "Faktor rusuhan: ketidakseimbangan ekonomi dan sosial, kempen perkauman, hasutan PKM, perarakan kemenangan yang tidak terkawal",
+     "page": 129,
+     "tags": [
+      "sebab"
+     ]
+    },
+    {
+     "id": "F7",
+     "text": "Langkah segera: pengisytiharan darurat, MAGERAN dan peranan raja",
+     "page": 129,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F8",
+     "text": "MAGERAN dipengerusikan Tun Abdul Razak dan memerintah dari 16 Mei 1969 hingga 23 Februari 1971",
+     "page": 130,
+     "tags": [
+      "tarikh"
+     ]
+    },
+    {
+     "id": "F9",
+     "text": "Dua fokus MAGERAN: perpaduan kaum dan ketidakseimbangan ekonomi antara kaum",
+     "page": 130,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F10",
+     "text": "MAGERAN menggantung akhbar sementara, menguatkuasakan Akta Hasutan 1948 dan menapis berita palsu",
+     "page": 130,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F11",
+     "text": "Sultan Perak, Sultan Idris Iskandar Shah II, menasihati rakyat menjaga keamanan; Jawatankuasa Muhibah ditubuhkan di Perak",
+     "page": 131,
+     "tags": [
+      "usaha"
+     ]
+    },
+    {
+     "id": "F12",
+     "text": "Cabaran selepas pembentukan Malaysia ditangani melalui kerjasama pemimpin, pihak berkuasa dan masyarakat",
+     "page": 131,
+     "tags": [
+      "iktibar"
+     ]
+    }
+   ],
+   "sequence": [
+    {
+     "id": "E1",
+     "label": "Rancangan Malaysia Pertama bermula",
+     "date": "1966",
+     "show": "1966"
+    },
+    {
+     "id": "E2",
+     "label": "Peristiwa 13 Mei",
+     "date": "1969-05-13",
+     "show": "13 Mei 1969"
+    },
+    {
+     "id": "E3",
+     "label": "MAGERAN mula memerintah",
+     "date": "1969-05-16",
+     "show": "16 Mei 1969"
+    },
+    {
+     "id": "E4",
+     "label": "MAGERAN tamat",
+     "date": "1971-02-23",
+     "show": "23 Feb 1971"
+    }
+   ],
+   "applyItems": [
+    {
+     "id": "A1",
+     "marks": 10,
+     "stem": "Peristiwa 13 Mei 1969 menjejaskan hubungan antara kaum di negara kita.",
+     "parts": [
+      {
+       "q": "(a) Nyatakan dua faktor berlakunya rusuhan kaum pada 13 Mei 1969.",
+       "m": 2,
+       "scheme": [
+        "Ketidakseimbangan ekonomi dan sosial",
+        "Kempen pilihan raya menyentuh sensitiviti kaum",
+        "Hasutan PKM",
+        "Perarakan kemenangan tidak terkawal"
+       ]
+      },
+      {
+       "q": "(b) Jelaskan peranan MAGERAN.",
+       "m": 4,
+       "scheme": [
+        "Memerintah semasa darurat",
+        "Mengembalikan keamanan dan undang-undang",
+        "Memulihkan kepercayaan antara kaum",
+        "Menggantung akhbar sementara",
+        "Menguatkuasakan Akta Hasutan 1948"
+       ]
+      },
+      {
+       "q": "(c) Apakah iktibar Peristiwa 13 Mei 1969 kepada generasi muda?",
+       "m": 4,
+       "scheme": [
+        "Hormati sensitiviti kaum",
+        "Elak sentimen perkauman",
+        "Tidak mudah percaya berita palsu",
+        "Pupuk perpaduan"
+       ]
+      }
+     ]
+    }
+   ],
+   "mcq": [
+    {
+     "q": "Pengerusi MAGERAN ialah…",
+     "o": [
+      "Tun Abdul Razak",
+      "Tunku Abdul Rahman",
+      "Tun Dr. Ismail",
+      "Tan Siew Sin"
+     ],
+     "w": "Hlm. 130."
+    },
+    {
+     "q": "Peristiwa 13 Mei 1969 berlaku selepas…",
+     "o": [
+      "Pilihan Raya Umum Ketiga",
+      "pemisahan Singapura",
+      "pembentukan Malaysia",
+      "Rancangan Malaysia Kedua"
+     ],
+     "w": "Hlm. 129."
+    },
+    {
+     "q": "MAGERAN memerintah sehingga…",
+     "o": [
+      "23 Februari 1971",
+      "31 Ogos 1970",
+      "16 Mei 1969",
+      "13 Mei 1970"
+     ],
+     "w": "Hlm. 130."
+    },
+    {
+     "q": "Tanaman yang dipelbagaikan dalam Rancangan Malaysia Pertama termasuk…",
+     "o": [
+      "kelapa sawit dan koko",
+      "gandum dan barli",
+      "teh dan kopi sahaja",
+      "kapas"
+     ],
+     "w": "Hlm. 127."
+    },
+    {
+     "q": "Sultan yang menasihati rakyat menjaga keamanan ketika rusuhan ialah…",
+     "o": [
+      "Sultan Idris Iskandar Shah II",
+      "Sultan Abdul Halim",
+      "Sultan Ismail Nasiruddin",
+      "Sultan Yahya Petra"
+     ],
+     "w": "Hlm. 131."
+    }
+   ],
+   "guide": {
+    "panels": [
+     {
+      "t": "Pembangunan ekonomi",
+      "f": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "t": "13 Mei 1969",
+      "f": [
+       "F5",
+       "F6"
+      ]
+     },
+     {
+      "t": "Pemulihan",
+      "f": [
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11",
+       "F12"
+      ]
+     }
+    ],
+    "sketch": {
+     "F1": "buku RMP \"1966-1970\"",
+     "F2": "getah dan timah di atas jongkang-jongket",
+     "F3": "kelapa sawit dan koko",
+     "F4": "topi keledar pelatih",
+     "F5": "kalendar 13 Mei",
+     "F6": "api dari kempen",
+     "F7": "tiga perisai",
+     "F8": "meja MAGERAN \"16/5/69\"",
+     "F9": "dua tangan bersalam di atas timbangan",
+     "F10": "akhbar berkunci",
+     "F11": "mahkota + tangan muhibah",
+     "F12": "tangan berpegang"
+    }
+   }
+  }
+ ],
+ "boss": [
+  {
+   "id": "B1",
+   "marks": 20,
+   "parts": [
+    {
+     "q": "(a) Jelaskan faktor pemisahan Singapura daripada Malaysia.",
+     "m": 6,
+     "scheme": [
+      [
+       "Politik",
+       "konflik PAP dengan Perikatan",
+       "kempen Malaysian Malaysia"
+      ],
+      [
+       "Ekonomi",
+       "pasaran bersama",
+       "pinjaman RM150 juta"
+      ],
+      [
+       "Sosial",
+       "rusuhan kaum",
+       "21 Julai 1964"
+      ]
+     ]
+    },
+    {
+     "q": "(b) Huraikan usaha kerajaan menangani ancaman komunis selepas 1963.",
+     "m": 8,
+     "scheme": [
+      [
+       "Perang saraf",
+       "perhimpunan dan risalah",
+       "kesedaran bahaya komunis"
+      ],
+      [
+       "Operasi ketenteraan Sarawak",
+       "Operasi Hammer dan RASCOM",
+       "Operasi Sri Aman 1973"
+      ],
+      [
+       "Strategi COIN",
+       "keselamatan dan pembangunan",
+       "memenangi hati rakyat"
+      ],
+      [
+       "Kerjasama sempadan",
+       "Thailand 1976",
+       "Perjanjian Hat Yai 1989"
+      ]
+     ]
+    },
+    {
+     "q": "(c) Bagaimanakah negara pulih selepas Peristiwa 13 Mei 1969? Berikan pendapat anda.",
+     "m": 6,
+     "scheme": [
+      [
+       "Darurat",
+       "keamanan dipulihkan",
+       "rusuhan tidak merebak"
+      ],
+      [
+       "MAGERAN",
+       "perpaduan dan ekonomi",
+       "Tun Abdul Razak"
+      ],
+      [
+       "Peranan raja",
+       "seruan bertenang",
+       "Jawatankuasa Muhibah"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "teach": [
+  "Terangkan dari lukisan kamu: tiga faktor dan langkah pemisahan Singapura.",
+  "Bandingkan cara menangani komunis di Sarawak dan di Semenanjung.",
+  "Apakah dua fokus MAGERAN, dan kenapa ia penting untuk Malaysia hari ini?"
+ ]
+}

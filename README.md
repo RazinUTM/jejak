@@ -7,6 +7,7 @@ State and images live in IndexedDB on the device; data leaves only through the m
 - `index.html`, `style.css`, `app.js` — UI (Peta · Hari Ini · Galeri · Saya · Ibu bapa behind PIN)
 - `engine.js` — scheduler (6.3), XP rules (6.4), levels (6.5); pure functions
 - `content/t4-b01.json` … `content/t4-b10.json` — Tingkatan 4 content packs, Bab 1–10 (3 cards × 12 facts each; Bab 3 and Bab 4 have a fourth card). Every fact carries the KSSM Sejarah T4 textbook page it comes from (`page`); a parent can correct a page in the parent view. Pages were matched against an OCR of the textbook, so spot-check before relying on them.
+- `content/t5-b01.json` … `content/t5-b10.json` — Tingkatan 5 content packs, Bab 1–10 (3 cards × 12 facts each, 360 facts). Pages come from an OCR of the KSSM Sejarah T5 textbook, with chapter start pages checked by eye. Where the textbook contradicts itself (e.g. the Singapore separation motion: 7 Ogos 1965 on p. 31, 9 Ogos 1965 on p. 120), the card avoids the disputed detail. GURU-AI parts for T5 are named `t5b01` … `t5b10`; T4 keeps `b01` … `b10`.
 - `sw.js`, `manifest.webmanifest`, `icon.svg` — offline / installable when served over HTTPS (e.g. GitHub Pages)
 - `test_engine.js` — `node test_engine.js` reproduces the worked example (70, 130, 0, 0, 100 XP)
 
@@ -20,7 +21,7 @@ State and images live in IndexedDB on the device; data leaves only through the m
 | Ingat: checklist locked until photo | Pass |
 | Worked example 70/130/0/0/100 | Pass (node test and browser E2E) |
 | Export → import → export byte-identical | Pass (browser E2E) |
-| All facts carry a textbook page | **Open**: `page` is null; fill via Ibu bapa → Semakan fakta |
+| All facts carry a textbook page | **Done** for T4 and T5 (from OCR; spot-check, correct via Ibu bapa → Semakan fakta) |
 
 ## Build decisions not in the proposal
 - A review before the due date earns no XP **and does not move the schedule**.
