@@ -1,4 +1,4 @@
-const JE = require("/home/user/jm/engine.js");
+const JE = require(require("path").join(__dirname, "..", "engine.js"));
 const assert = require("assert");
 const d0 = JE.dayOf("2027-01-04"), D = (k) => JE.isoOf(d0 + k);
 const card = {};
