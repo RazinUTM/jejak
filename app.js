@@ -1333,9 +1333,11 @@ function viewSaya() {
   $("#snd").addEventListener("change", (e) => { S.profile.sound = e.target.checked; save(); snd("ok"); });
   $("#an").addEventListener("change", (e) => { S.profile.appName = e.target.value.trim() || "JEJAK"; save(); $("#appname").textContent = S.profile.appName; });
   $("#ar").addEventListener("change", (e) => { S.profile.arkib = e.target.value.trim(); save(); });
-  $$("[data-pal]").forEach((b) => b.addEventListener("click", () => { prefs.pal = b.dataset.pal; prefs.save(); applyPrefs(); viewSaya(); }));
+  /* scoped to the palette buttons in the view: <html data-pal> (the palette preference) also matches [data-pal], so a document-wide
+     query put a click listener on <html> on every visit; each click anywhere then re-ran viewSaya, which added one more, doubling until the page froze */
+  $$("button[data-pal]", view).forEach((b) => b.addEventListener("click", () => { prefs.pal = b.dataset.pal; prefs.save(); applyPrefs(); viewSaya(); }));
   $("#sc").addEventListener("change", (e) => { S.profile.startChapter = e.target.value; save(); });
-  $$("[data-cikgu]").forEach((b) => b.addEventListener("click", () => { S.profile.cikgu = b.dataset.cikgu; save(); snd("ok"); viewSaya(); }));
+  $$("button[data-cikgu]", view).forEach((b) => b.addEventListener("click", () => { S.profile.cikgu = b.dataset.cikgu; save(); snd("ok"); viewSaya(); }));
   $("#par").addEventListener("click", () => askPin(() => { location.hash = "ibu-bapa"; }, L("Masukkan PIN ibu bapa.", "Enter the parent PIN.")));
 }
 function askPin(ok, prompt) {
