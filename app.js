@@ -255,7 +255,7 @@ async function viewUtama() {
     return '<button class="cbar ' + pastel(i) + '" data-ch="' + p.chapter.id + '" aria-label="T' + f + " Bab " + p.chapter.no + ": " + d + L(" daripada ", " of ") + n + L(" kad", " cards") + '" title="' + esc(p.chapter.title) + '"><span class="cb-t"><i style="height:' + Math.max(6, Math.round(h * 100)) + '%"></i></span><span class="cb-n">' + p.chapter.no + '</span><span class="cb-v">' + d + "/" + n + "</span></button>";
   }).join("");
   view.innerHTML = '<div class="home">' +
-    '<section class="hhero2"><div class="hh-txt"><span class="hi script">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Anak Berbakat", "Talented One")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + '</h1><p class="hh-say">' + say + "</p>" +
+    '<section class="hhero2"><div class="hh-txt"><span class="hi script">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Anak yang Berbakat", "Talented One")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + '</h1><p class="hh-say">' + say + "</p>" +
     (m.next && S.profile.startChapter ? '<a class="hh-cta" href="#hari-ini">' + L("Mula Modul ", "Start Module ") + m.next.n + " · ~" + m.mins + " min</a>" : "") + "</div>" + cikgu(m.next || !S.profile.startChapter ? "satu" : "tepuk", "hh-av") + "</section>" +
     '<label class="search">' + svgI("search") + '<input id="srch" type="search" autocomplete="off" placeholder="' + L("Cari fakta, tokoh atau tarikh…", "Search facts, people or dates…") + '"></label>' +
     '<div id="sres" class="sres" hidden></div>' +
