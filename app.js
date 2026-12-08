@@ -194,7 +194,7 @@ const has = (id) => POWERS.some((p) => p[1] === id && lvl().level >= p[0]);
 function levelUp(n) {
   const p = POWERS.filter((x) => x[0] === n), rank = JE.levelOf(xpTotal()).rank;
   modal('<div class="lvup"><svg viewBox="-100 -100 200 200" class="rays" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => '<path d="M0 0 L-9 -95 L9 -95Z" transform="rotate(' + i * 30 + ')"/>').join("") + '</svg><div class="badge"><span>' + n + "</span></div></div>" +
-    '<h2 style="text-align:center">' + L("Naik ke Level ", "Level ") + n + "</h2><p style='text-align:center' class='muted'>" + esc(rank) + "</p>" + (p.length ? '<div class="card" style="text-align:center"><span class="small muted">' + L("Kuasa baharu", "New power") + "</span><br><b>" + esc(p[0][2]) + "</b></div>" : "") + '<p class="muted small" style="text-align:center">' + L("XP datang hanya daripada mengingat. Ini hasil kerja sendiri.", "XP only comes from recalling. You earned this.") + "</p>");
+    '<p class="lvtitle script">' + L("Tahniah!", "Congratulations!") + '</p><h2 style="text-align:center">' + L("Naik ke Level ", "Level ") + n + "</h2><p style='text-align:center' class='muted'>" + esc(rank) + "</p>" + (p.length ? '<div class="card" style="text-align:center"><span class="small muted">' + L("Kuasa baharu", "New power") + "</span><br><b>" + esc(p[0][2]) + "</b></div>" : "") + '<p class="muted small" style="text-align:center">' + L("XP datang hanya daripada mengingat. Ini hasil kerja sendiri.", "XP only comes from recalling. You earned this.") + "</p>");
   snd("level"); fx.confetti();
 }
 
@@ -255,7 +255,7 @@ async function viewUtama() {
     return '<button class="cbar ' + pastel(i) + '" data-ch="' + p.chapter.id + '" aria-label="T' + f + " Bab " + p.chapter.no + ": " + d + L(" daripada ", " of ") + n + L(" kad", " cards") + '" title="' + esc(p.chapter.title) + '"><span class="cb-t"><i style="height:' + Math.max(6, Math.round(h * 100)) + '%"></i></span><span class="cb-n">' + p.chapter.no + '</span><span class="cb-v">' + d + "/" + n + "</span></button>";
   }).join("");
   view.innerHTML = '<div class="home">' +
-    '<section class="hhero2"><div class="hh-txt"><span class="hi">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Anak Berbakat", "Talented One")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + '</h1><p class="hh-say">' + say + "</p>" +
+    '<section class="hhero2"><div class="hh-txt"><span class="hi script">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Anak Berbakat", "Talented One")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + '</h1><p class="hh-say">' + say + "</p>" +
     (m.next && S.profile.startChapter ? '<a class="hh-cta" href="#hari-ini">' + L("Mula Modul ", "Start Module ") + m.next.n + " · ~" + m.mins + " min</a>" : "") + "</div>" + cikgu(m.next || !S.profile.startChapter ? "satu" : "tepuk", "hh-av") + "</section>" +
     '<label class="search">' + svgI("search") + '<input id="srch" type="search" autocomplete="off" placeholder="' + L("Cari fakta, tokoh atau tarikh…", "Search facts, people or dates…") + '"></label>' +
     '<div id="sres" class="sres" hidden></div>' +
@@ -701,7 +701,7 @@ function viewHari() {
   const doneN = mods.filter((m) => m.done).length;
   view.innerHTML = '<div style="max-width:640px;margin:0 auto"><div class="dayhead"><div><h1 style="margin:0">' + L("Hari Ini", "Today") + "</h1></div>" +
     (mods.length ? '<div class="dayring">' + ring(doneN / mods.length, 64, 7, '<text x="32" y="38" text-anchor="middle" class="lvn" style="font-size:17px">' + doneN + "/" + mods.length + "</text>") + "</div>" : "") + "</div>" +
-    coach(doneN ? "bagus" : "doa", mods.length ? (doneN ? L("Bagus, " + doneN + " modul selesai. Berhenti selepas mana-mana modul pun okay.", "Nice, " + doneN + " done. Stopping after any module is fine.") : L("Bismillah. " + mods.length + " modul pendek hari ini. Berhenti selepas mana-mana modul pun okay.", mods.length + " short modules today. Stopping after any of them is fine.")) : L("Tiada apa-apa lagi untuk hari ini.", "Nothing more for today."), "daycoach") +
+    coach(doneN ? "bagus" : "doa", mods.length ? (doneN ? L("Bagus, " + doneN + " modul selesai. Berhenti selepas mana-mana modul pun okay.", "Nice, " + doneN + " done. Stopping after any module is fine.") : L('<span class="script">Bismillah</span>' + mods.length + " modul pendek hari ini. Berhenti selepas mana-mana modul pun okay.", mods.length + " short modules today. Stopping after any of them is fine.")) : L("Tiada apa-apa lagi untuk hari ini.", "Nothing more for today."), "daycoach") +
     '<ol class="mods">' + mods.map((m, mi) => '<li class="mod ' + pastel(mi) + (m.done ? " done" : m === next ? " next" : "") + '"><div class="mod-h"><span class="mod-n">' + (m.done ? "✓" : m.n) + '</span><span class="mod-t"><b>' + L("Modul ", "Module ") + m.n + " · " + esc(m.name) + '</b><span class="small muted">' + (m.done ? L("Selesai", "Done") : "~" + m.left + " min") + "</span></span>" +
       (m === next ? '<button class="btn" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : !m.done ? '<button class="btn ghost sm" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : "") + "</div>" +
       '<ul class="mod-i">' + m.items.map((x) => '<li class="' + (x.done ? "ok" : "") + '">' + qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + '<span><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="small muted">' + (x.done ? "✓" : x.min + " min") + "</span></li>").join("") + "</ul></li>").join("") + "</ol>" +
@@ -716,7 +716,7 @@ function breakScreen(m, mods) {
   const next = mods.find((y) => !y.done), doneN = mods.filter((y) => y.done).length;
   if (!next && !bossBonus().length) return endScreen();
   view.innerHTML = '<div class="endcard brk">' + ring(doneN / mods.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + doneN + "/" + mods.length + "</text>") +
-    cikgu("tepuk", "end-av") + "<h1>" + L("Modul " + m.n + " selesai.", "Module " + m.n + " done.") + "</h1>" +
+    cikgu("tepuk", "end-av") + '<h1 class="script">' + L("Syabas!", "Well done!") + "</h1><h2>" + L("Modul " + m.n + " selesai.", "Module " + m.n + " done.") + "</h2>" +
     '<p class="muted">' + (next ? L("Kerja kamu dah disimpan. Nak rehat dulu pun okay; Modul " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) tunggu bila-bila masa hari ni.", "Your work is saved. Taking a break is fine; Module " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) waits for you any time today.") : L("Semua modul selesai. Boss ialah bonus pilihan.", "All modules done. The Boss is an optional bonus.")) + "</p>" +
     '<div class="stack" style="width:100%;max-width:360px">' + (next ? '<button class="btn wide big3d" id="cont">' + L("Sambung Modul ", "Continue to Module ") + next.n + "</button>" : '<a class="btn wide" href="#hari-ini" id="cont">' + L("Lihat bonus", "See the bonus") + "</a>") +
     '<a class="btn ghost wide" href="#utama" id="rest">' + L("Rehat dulu", "Take a break") + "</a></div></div>";
@@ -726,7 +726,7 @@ function breakScreen(m, mods) {
 function endScreen() {
   const b = brightness(), dues = Object.keys(CARDS).filter(learned).map((id) => S.cards[id].due).sort();
   view.innerHTML = '<div class="endcard"><svg viewBox="0 0 200 120" class="moon" aria-hidden="true"><circle cx="150" cy="38" r="22" fill="var(--gold)"/><circle cx="160" cy="32" r="20" fill="var(--night)"/><g fill="var(--text)" opacity=".7"><circle cx="30" cy="20" r="1.5"/><circle cx="70" cy="44" r="1"/><circle cx="110" cy="14" r="1.2"/><circle cx="18" cy="70" r="1"/><circle cx="186" cy="88" r="1.3"/></g><path d="M0 120 C40 86 80 96 110 100 S170 84 200 96 V120Z" fill="var(--surface)"/></svg>' +
-    cikgu("doa", "end-av") + "<h1>" + L("Cukup untuk hari ni.", "That's enough for today.") + '</h1><p class="bigline"><span class="big">' + b.pct + "%</span> " + L("peta cerah", "of the map bright") + "</p>" +
+    cikgu("doa", "end-av") + '<h1 class="script">' + L("Alhamdulillah", "All done") + "</h1><h2>" + L("Cukup untuk hari ni.", "That's enough for today.") + '</h2><p class="bigline"><span class="big">' + b.pct + "%</span> " + L("peta cerah", "of the map bright") + "</p>" +
     (dues.length ? '<p class="muted">' + L("Ulang kaji seterusnya: ", "Next review: ") + esc(dues[0]) + "</p>" : "") + '<a class="btn ghost" href="#utama">' + L("Kembali ke Utama", "Back to Home") + "</a></div>";
 }
 
