@@ -50,6 +50,19 @@ First group of the owner's improvement brief: things that could discourage the p
   - Card counts come from the pack (Lukis "Kad 1/4", Finale and Peta texts for the four-card chapters).
   - A date is only as precise as what is shown (`span()`): "1946" covers the year, "Apr 1946" the month, "abad ke-15" the century. The games (Susun Masa, Padan Tarikh) only draw events that can be told apart by the date shown; Susun inside a card accepts either order for two events whose shown dates overlap.
 
+## First session and coming back (8 Dec 2026)
+
+Second group of the owner's improvement brief.
+
+- **First story** (new profile, Home): one suggested chapter (the first pack), a "Tukar bab" choice, and the guess question already in that chapter's `hook.scenes`. Answering reveals the explanation and offers the full module with its time. A preview only: it marks no card, gives no XP and no study day. The start chapter is set when the pupil takes the full module.
+- **Coming back** (`nextAction()`): the Home button names one specific step, in this order: a half-finished drawing, answer or Finale ("Sambung lukisan"); one card whose review is due, saying how many facts slipped last time and in which part (from `missed`, never the facts themselves); then the next new card. "Senarai Hari Ini" stays one tap away.
+- **Current chapter** card on Home, with a link to the two radial charts. The charts now say what they count: the share of cards learned, not memory status (that is the fog on the Map).
+- **Baca** ends with an activity for the card just read: the review if it is due, free recall if it is learned, the day's module if it is next, otherwise five free questions on that card (free practice marks nothing and logs nothing).
+- **Galeri** shows the pupil's drawings first and the undrawn cards below.
+- **GURU-AI in context** (`openGuru()`): from a practice question, a wrong answer or the structured answer, the card travels with the question and "Kembali" returns to the task where it was (the draft is kept by the task). Offline, a hint names the card, the part and the page instead of giving the fact; a search puts the chosen chapter first, shows pages and labels results from other chapters. Online, the card id is sent as `where.anchor`.
+- **Objective explanations.** 187 of the 221 questions whose explanation was only a page number now quote the card fact that supports the right answer, with its page. Only a fact containing every significant word of the right answer was used; the other 34 still show the page alone and need a sentence written from the textbook.
+- **Malam Arkib** (parents): one of the child's own drawings each week, an opening question and a follow-up about one part of the card (a part with facts missed in the last recall, when there is one). The longer list only covers chapters he has started.
+
 ## v3 (7 Dec 2026): modern look and GURU-AI
 
 - **Look**: light-first (dark one tap away), a gradient hero on the new Home tab with search across the cards, today's mission card, a carousel of territory cards, round gradient icon tiles, and a bottom bar of five with a raised GURU-AI button in the middle. The map, flows, scheduler and XP are unchanged; acceptance 8.3 still passes (70/130 XP, backup round trip, no page errors).
