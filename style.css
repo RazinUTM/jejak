@@ -774,6 +774,19 @@ h1, h2, h3 { letter-spacing: 0; }
 /* v19: "Bab N" labels in the chapter picker use the script face (owner's request) */
 .chb .chb-n { font: 400 25px/1 MonteCarlo, "Brush Script MT", cursive; opacity: 1; letter-spacing: 0; margin-bottom: 2px; }
 
+/* v21: radial chapter progress (owner's Kemajuan_AB design) */
+.radials { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .radials { grid-template-columns: 1fr 1fr; } }
+.radial { padding-bottom: 6px; }
+.rd-h { display: flex; justify-content: space-between; align-items: baseline; } .rd-h h3 { margin: 0; }
+.radial svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+.radial text { text-anchor: middle; fill: var(--text); font-family: Poppins, sans-serif; }
+.rd-n { font-size: 14px; font-weight: 700; } .rd-v { font-size: 13px; } .rd-m { font-size: 32px; font-weight: 700; }
+.rd-bg { fill: var(--surface2); } .rd-hit { fill: transparent; }
+.rd-ring { fill: none; stroke: var(--surface2); stroke-width: 5; } .rd-ring.on { stroke: #26828e; }
+.rd-sec { cursor: pointer; outline: none; }
+.rd-sec:hover .rd-bg, .rd-sec:focus-visible .rd-bg { fill: color-mix(in srgb, var(--primary) 22%, var(--surface2)); }
+.rd-sec:focus-visible .rd-n { text-decoration: underline; }
 /* ---------- KBAT module (kbat.js): F-H-C-I scaffold, one question and two drafts ---------- */
 :root { --kbF: #2563EB; --kbH: #B45309; --kbC: #047857; --kbI: #7C3AED; }
 :root:not([data-theme="light"]) { --kbF: #7CA8FF; --kbH: #FBBF24; --kbC: #34D399; --kbI: #C4B5FD; }

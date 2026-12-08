@@ -241,6 +241,31 @@ function missionInfo() {
   const mods = buildModules(), next = mods.find((m) => !m.done), doneN = mods.filter((m) => m.done).length;
   return { todo: mods.filter((m) => !m.done), next, mins: next ? next.left : 0, all: mods.length, doneN };
 }
+/* Chapter progress as a radial chart (the owner's Kemajuan_AB design): one sector per chapter, ten rings from the centre out,
+   one Viridis tone per 10% of progress, and the form's average in the middle. Each sector opens its chapter sheet. */
+const VIRIDIS = ["#440154", "#482878", "#3e4989", "#31688e", "#26828e", "#1f9e89", "#35b779", "#6ece58", "#b5de2b", "#fde725"];
+function radialCard(form) {
+  const packs = Object.values(PACKS).filter((p) => p.chapter.form === form);
+  const vals = packs.map((p) => Math.round((p.cards.filter((c) => learned(c.id)).length / p.cards.length) * 100));
+  const mean = vals.length ? vals.reduce((a, v) => a + v, 0) / vals.length : 0, step = (2 * Math.PI) / Math.max(1, vals.length);
+  const pt = (r, a) => [(210 + r * Math.sin(a)).toFixed(1), (210 - r * Math.cos(a)).toFixed(1)];
+  const sec = (ri, ro, a, b) => "M" + pt(ro, a) + " A" + ro + " " + ro + " 0 0 1 " + pt(ro, b) + " L" + pt(ri, b) + " A" + ri + " " + ri + " 0 0 0 " + pt(ri, a) + " Z";
+  const halfGap = (3.5 * Math.PI) / 360, inset = 0.4;
+  const art = vals.map((v, i) => {
+    const ang = i * step, a = ang - step / 2 + halfGap, b = ang + step / 2 - halfGap, ch = packs[i].chapter, [x, y] = pt(177, ang);
+    let g = "";
+    for (let k = 0; k < 10; k++) {
+      const ri = 71 + 8 * k + inset, ro = 71 + 8 * (k + 1) - inset, fr = Math.max(0, Math.min(1, (v - 10 * k) / 10));
+      g += '<path class="rd-bg" d="' + sec(ri, ro, a, b) + '"/>' + (fr > 0 ? '<path d="' + sec(ri, ri + (ro - ri) * fr, a, b) + '" fill="' + VIRIDIS[k] + '"/>' : "");
+    }
+    return '<g class="rd-sec" data-ch="' + ch.id + '" tabindex="0" role="button" aria-label="Bab ' + ch.no + ", " + esc(ch.title) + ": " + v + '%">' + g + '<path class="rd-hit" d="' + sec(66, 196, a, b) + '"/>' +
+      '<text x="' + x + '" y="' + (+y - 1) + '" class="rd-n">B' + ch.no + '</text><text x="' + x + '" y="' + (+y + 14) + '" class="rd-v">' + v + "%</text></g>";
+  }).join("");
+  return '<div class="card radial"><div class="rd-h"><h3>' + L("Tingkatan ", "Form ") + form + '</h3><span class="small muted">' + L("Purata ", "Average ") + Math.round(mean) + '%</span></div>' +
+    '<svg viewBox="0 0 420 420" role="group" aria-label="' + L("Kemajuan Tingkatan ", "Progress, Form ") + form + '">' + art +
+    '<circle cx="210" cy="210" r="60" class="rd-ring"/>' + (mean > 0 ? '<circle cx="210" cy="210" r="60" class="rd-ring on" pathLength="100" stroke-dasharray="' + mean.toFixed(1) + " " + (100 - mean).toFixed(1) + '" transform="rotate(-90 210 210)"/>' : "") +
+    '<text x="210" y="213" class="rd-m">' + Math.round(mean) + '%</text><text x="210" y="234" class="rd-v">' + L("Purata", "Average") + "</text></svg></div>";
+}
 async function viewUtama() {
   const lv = lvl(), xp = xpTotal(), pct = lv.next ? (xp - lv.base) / (lv.next - lv.base) : 1, m = missionInfo(), ids = cardOrder(), b = brightness();
   const hasBoss = Object.values(PACKS).find((p) => p.cards.every((c) => learned(c.id)));
@@ -273,7 +298,7 @@ async function viewUtama() {
     '<div class="sec-h"><h2>' + L("Kad wilayah", "Territory cards") + '</h2><a href="#galeri">' + L("Lihat semua", "See all") + "</a></div>" +
     '<div class="carousel" id="car"></div>' +
     '<div class="sec-h"><h2>' + L("Kemajuan bab", "Chapter progress") + '</h2><span class="small muted">' + L("kad dibuka setiap bab", "cards opened per chapter") + "</span></div>" +
-    '<div class="card chart">' + forms.map((f) => '<div class="ch-row"><span class="ch-f">T' + f + '</span><div class="cbars">' + chBars(f) + "</div></div>").join("") + "</div>" +
+    '<div class="radials">' + forms.map((f) => radialCard(f)).join("") + "</div>" +
     '<div class="sec-h"><h2>' + L("Teroka", "Explore") + "</h2><span class='small muted'>" + b.pct + L("% peta cerah", "% of map bright") + "</span></div>" +
     '<div class="tiles">' + [
       ["hari", "#hari-ini", L("Hari Ini", "Today"), "t-y"], ["kilat", "kilat", "Kilat", "t-g"], ["peta", "#peta", L("Peta Masa", "Time Map"), "t-b"],
@@ -295,7 +320,7 @@ async function viewUtama() {
     else cardSheet(id);
   }));
   $$("[data-start]").forEach((x) => x.addEventListener("click", () => { S.profile.startChapter = x.dataset.start; save(); route(); }));
-  $$("[data-ch]").forEach((x) => x.addEventListener("click", () => chapterSheet(x.dataset.ch)));
+  $$("[data-ch]").forEach((x) => { x.addEventListener("click", () => chapterSheet(x.dataset.ch)); x.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chapterSheet(x.dataset.ch); } }); });
   $$("[data-go]").forEach((x) => x.addEventListener("click", () => {
     if (x.dataset.go === "kilat") { if (Object.keys(CARDS).some((id) => learned(id) && CARDS[id].mcq.length)) runKilat(); else toast(L("Kilat dibuka selepas kad pertama.", "Kilat opens after your first card.")); }
     else if (hasBoss) chapterSheet(hasBoss.chapter.id); else toast(L("Finale dibuka selepas ketiga-tiga kad satu bab.", "The Finale opens after all three cards of a chapter."));
