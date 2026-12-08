@@ -256,14 +256,14 @@ async function viewUtama() {
   }).join("");
   view.innerHTML = '<div class="home">' +
     '<section class="hhero2"><div class="hh-txt"><span class="hi">' + L("Hai, ", "Hi, ") + esc(S.profile.arkib || L("Anak Berbakat", "Talented One")) + '</span><h1>' + L("Apa kita jejak hari ini?", "What shall we trace today?") + '</h1><p class="hh-say">' + say + "</p>" +
-    (m.next && S.profile.startChapter ? '<a class="hh-cta" href="#hari-ini">' + L("Mula Modul ", "Start Module ") + m.next.n + " · ~" + m.mins + " min</a>" : "") + "</div>" + cikgu(m.next || !S.profile.startChapter ? "tunjuk" : "tepuk", "hh-av") + "</section>" +
+    (m.next && S.profile.startChapter ? '<a class="hh-cta" href="#hari-ini">' + L("Mula Modul ", "Start Module ") + m.next.n + " · ~" + m.mins + " min</a>" : "") + "</div>" + cikgu(m.next || !S.profile.startChapter ? "satu" : "tepuk", "hh-av") + "</section>" +
     '<label class="search">' + svgI("search") + '<input id="srch" type="search" autocomplete="off" placeholder="' + L("Cari fakta, tokoh atau tarikh…", "Search facts, people or dates…") + '"></label>' +
     '<div id="sres" class="sres" hidden></div>' +
     '<div class="stats">' +
       '<a class="stat p-lilac" href="#saya"><span class="st-h">' + L("Level", "Level") + '</span><span class="st-row"><b class="num">' + lv.level + '</b>' + ring(pct, 34, 4, "") + '</span><span class="st-s">' + (lv.next ? (lv.next - xp) + L(" XP lagi", " XP to go") : L("Tahap tertinggi", "Top level")) + "</span></a>" +
       '<a class="stat p-sage" href="#galeri"><span class="st-h">' + L("Kad dibuka", "Cards opened") + '</span><span class="st-row"><b class="num">' + nLearned + '</b><small>/ ' + ids.length + '</small></span><span class="st-s">' + (dueN ? dueN + L(" perlu ulang", " to review") : L("Semua terkawal", "All on track")) + "</span></a>" +
       '<a class="stat p-butter" href="#peta"><span class="st-h">' + L("Peta cerah", "Map bright") + '</span><span class="st-row"><b class="num">' + b.pct + '</b><small>%</small></span><span class="st-s">' + b.ok + L(" wilayah", " territories") + "</span></a></div>" +
-    (!S.profile.startChapter ? '<div class="card pick2">' + coach("satu", "<b>" + L("Mula dari bab mana?", "Start from which chapter?") + "</b><br>" + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.")) +
+    (!S.profile.startChapter ? '<div class="card pick2">' + coach("tunjuk", "<b>" + L("Mula dari bab mana?", "Start from which chapter?") + "</b><br>" + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.")) +
       forms.map((f) => "<h3>" + L("Tingkatan ", "Form ") + f + '</h3><div class="chgrid">' + Object.values(PACKS).filter((p) => p.chapter.form === f).map((p, i) => '<button class="chb ' + pastel(i) + '" data-start="' + p.chapter.id + '"><span class="chb-n">Bab ' + p.chapter.no + "</span><b>" + esc(p.chapter.title) + "</b></button>").join("") + "</div>").join("") + "</div>" : "") +
     '<div class="sec-h"><h2>' + L("Ikut mood kamu", "Pick your mood") + '</h2></div><div class="moods">' +
       '<a class="moodc2 p-blue" href="#baca"><b>' + L("Baca", "Read") + "</b><span>" + L("Infografik dan cerita", "Infographics and stories") + "</span>" + cikgu("baca") + "</a>" +
