@@ -1,0 +1,217 @@
+{
+  "schema": "jejak-kbat/1",
+  "note": "Practice KBAT items (Kertas 2 style) for Tingkatan 5. Original wording. 'asas' points to facts in the content packs (card id : fact id), so textbook pages come from the packs. 'isi' is a guide, not a closed list: any reasonable equivalent point is accepted. 'model' is one sample answer tagged by element: F fakta/isi, H huraian, C contoh, I implikasi/kesan. Marks follow a practice rubric (1 mark per element); a real paper follows that item's own scheme.",
+  "items": [
+    {
+      "id": "t5-b01-h1", "ch": "t5-b01", "marks": 8, "kata": "bagaimanakah",
+      "konteks": "Anda menerima hantaran media sosial yang menghasut permusuhan antara kaum.",
+      "q": "Bagaimanakah anda boleh bertindak dalam situasi ini untuk membantu mempertahankan kedaulatan negara?",
+      "sasaran": "membantu mempertahankan kedaulatan negara",
+      "asas": ["t5-b01-k3:F1", "t5-b01-k3:F6", "t5-b01-k3:F7", "t5-b01-k3:F11"],
+      "isi": [
+        { "f": "Menyemak sumber asal sebelum berkongsi", "kw": ["semak", "sumber", "sahih", "siasat", "pastikan"], "tanya": "Sebelum percaya, apa yang patut kamu cari tentang hantaran itu?", "h": "Petikan yang dipotong atau palsu boleh mengelirukan pembaca" },
+        { "f": "Tidak menyebarkan hantaran itu dan meminta rakan berhenti berkongsi", "kw": ["sebar", "kongsi", "henti", "padam", "panjang"], "tanya": "Hantaran menjadi tular kerana siapa?", "h": "Hasutan hilang kesannya apabila tiada orang memanjangkannya" },
+        { "f": "Melaporkan hantaran itu kepada platform atau pihak berkuasa", "kw": ["lapor", "platform", "polis", "pihak berkuasa", "adu", "report"], "tanya": "Rakyat perlu peka terhadap isu keselamatan. Kepada siapa hantaran itu boleh diadukan?", "h": "Pihak yang berkuasa boleh menurunkan hantaran dan mengambil tindakan" },
+        { "f": "Menegur dengan berhemah dan berkongsi penjelasan yang betul", "kw": ["tegur", "nasihat", "jelas", "betul", "berhemah", "terang"], "tanya": "Bagaimana dengan rakan yang sudah terpengaruh? Apa yang boleh kamu katakan?", "h": "Prasangka berkurang apabila orang mendapat fakta sebenar" }
+      ],
+      "tanya": { "h": "Mengapa tindakan itu wajar dalam situasi ini?", "c": "Apa langkah khusus yang kamu ambil?", "i": "Bagaimanakah tindakan itu membantu perpaduan dan kedaulatan negara?" },
+      "model": [
+        ["F", "Saya akan menyemak sumber asal sebelum berkongsi hantaran itu."],
+        ["H", "Hal ini kerana petikan yang dipotong boleh mengelirukan pembaca."],
+        ["C", "Contohnya, jika mesej itu memetik ucapan seseorang, saya akan merujuk rakaman penuh untuk mengetahui konteksnya."],
+        ["I", "Kesannya, saya tidak menjadi penyebar maklumat palsu yang boleh mencetuskan kemarahan antara kaum."],
+        ["F", "Saya juga akan meminta rakan menghentikan penyebaran hantaran itu dan melaporkannya kepada pihak platform."],
+        ["H", "Hasutan hilang kesannya apabila tiada orang memanjangkannya."],
+        ["C", "Misalnya, saya menegur komen yang menyalahkan seluruh kaum atas perbuatan seorang individu."],
+        ["I", "Dengan itu prasangka berkurang, dan apabila rakyat saling mempercayai, cubaan mencetuskan perpecahan yang menggugat kedaulatan negara lebih sukar berjaya."]
+      ]
+    },
+    {
+      "id": "t5-b02-h1", "ch": "t5-b02", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah setiap rakyat perlu menghormati Perlembagaan Persekutuan sebagai undang-undang tertinggi negara?",
+      "sasaran": "undang-undang tertinggi negara",
+      "asas": ["t5-b02-k1:F1", "t5-b02-k2:F1", "t5-b02-k2:F7", "t5-b02-k2:F8"],
+      "isi": [
+        { "f": "Perlembagaan menjamin hak semua rakyat", "kw": ["hak", "jamin", "lindung", "kewarganegaraan", "kebebasan"], "tanya": "Apa yang perlembagaan tetapkan tentang kepentingan sah setiap kaum?", "h": "Hak yang tertulis tidak boleh dinafikan sesuka hati" },
+        { "f": "Perlembagaan menjadi panduan pemerintahan", "kw": ["panduan", "perintah", "kuasa", "teras", "salah guna", "tadbir"], "tanya": "Siapa yang menentukan had kuasa kerajaan?", "h": "Kerajaan mentadbir mengikut peraturan yang sama, bukan mengikut kehendak individu" },
+        { "f": "Perlembagaan menjadi asas perpaduan", "kw": ["perpaduan", "kaum", "persetujuan", "muafakat", "bersatu"], "tanya": "Ciri tradisional dan ciri moden dalam perlembagaan saling melengkapi. Apa kesannya kepada hubungan kaum?", "h": "Kepentingan setiap kaum dipelihara dalam dokumen yang dipersetujui bersama" },
+        { "f": "Perlembagaan mengekalkan kestabilan negara", "kw": ["stabil", "aman", "tenteram", "huru"], "tanya": "Apa akan berlaku jika setiap pihak mentafsir peraturan negara mengikut kehendak sendiri?", "h": "Pertikaian dapat diselesaikan dengan merujuk satu undang-undang tertinggi" }
+      ],
+      "tanya": { "h": "Mengapa perkara itu bergantung pada perlembagaan?", "c": "Peruntukan atau situasi manakah yang menunjukkannya?", "i": "Apa kesannya kepada rakyat dan negara apabila perlembagaan dihormati?" },
+      "model": [
+        ["F", "Rakyat perlu menghormati Perlembagaan Persekutuan kerana perlembagaan menjadi asas perpaduan."],
+        ["H", "Kepentingan setiap kaum dipelihara dalam satu dokumen yang dipersetujui bersama."],
+        ["C", "Contohnya, Yang di-Pertuan Agong memelihara kedudukan istimewa orang Melayu dan bumiputera Sarawak dan Sabah serta kepentingan sah kaum lain."],
+        ["I", "Kesannya, tiada kaum yang berasa terpinggir dan rakyat dapat hidup bersama dengan aman."]
+      ]
+    },
+    {
+      "id": "t5-b03-h1", "ch": "t5-b03", "marks": 8, "kata": "sejauh",
+      "konteks": "Pengasingan kuasa menjamin keadilan kepada rakyat.",
+      "q": "Sejauh manakah anda bersetuju dengan pernyataan ini?",
+      "sasaran": "menjamin keadilan kepada rakyat",
+      "asas": ["t5-b03-k3:F1", "t5-b03-k3:F5", "t5-b03-k3:F7", "t5-b03-k3:F9"],
+      "isi": [
+        { "f": "Kuasa tidak tertumpu pada satu pihak", "kw": ["tertumpu", "mutlak", "semak", "imbang", "tiga badan", "bahagi"], "tanya": "Apa tiga badan dalam pengasingan kuasa, dan mengapa kuasa tidak diberi kepada satu badan sahaja?", "h": "Setiap badan menyemak badan yang lain, maka salah guna kuasa dapat dihalang" },
+        { "f": "Badan kehakiman bebas daripada pengaruh politik", "kw": ["hakim", "kehakiman", "mahkamah", "bebas", "adil"], "tanya": "Apa syarat yang mesti dipenuhi oleh hakim?", "h": "Kes diputuskan berdasarkan undang-undang, bukan kedudukan seseorang" },
+        { "f": "Jemaah Menteri bertanggungjawab kepada Parlimen", "kw": ["menteri", "parlimen", "eksekutif", "tanggungjawab bersama", "soal"], "tanya": "Kepada siapa Jemaah Menteri perlu menjawab?", "h": "Dasar kerajaan boleh dipersoalkan oleh wakil rakyat" },
+        { "f": "Keadilan juga bergantung pada integriti pemimpin dan kepekaan rakyat", "kw": ["integriti", "amanah", "rasuah", "rakyat", "undi", "peka"], "tanya": "Jika orang yang memegang jawatan tidak amanah, cukupkah sistem yang baik? Apa peranan pengundi?", "h": "Sistem yang baik tetap memerlukan orang yang jujur untuk melaksanakannya" }
+      ],
+      "tanya": { "h": "Mengapa perkara itu membawa kepada keadilan?", "c": "Badan atau amalan manakah di Malaysia yang menunjukkannya?", "i": "Jadi, adakah pengasingan kuasa sahaja sudah menjamin keadilan? Apa kesimpulan kamu?" },
+      "model": [
+        ["F", "Saya bersetuju pada tahap yang tinggi kerana pengasingan kuasa memastikan kuasa tidak tertumpu pada satu pihak."],
+        ["H", "Badan perundangan, eksekutif dan kehakiman saling menyemak, maka salah guna kuasa dapat dihalang."],
+        ["C", "Contohnya, hakim mesti bebas daripada pengaruh politik semasa memutuskan sesuatu kes."],
+        ["I", "Kesannya, rakyat biasa dan pemimpin diadili mengikut undang-undang yang sama."],
+        ["F", "Namun begitu, keadilan juga bergantung pada integriti orang yang memegang jawatan."],
+        ["H", "Sistem yang baik tetap memerlukan pemimpin yang amanah untuk melaksanakannya."],
+        ["C", "Misalnya, rakyat perlu memilih wakil yang berintegriti dalam pilihan raya umum yang diadakan dalam tempoh lima tahun."],
+        ["I", "Kesimpulannya, pengasingan kuasa ialah asas keadilan, tetapi perlu disokong oleh pemimpin yang jujur dan rakyat yang peka."]
+      ]
+    },
+    {
+      "id": "t5-b04-h1", "ch": "t5-b04", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah kerjasama antara Kerajaan Persekutuan dengan Kerajaan Negeri penting untuk kesejahteraan rakyat?",
+      "sasaran": "kesejahteraan rakyat",
+      "asas": ["t5-b04-k3:F1", "t5-b04-k3:F2", "t5-b04-k3:F5", "t5-b04-k3:F12"],
+      "isi": [
+        { "f": "Sumber kedua-dua kerajaan dapat digabungkan", "kw": ["sumber", "gabung", "tanah", "kewangan", "kepakaran", "bantuan"], "tanya": "Dalam pembangunan tanah, apa yang disediakan oleh Kerajaan Persekutuan dan apa pula oleh Kerajaan Negeri?", "h": "Projek besar memerlukan wang dan kepakaran pusat serta tanah milik negeri" },
+        { "f": "Pembangunan antara wilayah lebih seimbang", "kw": ["seimbang", "wilayah", "koridor", "jurang", "mundur", "luar bandar"], "tanya": "Mengapa Koridor Wilayah seperti ECER dan SCORE dibangunkan?", "h": "Negeri yang kurang maju mendapat pelaburan dan peluang pekerjaan" },
+        { "f": "Keselamatan rakyat lebih terjamin", "kw": ["keselamatan", "esscom", "rascom", "ancaman", "ceroboh", "aman"], "tanya": "Apa yang ditubuhkan selepas pencerobohan Lahad Datu?", "h": "Ancaman ditangani dengan lebih cepat apabila pasukan pusat dan negeri bergerak bersama" },
+        { "f": "Khazanah alam dapat dipulihara bersama", "kw": ["khazanah", "alam", "taman", "hutan", "pulihara", "hidupan liar"], "tanya": "Taman negara dan taman laut diurus dengan cara bagaimana?", "h": "Tanah di bawah kuasa negeri, manakala undang-undang dan kepakaran datang dari pusat" }
+      ],
+      "tanya": { "h": "Mengapa kerjasama diperlukan untuk perkara itu?", "c": "Agensi atau projek manakah yang menjadi buktinya?", "i": "Apa kesannya kepada kehidupan rakyat?" },
+      "model": [
+        ["F", "Kerjasama itu penting kerana sumber kedua-dua kerajaan dapat digabungkan."],
+        ["H", "Kerajaan Persekutuan mempunyai kewangan dan kepakaran, manakala tanah berada di bawah kuasa Kerajaan Negeri."],
+        ["C", "Contohnya, FELDA ditubuhkan pada 1956 untuk menyalurkan bantuan bagi rancangan pembangunan tanah baharu di negeri-negeri."],
+        ["I", "Kesannya, penduduk luar bandar memperoleh tanah dan pendapatan yang lebih baik."]
+      ]
+    },
+    {
+      "id": "t5-b05-h1", "ch": "t5-b05", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah pandangan rakyat perlu diambil kira sebelum keputusan besar negara dibuat? Jelaskan berdasarkan pembentukan Malaysia.",
+      "sasaran": "sebelum keputusan besar negara dibuat",
+      "asas": ["t5-b05-k2:F9", "t5-b05-k2:F10", "t5-b05-k2:F12", "t5-b05-k3:F5"],
+      "isi": [
+        { "f": "Keputusan itu mendapat persetujuan rakyat", "kw": ["setuju", "persetujuan", "terima", "sokong", "restu", "mandat"], "tanya": "Apakah dapatan Suruhanjaya Cobbold selepas melawat 35 pusat?", "h": "Keputusan yang dipersetujui rakyat lebih sah dan dihormati" },
+        { "f": "Kepentingan rakyat dapat dilindungi", "kw": ["kepentingan", "lindung", "jaminan", "18 perkara", "20 perkara", "autonomi", "hak"], "tanya": "Apakah yang diusulkan oleh JAK bagi Sarawak dan Sabah?", "h": "Kebimbangan rakyat dapat dimasukkan sebagai syarat atau jaminan" },
+        { "f": "Penentangan dapat dielakkan", "kw": ["tentang", "bantah", "elak", "konflik", "rusuh"], "tanya": "Pada awalnya ada parti yang menentang. Apa yang mengubah pendirian mereka?", "h": "Rakyat yang dirunding tidak berasa dipaksa" },
+        { "f": "Keputusan itu diiktiraf di peringkat antarabangsa", "kw": ["antarabangsa", "pbb", "iktiraf", "dunia", "luar"], "tanya": "Mengapa misi PBB dihantar ke Sarawak dan Sabah pada 1963?", "h": "Negara lain sukar mempertikaikan keputusan yang disokong oleh rakyat" }
+      ],
+      "tanya": { "h": "Mengapa mengambil kira pandangan rakyat membawa kepada perkara itu?", "c": "Suruhanjaya, referendum atau jawatankuasa manakah yang menunjukkannya?", "i": "Apa kesannya kepada pembentukan Malaysia?" },
+      "model": [
+        ["F", "Pandangan rakyat perlu diambil kira supaya kepentingan mereka dapat dilindungi."],
+        ["H", "Kebimbangan rakyat dapat dimasukkan sebagai jaminan dalam persetujuan."],
+        ["C", "Contohnya, Suruhanjaya Cobbold mengumpul pandangan penduduk Sarawak dan Sabah, lalu JAK mengusulkan 18 perkara bagi Sarawak dan 20 perkara bagi Sabah."],
+        ["I", "Kesannya, majoriti penduduk kedua-dua negeri menerima Malaysia dan pembentukannya diisytiharkan pada 16 September 1963."]
+      ]
+    },
+    {
+      "id": "t5-b06-h1", "ch": "t5-b06", "marks": 8, "kata": "bagaimanakah",
+      "konteks": "Peristiwa 13 Mei 1969 antaranya berpunca daripada ketidakseimbangan ekonomi, kempen perkauman dan hasutan.",
+      "q": "Bagaimanakah generasi muda boleh membantu memastikan peristiwa seperti ini tidak berulang?",
+      "sasaran": "memastikan peristiwa seperti ini tidak berulang",
+      "asas": ["t5-b06-k3:F5", "t5-b06-k3:F6", "t5-b06-k3:F10", "t5-b06-k3:F11"],
+      "isi": [
+        { "f": "Menghormati sensitiviti agama dan budaya kaum lain", "kw": ["hormat", "sensitiviti", "agama", "budaya", "adat"], "tanya": "Kempen perkauman menjadi salah satu punca rusuhan. Apa sikap yang berlawanan dengannya?", "h": "Kata-kata yang menyinggung boleh mencetuskan kemarahan" },
+        { "f": "Tidak mempercayai dan tidak menyebarkan berita palsu atau hasutan", "kw": ["palsu", "hasut", "sebar", "khabar angin", "semak", "kongsi"], "tanya": "Mengapa MAGERAN menapis berita palsu selepas rusuhan?", "h": "Khabar angin memburukkan ketegangan dengan cepat" },
+        { "f": "Bergaul dan bekerjasama dengan rakan pelbagai kaum", "kw": ["gaul", "kawan", "rakan", "kerjasama", "bersama", "muhibah"], "tanya": "Jawatankuasa Muhibah ditubuhkan untuk apa? Apa yang setara dengannya di sekolah kamu?", "h": "Orang yang saling mengenali sukar dihasut untuk bermusuh" },
+        { "f": "Menyuarakan rasa tidak puas hati melalui saluran yang betul", "kw": ["saluran", "bincang", "runding", "aman", "tidak puas hati", "adu"], "tanya": "Perarakan yang tidak terkawal menjadi punca. Apa cara yang lebih baik untuk menyatakan bantahan?", "h": "Masalah dapat diselesaikan tanpa menjejaskan ketenteraman" }
+      ],
+      "tanya": { "h": "Mengapa tindakan itu dapat mengelakkan ketegangan kaum?", "c": "Apa yang akan kamu lakukan di sekolah atau di media sosial?", "i": "Apa kesannya kepada hubungan kaum dan keamanan negara?" },
+      "model": [
+        ["F", "Generasi muda perlu menolak berita palsu dan hasutan perkauman."],
+        ["H", "Hal ini kerana khabar angin memburukkan ketegangan dengan cepat, sehingga MAGERAN terpaksa menapis berita palsu selepas rusuhan 1969."],
+        ["C", "Contohnya, jika saya menerima mesej yang menuduh sesuatu kaum, saya menyemak kesahihannya dan tidak memanjangkannya."],
+        ["I", "Kesannya, kemarahan tidak merebak dan suasana kekal tenang."],
+        ["F", "Selain itu, generasi muda perlu bergaul dan bekerjasama dengan rakan pelbagai kaum."],
+        ["H", "Orang yang saling mengenali sukar dihasut untuk bermusuh."],
+        ["C", "Misalnya, saya menyertai pasukan sukan dan projek sekolah yang ahlinya terdiri daripada pelbagai kaum."],
+        ["I", "Dengan itu, rasa saling percaya terbina dan perpaduan yang menjadi teras keamanan negara bertambah kukuh."]
+      ]
+    },
+    {
+      "id": "t5-b07-h1", "ch": "t5-b07", "marks": 4, "kata": "bagaimanakah",
+      "q": "Bagaimanakah prinsip Kesopanan dan Kesusilaan dalam Rukun Negara boleh anda amalkan semasa berinteraksi di media sosial?",
+      "sasaran": "semasa berinteraksi di media sosial",
+      "asas": ["t5-b07-k3:F7", "t5-b07-k3:F9", "t5-b07-k3:F12"],
+      "isi": [
+        { "f": "Menggunakan bahasa yang sopan", "kw": ["bahasa", "sopan", "kesat", "maki", "santun"], "tanya": "Apa beza komen yang menegur dengan komen yang menghina?", "h": "Kata-kata yang baik tidak melukakan perasaan orang lain" },
+        { "f": "Menghormati perbezaan pandangan, agama dan budaya", "kw": ["hormat", "beza", "pandangan", "agama", "budaya", "kaum"], "tanya": "Rukun Negara dibentuk untuk menyatukan rakyat. Bagaimana sikap kamu terhadap orang yang tidak sependapat?", "h": "Perbezaan tidak menjadi punca permusuhan" },
+        { "f": "Tidak mengaibkan atau membuli orang lain", "kw": ["aib", "buli", "ejek", "hina", "malu", "viral"], "tanya": "Rakan kamu tersilap dan videonya tular. Apa yang tidak patut kamu lakukan?", "h": "Maruah setiap orang perlu dijaga" },
+        { "f": "Mengaku dan membetulkan kesilapan sendiri", "kw": ["maaf", "silap", "betul", "tarik balik", "padam", "akui"], "tanya": "Kamu terkongsi maklumat yang salah. Apa langkah yang beradab?", "h": "Sikap bertanggungjawab mengembalikan kepercayaan orang lain" }
+      ],
+      "tanya": { "h": "Mengapa amalan itu menunjukkan kesopanan dan kesusilaan?", "c": "Dalam situasi apa, dan apa yang kamu tulis atau lakukan?", "i": "Apa kesannya kepada hubungan sesama pengguna?" },
+      "model": [
+        ["F", "Saya akan menggunakan bahasa yang sopan semasa memberi komen."],
+        ["H", "Hal ini kerana kata-kata yang baik tidak melukakan perasaan orang lain walaupun kami berbeza pendapat."],
+        ["C", "Contohnya, jika saya tidak bersetuju dengan pandangan seseorang, saya menulis alasan saya tanpa menggunakan kata-kata kesat."],
+        ["I", "Kesannya, perbincangan kekal harmoni dan hubungan sesama pengguna pelbagai kaum terpelihara."]
+      ]
+    },
+    {
+      "id": "t5-b08-h1", "ch": "t5-b08", "marks": 8, "kata": "sejauh",
+      "konteks": "Dasar Ekonomi Baru (DEB) berjaya mencapai matlamat perpaduan negara.",
+      "q": "Sejauh manakah anda bersetuju dengan pernyataan ini?",
+      "sasaran": "berjaya mencapai matlamat perpaduan negara",
+      "asas": ["t5-b08-k1:F3", "t5-b08-k1:F8", "t5-b08-k3:F2", "t5-b08-k3:F4", "t5-b08-k2:F1", "t5-b08-k2:F3"],
+      "isi": [
+        { "f": "Kadar kemiskinan berjaya dikurangkan", "kw": ["miskin", "kemiskinan", "pendapatan", "basmi"], "tanya": "Berapakah kadar kemiskinan pada 1970 dan pada 1990?", "h": "Jurang ekonomi yang mengecil mengurangkan rasa tidak puas hati antara kaum" },
+        { "f": "Masyarakat berjaya disusun semula", "kw": ["susun semula", "golongan pertengahan", "profesional", "saham", "pekerjaan", "sektor"], "tanya": "Golongan apakah yang muncul hasil DEB?", "h": "Pekerjaan tidak lagi dikenali mengikut kaum" },
+        { "f": "Rakyat pelbagai kaum mendapat manfaat bersama", "kw": ["pelbagai kaum", "semua kaum", "bersama", "felda", "peneroka", "kongsi"], "tanya": "Siapakah peneroka awal di Felda Lurah Bilut?", "h": "Kaum-kaum yang bekerja dan tinggal bersama lebih saling mengenali" },
+        { "f": "Usaha itu belum selesai dan perlu disambung", "kw": ["belum", "sambung", "dpn", "kesinambungan", "jurang masih", "terus"], "tanya": "Jika DEB sudah mencapai semua matlamatnya, mengapa DPN dilancarkan pada 1991?", "h": "Pengagihan kekayaan dan pembangunan seimbang masih menjadi matlamat dasar seterusnya" }
+      ],
+      "tanya": { "h": "Bagaimanakah pencapaian itu berkait dengan perpaduan?", "c": "Angka, agensi atau tempat manakah yang menjadi bukti?", "i": "Jadi, sejauh mana DEB berjaya? Apa kesimpulan kamu?" },
+      "model": [
+        ["F", "Saya bersetuju pada tahap yang tinggi kerana DEB berjaya mengurangkan kadar kemiskinan."],
+        ["H", "Jurang ekonomi yang mengecil mengurangkan rasa tidak puas hati antara kaum."],
+        ["C", "Contohnya, kadar kemiskinan turun daripada 49.3 peratus pada 1970 kepada 17.1 peratus pada 1990."],
+        ["I", "Kesannya, lebih ramai rakyat menikmati kemakmuran dan hubungan kaum lebih stabil."],
+        ["F", "Namun begitu, matlamat perpaduan belum tercapai sepenuhnya menjelang 1990."],
+        ["H", "Pengagihan kekayaan dan pembangunan yang seimbang masih perlu diusahakan."],
+        ["C", "Buktinya, Dasar Pembangunan Nasional dilancarkan pada 1991 sebagai kesinambungan DEB."],
+        ["I", "Kesimpulannya, DEB berjaya meletakkan asas perpaduan melalui ekonomi, tetapi usaha itu perlu diteruskan oleh dasar selepasnya."]
+      ]
+    },
+    {
+      "id": "t5-b09-h1", "ch": "t5-b09", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah Malaysia perlu menjalin hubungan baik dengan negara luar?",
+      "sasaran": "menjalin hubungan baik dengan negara luar",
+      "asas": ["t5-b09-k1:F3", "t5-b09-k1:F8", "t5-b09-k3:F2", "t5-b09-k3:F3"],
+      "isi": [
+        { "f": "Mempertahankan kedaulatan dan keselamatan negara", "kw": ["kedaulatan", "keselamatan", "pertahanan", "ancaman", "merdeka"], "tanya": "Apakah matlamat pertama dasar luar Malaysia?", "h": "Negara yang mempunyai ramai sahabat tidak mudah diancam" },
+        { "f": "Memajukan perdagangan dan pelaburan", "kw": ["dagang", "pelaburan", "ekonomi", "eksport", "pasaran"], "tanya": "Sejak zaman Melaka, hubungan luar membawa kemakmuran apa?", "h": "Barangan negara mendapat pasaran dan pelabur asing membuka peluang pekerjaan" },
+        { "f": "Mengekalkan keamanan serantau", "kw": ["serantau", "asean", "zopfan", "jiran", "aman", "berkecuali"], "tanya": "Apakah tujuan Deklarasi ZOPFAN 1971?", "h": "Rantau yang aman membolehkan negara menumpukan pembangunan" },
+        { "f": "Suara Malaysia didengar di peringkat antarabangsa", "kw": ["suara", "antarabangsa", "pbb", "imej", "dihormati", "dunia"], "tanya": "Di manakah Malaysia menyuarakan isu seperti Aparteid dan Palestin?", "h": "Negara kecil lebih berpengaruh apabila bersuara bersama negara lain" }
+      ],
+      "tanya": { "h": "Mengapa hubungan luar membawa kepada perkara itu?", "c": "Pertubuhan atau deklarasi manakah yang menjadi contoh?", "i": "Apa kesannya kepada Malaysia?" },
+      "model": [
+        ["F", "Malaysia perlu menjalin hubungan baik dengan negara luar untuk mengekalkan keamanan serantau."],
+        ["H", "Hal ini kerana rantau yang aman membolehkan negara menumpukan pembangunan."],
+        ["C", "Contohnya, Malaysia menjadi pengasas ASEAN pada 1967 dan mengusahakan Deklarasi ZOPFAN pada 1971."],
+        ["I", "Kesannya, Asia Tenggara tidak menjadi medan persaingan kuasa besar dan kedaulatan Malaysia terpelihara."]
+      ]
+    },
+    {
+      "id": "t5-b10-h1", "ch": "t5-b10", "marks": 4, "kata": "bagaimanakah",
+      "konteks": "Malaysia memperjuangkan kelestarian alam sekitar di peringkat global, antaranya melalui Deklarasi Langkawi 1989.",
+      "q": "Bagaimanakah anda sebagai generasi muda boleh menyokong usaha ini dalam kehidupan seharian?",
+      "sasaran": "dalam kehidupan seharian",
+      "asas": ["t5-b10-k2:F7", "t5-b10-k2:F8", "t5-b10-k2:F9"],
+      "isi": [
+        { "f": "Mengurangkan sisa dan mengamalkan kitar semula", "kw": ["sisa", "kitar", "sampah", "plastik", "guna semula"], "tanya": "Deklarasi Langkawi menangani pencemaran. Apa yang kamu buang setiap hari?", "h": "Sisa yang berkurang mengurangkan pencemaran tanah dan laut" },
+        { "f": "Menjimatkan tenaga elektrik dan air", "kw": ["jimat", "tenaga", "elektrik", "air", "lampu", "kipas"], "tanya": "Kesan rumah hijau berkait dengan penggunaan tenaga. Apa yang boleh kamu padamkan?", "h": "Penggunaan tenaga yang rendah mengurangkan pelepasan gas rumah hijau" },
+        { "f": "Menyertai aktiviti sukarela alam sekitar", "kw": ["sukarela", "gotong", "tanam", "pokok", "bersih", "pantai", "kelab"], "tanya": "Aktiviti apakah di sekolah atau di kawasan kamu yang memulihkan alam sekitar?", "h": "Usaha beramai-ramai memberi kesan yang lebih besar" },
+        { "f": "Menyebarkan kesedaran kepada orang lain", "kw": ["kesedaran", "kempen", "ajak", "didik", "kongsi", "poster"], "tanya": "Bagaimana kamu boleh mempengaruhi keluarga dan rakan?", "h": "Perubahan sikap ramai orang lebih bermakna daripada usaha seorang" }
+      ],
+      "tanya": { "h": "Mengapa amalan itu membantu kelestarian alam sekitar?", "c": "Apa yang kamu lakukan di rumah atau di sekolah?", "i": "Apa kesannya jika ramai remaja berbuat demikian?" },
+      "model": [
+        ["F", "Saya boleh mengurangkan sisa dan mengamalkan kitar semula."],
+        ["H", "Hal ini kerana sisa yang berkurang mengurangkan pencemaran, iaitu isu yang ditangani oleh Deklarasi Langkawi."],
+        ["C", "Contohnya, saya membawa bekas minuman sendiri ke sekolah dan mengasingkan kertas serta plastik di rumah."],
+        ["I", "Kesannya, jika ramai remaja berbuat demikian, jumlah sampah berkurang dan usaha Malaysia memelihara alam sekitar lebih berjaya."]
+      ]
+    }
+  ]
+}
