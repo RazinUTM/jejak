@@ -26,7 +26,8 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const view = $("#view");
 function toast(html) { const el = $("#toast"); el.innerHTML = html; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
 function modal(html, noClose) { $("#sheet").innerHTML = html + (noClose ? "" : '<div class="row" style="margin-top:16px"><button class="btn ghost" data-close>' + L("Tutup", "Close") + "</button></div>"); $("#modal").hidden = false; const f = $("#sheet button, #sheet input"); if (f) f.focus(); }
-const closeModal = () => { $("#modal").hidden = true; };
+let modalReturn = null; /* element to focus again when the sheet closes (the QR button) */
+const closeModal = () => { const was = !$("#modal").hidden; $("#modal").hidden = true; if (was && modalReturn) { const r = modalReturn; modalReturn = null; try { r.focus(); } catch (e) {} } };
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.closest("[data-close]")) closeModal(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 /* ---------------- game feel: motion, particles, sound (all user-triggered; reduced motion respected) ---------------- */
@@ -112,6 +113,7 @@ function applyPrefs() {
   fb.querySelectorAll(".lvl i").forEach((d, i) => d.classList.toggle("on", i <= k));
   const pct = Math.round(prefs.font * 100), nx = Math.round(nextFont(prefs.font, 1) * 100);
   fb.title = L("Saiz teks " + pct + "% (klik: " + nx + "%)", "Text size " + pct + "% (click: " + nx + "%)"); fb.setAttribute("aria-label", fb.title);
+  { const t = L("Papar kod QR untuk halaman ini", "Show a QR code for this page"); $("#btn-qr").setAttribute("aria-label", t); $("#btn-qr").title = t; }
   $("#btn-info").setAttribute("aria-label", L("Panduan", "Guide")); $("#btn-info").title = L("Panduan", "Guide");
   $$("[data-i18n]").forEach((el) => { const v = I18N[el.dataset.i18n]; if (v) el.textContent = L(v[0], v[1]); });
 }
@@ -1456,8 +1458,47 @@ function splash() {
 /* ---------------- guide ---------------- */
 function guide() {
   modal("<h2>" + L("Cara main", "How it works") + "</h2>" + L(
-    "<p>Peta Masa sudah pudar. Kamu anak yang berbakat: pulihkan setiap wilayah dengan melukisnya dan buktikan kamu ingat. Kabus kembali ke wilayah yang tidak diulang.</p><ol><li><b>Hook</b>: cerita pendek, teka apa jadi.</li><li><b>Lukis</b>: satu muka untuk 12 fakta, ada timer.</li><li><b>Susun</b>: susun peristiwa ikut masa.</li><li><b>Ingat</b>: tutup semua, tulis atau lukis semula atas kertas, ambil gambar, tanda yang berjaya.</li><li><b>Jawab</b>: satu soalan struktur 10 markah.</li></ol><p>Ulang kaji pada hari ke-2, 7, 21, 45 dan 90. XP dan level tidak pernah turun; yang pudar cuma kad. XP datang hanya daripada mengingat dan menjawab.</p><p class='small muted'>Butang atas: Bahasa (BM / EN), tema cerah atau gelap, saiz teks (AA: empat saiz bergilir), dan panduan ini (ⓘ). Semua data kekal dalam device ini.</p>",
-    "<p>The Time Map has faded. You are a talented one: restore each territory by drawing it and proving you remember. Fog returns to territories you don't revisit.</p><ol><li><b>Hook</b>: short story, predict.</li><li><b>Draw</b>: one page for 12 facts, timed.</li><li><b>Order</b>: put events in sequence.</li><li><b>Recall</b>: close everything, rewrite on paper, photograph it, tick what you got.</li><li><b>Answer</b>: one 10-mark structured item.</li></ol><p>Reviews on days 2, 7, 21, 45 and 90. XP and levels never fall; only cards fade.</p><p class='small muted'>Top buttons: language (BM / EN), light or dark theme, text size (AA: four sizes in turn), and this guide (ⓘ). All data stays on this device.</p>"));
+    "<p>Peta Masa sudah pudar. Kamu anak yang berbakat: pulihkan setiap wilayah dengan melukisnya dan buktikan kamu ingat. Kabus kembali ke wilayah yang tidak diulang.</p><ol><li><b>Hook</b>: cerita pendek, teka apa jadi.</li><li><b>Lukis</b>: satu muka untuk 12 fakta, ada timer.</li><li><b>Susun</b>: susun peristiwa ikut masa.</li><li><b>Ingat</b>: tutup semua, tulis atau lukis semula atas kertas, ambil gambar, tanda yang berjaya.</li><li><b>Jawab</b>: satu soalan struktur 10 markah.</li></ol><p>Ulang kaji pada hari ke-2, 7, 21, 45 dan 90. XP dan level tidak pernah turun; yang pudar cuma kad. XP datang hanya daripada mengingat dan menjawab.</p><p class='small muted'>Butang atas: kod QR (buka JEJAK di telefon lain dengan mengimbasnya), bahasa (BM / EN), tema cerah atau gelap, saiz teks (AA: empat saiz bergilir), dan panduan ini (ⓘ). Semua data kekal dalam device ini.</p>",
+    "<p>The Time Map has faded. You are a talented one: restore each territory by drawing it and proving you remember. Fog returns to territories you don't revisit.</p><ol><li><b>Hook</b>: short story, predict.</li><li><b>Draw</b>: one page for 12 facts, timed.</li><li><b>Order</b>: put events in sequence.</li><li><b>Recall</b>: close everything, rewrite on paper, photograph it, tick what you got.</li><li><b>Answer</b>: one 10-mark structured item.</li></ol><p>Reviews on days 2, 7, 21, 45 and 90. XP and levels never fall; only cards fade.</p><p class='small muted'>Top buttons: QR code (scan it to open JEJAK on another phone), language (BM / EN), light or dark theme, text size (AA: four sizes in turn), and this guide (ⓘ). All data stays on this device.</p>"));
+}
+
+/* ---------------- QR code of this page (header button, rz-tnl-app-template spec of 30 Nov 2026) ----------------
+   Drawn in the browser by the vendored Project Nayuki encoder (vendor/qrcodegen.js, MIT): no network, works offline.
+   Encodes the published address plus the current screen (#peta, #galeri …) or the start of the app; the query string is dropped.
+   Over https the address comes from location; on file://, loopback or a preview host it comes from <link rel="canonical">. */
+function qrBase() {
+  const local = location.protocol !== "https:" || /^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname) || /claude|anthropic|usercontent/.test(location.hostname);
+  if (!local) return { url: location.origin + location.pathname, canon: false };
+  const c = document.querySelector('link[rel="canonical"]');
+  return c && /^https:/.test(c.href || "") ? { url: c.href.split("#")[0], canon: true } : null;
+}
+function qrSvg(text) {
+  const q = qrcodegen.QrCode.encodeText(text, qrcodegen.QrCode.Ecc.MEDIUM), n = q.size, b = 4, w = n + 2 * b; let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.getModule(x, y)) d += "M" + (x + b) + "," + (y + b) + "h1v1h-1z";
+  /* never themed: scanners need dark modules on a light ground, with a 4-module quiet zone */
+  return '<svg class="qrcode" viewBox="0 0 ' + w + " " + w + '" role="img" aria-label="QR" shape-rendering="crispEdges"><rect width="' + w + '" height="' + w + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+function showQr() {
+  const base = qrBase(), hash = location.hash && location.hash !== "#utama" ? location.hash : "";
+  modalReturn = $("#btn-qr");
+  if (!base) { modal("<h2>" + L("Kod QR", "QR code") + "</h2><p>" + L("Terbitkan halaman ini dahulu.", "Publish the page first.") + "</p>"); return; }
+  let mode = hash ? "here" : "start";
+  const link = () => base.url + (mode === "here" ? hash : "");
+  const draw = () => {
+    $("#qrbox").innerHTML = qrSvg(link());
+    $("#qrurl").textContent = link().replace(/^https:\/\//, "");
+    $$("#qrseg button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === mode)));
+  };
+  modal('<div class="qrsheet"><h2>' + L("Imbas untuk buka JEJAK", "Scan to open JEJAK") + "</h2>" +
+    '<div class="qrbox" id="qrbox"></div><p class="qrurl" id="qrurl"></p>' +
+    (hash ? '<div class="qrseg" id="qrseg" role="group" aria-label="' + L("Pautan ke", "Link to") + '"><button type="button" data-m="here">' + L("Skrin ini", "This screen") + '</button><button type="button" data-m="start">' + L("Awal aplikasi", "Start of the app") + "</button></div>" : "") +
+    (base.canon ? '<p class="small muted">' + L("Alamat ini ialah alamat terbitan JEJAK (razinutm.github.io).", "This is JEJAK's published address (razinutm.github.io).") + "</p>" : "") +
+    '<div class="row qrrow"><button type="button" class="btn" id="qrcopy">' + L("Salin pautan", "Copy link") + '</button><button type="button" class="btn ghost" data-close>' + L("Tutup", "Close") + "</button></div></div>", true);
+  draw();
+  $$("#qrseg button").forEach((x) => x.addEventListener("click", () => { mode = x.dataset.m; draw(); }));
+  $("#qrcopy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link()); toast(L("Pautan disalin", "Link copied")); } catch (e) { toast(link()); }
+  });
 }
 
 /* helpers for kbat.js (the KBAT module lives in its own file; it reads these at call time) */
@@ -1483,6 +1524,7 @@ applyPrefs();
 $("#btn-theme").addEventListener("click", () => { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; prefs.save(); applyPrefs(); if ($("#map")) drawMap(); });
 $("#btn-lang").addEventListener("click", () => { prefs.lang = prefs.lang === "ms" ? "en" : "ms"; prefs.save(); applyPrefs(); route(); });
 $("#btn-font").addEventListener("click", (e) => { prefs.font = nextFont(prefs.font, e.shiftKey ? -1 : 1); prefs.save(); applyPrefs(); if ($("#map")) drawMap(); });
+$("#btn-qr").addEventListener("click", showQr);
 $("#btn-info").addEventListener("click", () => { guide(); $("#btn-info").classList.remove("hint"); if (!S.profile.seenGuide) { S.profile.seenGuide = true; save(); } });
 (async () => {
   try { const st = await store.get("state"); if (st && st.schema) S = Object.assign(blank(), st, { profile: Object.assign(blank().profile, st.profile) }); } catch (e) {}
