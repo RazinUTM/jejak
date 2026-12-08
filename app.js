@@ -212,6 +212,7 @@ const activeDays = () => {
   (S.days || []).forEach(add);
   Object.values(S.cards || {}).forEach((c) => { (c.attempts || []).forEach((a) => add(a.date)); (c.jawabLog || []).forEach((a) => add(a.date)); });
   Object.values(S.boss || {}).forEach((b) => (b.log || []).forEach((a) => add(a.date)));
+  Object.values(S.kbat || {}).forEach((r) => (r.log || []).forEach((a) => add(a.date))); // KBAT module (kbat.js) keeps its own dated log
   (S.kilat || []).forEach((k) => { if (k.total) add(k.date); });
   (S.xpLedger || []).forEach((e) => add(e.date));
   return s;
@@ -432,6 +433,7 @@ function viewJawab() {
   const p = PACKS[moodCh()], n = p.cards.reduce((a, k) => a + k.mcq.length, 0);
   view.innerHTML = '<div class="home">' + moodHead(L("Jawab", "Answer"), L("Latihan soalan ikut bab. Tiada XP untuk latihan objektif.", "Practice by chapter. Objective practice gives no XP."), "m-jawab") + chChips() +
     '<button class="mission" id="mcq"><span class="ms-ic t-g">' + svgI("kilat") + '</span><span class="ms-t"><span class="small">' + L("Kertas 1 · tanpa had masa", "Paper 1 · untimed") + "</span><b>" + L("Latihan objektif", "Objective practice") + " · " + Math.min(10, n) + L(" soalan", " questions") + '</b></span><span class="ms-go">' + L("Mula", "Start") + "</span></button>" +
+    '<a class="mission" href="#kbat"><span class="ms-ic t-p">' + svgI("guru") + '</span><span class="ms-t"><span class="small">' + L("Kertas 2 · langkah demi langkah", "Paper 2 · step by step") + "</span><b>" + L("KBAT · bina hujah", "KBAT · build an argument") + '</b></span><span class="ms-go">' + L("Mula", "Start") + "</span></a>" +
     '<div class="sec-h"><h2>' + L("Soalan struktur (Kertas 2)", "Structured items (Paper 2)") + "</h2></div>" +
     '<div class="stack">' + p.cards.map((k) => { const c = S.cards[k.id], ok = learned(k.id); return '<div class="card row" style="justify-content:space-between"><span><b>' + esc(k.title) + '</b><br><span class="small muted">' + (ok ? (c.jawabBest != null ? L("Terbaik ", "Best ") + c.jawabBest + "/10" : L("Belum dijawab", "Not answered yet")) : L("Dibuka selepas kad ini dipelajari", "Opens after this card is learned")) + "</span></span>" + (ok ? '<button class="btn ghost" data-jw="' + k.id + '">' + L("Jawab", "Answer") + "</button>" : '<span class="chip">' + ico("new") + "</span>") + "</div>"; }).join("") + "</div></div>";
   bindChips(viewJawab);
@@ -771,7 +773,7 @@ const backToDay = () => { location.hash = "hari-ini"; route(); };
 function markDone(key) { const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] }; if (!S.today.done.includes(key)) S.today.done.push(key); save(); refreshChip(); }
 function viewHari() {
   const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] };
-  const mods = buildModules(), bonus = bossBonus();
+  const mods = buildModules(), bonus = bossBonus(), kb = window.KBAT ? window.KBAT.bonus() : [];
   if (MOD) { // playing a module: next step, or the break screen when it is finished
     const m = mods[MOD.n - 1], x = m && m.items.find((y) => !y.done);
     if (x) return runStep(x);
@@ -786,10 +788,11 @@ function viewHari() {
     '<ol class="mods">' + mods.map((m, mi) => '<li class="mod ' + pastel(mi) + (m.done ? " done" : m === next ? " next" : "") + '"><div class="mod-h"><span class="mod-n">' + (m.done ? "✓" : m.n) + '</span><span class="mod-t"><b>' + L("Modul ", "Module ") + m.n + " · " + esc(m.name) + '</b><span class="small muted">' + (m.done ? L("Selesai", "Done") : "~" + m.left + " min") + "</span></span>" +
       (m === next ? '<button class="btn" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : !m.done ? '<button class="btn ghost sm" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : "") + "</div>" +
       '<ul class="mod-i">' + m.items.map((x) => '<li class="' + (x.done ? "ok" : "") + '">' + qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + '<span><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="small muted">' + (x.done ? "✓" : x.min + " min") + "</span></li>").join("") + "</ul></li>").join("") + "</ol>" +
-    (bonus.length ? '<h3 style="margin-top:18px">' + L("Bonus (pilihan)", "Bonus (optional)") + '</h3><ol class="quests">' + bonus.map((x) => '<li><button class="q boss" data-boss="' + x.id + '">' + qIcon("boss") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + "</ol>" : "") +
+    (bonus.length || kb.length ? '<h3 style="margin-top:18px">' + L("Bonus (pilihan)", "Bonus (optional)") + '</h3><ol class="quests">' + kb.map((x) => '<li><button class="q" data-kbat="' + x.id + '">' + qIcon("new") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + bonus.map((x) => '<li><button class="q boss" data-boss="' + x.id + '">' + qIcon("boss") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + "</ol>" : "") +
     (next ? '<div class="cta"><button class="btn wide big3d" id="go">' + L("Mula Modul ", "Start Module ") + next.n + " · ~" + next.left + " min</button></div>" : "") + "</div>";
   $$("[data-mod]").forEach((b) => b.addEventListener("click", () => startModule(+b.dataset.mod)));
   $$("[data-boss]").forEach((b) => b.addEventListener("click", () => { snd("tap"); runBoss(b.dataset.boss); }));
+  $$("[data-kbat]").forEach((b) => b.addEventListener("click", () => { snd("tap"); window.KBAT.run(b.dataset.kbat, "hari"); }));
   if ($("#go")) $("#go").addEventListener("click", () => startModule(next.n));
 }
 /* between modules: calm, no guilt, progress already saved */
@@ -1348,17 +1351,20 @@ function guide() {
     "<p>The Time Map has faded. You are a talented one: restore each territory by drawing it and proving you remember. Fog returns to territories you don't revisit.</p><ol><li><b>Hook</b>: short story, predict.</li><li><b>Draw</b>: one page for 12 facts, timed.</li><li><b>Order</b>: put events in sequence.</li><li><b>Recall</b>: close everything, rewrite on paper, photograph it, tick what you got.</li><li><b>Answer</b>: one 10-mark structured item.</li></ol><p>Reviews on days 2, 7, 21, 45 and 90. XP and levels never fall; only cards fade.</p><p class='small muted'>Top buttons: language (BM / EN), light or dark theme, text size (AA: four sizes in turn), and this guide (ⓘ). All data stays on this device.</p>"));
 }
 
+/* helpers for kbat.js (the KBAT module lives in its own file; it reads these at call time) */
+window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, JE, route: () => route(), get S() { return S; } };
+
 /* ---------------- router + boot ---------------- */
 function route() {
   stopTimer();
   if (flushDraft) { const f = flushDraft; flushDraft = null; f(); }
   if (MOD && (location.hash || "#utama").slice(1) !== "hari-ini") MOD = null;
   const h = (location.hash || "#utama").slice(1);
-  $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === h || (h === "ibu-bapa" && a.dataset.r === "saya") || (["hari-ini", "baca", "jawab", "main"].includes(h) && a.dataset.r === "utama")));
+  $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === h || (h === "ibu-bapa" && a.dataset.r === "saya") || (["hari-ini", "baca", "jawab", "main", "kbat"].includes(h) && a.dataset.r === "utama")));
   const q = buildModules().filter((m) => !m.done), bd = $("#badge"); bd.hidden = !q.length; bd.textContent = q.length;
   $("#appname").textContent = S.profile.appName || "JEJAK"; refreshChip();
   document.body.classList.toggle("in-chat", h === "guru");
-  if (h === "hari-ini") viewHari(); else if (h === "galeri") viewGaleri(); else if (h === "saya") viewSaya(); else if (h === "ibu-bapa") viewParent(); else if (h === "peta") viewPeta(); else if (h === "guru") viewGuru(); else if (h === "baca") viewBaca(); else if (h === "jawab") viewJawab(); else if (h === "main") viewMain(); else viewUtama();
+  if (h === "hari-ini") viewHari(); else if (h === "galeri") viewGaleri(); else if (h === "saya") viewSaya(); else if (h === "ibu-bapa") viewParent(); else if (h === "peta") viewPeta(); else if (h === "guru") viewGuru(); else if (h === "baca") viewBaca(); else if (h === "jawab") viewJawab(); else if (h === "main") viewMain(); else if (h === "kbat" && window.KBAT) window.KBAT.view(); else viewUtama();
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 /* the app going to the background (home button, another tab, screen off) must not lose work: write the drawing draft and the state now */
