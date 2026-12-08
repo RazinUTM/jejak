@@ -58,3 +58,15 @@ The day is split into short modules of at most about 15 minutes: a warm-up (Kila
   - **Baca:** story, time line and an infographic of each card's parts, with icon ideas.
   - **Jawab:** untimed objective practice with explanations (no XP), and the structured items of learned cards (the usual Jawab XP rule).
   - **Main:** *Susun Masa* and *Padan Tarikh*, with no XP and only a best record.
+
+## KBAT module (8 Dec 2026)
+
+Guided practice for the higher-order (KBAT) questions of Kertas 2, at `#kbat` (Jawab → "KBAT · bina hujah", and as an optional bonus on Hari Ini). It follows the owner's teaching note of 8 Dec 2026: the F-H-C-I scaffold (Fakta/isi, Huraian, Contoh, Implikasi) and "one question, two drafts".
+
+- **Files:** `kbat.js` (the module, loaded before `app.js`, which exposes its helpers as `window.JEJAK`), `content/kbat-t4.json` and `content/kbat-t5.json` (20 items, one per chapter: 14 of 4 marks, 6 of 8 marks; task words Mengapakah, Bagaimanakah, Sejauh manakah), and a `KBAT` block at the end of `style.css`.
+- **Six steps:** (1) Baca: pick the task word, see the target of the question; (2) Point: the learner writes the points he remembers, one per line (Draf 1); (3) Hint: the points are matched to the guide by keyword, own points are kept as "accepted if it answers the question", and each missing point has three hint levels (guiding question, first words, the point); (4) Bina ayat: one follow-up question each for H, C and I; (5) Draf 2: the app joins the pieces into sentences with discourse markers and the learner edits; (6) Skema: a sample answer with the elements highlighted, the other acceptable points, a self-check, and Draf 1 beside Draf 2.
+- **Marks and XP:** a practice rubric of one mark per element, capped at the item's marks; a real paper follows its own scheme. The guiding question is always free; further clues use the same allowance as Jawab (2 / 1 / 0 by guidance level) and then cost one mark each. XP follows the Jawab rule (5 per mark, only above the previous best), recorded as `kbat` in the ledger. Attempts are kept in `S.kbat` (best mark and the last three attempts with both drafts) and travel with the backup file.
+- **Guidance fades with the level:** sentence starters at full guidance, questions only at partial, questions behind a tap at light.
+- **Offline first:** nothing leaves the device. When a parent has switched GURU-AI on, Draf 2 has a "Minta komen GURU-AI" button (at most two per attempt). It sends the question and the draft through the same Worker (`/v1/chat`, `where.view = "kbat"`); no audio, drawings or records. This call has not yet been tried against the live Worker; a dedicated KBAT prompt in the Worker would give steadier comments.
+- **Item bank rules:** `asas` points to facts in the content packs, so textbook pages are never typed twice; `isi` is a guide and never a closed list; `model` is one sample answer tagged F, H, C, I. `node tools/test_kbat.js` checks all of this.
+- **Voice:** not built. The Point step reminds the learner that the keyboard's microphone can dictate into the box; that needs no code and no new data path.
