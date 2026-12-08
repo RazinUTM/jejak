@@ -1504,6 +1504,22 @@ function showQr() {
 /* helpers for kbat.js (the KBAT module lives in its own file; it reads these at call time) */
 window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, JE, route: () => route(), get S() { return S; } };
 
+/* A new version took over (new service worker): the screen still shows the old files. Offer a reload at once, and apply it
+   by itself the next time the app comes back from the background, so an update never needs two or three openings. */
+function swUpdates() {
+  if (!navigator.serviceWorker.controller) return; // first install: this page already has the current files
+  let pending = false;
+  const apply = () => { if (flushDraft) flushDraft(); clearTimeout(saveT); Promise.resolve().then(() => store.set("state", S)).catch(() => {}).then(() => location.reload()); };
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (pending) return; pending = true;
+    const bar = document.createElement("div"); bar.className = "swnew"; bar.setAttribute("role", "status");
+    bar.innerHTML = "<span>" + L("Versi baharu JEJAK sudah sedia.", "A new version of JEJAK is ready.") + '</span><button type="button" class="btn">' + L("Muat semula", "Reload") + "</button>";
+    bar.querySelector("button").addEventListener("click", apply);
+    document.body.appendChild(bar);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && pending) apply(); });
+  });
+}
+
 /* ---------------- router + boot ---------------- */
 function route() {
   stopTimer();
@@ -1532,6 +1548,6 @@ $("#btn-info").addEventListener("click", () => { guide(); $("#btn-info").classLi
   if (!S.profile.seenGuide) $("#btn-info").classList.add("hint");
   testbar(); route(); if (!S.profile.seenSplash && !S.xpLedger.length) splash();
   // installable, offline PWA where the host allows a service worker (not inside a sandboxed artifact frame)
-  try { if ("serviceWorker" in navigator && window.top === window) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+  try { if ("serviceWorker" in navigator && window.top === window) { navigator.serviceWorker.register("sw.js").catch(() => {}); swUpdates(); } } catch (e) {}
 })();
 }
