@@ -718,3 +718,20 @@ body.in-chat main { max-width: 760px; padding-top: 10px; padding-bottom: 0; }
 #toast .cface { width: 30px; height: 30px; display: inline-block; vertical-align: middle; margin-right: 8px; }
 .hh-cta { white-space: nowrap; }
 @media (max-width: 380px) { .hh-cta { padding: 8px 14px; font-size: .88em; } .hh-av { height: 150px; right: -22px; } .moodc2 .cikgu { height: 74px; right: -14px; } .moodc2 span { max-width: 72%; } .moodc2 { min-height: 124px; } }
+
+/* v10: performance strip, always visible under the header. Each item is symbol + number + small bar (never colour alone). */
+.top { flex-wrap: wrap; row-gap: 6px; }
+.perf { flex: 0 0 100%; display: flex; align-items: center; gap: 6px; }
+.pf { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 3px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 12px; line-height: 1; white-space: nowrap; }
+.pf svg { width: 15px; height: 15px; fill: none; stroke: var(--pfc, var(--primary)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pf b { font: 700 12.5px "Space Grotesk", Inter, sans-serif; }
+.pf span { color: var(--muted); font-size: 11px; }
+.pfb { display: block; width: 26px; height: 5px; border-radius: 3px; background: var(--surface2); overflow: hidden; flex: none; }
+.pfb i { display: block; height: 100%; border-radius: 3px; background: var(--pfc, var(--primary)); }
+.pf-xp { flex: 1; min-width: 0; --pfc: #8F72CC; } .pf-xp .pfb { flex: 1; width: auto; min-width: 24px; }
+.pf-day { --pfc: #D7845A; } .pf-card { --pfc: #5FA36C; } .pf-week { --pfc: #5F8BCB; }
+.pf:hover { border-color: var(--pfc, var(--primary)); }
+html { scroll-padding-top: 108px; }
+.chat { height: calc(100dvh - 58px - 96px - 36px); }
+@media (max-width: 400px) { .pf { padding: 3px 7px; gap: 4px; } .pf-day .pfb, .pf-card .pfb, .pf-week .pfb { width: 16px; } .pf-xp span { display: none; } }
+@media (max-width: 380px) { .moodc2 span { max-width: 58%; } .moodc2 .cikgu { height: 68px; } }

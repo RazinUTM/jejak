@@ -69,6 +69,18 @@ function ring(pct, size, stroke, inner) {
 function refreshChip() {
   const lv = lvl(), xp = xpTotal(), pct = lv.next ? (xp - lv.base) / (lv.next - lv.base) : 1, el = $("#lvchip"); if (!el) return;
   el.innerHTML = ring(pct, 34, 4) + "<b>" + lv.level + "</b>"; el.title = "L" + lv.level + " · " + lv.rank + " · " + xp + " XP"; el.setAttribute("aria-label", el.title);
+  /* performance strip under the header, on every screen: XP to next level, today's modules, cards opened, active days this week */
+  const pf = $("#perf"); if (!pf) return;
+  let mods = [], ids = [], wk = 0;
+  try { mods = buildModules(); ids = Object.keys(CARDS); const act = activeDays(); wk = weekDays().filter((x) => act.has(x)).length; } catch (e) {}
+  const dn = mods.filter((m) => m.done).length, nl = ids.filter(learned).length, goal = JE.CFG.WEEKLY_GOAL;
+  const pi = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
+  const item = (href, cls, label, icon, val, frac) => '<a class="pf ' + cls + '" href="' + href + '" title="' + label + '" aria-label="' + label + '">' + pi(icon) + "<b>" + val + '</b><i class="pfb"><i style="width:' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%"></i></i></a>';
+  const xpL = L("Level " + lv.level + ", " + (lv.next ? (xp - lv.base) + " daripada " + (lv.next - lv.base) + " XP ke level seterusnya" : xp + " XP"), "Level " + lv.level + ", " + (lv.next ? (xp - lv.base) + " of " + (lv.next - lv.base) + " XP to the next level" : xp + " XP"));
+  pf.innerHTML = '<a class="pf pf-xp" href="#saya" title="' + xpL + '" aria-label="' + xpL + '">' + pi('<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>') + "<b>L" + lv.level + '</b><i class="pfb"><i style="width:' + Math.round(pct * 100) + '%"></i></i><span>' + (lv.next ? (xp - lv.base) + "/" + (lv.next - lv.base) : xp) + " XP</span></a>" +
+    item("#hari-ini", "pf-day", L("Modul hari ini: " + dn + " daripada " + mods.length + " selesai", "Today's modules: " + dn + " of " + mods.length + " done"), '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>', dn + "/" + mods.length, mods.length ? dn / mods.length : 0) +
+    item("#galeri", "pf-card", L("Kad dibuka: " + nl + " daripada " + ids.length, "Cards opened: " + nl + " of " + ids.length), '<path d="M5 21V4h10l-1.5 3L15 10H7"/>', nl + "/" + ids.length, ids.length ? nl / ids.length : 0) +
+    item("#utama", "pf-week", L("Hari aktif minggu ini: " + wk + " daripada sasaran " + goal, "Active days this week: " + wk + " of a goal of " + goal), '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', wk + "/" + goal, wk / goal);
 }
 const QI = {
   kilat: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>', review: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', reclaim: '<path d="M6 17a4 4 0 0 1 .5-8A6 6 0 0 1 18 9a4 4 0 0 1 0 8z"/>',
@@ -675,7 +687,7 @@ function runStep(x) {
 }
 function startModule(n) { const m = buildModules()[n - 1]; if (!m) return route(); MOD = { n }; const x = m.items.find((y) => !y.done); if (x) runStep(x); else viewHari(); }
 const backToDay = () => { location.hash = "hari-ini"; route(); };
-function markDone(key) { const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] }; if (!S.today.done.includes(key)) S.today.done.push(key); save(); }
+function markDone(key) { const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] }; if (!S.today.done.includes(key)) S.today.done.push(key); save(); refreshChip(); }
 function viewHari() {
   const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] };
   const mods = buildModules(), bonus = bossBonus();
