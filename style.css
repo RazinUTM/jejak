@@ -754,3 +754,5 @@ html { scroll-padding-top: 108px; }
 .bubble .script { font-size: 1.7em; display: block; margin-bottom: 2px; }
 .lvtitle.script { font-size: 2.8em; margin: 0 0 4px; text-align: center; }
 h1, h2, h3 { letter-spacing: 0; }
+.brand-t { display: grid; line-height: 1.05; }
+.brand-t small { font: 600 11px Poppins, sans-serif; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
