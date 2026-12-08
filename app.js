@@ -75,12 +75,12 @@ function refreshChip() {
   try { mods = buildModules(); ids = Object.keys(CARDS); const act = activeDays(); wk = weekDays().filter((x) => act.has(x)).length; } catch (e) {}
   const dn = mods.filter((m) => m.done).length, nl = ids.filter(learned).length, goal = JE.CFG.WEEKLY_GOAL;
   const pi = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
-  const item = (href, cls, label, icon, val, frac) => '<a class="pf ' + cls + '" href="' + href + '" title="' + label + '" aria-label="' + label + '">' + pi(icon) + "<b>" + val + '</b><i class="pfb"><i style="width:' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%"></i></i></a>';
+  const item = (href, cls, label, icon, val, frac) => '<a class="pf ' + cls + '" href="' + href + '" title="' + label + '" aria-label="' + label + '">' + ic3(icon) + "<b>" + val + '</b><i class="pfb"><i style="width:' + Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%"></i></i></a>';
   const xpL = L("Level " + lv.level + ", " + (lv.next ? (xp - lv.base) + " daripada " + (lv.next - lv.base) + " XP ke level seterusnya" : xp + " XP"), "Level " + lv.level + ", " + (lv.next ? (xp - lv.base) + " of " + (lv.next - lv.base) + " XP to the next level" : xp + " XP"));
-  pf.innerHTML = '<a class="pf pf-xp" href="#saya" title="' + xpL + '" aria-label="' + xpL + '">' + pi('<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>') + "<b>L" + lv.level + '</b><i class="pfb"><i style="width:' + Math.round(pct * 100) + '%"></i></i><span>' + (lv.next ? (xp - lv.base) + "/" + (lv.next - lv.base) : xp) + " XP</span></a>" +
-    item("#hari-ini", "pf-day", L("Modul hari ini: " + dn + " daripada " + mods.length + " selesai", "Today's modules: " + dn + " of " + mods.length + " done"), '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>', dn + "/" + mods.length, mods.length ? dn / mods.length : 0) +
-    item("#galeri", "pf-card", L("Kad dibuka: " + nl + " daripada " + ids.length, "Cards opened: " + nl + " of " + ids.length), '<path d="M5 21V4h10l-1.5 3L15 10H7"/>', nl + "/" + ids.length, ids.length ? nl / ids.length : 0) +
-    item("#utama", "pf-week", L("Hari aktif minggu ini: " + wk + " daripada sasaran " + goal, "Active days this week: " + wk + " of a goal of " + goal), '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', wk + "/" + goal, wk / goal);
+  pf.innerHTML = '<a class="pf pf-xp" href="#saya" title="' + xpL + '" aria-label="' + xpL + '">' + ic3("lvl") + "<b>L" + lv.level + '</b><i class="pfb"><i style="width:' + Math.round(pct * 100) + '%"></i></i><span>' + (lv.next ? (xp - lv.base) + "/" + (lv.next - lv.base) : xp) + " XP</span></a>" +
+    item("#hari-ini", "pf-day", L("Modul hari ini: " + dn + " daripada " + mods.length + " selesai", "Today's modules: " + dn + " of " + mods.length + " done"), "hari", dn + "/" + mods.length, mods.length ? dn / mods.length : 0) +
+    item("#galeri", "pf-card", L("Kad dibuka: " + nl + " daripada " + ids.length, "Cards opened: " + nl + " of " + ids.length), "kad", nl + "/" + ids.length, ids.length ? nl / ids.length : 0) +
+    item("#utama", "pf-week", L("Hari aktif minggu ini: " + wk + " daripada sasaran " + goal, "Active days this week: " + wk + " of a goal of " + goal), "jejak", wk + "/" + goal, wk / goal);
 }
 const QI = {
   kilat: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>', review: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', reclaim: '<path d="M6 17a4 4 0 0 1 .5-8A6 6 0 0 1 18 9a4 4 0 0 1 0 8z"/>',
@@ -225,6 +225,7 @@ const PASTEL = ["p-sage", "p-peach", "p-lilac", "p-blush", "p-blue", "p-butter"]
 const pastel = (i) => PASTEL[((i % PASTEL.length) + PASTEL.length) % PASTEL.length];
 const cikgu = (pose, cls) => '<img class="cikgu ' + (cls || "") + '" src="img/cikgu-' + pose + '.webp" alt="" decoding="async">';
 const coach = (pose, html, cls) => '<div class="coach ' + (cls || "") + '">' + cikgu(pose) + '<div class="bubble">' + html + "</div></div>";
+const ic3 = (name, cls) => '<img class="ic3 ' + (cls || "") + '" src="img/ic-' + name + '.webp" alt="" decoding="async">';
 const cface = (pose) => '<span class="cface">' + cikgu(pose) + "</span>";
 const whyBox = (ok, text) => '<div class="why coachy">' + cface(ok ? "bagus" : "fikir") + "<div>" + (ok ? "<b>" + L("Betul. ", "Right. ") + "</b>" : "<b>" + L("Hampir. ", "Close. ") + "</b>") + esc(text) + "</div></div>";
 const MOOD_POSE = { "m-baca": "baca", "m-jawab": "tulis", "m-main": "kad" };
@@ -260,9 +261,9 @@ async function viewUtama() {
     '<label class="search">' + svgI("search") + '<input id="srch" type="search" autocomplete="off" placeholder="' + L("Cari fakta, tokoh atau tarikh…", "Search facts, people or dates…") + '"></label>' +
     '<div id="sres" class="sres" hidden></div>' +
     '<div class="stats">' +
-      '<a class="stat p-lilac" href="#saya"><span class="st-h"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg></span>' + L("Level", "Level") + '</span><span class="st-row"><b class="num">' + lv.level + '</b>' + ring(pct, 34, 4, "") + '</span><span class="st-s">' + (lv.next ? (lv.next - xp) + L(" XP lagi", " XP to go") : L("Tahap tertinggi", "Top level")) + "</span></a>" +
-      '<a class="stat p-sage" href="#galeri"><span class="st-h"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h10l-1.5 3L15 10H7"/></svg></span>' + L("Kad", "Cards") + '</span><span class="st-row"><b class="num">' + nLearned + '</b><small>/ ' + ids.length + '</small></span><span class="st-s">' + (dueN ? dueN + L(" perlu ulang", " to review") : L("kad dibuka", "cards opened")) + "</span></a>" +
-      '<a class="stat p-butter" href="#peta"><span class="st-h"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>' + L("Peta", "Map") + '</span><span class="st-row"><b class="num">' + b.pct + '</b><small>%</small></span><span class="st-s">' + b.ok + L(" wilayah cerah", " bright") + "</span></a></div>" +
+      '<a class="stat p-lilac" href="#saya"><span class="st-h">' + ic3("lvl", "st-i3") + L("Level", "Level") + '</span><span class="st-row"><b class="num">' + lv.level + '</b>' + ring(pct, 34, 4, "") + '</span><span class="st-s">' + (lv.next ? (lv.next - xp) + L(" XP lagi", " XP to go") : L("Tahap tertinggi", "Top level")) + "</span></a>" +
+      '<a class="stat p-sage" href="#galeri"><span class="st-h">' + ic3("kad", "st-i3") + L("Kad", "Cards") + '</span><span class="st-row"><b class="num">' + nLearned + '</b><small>/ ' + ids.length + '</small></span><span class="st-s">' + (dueN ? dueN + L(" perlu ulang", " to review") : L("kad dibuka", "cards opened")) + "</span></a>" +
+      '<a class="stat p-butter" href="#peta"><span class="st-h">' + ic3("wilayah", "st-i3") + L("Peta", "Map") + '</span><span class="st-row"><b class="num">' + b.pct + '</b><small>%</small></span><span class="st-s">' + b.ok + L(" wilayah cerah", " bright") + "</span></a></div>" +
     (!S.profile.startChapter ? '<div class="card pick2">' + coach("tunjuk", "<b>" + L("Mula dari bab mana?", "Start from which chapter?") + "</b><br>" + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.")) +
       forms.map((f) => "<h3>" + L("Tingkatan ", "Form ") + f + '</h3><div class="chgrid">' + Object.values(PACKS).filter((p) => p.chapter.form === f).map((p, i) => '<button class="chb ' + pastel(i) + '" data-start="' + p.chapter.id + '"><span class="chb-n">Bab ' + p.chapter.no + "</span><b>" + esc(p.chapter.title) + "</b></button>").join("") + "</div>").join("") + "</div>" : "") +
     '<div class="sec-h"><h2>' + L("Ikut mood kamu", "Pick your mood") + '</h2></div><div class="moods">' +
@@ -277,7 +278,7 @@ async function viewUtama() {
     '<div class="tiles">' + [
       ["hari", "#hari-ini", L("Hari Ini", "Today"), "t-y"], ["kilat", "kilat", "Kilat", "t-g"], ["peta", "#peta", L("Peta Masa", "Time Map"), "t-b"],
       ["galeri", "#galeri", L("Galeri", "Gallery"), "t-p"], ["boss", "boss", "Boss", "t-r"], ["guru", "#guru", "GURU-AI", "t-t"]
-    ].map(([k, href, lab, tc]) => (href[0] === "#" ? '<a class="tile2" href="' + href + '">' : '<button class="tile2" data-go="' + href + '">') + '<span class="tic ' + tc + '">' + svgI(k) + "</span><span>" + lab + "</span>" + (href[0] === "#" ? "</a>" : "</button>")).join("") + "</div>" +
+    ].map(([k, href, lab, tc]) => (href[0] === "#" ? '<a class="tile2" href="' + href + '">' : '<button class="tile2" data-go="' + href + '">') + (k === "guru" ? '<span class="tic3 tg">' + cikgu("phone") + "</span>" : '<span class="tic3">' + ic3(k) + "</span>") + "<span>" + lab + "</span>" + (href[0] === "#" ? "</a>" : "</button>")).join("") + "</div>" +
     '<div class="card">' + weekHTML() + "</div></div>";
   let car = "";
   for (const [i, id] of ids.entries()) {

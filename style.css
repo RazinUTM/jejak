@@ -756,3 +756,18 @@ html { scroll-padding-top: 108px; }
 h1, h2, h3 { letter-spacing: 0; }
 .brand-t { display: grid; line-height: 1.05; }
 .brand-t small { font: 600 11px Poppins, sans-serif; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+
+/* v17: the owner's sculpted icons, used only on stat tiles, the performance strip and Explore */
+.ic3 { display: block; object-fit: contain; flex: none; }
+.pf .ic3 { width: 20px; height: 20px; }
+.stat .st-i3 { width: 34px; height: 34px; }
+.stat .st-h { gap: 8px; font-size: 13px; }
+.tic3 { width: 64px; height: 64px; display: grid; place-items: center; transition: transform .15s; }
+.tic3 .ic3 { width: 64px; height: 64px; filter: drop-shadow(0 6px 6px rgba(20, 20, 60, .18)); }
+.tic3.tg { border-radius: 50%; overflow: hidden; background: linear-gradient(160deg, #E3ECFB, #EDE6FB); }
+.tic3.tg .cikgu { width: 150%; max-width: none; margin: 34% 0 0 0; }
+.tile2:hover .tic3 { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .tic3 { transition: none; } .tile2:hover .tic3 { transform: none; } }
+.tic3.tg .cikgu { width: 170%; margin: -26% 0 0 -35%; }
+.pf-xp { min-width: 78px; } .pf b { flex: none; }
+@media (max-width: 380px) { .pf-day .pfb, .pf-card .pfb, .pf-week .pfb { display: none; } }
