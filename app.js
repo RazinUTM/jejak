@@ -143,7 +143,7 @@ function shrink(fileOrUrl, max, type, q) {
 }
 
 /* ---------------- state ---------------- */
-const blank = () => ({ schema: "jejak-state/1", profile: { appName: "JEJAK", arkib: "", startChapter: null, start: null, pin: null, testOffset: 0, seenGuide: false, schoolMarks: [], gandaanWeek: null, guruOn: false, guruEndpoint: "", guruCode: "", guruNotice: false, guideTier: "auto" }, games: {}, cards: {}, boss: {}, xpLedger: [], kilat: [], pages: {}, today: { date: null, done: [] }, days: [], drafts: {}, practice: [] });
+const blank = () => ({ schema: "jejak-state/1", profile: { appName: "JEJAK", arkib: "", startChapter: null, start: null, pin: null, testOffset: 0, seenGuide: false, schoolMarks: [], gandaanWeek: null, guruOn: false, guruEndpoint: "", guruCode: "", guruNotice: false, guideTier: "auto", cikgu: "p" }, games: {}, cards: {}, boss: {}, xpLedger: [], kilat: [], pages: {}, today: { date: null, done: [] }, days: [], drafts: {}, practice: [] });
 let S = blank();
 let saveT = 0;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => store.set("state", S), 150); }
@@ -240,7 +240,10 @@ const svgI = (k, cls) => '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" a
 /* Cikgu, the face of GURU-AI: ten poses (img/cikgu-*.webp), chosen by context. Decorative, so alt="" */
 const PASTEL = ["p-sage", "p-peach", "p-lilac", "p-blush", "p-blue", "p-butter"];
 const pastel = (i) => PASTEL[((i % PASTEL.length) + PASTEL.length) % PASTEL.length];
-const cikgu = (pose, cls) => '<img class="cikgu ' + (cls || "") + '" src="img/cikgu-' + pose + '.webp" alt="" decoding="async">';
+/* Two sets with the same ten pose names: perempuan (img/cikgu-*.webp, the default) and lelaki (img/cikgu-l-*.webp). Chosen under Profil, kept in S.profile.cikgu */
+const CIKGU_SET = { p: "cikgu-", l: "cikgu-l-" };
+const cikguSet = () => (CIKGU_SET[S.profile.cikgu] ? S.profile.cikgu : "p");
+const cikgu = (pose, cls, set) => '<img class="cikgu ' + (cls || "") + '" src="img/' + CIKGU_SET[set || cikguSet()] + pose + '.webp" alt="" decoding="async">';
 const coach = (pose, html, cls) => '<div class="coach ' + (cls || "") + '">' + cikgu(pose) + '<div class="bubble">' + html + "</div></div>";
 const ic3 = (name, cls) => '<img class="ic3 ' + (cls || "") + '" src="img/ic-' + name + '.webp" alt="" decoding="async">';
 const cface = (pose) => '<span class="cface">' + cikgu(pose) + "</span>";
@@ -1324,6 +1327,7 @@ function viewSaya() {
     '<label class="small"><b>' + L("Nama app", "App name") + '</b><input type="text" id="an" maxlength="24" value="' + esc(S.profile.appName) + '"></label>' +
     '<label class="small"><b>' + L("Nama Arkib", "Archive name") + "</b>" + (has("palette") ? "" : " <span class='muted'>(" + L("dibuka Level 2", "unlocks at Level 2") + ")</span>") + '<input type="text" id="ar" maxlength="30" value="' + esc(S.profile.arkib) + '"' + (has("palette") ? "" : " disabled") + "></label>" +
     '<div class="small"><b>' + L("Palet", "Palette") + '</b><div class="pals" style="margin-top:6px">' + [["malam", "#2DD4BF"], ["gemilang", "#FFCC00"], ["senja", "#A78BFA"]].map(([k2, c2]) => '<button class="pal' + (prefs.pal === k2 ? " on" : "") + '" data-pal="' + k2 + '" style="background:linear-gradient(135deg,#0F1226 50%,' + c2 + ' 50%)" aria-label="' + k2 + '"></button>').join("") + "</div></div>" +
+    '<div class="small"><b>' + L("Cikgu", "Teacher") + '</b><div class="cpick" role="radiogroup" aria-label="' + L("Pilih Cikgu", "Choose your teacher") + '">' + [["p", L("Cikgu perempuan", "Female teacher")], ["l", L("Cikgu lelaki", "Male teacher")]].map(([k2, lab]) => '<button type="button" role="radio" aria-checked="' + (cikguSet() === k2) + '" class="cpk' + (cikguSet() === k2 ? " on" : "") + '" data-cikgu="' + k2 + '"><span class="cface">' + cikgu("satu", "", k2) + "</span><span>" + lab + "</span></button>").join("") + "</div></div>" +
     '<label class="small"><b>' + L("Bab mula", "Start chapter") + '</b><select id="sc" style="width:100%;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)">' + Object.values(PACKS).map((p) => '<option value="' + p.chapter.id + '"' + (S.profile.startChapter === p.chapter.id ? " selected" : "") + ">T" + p.chapter.form + " Bab " + p.chapter.no + ": " + esc(p.chapter.title) + "</option>").join("") + "</select></label></div>" +
     '<label class="check card" style="border:1px solid var(--line);padding:12px 14px"><input type="checkbox" id="snd"' + (S.profile.sound ? " checked" : "") + "><span><b>" + L("Bunyi dan getaran", "Sound and vibration") + '</b><br><span class="small muted">' + L("Tutup secara lalai.", "Off by default.") + "</span></span></label>" + '<button class="btn ghost wide" id="par">' + L("Ibu bapa (PIN)", "Parents (PIN)") + "</button></aside></div>";
   $("#snd").addEventListener("change", (e) => { S.profile.sound = e.target.checked; save(); snd("ok"); });
@@ -1331,6 +1335,7 @@ function viewSaya() {
   $("#ar").addEventListener("change", (e) => { S.profile.arkib = e.target.value.trim(); save(); });
   $$("[data-pal]").forEach((b) => b.addEventListener("click", () => { prefs.pal = b.dataset.pal; prefs.save(); applyPrefs(); viewSaya(); }));
   $("#sc").addEventListener("change", (e) => { S.profile.startChapter = e.target.value; save(); });
+  $$("[data-cikgu]").forEach((b) => b.addEventListener("click", () => { S.profile.cikgu = b.dataset.cikgu; save(); snd("ok"); viewSaya(); }));
   $("#par").addEventListener("click", () => askPin(() => { location.hash = "ibu-bapa"; }, L("Masukkan PIN ibu bapa.", "Enter the parent PIN.")));
 }
 function askPin(ok, prompt) {
