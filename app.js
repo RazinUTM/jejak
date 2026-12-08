@@ -101,7 +101,7 @@ const prefs = (() => { let p = {}; try { p = JSON.parse(localStorage.getItem("je
   return { lang: p.lang || "ms", theme: p.theme || "light", font: +p.font || 1, pal: p.pal || "malam",
     save() { try { localStorage.setItem("jejak.prefs", JSON.stringify({ lang: this.lang, theme: this.theme, font: this.font, pal: this.pal })); } catch (e) {} } }; })();
 const L = (ms, en) => (prefs.lang === "en" ? en : ms);
-const I18N = { "nav.utama": ["Utama", "Home"], "nav.guru": ["GURU-AI", "GURU-AI"], "nav.peta": ["Peta", "Map"], "nav.hari": ["Hari Ini", "Today"], "nav.galeri": ["Galeri", "Gallery"], "nav.saya": ["Saya", "Me"] };
+const I18N = { "nav.utama": ["Utama", "Home"], "nav.guru": ["GURU-AI", "GURU-AI"], "nav.peta": ["Peta", "Map"], "nav.hari": ["Hari Ini", "Today"], "nav.galeri": ["Galeri", "Gallery"], "nav.saya": ["Profil", "Profile"] };
 function applyPrefs() {
   const h = document.documentElement;
   h.dataset.theme = prefs.theme; h.dataset.pal = prefs.pal; h.lang = prefs.lang === "ms" ? "ms" : "en";
@@ -264,7 +264,7 @@ async function viewUtama() {
       '<a class="stat p-lilac" href="#saya"><span class="st-h">' + ic3("lvl", "st-i3") + L("Level", "Level") + '</span><span class="st-row"><b class="num">' + lv.level + '</b>' + ring(pct, 34, 4, "") + '</span><span class="st-s">' + (lv.next ? (lv.next - xp) + L(" XP lagi", " XP to go") : L("Tahap tertinggi", "Top level")) + "</span></a>" +
       '<a class="stat p-sage" href="#galeri"><span class="st-h">' + ic3("kad", "st-i3") + L("Kad", "Cards") + '</span><span class="st-row"><b class="num">' + nLearned + '</b><small>/ ' + ids.length + '</small></span><span class="st-s">' + (dueN ? dueN + L(" perlu ulang", " to review") : L("kad dibuka", "cards opened")) + "</span></a>" +
       '<a class="stat p-butter" href="#peta"><span class="st-h">' + ic3("wilayah", "st-i3") + L("Peta", "Map") + '</span><span class="st-row"><b class="num">' + b.pct + '</b><small>%</small></span><span class="st-s">' + b.ok + L(" wilayah cerah", " bright") + "</span></a></div>" +
-    (!S.profile.startChapter ? '<div class="card pick2">' + coach("tunjuk", "<b>" + L("Mula dari bab mana?", "Start from which chapter?") + "</b><br>" + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.")) +
+    (!S.profile.startChapter ? '<div class="card pick2">' + coach("tunjuk", "<b>" + L("Mula dari bab mana?", "Start from which chapter?") + "</b><br>" + L("Kamu yang pilih. Boleh tukar di Profil.", "Your choice. Change it under Profile.")) +
       forms.map((f) => "<h3>" + L("Tingkatan ", "Form ") + f + '</h3><div class="chgrid">' + Object.values(PACKS).filter((p) => p.chapter.form === f).map((p, i) => '<button class="chb ' + pastel(i) + '" data-start="' + p.chapter.id + '"><span class="chb-n">Bab ' + p.chapter.no + "</span><b>" + esc(p.chapter.title) + "</b></button>").join("") + "</div>").join("") + "</div>" : "") +
     '<div class="sec-h"><h2>' + L("Ikut mood kamu", "Pick your mood") + '</h2></div><div class="moods">' +
       '<a class="moodc2 p-blue" href="#baca"><b>' + L("Baca", "Read") + "</b><span>" + L("Infografik dan cerita", "Infographics and stories") + "</span>" + cikgu("baca") + "</a>" +
@@ -559,7 +559,7 @@ async function viewPeta() {
     '<a class="quest-cta" href="#hari-ini"><span class="qc-k">' + (q.length ? L("Misi hari ini", "Today's quest") : L("Selesai", "Done")) + '</span><b>' + (q.length ? q.length + L(" perkara · ~", " items · ~") + mins + " min" : L("Cukup untuk hari ni.", "Enough for today.")) + '</b><span class="qc-l">' + (q.length ? q.slice(0, 3).map((x) => qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + esc(x.title)).join("") : "") + '</span><span class="qc-go">' + (q.length ? L("Main", "Play") : L("Tengok peta", "Map")) + "</span></a>" +
     (fogged ? '<div class="card fogcard">' + qIcon("reclaim") + "<b>" + L("Kabus dah naik di " + fogged + " kad. Nak tawan yang mana dulu?", "Fog has returned over " + fogged + " cards. Which one first?") + "</b></div>" : "") +
     '<div class="card">' + weekHTML() + "</div>" +
-    (!S.profile.startChapter ? '<div class="card"><b>' + L("Mula dari bab mana?", "Start from which chapter?") + '</b><p class="small muted">' + L("Kamu yang pilih. Boleh tukar di Saya.", "Your choice. Change it under Me.") + '</p><div class="row">' + Object.values(PACKS).map((p) => '<button class="btn ghost" data-start="' + p.chapter.id + '">T' + p.chapter.form + " Bab " + p.chapter.no + "</button>").join("") + "</div></div>" : "") +
+    (!S.profile.startChapter ? '<div class="card"><b>' + L("Mula dari bab mana?", "Start from which chapter?") + '</b><p class="small muted">' + L("Kamu yang pilih. Boleh tukar di Profil.", "Your choice. Change it under Profile.") + '</p><div class="row">' + Object.values(PACKS).map((p) => '<button class="btn ghost" data-start="' + p.chapter.id + '">T' + p.chapter.form + " Bab " + p.chapter.no + "</button>").join("") + "</div></div>" : "") +
     "</aside></div>";
   $$("[data-start]").forEach((x) => x.addEventListener("click", () => { S.profile.startChapter = x.dataset.start; save(); route(); }));
   await drawMap();
