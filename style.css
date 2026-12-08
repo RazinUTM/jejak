@@ -771,3 +771,5 @@ h1, h2, h3 { letter-spacing: 0; }
 .tic3.tg .cikgu { width: 170%; margin: -26% 0 0 -35%; }
 .pf-xp { min-width: 78px; } .pf b { flex: none; }
 @media (max-width: 380px) { .pf-day .pfb, .pf-card .pfb, .pf-week .pfb { display: none; } }
+/* v19: "Bab N" labels in the chapter picker use the script face (owner's request) */
+.chb .chb-n { font: 400 25px/1 MonteCarlo, "Brush Script MT", cursive; opacity: 1; letter-spacing: 0; margin-bottom: 2px; }
