@@ -830,3 +830,22 @@ h1, h2, h3 { letter-spacing: 0; }
 .kb-ck input { width: 20px; height: 20px; flex: none; accent-color: var(--kc); }
 .kb-cmp { display: grid; gap: 10px; } @media (min-width: 640px) { .kb-cmp { grid-template-columns: 1fr 1fr; } .kb-cmp .card + .card { margin-top: 0; } }
 .kb .result .end-av { height: 120px; width: auto; }
+
+/* Profil: choose Cikgu perempuan or lelaki */
+.cpick { display: flex; gap: 10px; margin-top: 6px; }
+.cpk { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.cpk.on { border-color: var(--text); }
+.cpk .cface { width: 44px; height: 44px; }
+
+/* Cikgu lelaki: the sprites are wider and show more body, so the face crop is set per pose (face centred, same head size) */
+.cface .cikgu[src*="cikgu-l-"], .gface .cikgu[src*="cikgu-l-"] { width: auto; height: 260%; }
+.cface .cikgu[src$="cikgu-l-tunjuk.webp"], .gface .cikgu[src$="cikgu-l-tunjuk.webp"] { margin: 7.1% 0 0 -33.1%; }
+.cface .cikgu[src$="cikgu-l-fikir.webp"], .gface .cikgu[src$="cikgu-l-fikir.webp"] { margin: 6.4% 0 0 -57.8%; }
+.cface .cikgu[src$="cikgu-l-doa.webp"], .gface .cikgu[src$="cikgu-l-doa.webp"] { margin: 7.1% 0 0 -45.1%; }
+.cface .cikgu[src$="cikgu-l-tepuk.webp"], .gface .cikgu[src$="cikgu-l-tepuk.webp"] { margin: 7.1% 0 0 -16.2%; }
+.cface .cikgu[src$="cikgu-l-bagus.webp"], .gface .cikgu[src$="cikgu-l-bagus.webp"] { margin: 7.1% 0 0 -31.2%; }
+.cface .cikgu[src$="cikgu-l-satu.webp"], .gface .cikgu[src$="cikgu-l-satu.webp"] { margin: 6.4% 0 0 -29.8%; }
+.cface .cikgu[src$="cikgu-l-baca.webp"], .gface .cikgu[src$="cikgu-l-baca.webp"] { margin: 6.4% 0 0 -26.1%; }
+.cface .cikgu[src$="cikgu-l-phone.webp"], .gface .cikgu[src$="cikgu-l-phone.webp"] { margin: 7.1% 0 0 -63.4%; }
+.cface .cikgu[src$="cikgu-l-tulis.webp"], .gface .cikgu[src$="cikgu-l-tulis.webp"] { margin: 6.4% 0 0 -39.4%; }
+.cface .cikgu[src$="cikgu-l-kad.webp"], .gface .cikgu[src$="cikgu-l-kad.webp"] { margin: 6.4% 0 0 -16.0%; }
