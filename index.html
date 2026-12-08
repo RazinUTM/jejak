@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E9F8E">
 <title>JEJAK Sejarah SPM</title>
+<link rel="canonical" href="https://razinutm.github.io/jejak/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,6 +28,7 @@
   <a class="brand" href="#utama" id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/><path d="M7 21c4-1 5-7 9-7s5 5 9 3" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--gold)"/></svg><span class="brand-t"><span id="appname">JEJAK</span><small>Sejarah SPM</small></span></a>
   <a id="lvchip" class="lvchip" href="#saya" aria-label="Level"></a>
   <div class="prefs">
+    <button type="button" id="btn-qr" class="iconbtn qrbtn" title="Papar kod QR untuk halaman ini" aria-label="Papar kod QR untuk halaman ini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M6 6h1.5v1.5H6zM16.5 6H18v1.5h-1.5zM6 16.5h1.5V18H6zM14 14h2.5v2.5H14zM18 18h2.5v2.5H18z"/></svg></button>
     <button type="button" id="btn-lang" class="iconbtn langbtn" title="Language">EN</button>
     <button type="button" id="btn-theme" class="iconbtn" title="Theme"></button>
     <button type="button" id="btn-font" class="iconbtn fontbtn" title="Text size"><span class="aa" aria-hidden="true">A<small>A</small></span><span class="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
@@ -45,6 +47,7 @@
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<script src="vendor/qrcodegen.js"></script>
 <script src="engine.js"></script>
 <script src="kbat.js"></script>
 <script src="app.js"></script>

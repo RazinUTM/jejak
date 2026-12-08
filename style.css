@@ -871,3 +871,14 @@ h1, h2, h3 { letter-spacing: 0; }
 .cface .cikgu[src$="cikgu-l-phone.webp"], .gface .cikgu[src$="cikgu-l-phone.webp"] { margin: 7.1% 0 0 -63.4%; }
 .cface .cikgu[src$="cikgu-l-tulis.webp"], .gface .cikgu[src$="cikgu-l-tulis.webp"] { margin: 6.4% 0 0 -39.4%; }
 .cface .cikgu[src$="cikgu-l-kad.webp"], .gface .cikgu[src$="cikgu-l-kad.webp"] { margin: 6.4% 0 0 -16.0%; }
+
+/* QR code sheet (header button). The code itself is never themed: black on white in both themes. */
+.qrsheet { text-align: center; }
+.qrbox { margin: 10px auto 6px; width: min(70vh, 70vw, 420px); max-width: 100%; }
+.qrbox .qrcode { display: block; width: 100%; height: auto; border-radius: 8px; }
+.qrurl { font: 600 1.05em Poppins, sans-serif; word-break: break-all; margin: 6px 0 10px; }
+.qrseg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+.qrseg button { border: 0; background: transparent; color: var(--text); padding: 8px 14px; font: inherit; cursor: pointer; }
+.qrseg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.qrrow { justify-content: center; margin-top: 12px; }
+@media print { #btn-qr { display: none; } }
