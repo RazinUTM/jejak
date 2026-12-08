@@ -735,3 +735,7 @@ html { scroll-padding-top: 108px; }
 .chat { height: calc(100dvh - 58px - 96px - 36px); }
 @media (max-width: 400px) { .pf { padding: 3px 7px; gap: 4px; } .pf-day .pfb, .pf-card .pfb, .pf-week .pfb { width: 16px; } .pf-xp span { display: none; } }
 @media (max-width: 380px) { .moodc2 span { max-width: 58%; } .moodc2 .cikgu { height: 68px; } }
+.stat .st-h { display: flex; align-items: center; gap: 6px; }
+.st-ic { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: var(--pd); flex: none; }
+.st-ic svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme="light"]) .st-ic svg { stroke: #12142a; }
