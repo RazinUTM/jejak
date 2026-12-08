@@ -143,7 +143,7 @@ function shrink(fileOrUrl, max, type, q) {
 }
 
 /* ---------------- state ---------------- */
-const blank = () => ({ schema: "jejak-state/1", profile: { appName: "JEJAK", arkib: "", startChapter: null, start: null, pin: null, testOffset: 0, seenGuide: false, schoolMarks: [], gandaanWeek: null, guruOn: false, guruEndpoint: "", guruCode: "", guruNotice: false, guideTier: "auto" }, games: {}, cards: {}, boss: {}, xpLedger: [], kilat: [], pages: {}, today: { date: null, done: [] } });
+const blank = () => ({ schema: "jejak-state/1", profile: { appName: "JEJAK", arkib: "", startChapter: null, start: null, pin: null, testOffset: 0, seenGuide: false, schoolMarks: [], gandaanWeek: null, guruOn: false, guruEndpoint: "", guruCode: "", guruNotice: false, guideTier: "auto" }, games: {}, cards: {}, boss: {}, xpLedger: [], kilat: [], pages: {}, today: { date: null, done: [] }, days: [], drafts: {}, practice: [] });
 let S = blank();
 let saveT = 0;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => store.set("state", S), 150); }
@@ -156,6 +156,13 @@ function ledger(event, xp, cardId) {
   S.xpLedger.push({ date: today(), event: event, cardId: cardId || null, xp: xp }); save(); fx.xp(xp);
   const after = lvl().level; if (after > before) setTimeout(() => levelUp(after), 900);
 }
+/* a day counts as a study day once any activity is finished on it (objective practice, a game, Kilat, Lukis, Susun, Ingat, Jawab, Finale) */
+function noteDay() { const t = today(); S.days = S.days || []; if (!S.days.includes(t)) { S.days.push(t); save(); refreshChip(); } }
+/* drafts: half-finished answers live in S.drafts (small text); drawing strokes are large, so they live under their own "draft:" key */
+const draftGet = (key) => (S.drafts || {})[key] || null;
+function draftSet(key, v) { S.drafts = S.drafts || {}; S.drafts[key] = Object.assign(v, { at: today() }); save(); }
+function draftDel(key) { if (S.drafts && S.drafts[key]) { delete S.drafts[key]; save(); } }
+let flushDraft = null; // set by the screen that owns an unsaved drawing; called before leaving and when the app is hidden
 const cs = (id) => (S.cards[id] = S.cards[id] || { cardId: id, stage: 0, due: null, mastered: false, drawingId: null, attempts: [], flow: {}, jawabBest: null });
 
 /* ---------------- content ---------------- */
@@ -199,7 +206,17 @@ function levelUp(n) {
 }
 
 /* ---------------- week + seasons ---------------- */
-const activeDays = () => { const s = new Set(); Object.values(S.cards).forEach((c) => (c.attempts || []).forEach((a) => s.add(JE.dayOf(a.date)))); return s; };
+/* study days: S.days (recorded since Dec 2026) plus every dated record older profiles already hold, each date counted once */
+const activeDays = () => {
+  const s = new Set(), add = (d) => { if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) s.add(JE.dayOf(d)); };
+  (S.days || []).forEach(add);
+  Object.values(S.cards || {}).forEach((c) => { (c.attempts || []).forEach((a) => add(a.date)); (c.jawabLog || []).forEach((a) => add(a.date)); });
+  Object.values(S.boss || {}).forEach((b) => (b.log || []).forEach((a) => add(a.date)));
+  Object.values(S.kbat || {}).forEach((r) => (r.log || []).forEach((a) => add(a.date))); // KBAT module (kbat.js) keeps its own dated log
+  (S.kilat || []).forEach((k) => { if (k.total) add(k.date); });
+  (S.xpLedger || []).forEach((e) => add(e.date));
+  return s;
+};
 function weekDays() { const d = tday(), dow = (new Date(d * 864e5).getUTCDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => d - dow + i); }
 function weekHTML() {
   const act = activeDays(), w = weekDays(), n = w.filter((x) => act.has(x)).length, nm = L(["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Aha"], ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
@@ -323,7 +340,7 @@ async function viewUtama() {
   $$("[data-ch]").forEach((x) => { x.addEventListener("click", () => chapterSheet(x.dataset.ch)); x.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chapterSheet(x.dataset.ch); } }); });
   $$("[data-go]").forEach((x) => x.addEventListener("click", () => {
     if (x.dataset.go === "kilat") { if (Object.keys(CARDS).some((id) => learned(id) && CARDS[id].mcq.length)) runKilat(); else toast(L("Kilat dibuka selepas kad pertama.", "Kilat opens after your first card.")); }
-    else if (hasBoss) chapterSheet(hasBoss.chapter.id); else toast(L("Finale dibuka selepas ketiga-tiga kad satu bab.", "The Finale opens after all three cards of a chapter."));
+    else if (hasBoss) chapterSheet(hasBoss.chapter.id); else toast(L("Finale dibuka selepas semua kad dalam satu bab dipelajari.", "The Finale opens once every card of a chapter is learned."));
   }));
   const sr = $("#srch"), box = $("#sres");
   sr.addEventListener("input", () => {
@@ -386,7 +403,7 @@ function bindChips(again) { $$("[data-mch]").forEach((b) => b.addEventListener("
 const moodHead = (title, sub, ic) => '<div class="moodhead ' + ic + '"><a class="back2" href="#utama" aria-label="' + L("Kembali", "Back") + '">‹</a><div><h1>' + title + '</h1><span>' + sub + "</span></div>" + (MOOD_POSE[ic] ? cikgu(MOOD_POSE[ic], "mh-av") : "") + "</div>";
 
 /* ---------- Baca ---------- */
-function viewBaca(cardId) {
+function viewBaca(cardId, onBack) {
   const p = PACKS[moodCh()];
   if (!cardId) {
     view.innerHTML = '<div class="home">' + moodHead(L("Baca", "Read"), L("Infografik dan cerita ringkas, ikut bab.", "Infographics and short stories, by chapter."), "m-baca") + chChips() +
@@ -401,8 +418,9 @@ function viewBaca(cardId) {
     '<div class="card tlcard p-blue"><h2>' + L("Garis masa", "Time line") + '</h2><div class="tlwrap"><svg viewBox="0 0 ' + W + ' 150" role="img" aria-label="' + L("Garis masa", "Time line") + '"><line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" class="tl-line"/>' +
       seq.map((e, i) => { const x = gap * (i + 1); return '<circle cx="' + x + '" cy="60" r="9" class="tl-dot"/><text x="' + x + '" y="38" text-anchor="middle" class="tl-d">' + esc(e.show) + "</text>" + wrapSvg(e.label, x, 86, 18, Math.max(12, Math.floor(gap / 7.2))); }).join("") + "</svg></div></div>" +
     P.map((pn, i) => '<div class="card ig-panel ' + pastel(i) + '"><div class="ig-ph"><span class="ig-no">' + (i + 1) + "</span><h2>" + esc(pn.t) + "</h2></div><ul>" + pn.f.map((fid) => "<li><b>" + esc(fx2[fid].text) + "</b>" + (sketchOf(k, fid) ? '<span class="small muted">' + L("Idea lukisan: ", "Sketch idea: ") + esc(sketchOf(k, fid)) + "</span>" : "") + "</li>").join("") + "</ul></div>").join("") +
-    coach("satu", "<b>" + L("Cuba sekarang", "Try now") + "</b><br>" + L("Tutup skrin, kemudian sebut 3 fakta yang kamu ingat. Bila sedia, lukis kad ini dalam Hari Ini.", "Close the screen and say 3 facts you remember. When ready, draw this card in Today."), "card") + "</div>";
-  $("#rb").addEventListener("click", () => viewBaca()); window.scrollTo(0, 0);
+    coach("satu", "<b>" + L("Cuba sekarang", "Try now") + "</b><br>" + L("Tutup skrin, kemudian sebut 3 fakta yang kamu ingat. Bila sedia, lukis kad ini dalam Hari Ini.", "Close the screen and say 3 facts you remember. When ready, draw this card in Today."), "card") +
+    (onBack ? '<div class="cta"><button class="btn wide" id="rb2">' + L("Kembali ke keputusan", "Back to the result") + "</button></div>" : "") + "</div>";
+  $("#rb").addEventListener("click", () => (onBack ? onBack() : viewBaca())); if (onBack) $("#rb2").addEventListener("click", onBack); window.scrollTo(0, 0);
 }
 function wrapSvg(text, x, y, lh, max) {
   const words = String(text).split(" "), lines = []; let cur = "";
@@ -422,18 +440,36 @@ function viewJawab() {
   $("#mcq").addEventListener("click", () => runPractice(moodCh()));
   $$("[data-jw]").forEach((b) => b.addEventListener("click", () => stepJawab(b.dataset.jw, false)));
 }
-function runPractice(chId) {
-  const pool = shuffle(PACKS[chId].cards.flatMap((k) => k.mcq.map((q) => ({ k, q })))).slice(0, 10); let i = 0, right = 0;
-  const ask = () => {
-    if (i >= pool.length) {
-      view.innerHTML = '<div class="endcard brk">' + ring(right / pool.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + right + "/" + pool.length + "</text>") + "<h1>" + L("Latihan selesai", "Practice done") + '</h1><p class="muted">' + L("Soalan yang salah ialah petunjuk kad mana patut dibaca semula.", "The ones you missed tell you which card to read again.") + '</p><div class="stack" style="width:100%;max-width:360px"><button class="btn wide" id="again">' + L("Cuba lagi", "Again") + '</button><a class="btn ghost wide" href="#baca">' + L("Pergi ke Baca", "Go to Read") + "</a></div></div>";
-      $("#again").addEventListener("click", () => runPractice(chId)); return;
+/* Objective practice. The result names what to do next: at most two cards to read again (straight to the card, and back to this result)
+   and a retry of only the missed questions. A retry never adds a second "done" record; only the first run is logged in S.practice. */
+function runPractice(chId, redo) {
+  const pool = redo ? redo.slice() : shuffle(PACKS[chId].cards.flatMap((k) => k.mcq.map((q, j) => ({ k, q, j })))).slice(0, 10); let i = 0, right = 0, logged = false; const wrong = [];
+  const fin = () => {
+    if (!logged) {
+      logged = true; noteDay();
+      if (!redo) { S.practice = S.practice || []; S.practice.push({ date: today(), ch: chId, right, total: pool.length, miss: wrong.map((w) => w.k.id + "#" + w.j) }); if (S.practice.length > 200) S.practice = S.practice.slice(-200); save(); }
     }
+    const by = {}; wrong.forEach((w) => (by[w.k.id] = (by[w.k.id] || 0) + 1));
+    const topics = Object.keys(by).sort((a, b) => by[b] - by[a]).slice(0, 2);
+    view.innerHTML = '<div class="endcard brk">' + ring(right / pool.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + right + "/" + pool.length + "</text>") + "<h1>" + (redo ? L("Ulangan selesai", "Retry done") : L("Latihan selesai", "Practice done")) + "</h1>" +
+      (wrong.length
+        ? '<p class="muted">' + L("Baca semula kad ini dulu, kemudian cuba soalan yang tersilap.", "Read this card again first, then retry the questions you missed.") + '</p><div class="stack" style="width:100%;max-width:400px">' +
+          topics.map((cid) => '<div class="card topicrow"><span><b>' + esc(CARDS[cid].title) + '</b><br><span class="small muted">' + by[cid] + L(" soalan tersilap", by[cid] > 1 ? " questions missed" : " question missed") + '</span></span><button class="btn ghost sm" data-read="' + cid + '">' + L("Baca kad ini", "Read this card") + "</button></div>").join("") +
+          '<button class="btn wide" id="redo">' + L("Cuba " + wrong.length + " soalan yang tersilap", "Retry the " + wrong.length + " missed question" + (wrong.length > 1 ? "s" : "")) + '</button><button class="btn ghost wide" id="again">' + L("Latihan baharu", "New practice") + "</button></div>"
+        : '<p class="muted">' + (redo ? L("Semua yang tersilap tadi dah betul. Bagus!", "Everything you missed is right now. Well done!") : L("Semua betul! Cuba cabaran seterusnya.", "All correct! Try the next challenge.")) + '</p><div class="stack" style="width:100%;max-width:400px"><button class="btn wide" id="nxg">' + L("Main Susun Masa bab ini", "Play Time Line Rush for this chapter") + '</button><button class="btn ghost wide" id="again">' + L("Latihan baharu", "New practice") + '</button><a class="btn ghost wide" href="#hari-ini">' + L("Pergi ke Hari Ini", "Go to Today") + "</a></div>") + "</div>";
+    window.scrollTo(0, 0);
+    $("#again").addEventListener("click", () => runPractice(chId));
+    if ($("#redo")) $("#redo").addEventListener("click", () => runPractice(chId, wrong));
+    if ($("#nxg")) $("#nxg").addEventListener("click", () => gameSusun(chId));
+    $$("[data-read]").forEach((b) => b.addEventListener("click", () => viewBaca(b.dataset.read, fin)));
+  };
+  const ask = () => {
+    if (i >= pool.length) return fin();
     const { k, q } = pool[i], opts = shuffle(q.o.map((t, j) => ({ t, ok: j === 0 })));
-    view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Latihan objektif", "Objective practice"), (i + 1) + "/" + pool.length + " · " + esc(k.title)) + '<div class="card"><h2 style="margin-top:0">' + esc(q.q) + '</h2><div class="opts">' + opts.map((o, j) => '<button class="opt" data-o="' + j + '">' + "ABCD"[j] + ". " + esc(o.t) + "</button>").join("") + '</div><div id="why"></div></div></div>';
+    view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(redo ? L("Soalan yang tersilap", "Missed questions") : L("Latihan objektif", "Objective practice"), (i + 1) + "/" + pool.length + " · " + esc(k.title)) + '<div class="card"><h2 style="margin-top:0">' + esc(q.q) + '</h2><div class="opts">' + opts.map((o, j) => '<button class="opt" data-o="' + j + '">' + "ABCD"[j] + ". " + esc(o.t) + "</button>").join("") + '</div><div id="why"></div></div></div>';
     bindBack(() => { location.hash = "jawab"; route(); });
     $$(".opt").forEach((b) => b.addEventListener("click", () => {
-      const o = opts[+b.dataset.o]; $$(".opt").forEach((x, j) => { x.disabled = true; if (opts[j].ok) x.classList.add("ok"); }); if (!o.ok) { b.classList.add("no"); fx.shake(b); snd("no"); } else { right++; snd("ok"); fx.pop(b); }
+      const o = opts[+b.dataset.o]; $$(".opt").forEach((x, j) => { x.disabled = true; if (opts[j].ok) x.classList.add("ok"); }); if (!o.ok) { wrong.push(pool[i]); b.classList.add("no"); fx.shake(b); snd("no"); } else { right++; snd("ok"); fx.pop(b); }
       $("#why").innerHTML = '<p class="why">' + (o.ok ? L("Betul. ", "Right. ") : L("Belum tepat. ", "Not quite. ")) + esc(q.w || "") + '</p><button class="btn wide" id="nq" style="margin-top:10px">' + (i + 1 < pool.length ? L("Seterusnya", "Next") : L("Lihat skor", "See score")) + "</button>";
       $("#nq").addEventListener("click", () => { i++; ask(); });
     }));
@@ -451,8 +487,28 @@ function viewMain() {
   $$("[data-g]").forEach((b) => b.addEventListener("click", () => (b.dataset.g === "susun" ? gameSusun(moodCh()) : gamePadan(moodCh()))));
 }
 const chEvents = (chId) => { const seen = new Set(); return PACKS[chId].cards.flatMap((k) => k.sequence).filter((e) => { const key = e.date + e.label; if (seen.has(key)) return false; seen.add(key); return true; }); };
+/* Fair dates. An event's date is only as precise as what the pupil is shown: "1946" covers the whole year, "Apr 1946" the month,
+   "abad ke-15" the century. Two events can be ordered only when those spans do not overlap; otherwise either order is accepted. */
+function span(e) {
+  const d = String(e.date), sh = String(e.show).trim(), y = d.slice(0, 4), m = d.slice(5, 7);
+  if (/^\d{1,4}( M)?$/.test(sh)) return [y + "-00", y + "-99"];
+  if (/^[A-Za-z]+ \d{4}$/.test(sh)) return m ? [y + "-" + m + "-00", y + "-" + m + "-99"] : [y + "-00", y + "-99"];
+  if (/^abad/i.test(sh)) return [y.slice(0, 2) + "00-00", y.slice(0, 2) + "99-99"];
+  return [d, d];
+}
+const clearlyBefore = (a, b) => span(a)[1] < span(b)[0];
+const sameTime = (a, b) => !clearlyBefore(a, b) && !clearlyBefore(b, a);
+const byTime = (a, b) => (clearlyBefore(a, b) ? -1 : clearlyBefore(b, a) ? 1 : 0);
+/* adjacent pairs that are not clearly out of order (a tie counts as right) */
+const fairPairs = (list) => { let n = 0; for (let i = 1; i < list.length; i++) if (!clearlyBefore(list[i], list[i - 1])) n++; return n; };
+/* up to n events of a chapter that can all be told apart by the date shown (for the games) */
+function distinctEvents(chId, n) {
+  const out = [];
+  for (const e of shuffle(chEvents(chId))) { if (out.length >= n) break; if (out.every((x) => !sameTime(x, e) && x.show !== e.show)) out.push(e); }
+  return out;
+}
 function gameSusun(chId) {
-  const evs = shuffle(chEvents(chId)).slice(0, 5), right = evs.slice().sort((a, b) => a.date.localeCompare(b.date)); let pick = [];
+  const evs = distinctEvents(chId, 5), right = evs.slice().sort(byTime); let pick = [];
   const draw = () => {
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Susun Masa", "Time Line Rush"), L("Ketik peristiwa paling awal dahulu", "Tap the earliest event first")) +
       '<ol class="tl">' + right.map((_, i) => '<li class="' + (pick[i] ? "filled" : "") + '"><div class="slot">' + (pick[i] ? esc(pick[i].label) : L("Kosong", "Empty")) + "</div></li>").join("") + "</ol>" +
@@ -462,10 +518,10 @@ function gameSusun(chId) {
     $$(".ev").forEach((b) => b.addEventListener("click", () => { pick.push(evs[+b.dataset.e]); snd("tap"); draw(); }));
     $("#undo").addEventListener("click", () => { pick.pop(); draw(); });
     $("#chk").addEventListener("click", () => {
-      const pairs = JE.adjacentPairs(pick.map((e) => e.date));
-      S.games = S.games || {}; S.games.susun = Math.max(S.games.susun || 0, pairs); save();
+      const pairs = fairPairs(pick);
+      S.games = S.games || {}; S.games.susun = Math.max(S.games.susun || 0, pairs); save(); noteDay();
       view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Susun Masa", "Time Line Rush"), pairs + "/" + (evs.length - 1) + L(" pasangan betul", " pairs right")) +
-        '<ol class="tl">' + right.map((e, i) => '<li class="filled' + (pick[i] === e ? "" : " bad") + '"><div class="slot"><span class="dt">' + esc(e.show) + "</span>" + esc(e.label) + "</div></li>").join("") + "</ol>" +
+        '<ol class="tl">' + right.map((e, i) => '<li class="filled' + (sameTime(pick[i], e) ? "" : " bad") + '"><div class="slot"><span class="dt">' + esc(e.show) + "</span>" + esc(e.label) + "</div></li>").join("") + "</ol>" +
         '<div class="cta row"><button class="btn ghost" id="bk2">' + L("Tukar game", "Other games") + '</button><button class="btn" style="flex:1" id="ag">' + L("Main lagi", "Play again") + "</button></div></div>";
       if (pairs === evs.length - 1) fx.confetti(); snd(pairs === evs.length - 1 ? "level" : "ok");
       $("#ag").addEventListener("click", () => gameSusun(chId)); $("#bk2").addEventListener("click", () => viewMain());
@@ -474,14 +530,14 @@ function gameSusun(chId) {
   draw();
 }
 function gamePadan(chId) {
-  const evs = shuffle(chEvents(chId)).slice(0, 4), dates = shuffle(evs.slice()); let sel = null, miss = 0; const done = new Set();
+  const evs = distinctEvents(chId, 4), dates = shuffle(evs.slice()); let sel = null, miss = 0; const done = new Set();
   const draw = () => {
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Padan Tarikh", "Date Match"), L("Ketik tarikh, kemudian peristiwanya · silap: ", "Tap a date, then its event · misses: ") + miss) +
       '<div class="match"><div class="mcol">' + dates.map((e, i) => '<button class="mt d' + (done.has(e) ? " ok" : "") + (sel === e ? " on" : "") + '" data-d="' + i + '"' + (done.has(e) ? " disabled" : "") + ">" + esc(e.show) + "</button>").join("") + '</div><div class="mcol">' + evs.map((e, i) => '<button class="mt e' + (done.has(e) ? " ok" : "") + '" data-v="' + i + '"' + (done.has(e) ? " disabled" : "") + ">" + esc(e.label) + "</button>").join("") + "</div></div>" +
       (done.size === evs.length ? '<div class="card result" style="margin-top:14px"><b>' + L("Selesai! Silap: ", "Done! Misses: ") + miss + '</b></div><div class="cta row"><button class="btn ghost" id="bk2">' + L("Tukar game", "Other games") + '</button><button class="btn" style="flex:1" id="ag">' + L("Main lagi", "Play again") + "</button></div>" : "") + "</div>";
     bindBack(() => { location.hash = "main"; route(); });
     $$("[data-d]").forEach((b) => b.addEventListener("click", () => { sel = dates[+b.dataset.d]; snd("tap"); draw(); }));
-    $$("[data-v]").forEach((b) => b.addEventListener("click", () => { if (!sel) return toast(L("Pilih tarikh dulu", "Pick a date first")); const e = evs[+b.dataset.v]; if (e === sel) { done.add(e); snd("ok"); } else { miss++; snd("no"); fx.shake(b); } sel = null; if (done.size === evs.length) { S.games = S.games || {}; S.games.padan = S.games.padan == null ? miss : Math.min(S.games.padan, miss); save(); if (!miss) fx.confetti(); } draw(); }));
+    $$("[data-v]").forEach((b) => b.addEventListener("click", () => { if (!sel) return toast(L("Pilih tarikh dulu", "Pick a date first")); const e = evs[+b.dataset.v]; if (e === sel || (e.show === sel.show && !done.has(e))) { done.add(e); if (e !== sel) { const j = dates.indexOf(sel), j2 = dates.indexOf(e); dates[j] = e; dates[j2] = sel; } snd("ok"); } else { miss++; snd("no"); fx.shake(b); } sel = null; if (done.size === evs.length) { S.games = S.games || {}; S.games.padan = S.games.padan == null ? miss : Math.min(S.games.padan, miss); save(); noteDay(); if (!miss) fx.confetti(); } draw(); }));
     if ($("#ag")) { $("#ag").addEventListener("click", () => gamePadan(chId)); $("#bk2").addEventListener("click", () => viewMain()); }
   };
   draw();
@@ -632,10 +688,10 @@ async function drawMap() {
       '<path d="' + shape + '" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" transform="translate(0,-1)"/>' +
       (p && fogAvg > 0.05 ? '<g class="fogc" opacity="' + fogAvg.toFixed(2) + '"><ellipse cx="' + -r * 0.45 + '" cy="' + -r * 0.15 + '" rx="' + r * 0.7 + '" ry="' + r * 0.38 + '"/><ellipse cx="' + r * 0.4 + '" cy="' + -r * 0.35 + '" rx="' + r * 0.6 + '" ry="' + r * 0.34 + '"/><ellipse cx="' + r * 0.1 + '" cy="' + r * 0.22 + '" rx="' + r * 0.85 + '" ry="' + r * 0.36 + '"/></g>' : "") +
       (!p ? '<path d="M-5 -3v-3a5 5 0 0 1 10 0v3M-7 -3h14v9h-14z" transform="translate(' + (r * 0.95) + ',' + (r * 0.35) + ') scale(.7)" class="lock"/>' : "") +
-      sts.map((s, j) => '<g transform="translate(' + ((j - 1) * 17) + "," + (r + 18) + ')" class="gemm g-' + s + '"><path d="M0 -7 6 0 0 7 -6 0z"/></g>').join("") +
+      sts.map((s, j) => '<g transform="translate(' + ((j - (sts.length - 1) / 2) * 17) + "," + (r + 18) + ')" class="gemm g-' + s + '"><path d="M0 -7 6 0 0 7 -6 0z"/></g>').join("") +
       (c.id === here ? '<g transform="translate(' + (left ? r * 1.05 : -r * 1.05) + "," + (-r * 0.85) + ')">' + AVATAR + "</g>" : "") +
       '<text x="' + (lx - x) + '" y="-2" text-anchor="' + anc + '" class="tl1">' + esc(title) + "</text>" +
-      '<text x="' + (lx - x) + '" y="16" text-anchor="' + anc + '" class="tl2">' + (p ? "Bab " + c.no + " · " + sts.filter((s) => s === "green" || s === "gold").length + "/3 " + L("cerah", "bright") : "Bab " + c.no + " · " + L("akan datang", "coming soon")) + "</text></g>";
+      '<text x="' + (lx - x) + '" y="16" text-anchor="' + anc + '" class="tl2">' + (p ? "Bab " + c.no + " · " + sts.filter((s) => s === "green" || s === "gold").length + "/" + sts.length + " " + L("cerah", "bright") : "Bab " + c.no + " · " + L("akan datang", "coming soon")) + "</text></g>";
   }
   box.innerHTML = '<svg viewBox="0 0 ' + W + " " + (y - 40) + '" width="' + W + '" height="' + (y - 40) + '" role="img" aria-label="Peta Masa">' + defs + svg + "</svg>";
   $$(".terr[data-ch]", box).forEach((g) => { const go = () => { snd("tap"); chapterSheet(g.dataset.ch); }; g.addEventListener("click", go); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
@@ -646,7 +702,7 @@ function chapterSheet(chId) {
   modal('<span class="chip">T' + p.chapter.form + " · Bab " + p.chapter.no + " · " + esc(p.chapter.era) + "</span><h2 style='margin-top:8px'>" + esc(p.chapter.title) + "</h2>" +
     '<div class="stack">' + p.cards.map((c) => '<div class="row" style="justify-content:space-between"><span><b>' + esc(c.title) + '</b><br><span class="small muted">' + L("Subtopik ", "Subtopic ") + esc(c.sub) + "</span></span>" + stLabel(status(c.id)) + "</div>" +
       (learned(c.id) ? ["amber", "grey"].includes(status(c.id)) ? '<button class="btn ghost wide" data-rev="' + c.id + '">' + L("Ulang sekarang", "Review now") + "</button>" : "" : canChoose ? '<button class="btn ghost wide" data-new="' + c.id + '">' + L("Pilih kad ini seterusnya", "Make this my next card") + "</button>" : "")).join("") + "</div>" +
-    (allLearned ? '<button class="btn boss wide" style="margin-top:14px" data-boss="' + chId + '">Finale · 20 ' + L("markah", "marks") + "</button>" : '<p class="small muted" style="margin-top:12px">' + L("Finale dibuka selepas ketiga-tiga kad dipelajari.", "The Finale unlocks after all three cards.") + "</p>") +
+    (allLearned ? '<button class="btn boss wide" style="margin-top:14px" data-boss="' + chId + '">Finale · 20 ' + L("markah", "marks") + "</button>" : '<p class="small muted" style="margin-top:12px">' + L("Finale dibuka selepas semua " + p.cards.length + " kad dipelajari.", "The Finale unlocks after all " + p.cards.length + " cards.") + "</p>") +
     (canChoose ? "" : '<p class="small muted">' + L("Urutan kad ikut pilihan bab mula. Pilih sendiri kad seterusnya dibuka pada Level 4.", "Cards follow your start chapter. Choosing the next card unlocks at Level 4.") + "</p>"));
   $$("[data-rev]", $("#sheet")).forEach((x) => x.addEventListener("click", () => { closeModal(); runIngat(x.dataset.rev, false); }));
   $$("[data-new]", $("#sheet")).forEach((x) => x.addEventListener("click", () => { S.profile.nextCard = x.dataset.new; save(); closeModal(); location.hash = "hari-ini"; }));
@@ -817,7 +873,7 @@ function stepLukis(id) {
   const k = CARDS[id], c = cs(id), secs = DRAW_MIN[k.chapter.form] * 60, t = tier();
   c.flow.ticks = c.flow.ticks || []; c.flow.drawLeft = c.flow.drawLeft != null ? c.flow.drawLeft : secs;
   const cols = has("palette") ? COLS.concat(COLS2) : COLS;
-  view.innerHTML = '<div class="split">' + '<section>' + head(k.title, FLOWN.lukis[0] + " · T" + k.chapter.form + " Bab " + k.chapter.no + " · " + L("Kad ", "Card ") + (k.idx + 1) + "/3", 1, null, '<span class="timer" id="tm"></span>') +
+  view.innerHTML = '<div class="split">' + '<section>' + head(k.title, FLOWN.lukis[0] + " · T" + k.chapter.form + " Bab " + k.chapter.no + " · " + L("Kad ", "Card ") + (k.idx + 1) + "/" + PACKS[k.chapter.id].cards.length, 1, null, '<span class="timer" id="tm"></span>') +
     '<div class="pad" id="pad"><canvas id="cv"></canvas></div><div class="tools">' + cols.map((x, j) => '<button class="sw' + (j ? "" : " on") + '" style="background:' + x + '" data-c="' + x + '" aria-label="' + L("Warna ", "Colour ") + (j + 1) + '"></button>').join("") +
     '<button class="tool" data-w="3">S</button><button class="tool on" data-w="6">M</button><button class="tool" data-w="14">L</button>' +
     (has("sticker") ? Object.keys(STK).map((s) => '<button class="tool" data-st="' + s + '" aria-label="' + s + '"><svg viewBox="-1.1 -1.1 2.2 2.2"><path d="' + STK[s] + '"/></svg></button>').join("") : "") +
@@ -828,7 +884,20 @@ function stepLukis(id) {
     '<div class="cta"><button class="btn wide" id="done">' + L("Siap lukis", "Done drawing") + "</button></div></aside></div>";
   bindBack(() => { stopTimer(); route(); });
   const pad = makePad($("#cv")); pad.setGuide(guideDraw(k, t));
-  (async () => { const im = await getImg(c.drawingId); if (im) pad.setBg(im); })();
+  /* draft: strokes (and a paper photo) are saved shortly after every change, with the fact ticks and the time left already in the state,
+     so leaving half-way and coming back shows the same drawing, the same ticks and the same clock */
+  const dk = "lukis:" + id, dkey = "draft:" + dk; let dT = 0, dDirty = false;
+  const saveDraft = async () => {
+    clearTimeout(dT); if (!dDirty) return; dDirty = false; const st = pad.state();
+    if (!st.ops.length && !st.bg) { await store.del(dkey); draftDel(dk); } else { await store.set(dkey, st); draftSet(dk, { n: st.ops.length }); }
+  };
+  pad.onChange = () => { dDirty = true; clearTimeout(dT); dT = setTimeout(saveDraft, 600); };
+  flushDraft = () => { save(); return saveDraft(); };
+  (async () => {
+    const d = await store.get(dkey);
+    if (d && ((d.ops && d.ops.length) || d.bg)) { pad.load(d); toast(L("Lukisan separuh siap dipulihkan. Sambung dari sini.", "Your half-finished drawing is back. Carry on from here.")); }
+    else { const im = await getImg(c.drawingId); if (im) pad.setBg(im); }
+  })();
   $$("[data-sk]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const sp = document.createElement("span"); sp.className = "sk"; sp.textContent = "✏️ " + sketchOf(k, b.dataset.sk); b.replaceWith(sp); }));
   if ($("#showplan")) $("#showplan").addEventListener("click", () => { $("#plan").hidden = false; $("#showplan").hidden = true; });
   const fc = () => { $("#fc").textContent = c.flow.ticks.length + " / " + k.facts.length; const pb = $("#fbar"); if (pb) pb.style.width = (c.flow.ticks.length / k.facts.length) * 100 + "%"; };
@@ -855,14 +924,16 @@ function stepLukis(id) {
     if (c.flow.ticks.length < k.facts.length && !$("#done").dataset.sure) { $("#done").dataset.sure = 1; $("#done").textContent = L("Belum semua fakta. Teruskan juga?", "Not every fact yet. Continue anyway?"); return; }
     stopTimer();
     const did = "draw-" + id; await putImg(did, pad.export());
+    clearTimeout(dT); dDirty = false; flushDraft = null; await store.del(dkey); draftDel(dk); noteDay();
     c.drawingId = did; c.flow.drawSec = secs - c.flow.drawLeft + (c.flow.drawSec || 0) * 0; save();
     advance(id, "lukis");
   });
 }
 let timerId = 0; const stopTimer = () => { clearInterval(timerId); timerId = 0; };
 function makePad(cv) {
-  const ops = [], ctx = cv.getContext("2d"); let curOp = null, bg = null, locked = false, guide = null;
-  const pad = { color: COLS[0], width: 6, mode: "pen", stamp: "star" };
+  const ops = [], ctx = cv.getContext("2d"); let curOp = null, bg = null, bgUrl = null, locked = false, guide = null;
+  const pad = { color: COLS[0], width: 6, mode: "pen", stamp: "star", onChange: null };
+  const changed = () => { if (pad.onChange) pad.onChange(); };
   const size = () => { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); redraw(); };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
   function paint(c, W, H) {
@@ -877,16 +948,18 @@ function makePad(cv) {
   }
   function redraw() { paint(ctx, cv.width, cv.height); }
   cv.addEventListener("pointerdown", (e) => { if (locked) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const [x, y] = pos(e);
-    if (pad.mode === "stamp") { ops.push({ t: "st", s: pad.stamp, c: pad.color, x, y }); redraw(); return; }
+    if (pad.mode === "stamp") { ops.push({ t: "st", s: pad.stamp, c: pad.color, x, y }); redraw(); changed(); return; }
     curOp = { t: pad.mode === "erase" ? "er" : "pen", c: pad.color, w: pad.width, p: [[x, y]] }; ops.push(curOp); redraw(); });
   cv.addEventListener("pointermove", (e) => { if (!curOp || locked) return; curOp.p.push(pos(e)); redraw(); });
-  const end = () => { curOp = null; }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-  pad.undo = () => { if (!locked) { ops.pop(); redraw(); } };
-  pad.clear = () => { if (!locked) { ops.length = 0; bg = null; redraw(); } };
+  const end = () => { if (curOp) { curOp = null; changed(); } }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  pad.undo = () => { if (!locked) { ops.pop(); redraw(); changed(); } };
+  pad.clear = () => { if (!locked) { ops.length = 0; bg = null; bgUrl = null; redraw(); changed(); } };
   pad.lock = () => { locked = true; curOp = null; };
   pad.setGuide = (fn) => { guide = fn; redraw(); };
   pad.dirty = () => ops.length > 0 || !!bg;
-  pad.setBg = (url, replace) => { const im = new Image(); im.onload = () => { bg = im; if (replace) ops.length = 0; redraw(); }; im.src = url; };
+  pad.setBg = (url, replace) => { const im = new Image(); im.onload = () => { bg = im; bgUrl = url; if (replace) { ops.length = 0; changed(); } redraw(); }; im.src = url; };
+  pad.state = () => ({ ops: ops.slice(), bg: bgUrl });
+  pad.load = (st) => { ops.length = 0; (st.ops || []).forEach((o) => ops.push(o)); if (st.bg) pad.setBg(st.bg); else redraw(); };
   pad.export = () => { const o = document.createElement("canvas"); o.width = 800; o.height = 600; paint(o.getContext("2d"), 800, 600); return o.toDataURL("image/jpeg", 0.82); };
   new ResizeObserver(size).observe(cv);
   return pad;
@@ -895,7 +968,6 @@ function makePad(cv) {
 /* Susun: order event chips; dates hidden until checked; score = adjacent correct pairs */
 function stepSusun(id) {
   const k = CARDS[id], ev = k.sequence, m = ev.length; let pool = shuffle(ev), placed = [];
-  const keyOf = (e) => e.date;
   const show = () => {
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(k.title, FLOWN.susun[0] + " · " + L("ikut masa, paling awal di atas", "earliest at the top"), 2) +
       '<ol class="tl">' + Array.from({ length: m }, (_, i) => '<li class="' + (placed[i] ? "filled" : "") + '"><button class="slot' + (placed[i] ? " full" : "") + '" data-i="' + i + '">' + (placed[i] ? esc(placed[i].label) : L("(letak di sini)", "(place here)")) + "</button></li>").join("") + "</ol>" +
@@ -907,10 +979,10 @@ function stepSusun(id) {
     $("#chk").addEventListener("click", () => check());
   };
   const check = () => {
-    const keys = placed.map(keyOf), a = JE.adjacentPairs(keys), xp = JE.xpSusun(a, m), right = ev.slice().sort((x, y) => (x.date < y.date ? -1 : 1));
-    ledger("susun", xp, id); const c = cs(id); c.flow.susunScore = [a, m - 1]; snd(a === m - 1 ? "ok" : "tap"); if (a === m - 1) setTimeout(() => fx.confetti(), 200);
+    const a = fairPairs(placed), xp = JE.xpSusun(a, m), right = ev.slice().sort(byTime);
+    ledger("susun", xp, id); noteDay(); const c = cs(id); c.flow.susunScore = [a, m - 1]; snd(a === m - 1 ? "ok" : "tap"); if (a === m - 1) setTimeout(() => fx.confetti(), 200);
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(k.title, FLOWN.susun[0], 2) + '<div class="card result"><div class="big">' + a + "/" + (m - 1) + '</div><p class="muted">' + L("pasangan bersebelahan betul", "adjacent pairs correct") + "</p><p><b>+" + xp + ' XP</b></p></div><h3 style="margin-top:16px">' + L("Urutan kamu, dengan tarikh", "Your order, with dates") + '</h3><ol class="tl">' +
-      placed.map((e, i) => '<li class="' + (e === right[i] ? "filled" : "bad") + '"><div class="slot full"><span class="dt">' + esc(e.show) + "</span>" + esc(e.label) + "</div></li>").join("") + "</ol>" +
+      placed.map((e, i) => '<li class="' + (sameTime(e, right[i]) ? "filled" : "bad") + '"><div class="slot full"><span class="dt">' + esc(e.show) + "</span>" + esc(e.label) + "</div></li>").join("") + "</ol>" +
       (a < m - 1 ? '<p class="small muted">' + L("Urutan sebenar: ", "Correct order: ") + right.map((e) => esc(e.show)).join(" → ") + "</p>" : "") +
       '<div class="cta"><button class="btn wide" id="nx">' + L("Teruskan ke Ingat", "Continue to Recall") + "</button></div></div>";
     bindBack(); $("#nx").addEventListener("click", () => advance(id, "susun"));
@@ -921,6 +993,8 @@ function stepSusun(id) {
 /* Ingat: paper recall, photo gate, tick checklist → scheduler + XP (also used for spaced reviews) */
 function runIngat(id, isNew, fromQueue) {
   const k = CARDS[id], c = cs(id), t = tier(), free = freeIngat(); let photo = null; const clued = {}; let showFrame = t < 2;
+  /* one attempt = one clock and one set of ticks: opening a clue or changing the photo redraws the screen but must not reset either */
+  const t0 = Date.now(), ticked = new Set(); let typed = "", typing = false, typedOK = false, useG = false;
   const weakest = () => { const l = Object.keys(CARDS).filter((x) => learned(x) && ["amber", "grey"].includes(status(x))); return l.sort((a, b) => lastP(a) - lastP(b))[0]; };
   const lastP = (x) => { const at = S.cards[x].attempts; const a = at[at.length - 1]; return a ? a.c / a.n : 1; };
   const wk = Math.floor(tday() / 7), canG = has("gandaan") && S.profile.gandaanWeek !== wk && weakest() === id;
@@ -936,12 +1010,18 @@ function runIngat(id, isNew, fromQueue) {
       '<div class="card"><p class="scene" style="margin-top:0">' + L("Tutup semua. Ambil kertas kosong. Lukis atau tulis semula apa yang diingat tentang <b>" + esc(k.title) + "</b>.", "Close everything. Take a blank sheet. Redraw or rewrite what you remember about <b>" + esc(k.title) + "</b>.") + "</p>" +
       recallFrame() +
       '<label class="btn wide file" style="margin-top:10px">' + (photo ? L("Tukar gambar", "Replace photo") : L("Ambil gambar kertas", "Photograph your sheet")) + '<input type="file" accept="image/*" capture="environment" id="ph"></label>' +
-      (photo ? '<img class="photo" style="margin-top:10px" src="' + photo + '" alt="' + L("gambar jawapan", "answer photo") + '">' : '<p class="small muted">' + L("Senarai semak dibuka selepas ada gambar.", "The checklist opens once there is a photo.") + "</p>") + "</div>" +
-      (photo ? '<h3 style="margin-top:16px">' + L("Tanda yang berjaya diingat", "Tick what you recalled") + "</h3>" + k.facts.map((f) => '<label class="check"><input type="checkbox" data-f="' + f.id + '"><span><b class="small muted">' + f.id + "</b> " + esc(f.text) + (clued[f.id] === "paid" ? ' <span class="chip st-amber">' + L("klu · ½", "clue · ½") + "</span>" : clued[f.id] ? ' <span class="chip">' + L("klu percuma", "free clue") + "</span>" : "") + "</span></label>").join("") +
-        (canG ? '<label class="check"><input type="checkbox" id="gd"><span>' + L("Guna Gandaan minggu ini (XP × 2, kad paling lemah)", "Use this week's Gandaan (XP × 2, weakest card)") + "</span></label>" : "") +
-        '<div class="cta"><button class="btn wide" id="sv">' + L("Simpan · ", "Save · ") + '<span id="cnt">0</span> / ' + k.facts.length + "</button></div>" : "") + "</div>";
+      (photo ? '<img class="photo" style="margin-top:10px" src="' + photo + '" alt="' + L("gambar jawapan", "answer photo") + '">'
+        : typing ? '<label class="small" style="display:block;margin-top:12px"><b>' + L("Tiada kamera: taip apa yang kamu ingat", "No camera: type what you remember") + '</b><textarea id="ty" style="margin-top:6px" placeholder="' + L("Tulis fakta yang kamu ingat, satu baris satu fakta…", "Write the facts you remember, one per line…") + '"></textarea></label>' + (typedOK ? "" : '<button class="btn ghost wide" id="tyok" style="margin-top:8px">' + L("Buka senarai semak", "Open the checklist") + "</button>") + '<p class="small muted">' + L("Tulisan ini disimpan sebagai bukti ganti gambar, dan ditanda “tanpa foto” untuk ibu bapa.", "This text is kept as evidence instead of a photo, and marked “no photo” for parents.") + "</p>"
+        : '<p class="small muted">' + L("Senarai semak dibuka selepas ada gambar.", "The checklist opens once there is a photo.") + ' <button class="skb" id="nocam">' + L("Tiada kamera?", "No camera?") + "</button></p>") + "</div>" +
+      (photo || typedOK ? '<h3 style="margin-top:16px">' + L("Tanda yang berjaya diingat", "Tick what you recalled") + "</h3>" + k.facts.map((f) => '<label class="check"><input type="checkbox" data-f="' + f.id + '"' + (ticked.has(f.id) ? " checked" : "") + '><span><b class="small muted">' + f.id + "</b> " + esc(f.text) + (clued[f.id] === "paid" ? ' <span class="chip st-amber">' + L("klu · ½", "clue · ½") + "</span>" : clued[f.id] ? ' <span class="chip">' + L("klu percuma", "free clue") + "</span>" : "") + "</span></label>").join("") +
+        (canG ? '<label class="check"><input type="checkbox" id="gd"' + (useG ? " checked" : "") + "><span>" + L("Guna Gandaan minggu ini (XP × 2, kad paling lemah)", "Use this week's Gandaan (XP × 2, weakest card)") + "</span></label>" : "") +
+        '<div class="cta"><button class="btn wide" id="sv">' + L("Simpan · ", "Save · ") + '<span id="cnt">' + ticked.size + "</span> / " + k.facts.length + "</button></div>" : "") + "</div>";
     bindBack(() => { stopTimer(); route(); });
-    const start = Date.now(); stopTimer(); timerId = setInterval(() => { const el = $("#tm"); if (!el) return stopTimer(); const l = Math.max(0, 480 - Math.floor((Date.now() - start) / 1000)); el.textContent = Math.floor(l / 60) + ":" + String(l % 60).padStart(2, "0"); el.classList.toggle("low", l < 60); }, 1000);
+    const tk = () => { const el = $("#tm"); if (!el) return stopTimer(); const l = Math.max(0, 480 - Math.floor((Date.now() - t0) / 1000)); el.textContent = Math.floor(l / 60) + ":" + String(l % 60).padStart(2, "0"); el.classList.toggle("low", l < 60); };
+    stopTimer(); timerId = setInterval(tk, 1000); tk();
+    if ($("#nocam")) $("#nocam").addEventListener("click", () => { typing = true; show(); $("#ty").focus(); });
+    if ($("#ty")) { $("#ty").value = typed; $("#ty").addEventListener("input", (e) => { typed = e.target.value; }); }
+    if ($("#tyok")) $("#tyok").addEventListener("click", () => { if (typed.trim().length < 30) return toast(L("Tulis dulu apa yang kamu ingat (sekurang-kurangnya satu atau dua fakta).", "Write what you remember first (at least a fact or two).")); typedOK = true; show(); });
     if ($("#frm")) $("#frm").addEventListener("click", () => { showFrame = true; show(); });
     $$("[data-clue]").forEach((b) => b.addEventListener("click", () => {
       const fid = b.dataset.clue, used = Object.keys(clued).length;
@@ -949,19 +1029,19 @@ function runIngat(id, isNew, fromQueue) {
       clued[fid] = used >= free ? "paid" : "free"; snd("tap"); show();
     }));
     $("#ph").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; photo = await shrink(f, 1100, "image/jpeg", 0.75); show(); });
-    if (photo) {
-      const cnt = () => { $("#cnt").textContent = $$("input[data-f]:checked").length; };
-      $$("input[data-f]").forEach((x) => x.addEventListener("change", cnt));
+    if (photo || typedOK) {
+      $$("input[data-f]").forEach((x) => x.addEventListener("change", () => { if (x.checked) ticked.add(x.dataset.f); else ticked.delete(x.dataset.f); $("#cnt").textContent = ticked.size; }));
+      if ($("#gd")) $("#gd").addEventListener("change", (e) => { useG = e.target.checked; });
       $("#sv").addEventListener("click", async () => {
         stopTimer();
         const got = $$("input[data-f]:checked").map((x) => x.dataset.f), n = k.facts.length;
         const cnum = got.reduce((a, f) => a + (clued[f] === "paid" ? 0.5 : 1), 0);
-        const pid = "photo-" + id + "-" + Date.now(); await putImg(pid, photo);
-        const prevStatus = status(id), res = JE.attempt(c, cnum, n, today(), { photoId: pid, missed: k.facts.map((f) => f.id).filter((x) => !got.includes(x)), clues: Object.keys(clued).length ? Object.assign({}, clued) : undefined, tier: t });
+        const proof = {}; if (photo) { proof.photoId = "photo-" + id + "-" + Date.now(); await putImg(proof.photoId, photo); } else proof.typed = typed.trim().slice(0, 4000);
+        const prevStatus = status(id), res = JE.attempt(c, cnum, n, today(), { ...proof, missed: k.facts.map((f) => f.id).filter((x) => !got.includes(x)), clues: Object.keys(clued).length ? Object.assign({}, clued) : undefined, tier: t });
         let mult = 1; if ($("#gd") && $("#gd").checked) { mult = 2; S.profile.gandaanWeek = wk; }
         res.parts.forEach(([ev, xp]) => ledger(ev, xp * mult, id));
         if (!isNew) markDone("rev:" + id);
-        save(); result(id, res, mult, prevStatus, isNew);
+        noteDay(); save(); result(id, res, mult, prevStatus, isNew);
       });
     }
   };
@@ -995,37 +1075,49 @@ async function result(id, res, mult, prevStatus, isNew) {
 
 /* Jawab: one structured item (10 marks) against the scheme checklist; XP 5 per mark, only for improvement on best */
 function stepJawab(id, inFlow) {
-  const k = CARDS[id], c = cs(id), it = k.applyItems[0], t = tier(), freeJ = FREE_CLUES.jawab[t], hints = it.parts.map(() => []); let usedJ = 0;
+  const k = CARDS[id], c = cs(id), it = k.applyItems[0], t = tier(), freeJ = FREE_CLUES.jawab[t], dk = "jawab:" + id, d0 = draftGet(dk) || {};
+  /* the answer, the clues used and the scheme ticks live here, not in the DOM, so they survive every redraw; the text and clues are also
+     kept as a draft until a valid submission ("Kira markah"), so leaving half-way loses nothing and does not hand back spent clues */
+  const vals = it.parts.map((_, j) => (d0.vals && d0.vals[j]) || ""), hints = it.parts.map((_, j) => (d0.hints && d0.hints[j]) || []), ticks = new Set(); let usedJ = d0.usedJ || 0;
+  const resumed = vals.some((v) => v.trim());
+  const keep = () => { if (vals.some((v) => v.trim()) || usedJ) draftSet(dk, { vals: vals.slice(), hints, usedJ }); else draftDel(dk); };
+  const mine = (v) => '<div class="mine"><span class="small muted">' + L("Jawapan saya", "My answer") + "</span><p>" + (v.trim() ? esc(v.trim()).replace(/\n/g, "<br>") : '<i class="muted">' + L("Tiada jawapan ditaip. Semak jawapan atas kertas kamu.", "Nothing typed. Check your answer on paper.") + "</i>") + "</p></div>";
   const starter = (q) => /^\(?.\)?\s*Nyatakan/i.test(q) ? L("Antara … ialah …", "One … was …") : /Jelaskan|Huraikan/i.test(q) ? L("Pertama, … Hal ini kerana …", "First, … This is because …") : /pendapat/i.test(q) ? L("Pada pendapat saya, … kerana …", "In my view, … because …") : /Mengapa/i.test(q) ? L("… kerana …", "… because …") : "";
   const partHelp = (q, j) => '<div class="jhelp">' + (t < 2 ? '<span class="small muted">' + L("Perlu ", "Needs ") + q.m + L(" isi", " points") + (t === 0 && starter(q.q) ? " · " + L("Mula dengan: ", "Start with: ") + "<i>" + esc(starter(q.q)) + "</i>" : "") + "</span>" : "") +
     hints[j].map((h) => '<span class="jh' + (h.paid ? " paid" : "") + '">💡 ' + esc(h.text) + (h.paid ? " (−1)" : "") + "</span>").join("") +
     (hints[j].length < q.scheme.length ? '<button class="skb" data-jk="' + j + '">' + (usedJ < freeJ ? L("Klu (percuma " + (freeJ - usedJ) + ")", "Clue (" + (freeJ - usedJ) + " free)") : L("Talian hayat: klu (−1 markah)", "Lifeline: clue (−1 mark)")) + "</button>" : "") + "</div>";
   const paint = () => {
-    const vals = $$("textarea[data-j]").map((x) => x.value);
-  view.innerHTML = '<div style="max-width:680px;margin:0 auto">' + head(k.title, FLOWN.jawab[0] + " · " + it.marks + " " + L("markah", "marks") + " · ~12 min", inFlow ? 4 : null) +
-    '<div class="card"><p><b>' + esc(it.stem) + "</b></p>" + it.parts.map((q, j) => '<p style="margin:12px 0 4px"><b>' + esc(q.q) + '</b> <span class="chip">' + q.m + "</span></p>" + partHelp(q, j) + "<textarea data-j='" + j + "' placeholder='" + L("Tulis di sini atau atas kertas…", "Write here or on paper…") + "'></textarea>").join("") + "</div>" +
-    '<div class="cta row">' + (inFlow ? '<button class="btn ghost" id="later">' + L("Nanti", "Later") + "</button>" : "") + '<button class="btn" style="flex:1" id="sch">' + L("Semak dengan skema", "Check against scheme") + "</button></div></div>";
-  bindBack();
-  $$("textarea[data-j]").forEach((x, i) => { if (vals[i]) x.value = vals[i]; });
-  $$("[data-jk]").forEach((b) => b.addEventListener("click", () => {
-    const j = +b.dataset.jk, q = it.parts[j], paid = usedJ >= freeJ;
-    if (paid && !b.dataset.sure) { b.dataset.sure = 1; b.classList.add("warn"); toast(cface("fikir") + L("Talian hayat: klu ini menolak 1 markah untuk bahagian ini. Ketik sekali lagi untuk guna.", "Lifeline: this clue takes 1 mark off this part. Tap again to use it.")); return; }
-    const sc = q.scheme[hints[j].length], words = String(sc).split(" "); hints[j].push({ text: words.slice(0, Math.min(4, Math.max(2, Math.ceil(words.length / 3)))).join(" ") + " …", paid }); usedJ++; snd("tap"); paint();
-  }));
-  if ($("#later")) $("#later").addEventListener("click", () => { c.flow.jawabSkip = 1; save(); runNew(id); });
-  $("#sch").addEventListener("click", () => {
-    view.innerHTML = '<div style="max-width:680px;margin:0 auto">' + head(k.title, L("Skema", "Scheme"), inFlow ? 4 : null) + '<p class="small muted">' + L("Satu markah setiap isi yang betul, had ikut markah bahagian.", "One mark per correct point, capped per part.") + "</p>" +
-      it.parts.map((q, j) => '<div class="card" style="margin-bottom:10px"><b>' + esc(q.q) + ' <span class="chip">' + q.m + "</span></b>" + q.scheme.map((s) => '<label class="check"><input type="checkbox" data-j="' + j + '"><span>' + esc(s) + "</span></label>").join("") + "</div>").join("") +
-      '<div class="cta"><button class="btn wide" id="tot">' + L("Kira markah", "Total") + "</button></div></div>";
-    bindBack();
+    view.innerHTML = '<div style="max-width:680px;margin:0 auto">' + head(k.title, FLOWN.jawab[0] + " · " + it.marks + " " + L("markah", "marks") + " · ~12 min", inFlow ? 4 : null) +
+      (resumed ? '<p class="small draftnote">' + L("Draf kamu dipulihkan. Sambung dari sini.", "Your draft is back. Carry on from here.") + "</p>" : "") +
+      '<div class="card"><p><b>' + esc(it.stem) + "</b></p>" + it.parts.map((q, j) => '<p style="margin:12px 0 4px"><b>' + esc(q.q) + '</b> <span class="chip">' + q.m + "</span></p>" + partHelp(q, j) + "<textarea data-j='" + j + "' placeholder='" + L("Tulis di sini atau atas kertas…", "Write here or on paper…") + "'></textarea>").join("") +
+      '<p class="small muted" style="margin:10px 0 0">' + L("Disimpan sendiri sebagai draf. Boleh keluar dan sambung kemudian.", "Saved as a draft by itself. You can leave and carry on later.") + "</p></div>" +
+      '<div class="cta row">' + (inFlow ? '<button class="btn ghost" id="later">' + L("Nanti", "Later") + "</button>" : "") + '<button class="btn" style="flex:1" id="sch">' + L("Semak dengan skema", "Check against scheme") + "</button></div></div>";
+    bindBack(() => { keep(); route(); });
+    $$("textarea[data-j]").forEach((x, i) => { x.value = vals[i]; x.addEventListener("input", () => { vals[i] = x.value; keep(); }); });
+    $$("[data-jk]").forEach((b) => b.addEventListener("click", () => {
+      const j = +b.dataset.jk, q = it.parts[j], paid = usedJ >= freeJ;
+      if (paid && !b.dataset.sure) { b.dataset.sure = 1; b.classList.add("warn"); toast(cface("fikir") + L("Talian hayat: klu ini menolak 1 markah untuk bahagian ini. Ketik sekali lagi untuk guna.", "Lifeline: this clue takes 1 mark off this part. Tap again to use it.")); return; }
+      const sc = q.scheme[hints[j].length], words = String(sc).split(" "); hints[j].push({ text: words.slice(0, Math.min(4, Math.max(2, Math.ceil(words.length / 3)))).join(" ") + " …", paid }); usedJ++; snd("tap"); keep(); paint();
+    }));
+    if ($("#later")) $("#later").addEventListener("click", () => { keep(); c.flow.jawabSkip = 1; save(); runNew(id); });
+    $("#sch").addEventListener("click", scheme);
+  };
+  const scheme = () => {
+    keep();
+    view.innerHTML = '<div style="max-width:680px;margin:0 auto">' + head(k.title, L("Skema", "Scheme"), inFlow ? 4 : null) + '<p class="small muted">' + L("Banding jawapan kamu dengan skema. Satu markah setiap isi yang betul, had ikut markah bahagian.", "Compare your answer with the scheme. One mark per correct point, capped per part.") + "</p>" +
+      it.parts.map((q, j) => '<div class="card" style="margin-bottom:10px"><b>' + esc(q.q) + ' <span class="chip">' + q.m + "</span></b>" + mine(vals[j]) + '<span class="small muted">' + L("Skema", "Scheme") + "</span>" + q.scheme.map((s, i) => '<label class="check"><input type="checkbox" data-j="' + j + '" data-i="' + i + '"' + (ticks.has(j + ":" + i) ? " checked" : "") + "><span>" + esc(s) + "</span></label>").join("") + "</div>").join("") +
+      '<div class="cta row"><button class="btn ghost" id="edit">' + L("Sunting jawapan", "Edit answer") + '</button><button class="btn" style="flex:1" id="tot">' + L("Kira markah", "Total") + "</button></div></div>";
+    $("#bk").addEventListener("click", paint); $("#edit").addEventListener("click", paint); window.scrollTo(0, 0);
+    $$("input[data-i]").forEach((x) => x.addEventListener("change", () => { const key = x.dataset.j + ":" + x.dataset.i; if (x.checked) ticks.add(key); else ticks.delete(key); }));
     $("#tot").addEventListener("click", () => {
       let tot = 0; it.parts.forEach((q, j) => { const cost = hints[j].filter((h) => h.paid).length; tot += Math.max(0, Math.min(q.m, $$('input[data-j="' + j + '"]:checked').length) - cost); });
-      const best = c.jawabBest || 0, xp = tot > best ? JE.xpJawab(tot) - JE.xpJawab(best) : 0;
-      c.jawabBest = Math.max(best, tot); c.jawabLog = (c.jawabLog || []).concat([{ date: today(), marks: tot }]); ledger("jawab", xp, id); save();
+      const best = c.jawabBest || 0, xp = tot > best ? JE.xpJawab(tot) - JE.xpJawab(best) : 0, rec = { date: today(), marks: tot };
+      if (vals.some((v) => v.trim())) rec.ans = vals.map((v) => v.trim());
+      // a valid submission: only now do the best mark, the XP and the study day change, and the draft is cleared
+      c.jawabBest = Math.max(best, tot); c.jawabLog = (c.jawabLog || []).concat([rec]); ledger("jawab", xp, id); draftDel(dk); noteDay(); save();
       view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><div class="big">' + tot + " / " + it.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP: belum melepasi markah terbaik (" + best + ").", "No XP: not above your best (" + best + ").")) + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
       $("#nx").addEventListener("click", () => { if (inFlow) runNew(id); else route(); });
     });
-  });
   };
   paint();
 }
@@ -1048,7 +1140,7 @@ function runKilat() {
     }));
   };
   const fin = () => {
-    stopTimer(); S.kilat.push({ date: today(), right, total: n, miss }); markDone("kilat"); save();
+    stopTimer(); S.kilat.push({ date: today(), right, total: n, miss }); markDone("kilat"); if (n) noteDay(); save();
     view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result">' + cikgu(n && right / n >= 0.8 ? "tepuk" : "kad", "end-av") + '<h2>Kilat</h2><div class="big">' + right + " / " + n + '</div><p class="muted">' + L("Pemanasan sahaja; tiada XP.", "Warm-up only; no XP.") + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
     $("#nx").addEventListener("click", () => { location.hash = "hari-ini"; route(); });
   };
@@ -1057,30 +1149,49 @@ function runKilat() {
 
 /* Finale: one 20-mark essay per chapter, Fakta–Huraian–Contoh scaffold, marked with a parent (PIN confirms) */
 function runBoss(chId) {
-  const p = PACKS[chId], B = p.boss[0];
-  view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Finale · Bab " + p.chapter.no, B.marks + " " + L("markah · ~30 min", "marks · ~30 min")) +
-    '<div class="card" style="border-color:var(--coral)">' + B.parts.map((q, j) => '<p style="margin:14px 0 6px"><b>' + esc(q.q) + '</b> <span class="chip">' + q.m + '</span></p><div data-part="' + j + '"><div class="fhc"><label>Fakta</label><textarea></textarea><label>Huraian</label><textarea></textarea><label>Contoh</label><textarea></textarea></div></div><button class="btn ghost" data-add="' + j + '">+ ' + L("tambah isi", "add point") + "</button>").join("") +
-    '<p class="small muted" style="margin-top:14px">' + L("Tulis atas kertas, ambil gambar dan semak dengan skema bersama ibu atau ayah.", "Write on paper, photograph it, and mark it against the scheme with a parent.") + '</p><label class="btn ghost file">' + L("Ambil gambar", "Photo") + '<input type="file" accept="image/*" id="bph"></label> <span id="bphs" class="small muted"></span></div>' +
-    '<div class="cta"><button class="btn boss wide" id="sch">' + L("Semak skema", "Check scheme") + "</button></div></div>";
-  bindBack();
-  let photoId = null;
-  $$("[data-add]").forEach((b) => b.addEventListener("click", () => { $('[data-part="' + b.dataset.add + '"]').insertAdjacentHTML("beforeend", '<div class="fhc"><label>Fakta</label><textarea></textarea><label>Huraian</label><textarea></textarea><label>Contoh</label><textarea></textarea></div>'); }));
-  $("#bph").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; photoId = "boss-" + chId + "-" + Date.now(); await putImg(photoId, await shrink(f, 1400, "image/jpeg", 0.75)); $("#bphs").textContent = L("Gambar disimpan", "Photo saved"); });
-  $("#sch").addEventListener("click", () => {
+  const p = PACKS[chId], B = p.boss[0], dk = "boss:" + chId, d0 = draftGet(dk) || {}, row = () => ({ f: "", h: "", c: "" });
+  /* the essay points and the photo are kept as a draft until a parent confirms the marks, so nothing is lost by leaving or by opening the scheme */
+  const parts = B.parts.map((_, j) => (d0.parts && d0.parts[j] && d0.parts[j].length ? d0.parts[j].map((r) => Object.assign(row(), r)) : [row()])), ticks = new Set(); let photoId = d0.photoId || null;
+  const filled = (r) => (r.f + r.h + r.c).trim(), any = () => parts.some((rs) => rs.some(filled)), resumed = any() || !!photoId;
+  const keep = () => { if (any() || photoId) draftSet(dk, { parts: parts.map((rs) => rs.map((r) => Object.assign({}, r))), photoId }); else draftDel(dk); };
+  const FHC = [["f", "Fakta"], ["h", "Huraian"], ["c", "Contoh"]];
+  const paint = () => {
+    view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Finale · Bab " + p.chapter.no, B.marks + " " + L("markah · ~30 min", "marks · ~30 min")) +
+      (resumed ? '<p class="small draftnote">' + L("Draf kamu dipulihkan. Sambung dari sini.", "Your draft is back. Carry on from here.") + "</p>" : "") +
+      '<div class="card" style="border-color:var(--coral)">' + B.parts.map((q, j) => '<p style="margin:14px 0 6px"><b>' + esc(q.q) + '</b> <span class="chip">' + q.m + "</span></p>" +
+        parts[j].map((r, i) => '<div class="fhc">' + FHC.map(([key, lab]) => "<label>" + lab + '</label><textarea data-p="' + j + '" data-r="' + i + '" data-k="' + key + '"></textarea>').join("") + "</div>").join("") +
+        '<button class="btn ghost" data-add="' + j + '">+ ' + L("tambah isi", "add point") + "</button>").join("") +
+      '<p class="small muted" style="margin-top:14px">' + L("Tulis di sini atau atas kertas (ambil gambar), kemudian semak dengan skema bersama ibu atau ayah. Draf disimpan sendiri.", "Write here or on paper (photograph it), then mark it against the scheme with a parent. The draft saves itself.") + '</p><label class="btn ghost file">' + L("Ambil gambar", "Photo") + '<input type="file" accept="image/*" id="bph"></label> <span id="bphs" class="small muted">' + (photoId ? L("Gambar disimpan", "Photo saved") : "") + "</span></div>" +
+      '<div class="cta"><button class="btn boss wide" id="sch">' + L("Semak skema", "Check scheme") + "</button></div></div>";
+    bindBack(() => { keep(); route(); });
+    $$("textarea[data-p]").forEach((x) => { const r = parts[+x.dataset.p][+x.dataset.r]; x.value = r[x.dataset.k]; x.addEventListener("input", () => { r[x.dataset.k] = x.value; keep(); }); });
+    $$("[data-add]").forEach((b) => b.addEventListener("click", () => { parts[+b.dataset.add].push(row()); const y = scrollY; paint(); window.scrollTo(0, y); }));
+    $("#bph").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; photoId = "boss-" + chId + "-" + Date.now(); await putImg(photoId, await shrink(f, 1400, "image/jpeg", 0.75)); keep(); $("#bphs").textContent = L("Gambar disimpan", "Photo saved"); });
+    $("#sch").addEventListener("click", scheme);
+  };
+  const mine = (rs) => { const got = rs.filter(filled); return '<div class="mine"><span class="small muted">' + L("Jawapan saya", "My answer") + "</span>" + (got.length ? got.map((r) => "<p>" + FHC.filter(([key]) => r[key].trim()).map(([key, lab]) => "<b>" + lab + ":</b> " + esc(r[key].trim()).replace(/\n/g, "<br>")).join("<br>") + "</p>").join("") : '<p><i class="muted">' + L("Tiada jawapan ditaip. Semak jawapan atas kertas atau gambar.", "Nothing typed. Check the answer on paper or in the photo.") + "</i></p>") + "</div>"; };
+  const scheme = async () => {
+    keep(); const im = await getImg(photoId);
     view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Finale · " + L("Skema", "Scheme"), L("Fakta 1 markah, huraian 1 markah; contoh menguatkan huraian", "Fact 1 mark, explanation 1 mark; examples support")) +
-      B.parts.map((q, j) => '<div class="card" style="margin-bottom:10px"><b>' + esc(q.q) + ' <span class="chip">' + q.m + "</span></b>" + q.scheme.map((s) => '<label class="check"><input type="checkbox" data-j="' + j + '"><span><b>' + esc(s[0]) + "</b></span></label>" + '<label class="check sub"><input type="checkbox" data-j="' + j + '"><span>' + L("Huraian: ", "Explanation: ") + esc(s[1]) + (s[2] ? " <i>(" + esc(s[2]) + ")</i>" : "") + "</span></label>").join("") + "</div>").join("") +
-      '<div class="cta"><button class="btn boss wide" id="tot">' + L("Ibu/ayah sahkan markah", "Parent confirms marks") + "</button></div></div>";
-    bindBack();
+      (im ? '<img class="photo" style="margin-bottom:10px" src="' + im + '" alt="' + L("gambar jawapan", "answer photo") + '">' : "") +
+      B.parts.map((q, j) => '<div class="card" style="margin-bottom:10px"><b>' + esc(q.q) + ' <span class="chip">' + q.m + "</span></b>" + mine(parts[j]) + '<span class="small muted">' + L("Skema", "Scheme") + "</span>" +
+        q.scheme.map((s, i) => '<label class="check"><input type="checkbox" data-j="' + j + '" data-i="' + i + 'f"' + (ticks.has(j + ":" + i + "f") ? " checked" : "") + "><span><b>" + esc(s[0]) + "</b></span></label>" + '<label class="check sub"><input type="checkbox" data-j="' + j + '" data-i="' + i + 'h"' + (ticks.has(j + ":" + i + "h") ? " checked" : "") + "><span>" + L("Huraian: ", "Explanation: ") + esc(s[1]) + (s[2] ? " <i>(" + esc(s[2]) + ")</i>" : "") + "</span></label>").join("") + "</div>").join("") +
+      '<div class="cta row"><button class="btn ghost" id="edit">' + L("Sunting jawapan", "Edit answer") + '</button><button class="btn boss" style="flex:1" id="tot">' + L("Ibu/ayah sahkan markah", "Parent confirms marks") + "</button></div></div>";
+    $("#bk").addEventListener("click", paint); $("#edit").addEventListener("click", paint); window.scrollTo(0, 0);
+    $$("input[data-i]").forEach((x) => x.addEventListener("change", () => { const key = x.dataset.j + ":" + x.dataset.i; if (x.checked) ticks.add(key); else ticks.delete(key); }));
     $("#tot").addEventListener("click", () => {
       let tot = 0; B.parts.forEach((q, j) => { tot += Math.min(q.m, $$('input[data-j="' + j + '"]:checked').length); });
       askPin(() => {
-        const b = S.boss[chId] = S.boss[chId] || { best: null, log: [] }, best = b.best || 0, xp = tot > best ? JE.xpBoss(tot) - JE.xpBoss(best) : 0;
-        b.best = Math.max(best, tot); b.log.push({ date: today(), marks: tot, photoId, verified: true }); ledger("boss", xp, chId); markDone("boss:" + chId); save();
+        const b = S.boss[chId] = S.boss[chId] || { best: null, log: [] }, best = b.best || 0, xp = tot > best ? JE.xpBoss(tot) - JE.xpBoss(best) : 0, rec = { date: today(), marks: tot, photoId, verified: true };
+        if (any()) rec.ans = parts.map((rs) => rs.filter(filled).map((r) => Object.assign({}, r)));
+        // a valid submission: only now do the best mark, the XP and the study day change, and the draft is cleared
+        b.best = Math.max(best, tot); b.log.push(rec); ledger("boss", xp, chId); markDone("boss:" + chId); draftDel(dk); noteDay(); save();
         view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><h2>Finale · Bab ' + p.chapter.no + '</h2><div class="big">' + tot + " / " + B.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP baharu (terbaik: " + best + ").", "No new XP (best: " + best + ").")) + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
         $("#nx").addEventListener("click", () => { location.hash = "hari-ini"; route(); });
       }, L("Ibu atau ayah: masukkan PIN untuk mengesahkan markah Finale.", "Parent: enter the PIN to confirm the Finale marks."));
     });
-  });
+  };
+  paint();
 }
 
 /* =====================================================================
@@ -1103,7 +1214,7 @@ async function cardSheet(id) {
   const k = CARDS[id], c = S.cards[id] || {}, im = await getImg(c.drawingId);
   modal("<h2>" + esc(k.title) + "</h2>" + stLabel(status(id)) + (c.due ? ' <span class="chip">' + L("Ulang: ", "Due: ") + esc(c.due) + "</span>" : "") +
     (im ? '<img class="photo" style="margin-top:10px;max-height:none;width:100%" src="' + im + '" alt="">' : "") +
-    '<h3 style="margin-top:14px">' + L("12 fakta", "12 facts") + '</h3><ol class="small" style="padding-left:1.4em">' + k.facts.map((f) => "<li>" + esc(f.text) + "</li>").join("") + "</ol>" +
+    '<h3 style="margin-top:14px">' + k.facts.length + L(" fakta", " facts") + '</h3><ol class="small" style="padding-left:1.4em">' + k.facts.map((f) => "<li>" + esc(f.text) + "</li>").join("") + "</ol>" +
     ((c.attempts || []).length ? "<h3>" + L("Rekod Ingat", "Recall log") + "</h3><p class='small'>" + c.attempts.map((a) => esc(a.date) + ": " + a.c + "/" + a.n + (a.early ? " (" + L("awal", "early") + ")" : "")).join(" · ") + "</p>" : "") +
     (learned(id) && c.jawabBest == null ? '<button class="btn ghost wide" id="jw">' + L("Jawab soalan struktur", "Answer the structured item") + "</button>" : learned(id) ? '<button class="btn ghost wide" id="jw">' + L("Jawab semula (terbaik ", "Answer again (best ") + c.jawabBest + "/10)</button>" : ""));
   if ($("#jw")) $("#jw").addEventListener("click", () => { closeModal(); stepJawab(id, false); });
@@ -1146,7 +1257,7 @@ let parentOK = false;
 async function viewParent() {
   if (!parentOK) { view.innerHTML = '<p class="muted">' + L("Perlu PIN.", "PIN required.") + "</p>"; askPin(() => { parentOK = true; viewParent(); }, L("Masukkan PIN ibu bapa.", "Enter the parent PIN.")); return; }
   const act = activeDays(), w = weekDays(), n = w.filter((x) => act.has(x)).length, R = JE.retention(S.cards), b = brightness();
-  const unver = []; Object.values(S.cards).forEach((c) => (c.attempts || []).forEach((a, i) => { if (a.photoId && !a.verified) unver.push([c.cardId, i, a]); }));
+  const unver = []; Object.values(S.cards).forEach((c) => (c.attempts || []).forEach((a, i) => { if ((a.photoId || a.typed) && !a.verified) unver.push([c.cardId, i, a]); }));
   const drawT = Object.values(S.cards).map((c) => c.flow && c.flow.drawSec).filter((x) => x != null).sort((a, b2) => a - b2), med = drawT.length ? drawT[Math.floor(drawT.length / 2)] / 60 : null;
   const sug = [];
   if ((R[0] != null && R[0] < 0.6) || (R[1] != null && R[1] < 0.6)) sug.push(L("R1 atau R2 bawah 60%: kecilkan kad ke 8–10 fakta, atau kuatkan Lukis.", "R1 or R2 below 60%: cut cards to 8–10 facts."));
@@ -1162,7 +1273,7 @@ async function viewParent() {
     (sug.length ? '<div class="card" style="margin-top:12px"><b>' + L("Cadangan", "Suggestions") + "</b><ul>" + sug.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
     "<h2 style='margin-top:20px'>" + L("Markah sekolah (ukuran utama)", "School marks (primary outcome)") + '</h2><div class="row"><input type="text" id="smd" placeholder="' + L("Ujian / tarikh", "Test / date") + '" style="max-width:200px"><input type="number" id="sk1" placeholder="K1 /40" style="max-width:110px"><input type="number" id="sk2" placeholder="K2 /100" style="max-width:120px"><button class="btn ghost" id="sma">' + L("Tambah", "Add") + "</button></div>" +
     (S.profile.schoolMarks.length ? "<table style='margin-top:8px'><tr><th>" + L("Ujian", "Test") + "</th><th>K1</th><th>K2</th></tr>" + S.profile.schoolMarks.map((m) => "<tr><td>" + esc(m.label) + "</td><td class='n'>" + esc(m.k1) + "</td><td class='n'>" + esc(m.k2) + "</td></tr>").join("") + "</table>" : "") +
-    "<h2 style='margin-top:20px'>" + L("Untuk disahkan: ", "To verify: ") + unver.length + " " + L("gambar", "photos") + '</h2><p class="small muted">' + L("Sasaran: semak lebih kurang 1 daripada 5.", "Aim to check about 1 in 5.") + '</p><div id="ver" class="stack"></div>' +
+    "<h2 style='margin-top:20px'>" + L("Untuk disahkan: ", "To verify: ") + unver.length + " " + L("percubaan", "attempts") + (unver.some((u) => !u[2].photoId) ? " · " + unver.filter((u) => !u[2].photoId).length + L(" tanpa foto", " without a photo") : "") + '</h2><p class="small muted">' + L("Sasaran: semak lebih kurang 1 daripada 5.", "Aim to check about 1 in 5.") + '</p><div id="ver" class="stack"></div>' +
     "<h2 style='margin-top:20px'>" + L("Semakan fakta (halaman buku teks)", "Fact audit (textbook pages)") + '</h2><p class="small muted">' + withPage + " / " + allFacts.length + L(" fakta ada halaman. Tiada fakta patut digunakan tanpa disemak dengan buku teks.", " facts have a page. No fact should be used unchecked.") + '</p><details><summary class="btn ghost">' + L("Buka senarai", "Open list") + "</summary><table style='margin-top:8px'><tr><th>Kad</th><th>Fakta</th><th>" + L("Hlm", "Page") + "</th></tr>" + allFacts.map(([k, f]) => "<tr><td class='small'>" + esc(k.id.replace(/^t(\d)-/, "T$1 ")) + " " + f.id + "</td><td class='small'>" + esc(f.text) + "</td><td><input type='number' data-pg='" + k.id + ":" + f.id + "' value='" + (factPage(k.id, f) != null ? factPage(k.id, f) : "") + "'></td></tr>").join("") + "</table></details>" +
     "<h2 style='margin-top:20px'>" + L("Teach-back (Malam Arkib)", "Teach-back night") + '</h2><p class="small muted">' + L("10 minit seminggu. Dia terangkan satu kad dari lukisannya. Tanya \"kenapa?\" dan \"lepas tu?\" sahaja.", "10 minutes weekly. He explains one card from his drawing. Ask only \"why?\" and \"then what?\".") + "</p><ul>" + Object.values(PACKS).flatMap((p) => p.teach).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" +
     "<h2 style='margin-top:20px'>" + L("Tahap panduan", "Guidance level") + "</h2><p class='small muted'>" + L("Ikut level: Level 1–3 panduan penuh (pelan lukisan, idea ikon, 3 klu percuma), Level 4–6 separa (1 klu percuma), Level 7+ ringan (tiada klu percuma). Klu tambahan ialah talian hayat: fakta dikira separuh, atau −1 markah dalam Jawab. Sekarang: ", "By level: 1–3 full (drawing plan, icon ideas, 3 free clues), 4–6 partial (1 free clue), 7+ light (no free clues). Extra clues are a lifeline: the fact counts half, or −1 mark in Jawab. Now: ") + esc(tierName(tier())) + '</p><select id="gt" style="max-width:280px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)">' + [["auto", L("Ikut level (cadangan)", "By level (recommended)")], ["0", tierName(0)], ["1", tierName(1)], ["2", tierName(2)]].map(([v, n]) => '<option value="' + v + '"' + (String(S.profile.guideTier || "auto") === v ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select>" +
@@ -1175,7 +1286,7 @@ async function viewParent() {
   const ver = $("#ver");
   for (const [cid, i, a] of unver.slice(-6).reverse()) {
     const im = await getImg(a.photoId);
-    ver.insertAdjacentHTML("beforeend", '<div class="card"><b>' + esc(CARDS[cid] ? CARDS[cid].title : cid) + "</b> · " + esc(a.date) + " · " + a.c + "/" + a.n + (im ? '<img class="photo" style="margin-top:8px" src="' + im + '" alt="">' : "") + '<div class="row" style="margin-top:8px"><button class="btn ghost" data-v="' + cid + "|" + i + '">' + L("Sah", "Verified") + "</button></div></div>");
+    ver.insertAdjacentHTML("beforeend", '<div class="card"><b>' + esc(CARDS[cid] ? CARDS[cid].title : cid) + "</b> · " + esc(a.date) + " · " + a.c + "/" + a.n + (im ? '<img class="photo" style="margin-top:8px" src="' + im + '" alt="">' : a.typed ? ' <span class="chip st-amber">' + L("tanpa foto", "no photo") + '</span><p class="small typedproof">' + esc(a.typed).replace(/\n/g, "<br>") + "</p>" : "") + '<div class="row" style="margin-top:8px"><button class="btn ghost" data-v="' + cid + "|" + i + '">' + L("Sah", "Verified") + "</button></div></div>");
   }
   $$("[data-v]").forEach((x) => x.addEventListener("click", () => { const [cid, i] = x.dataset.v.split("|"); S.cards[cid].attempts[+i].verified = true; save(); viewParent(); }));
   $("#gsv").addEventListener("click", async () => { S.profile.guruOn = $("#gon").checked; S.profile.guruEndpoint = $("#gep").value.trim(); S.profile.guruCode = $("#gcd").value.trim(); save(); G.health = null; const h = await guruHealth(); $("#gtest").textContent = !S.profile.guruOn ? L("Mod luar talian.", "Offline mode.") : h.ai ? L("Bersambung: AI hidup.", "Connected: AI is on.") : h.why === "nokey" ? L("Worker dijumpai, tetapi AI belum dihidupkan untuk JEJAK.", "Worker found, but the AI is not switched on for JEJAK.") : L("Worker tidak dapat dihubungi.", "Worker unreachable."); });
@@ -1194,7 +1305,9 @@ function testbar() { const o = S.profile.testOffset || 0, el = $("#testbar"); el
 async function backupText() {
   const keys = (await store.keys()).filter((k) => String(k).indexOf("img:") === 0).sort(), images = {};
   for (const k of keys) images[k.slice(4)] = await store.get(k);
-  return JSON.stringify({ schema: "jejak-backup/1", state: S, images });
+  const out = { schema: "jejak-backup/1", state: S, images }, dkeys = (await store.keys()).filter((k) => String(k).indexOf("draft:") === 0).sort();
+  if (dkeys.length) { out.drafts = {}; for (const k of dkeys) out.drafts[k] = await store.get(k); }
+  return JSON.stringify(out);
 }
 async function exportBackup() {
   clearTimeout(saveT); await store.set("state", S);
@@ -1211,7 +1324,8 @@ async function importBackup(file) {
     if (o.schema !== "jejak-backup/1" || !o.state || !o.state.profile) throw new Error("schema");
     for (const k of await store.keys()) await store.del(k); for (const k in IMG) delete IMG[k];
     for (const id of Object.keys(o.images || {})) await putImg(id, o.images[id]);
-    S = o.state; await store.set("state", S); toast(L("Sandaran dipulihkan", "Backup restored")); testbar(); route();
+    for (const k of Object.keys(o.drafts || {})) await store.set(k, o.drafts[k]);
+    S = o.state; ["days", "practice"].forEach((key) => { if (!Array.isArray(S[key])) S[key] = []; }); if (!S.drafts) S.drafts = {}; await store.set("state", S); toast(L("Sandaran dipulihkan", "Backup restored")); testbar(); route();
   } catch (e) { toast(L("Fail sandaran tidak sah", "Invalid backup file")); }
 }
 window.__jejak = { backupText, importBackup, get S() { return S; }, async setOffset(n) { S.profile.testOffset = n; await store.set("state", S); testbar(); route(); } }; // test hook (no network, no data leaves)
@@ -1243,6 +1357,7 @@ window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_C
 /* ---------------- router + boot ---------------- */
 function route() {
   stopTimer();
+  if (flushDraft) { const f = flushDraft; flushDraft = null; f(); }
   if (MOD && (location.hash || "#utama").slice(1) !== "hari-ini") MOD = null;
   const h = (location.hash || "#utama").slice(1);
   $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === h || (h === "ibu-bapa" && a.dataset.r === "saya") || (["hari-ini", "baca", "jawab", "main", "kbat"].includes(h) && a.dataset.r === "utama")));
@@ -1252,6 +1367,8 @@ function route() {
   if (h === "hari-ini") viewHari(); else if (h === "galeri") viewGaleri(); else if (h === "saya") viewSaya(); else if (h === "ibu-bapa") viewParent(); else if (h === "peta") viewPeta(); else if (h === "guru") viewGuru(); else if (h === "baca") viewBaca(); else if (h === "jawab") viewJawab(); else if (h === "main") viewMain(); else if (h === "kbat" && window.KBAT) window.KBAT.view(); else viewUtama();
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+/* the app going to the background (home button, another tab, screen off) must not lose work: write the drawing draft and the state now */
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (flushDraft) flushDraft(); clearTimeout(saveT); store.set("state", S); } });
 applyPrefs();
 $("#btn-theme").addEventListener("click", () => { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; prefs.save(); applyPrefs(); if ($("#map")) drawMap(); });
 $("#btn-lang").addEventListener("click", () => { prefs.lang = prefs.lang === "ms" ? "en" : "ms"; prefs.save(); applyPrefs(); route(); });

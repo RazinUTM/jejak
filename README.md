@@ -33,6 +33,23 @@ State and images live in IndexedDB on the device; data leaves only through the m
 - Boss marks are saved only after the parent PIN is entered ("marked with the parent").
 - Susun uses tap-to-place instead of drag (more reliable on phones).
 
+## Work that is not lost, and fair credit (8 Dec 2026)
+
+First group of the owner's improvement brief: things that could discourage the pupil.
+
+- **Drafts.** A half-finished Jawab answer, Finale essay or drawing survives leaving the screen, closing the app and reloading.
+  - Jawab and Finale text (with the clues already used and the Finale photo) is kept in `S.drafts` under `jawab:<card>` and `boss:<chapter>`.
+  - Drawing strokes are large, so they live under their own IndexedDB key `draft:lukis:<card>`; `S.drafts` only indexes them. The fact ticks and the remaining drawing time were already in the state, so drawing, ticks and clock come back together.
+  - The scheme screen shows **Jawapan saya** above each part, with a way back to edit. Best mark, XP and the study day change only at a valid submission ("Kira markah", or the parent's PIN for the Finale); the draft is cleared then. Submitted text is kept in the log (`ans`).
+  - The backup file carries drawing drafts under `drafts` only when there are any, so the export → import → export round trip stays byte-identical.
+- **Ingat is stable.** One attempt has one clock and one set of ticks: opening a clue or changing the photo no longer resets them.
+  - *No camera?* The pupil may type what he remembers instead; the text (at least 30 characters) opens the checklist, is saved as `typed` on the attempt in place of `photoId`, and appears in the parent's verification list marked "tanpa foto". This relaxes the proposal's photo gate; remove the `#nocam` button to restore it.
+- **Study days.** `activeDays()` now counts a date once when any activity was finished on it: objective practice, a game, Kilat, Lukis, Susun, Ingat, Jawab or the Finale (`S.days`). For records written before this change it also reads every dated record they already hold (attempts, Jawab and Finale logs, Kilat, the XP ledger). Spaced review and XP are untouched.
+- **Practice results lead somewhere.** The result names at most two cards to read again ("Baca kad ini" opens that card and returns to the same result) and offers "Cuba soalan yang tersilap". Missed card and question ids are logged once in `S.practice`; a retry adds no second record. A perfect score offers the next activity.
+- **Fair counts and dates.**
+  - Card counts come from the pack (Lukis "Kad 1/4", Finale and Peta texts for the four-card chapters).
+  - A date is only as precise as what is shown (`span()`): "1946" covers the year, "Apr 1946" the month, "abad ke-15" the century. The games (Susun Masa, Padan Tarikh) only draw events that can be told apart by the date shown; Susun inside a card accepts either order for two events whose shown dates overlap.
+
 ## v3 (7 Dec 2026): modern look and GURU-AI
 
 - **Look**: light-first (dark one tap away), a gradient hero on the new Home tab with search across the cards, today's mission card, a carousel of territory cards, round gradient icon tiles, and a bottom bar of five with a raised GURU-AI button in the middle. The map, flows, scheduler and XP are unchanged; acceptance 8.3 still passes (70/130 XP, backup round trip, no page errors).
