@@ -277,7 +277,7 @@ async function viewUtama() {
     '<div class="sec-h"><h2>' + L("Teroka", "Explore") + "</h2><span class='small muted'>" + b.pct + L("% peta cerah", "% of map bright") + "</span></div>" +
     '<div class="tiles">' + [
       ["hari", "#hari-ini", L("Hari Ini", "Today"), "t-y"], ["kilat", "kilat", "Kilat", "t-g"], ["peta", "#peta", L("Peta Masa", "Time Map"), "t-b"],
-      ["galeri", "#galeri", L("Galeri", "Gallery"), "t-p"], ["boss", "boss", "Boss", "t-r"], ["guru", "#guru", "GURU-AI", "t-t"]
+      ["galeri", "#galeri", L("Galeri", "Gallery"), "t-p"], ["boss", "boss", "Finale", "t-r"], ["guru", "#guru", "GURU-AI", "t-t"]
     ].map(([k, href, lab, tc]) => (href[0] === "#" ? '<a class="tile2" href="' + href + '">' : '<button class="tile2" data-go="' + href + '">') + (k === "guru" ? '<span class="tic3 tg">' + cikgu("phone") + "</span>" : '<span class="tic3">' + ic3(k) + "</span>") + "<span>" + lab + "</span>" + (href[0] === "#" ? "</a>" : "</button>")).join("") + "</div>" +
     '<div class="card">' + weekHTML() + "</div></div>";
   let car = "";
@@ -298,7 +298,7 @@ async function viewUtama() {
   $$("[data-ch]").forEach((x) => x.addEventListener("click", () => chapterSheet(x.dataset.ch)));
   $$("[data-go]").forEach((x) => x.addEventListener("click", () => {
     if (x.dataset.go === "kilat") { if (Object.keys(CARDS).some((id) => learned(id) && CARDS[id].mcq.length)) runKilat(); else toast(L("Kilat dibuka selepas kad pertama.", "Kilat opens after your first card.")); }
-    else if (hasBoss) chapterSheet(hasBoss.chapter.id); else toast(L("Boss dibuka selepas ketiga-tiga kad satu bab.", "The Boss opens after all three cards of a chapter."));
+    else if (hasBoss) chapterSheet(hasBoss.chapter.id); else toast(L("Finale dibuka selepas ketiga-tiga kad satu bab.", "The Finale opens after all three cards of a chapter."));
   }));
   const sr = $("#srch"), box = $("#sres");
   sr.addEventListener("input", () => {
@@ -621,7 +621,7 @@ function chapterSheet(chId) {
   modal('<span class="chip">T' + p.chapter.form + " · Bab " + p.chapter.no + " · " + esc(p.chapter.era) + "</span><h2 style='margin-top:8px'>" + esc(p.chapter.title) + "</h2>" +
     '<div class="stack">' + p.cards.map((c) => '<div class="row" style="justify-content:space-between"><span><b>' + esc(c.title) + '</b><br><span class="small muted">' + L("Subtopik ", "Subtopic ") + esc(c.sub) + "</span></span>" + stLabel(status(c.id)) + "</div>" +
       (learned(c.id) ? ["amber", "grey"].includes(status(c.id)) ? '<button class="btn ghost wide" data-rev="' + c.id + '">' + L("Ulang sekarang", "Review now") + "</button>" : "" : canChoose ? '<button class="btn ghost wide" data-new="' + c.id + '">' + L("Pilih kad ini seterusnya", "Make this my next card") + "</button>" : "")).join("") + "</div>" +
-    (allLearned ? '<button class="btn boss wide" style="margin-top:14px" data-boss="' + chId + '">Boss · 20 ' + L("markah", "marks") + "</button>" : '<p class="small muted" style="margin-top:12px">' + L("Boss dibuka selepas ketiga-tiga kad dipelajari.", "The Boss unlocks after all three cards.") + "</p>") +
+    (allLearned ? '<button class="btn boss wide" style="margin-top:14px" data-boss="' + chId + '">Finale · 20 ' + L("markah", "marks") + "</button>" : '<p class="small muted" style="margin-top:12px">' + L("Finale dibuka selepas ketiga-tiga kad dipelajari.", "The Finale unlocks after all three cards.") + "</p>") +
     (canChoose ? "" : '<p class="small muted">' + L("Urutan kad ikut pilihan bab mula. Pilih sendiri kad seterusnya dibuka pada Level 4.", "Cards follow your start chapter. Choosing the next card unlocks at Level 4.") + "</p>"));
   $$("[data-rev]", $("#sheet")).forEach((x) => x.addEventListener("click", () => { closeModal(); runIngat(x.dataset.rev, false); }));
   $$("[data-new]", $("#sheet")).forEach((x) => x.addEventListener("click", () => { S.profile.nextCard = x.dataset.new; save(); closeModal(); location.hash = "hari-ini"; }));
@@ -635,7 +635,7 @@ let mapW = 0; const mapRO = new ResizeObserver(() => { const w = view.clientWidt
 /* Today's work as steps, packed into modules of at most MOD_MAX minutes, in a fixed order for the day:
    warm-up (Kilat + reviews), then the new card in three modules (Hook + Lukis, Susun + Ingat, Jawab).
    Steps finished earlier today stay in the list as done, so the modules do not reshuffle during the day.
-   The Boss is an optional bonus outside the modules. Stopping after any module costs nothing. */
+   The Finale is an optional bonus outside the modules. Stopping after any module costs nothing. */
 const doneToday = (key) => S.today.date === today() && S.today.done.includes(key);
 function stepDone(st) {
   if (st.kind === "kilat") return doneToday("kilat");
@@ -678,7 +678,7 @@ function buildModules() {
   return mods;
 }
 function bossBonus() {
-  return Object.values(PACKS).filter((p) => p.cards.every((c) => learned(c.id)) && !(S.boss[p.chapter.id] && S.boss[p.chapter.id].best != null)).map((p) => ({ key: "boss:" + p.chapter.id, kind: "boss", id: p.chapter.id, title: "Boss · Bab " + p.chapter.no, sub: L("Esei 20 markah, semak bersama ibu atau ayah", "20-mark essay, mark with a parent"), min: MIN.boss }));
+  return Object.values(PACKS).filter((p) => p.cards.every((c) => learned(c.id)) && !(S.boss[p.chapter.id] && S.boss[p.chapter.id].best != null)).map((p) => ({ key: "boss:" + p.chapter.id, kind: "boss", id: p.chapter.id, title: "Finale · Bab " + p.chapter.no, sub: L("Esei 20 markah, semak bersama ibu atau ayah", "20-mark essay, mark with a parent"), min: MIN.boss }));
 }
 /* remaining steps (badge, map card): the modules' unfinished steps */
 function buildQueue() { return buildModules().flatMap((m) => m.items.filter((x) => !x.done)); }
@@ -720,7 +720,7 @@ function breakScreen(m, mods) {
   if (!next && !bossBonus().length) return endScreen();
   view.innerHTML = '<div class="endcard brk">' + ring(doneN / mods.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + doneN + "/" + mods.length + "</text>") +
     cikgu("tepuk", "end-av") + '<h1 class="script">' + L("Syabas!", "Well done!") + "</h1><h2>" + L("Modul " + m.n + " selesai.", "Module " + m.n + " done.") + "</h2>" +
-    '<p class="muted">' + (next ? L("Kerja kamu dah disimpan. Nak rehat dulu pun okay; Modul " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) tunggu bila-bila masa hari ni.", "Your work is saved. Taking a break is fine; Module " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) waits for you any time today.") : L("Semua modul selesai. Boss ialah bonus pilihan.", "All modules done. The Boss is an optional bonus.")) + "</p>" +
+    '<p class="muted">' + (next ? L("Kerja kamu dah disimpan. Nak rehat dulu pun okay; Modul " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) tunggu bila-bila masa hari ni.", "Your work is saved. Taking a break is fine; Module " + next.n + " (" + esc(next.name) + ", ~" + next.left + " min) waits for you any time today.") : L("Semua modul selesai. Finale ialah bonus pilihan.", "All modules done. The Finale is an optional bonus.")) + "</p>" +
     '<div class="stack" style="width:100%;max-width:360px">' + (next ? '<button class="btn wide big3d" id="cont">' + L("Sambung Modul ", "Continue to Module ") + next.n + "</button>" : '<a class="btn wide" href="#hari-ini" id="cont">' + L("Lihat bonus", "See the bonus") + "</a>") +
     '<a class="btn ghost wide" href="#utama" id="rest">' + L("Rehat dulu", "Take a break") + "</a></div></div>";
   fx.pop($(".brk .ring")); snd("ok");
@@ -1030,10 +1030,10 @@ function runKilat() {
   one();
 }
 
-/* Boss: one 20-mark essay per chapter, Fakta–Huraian–Contoh scaffold, marked with a parent (PIN confirms) */
+/* Finale: one 20-mark essay per chapter, Fakta–Huraian–Contoh scaffold, marked with a parent (PIN confirms) */
 function runBoss(chId) {
   const p = PACKS[chId], B = p.boss[0];
-  view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Boss · Bab " + p.chapter.no, B.marks + " " + L("markah · ~30 min", "marks · ~30 min")) +
+  view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Finale · Bab " + p.chapter.no, B.marks + " " + L("markah · ~30 min", "marks · ~30 min")) +
     '<div class="card" style="border-color:var(--coral)">' + B.parts.map((q, j) => '<p style="margin:14px 0 6px"><b>' + esc(q.q) + '</b> <span class="chip">' + q.m + '</span></p><div data-part="' + j + '"><div class="fhc"><label>Fakta</label><textarea></textarea><label>Huraian</label><textarea></textarea><label>Contoh</label><textarea></textarea></div></div><button class="btn ghost" data-add="' + j + '">+ ' + L("tambah isi", "add point") + "</button>").join("") +
     '<p class="small muted" style="margin-top:14px">' + L("Tulis atas kertas, ambil gambar dan semak dengan skema bersama ibu atau ayah.", "Write on paper, photograph it, and mark it against the scheme with a parent.") + '</p><label class="btn ghost file">' + L("Ambil gambar", "Photo") + '<input type="file" accept="image/*" id="bph"></label> <span id="bphs" class="small muted"></span></div>' +
     '<div class="cta"><button class="btn boss wide" id="sch">' + L("Semak skema", "Check scheme") + "</button></div></div>";
@@ -1042,7 +1042,7 @@ function runBoss(chId) {
   $$("[data-add]").forEach((b) => b.addEventListener("click", () => { $('[data-part="' + b.dataset.add + '"]').insertAdjacentHTML("beforeend", '<div class="fhc"><label>Fakta</label><textarea></textarea><label>Huraian</label><textarea></textarea><label>Contoh</label><textarea></textarea></div>'); }));
   $("#bph").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; photoId = "boss-" + chId + "-" + Date.now(); await putImg(photoId, await shrink(f, 1400, "image/jpeg", 0.75)); $("#bphs").textContent = L("Gambar disimpan", "Photo saved"); });
   $("#sch").addEventListener("click", () => {
-    view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Boss · " + L("Skema", "Scheme"), L("Fakta 1 markah, huraian 1 markah; contoh menguatkan huraian", "Fact 1 mark, explanation 1 mark; examples support")) +
+    view.innerHTML = '<div style="max-width:720px;margin:0 auto">' + head("Finale · " + L("Skema", "Scheme"), L("Fakta 1 markah, huraian 1 markah; contoh menguatkan huraian", "Fact 1 mark, explanation 1 mark; examples support")) +
       B.parts.map((q, j) => '<div class="card" style="margin-bottom:10px"><b>' + esc(q.q) + ' <span class="chip">' + q.m + "</span></b>" + q.scheme.map((s) => '<label class="check"><input type="checkbox" data-j="' + j + '"><span><b>' + esc(s[0]) + "</b></span></label>" + '<label class="check sub"><input type="checkbox" data-j="' + j + '"><span>' + L("Huraian: ", "Explanation: ") + esc(s[1]) + (s[2] ? " <i>(" + esc(s[2]) + ")</i>" : "") + "</span></label>").join("") + "</div>").join("") +
       '<div class="cta"><button class="btn boss wide" id="tot">' + L("Ibu/ayah sahkan markah", "Parent confirms marks") + "</button></div></div>";
     bindBack();
@@ -1051,9 +1051,9 @@ function runBoss(chId) {
       askPin(() => {
         const b = S.boss[chId] = S.boss[chId] || { best: null, log: [] }, best = b.best || 0, xp = tot > best ? JE.xpBoss(tot) - JE.xpBoss(best) : 0;
         b.best = Math.max(best, tot); b.log.push({ date: today(), marks: tot, photoId, verified: true }); ledger("boss", xp, chId); markDone("boss:" + chId); save();
-        view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><h2>Boss · Bab ' + p.chapter.no + '</h2><div class="big">' + tot + " / " + B.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP baharu (terbaik: " + best + ").", "No new XP (best: " + best + ").")) + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+        view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><h2>Finale · Bab ' + p.chapter.no + '</h2><div class="big">' + tot + " / " + B.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP baharu (terbaik: " + best + ").", "No new XP (best: " + best + ").")) + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
         $("#nx").addEventListener("click", () => { location.hash = "hari-ini"; route(); });
-      }, L("Ibu atau ayah: masukkan PIN untuk mengesahkan markah Boss.", "Parent: enter the PIN to confirm the Boss marks."));
+      }, L("Ibu atau ayah: masukkan PIN untuk mengesahkan markah Finale.", "Parent: enter the PIN to confirm the Finale marks."));
     });
   });
 }
