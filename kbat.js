@@ -128,11 +128,12 @@ function run(id, from) {
     const opts = st.opts || (st.opts = [item.kata].concat(["nyatakan", "jelaskan", "namakan", "mengapakah", "bagaimanakah", "sejauh"].filter((k) => k !== item.kata && !fold(item.q).includes(fold(KATA[k].w))).slice(0, 3)).sort(() => Math.random() - 0.5));
     const fs = facts();
     shell('<div class="card">' + qHtml(!!st.kata) + "</div>" +
-      '<div class="card" style="margin-top:10px"><b>' + L("Apakah kata tugas soalan ini?", "What is the task word of this question?") + '</b><div class="opts">' + opts.map((k) => '<button class="opt' + (st.kata ? (k === item.kata ? " ok" : k === st.kata ? " no" : "") : "") + '" data-k="' + k + '"' + (st.kata ? " disabled" : "") + ">" + KATA[k].w + "</button>").join("") + "</div>" +
-      (st.kata ? coach(st.kata === item.kata ? "bagus" : "fikir", (st.kata === item.kata ? L("Betul. ", "Right. ") : L("Kata tugasnya ialah ", "The task word is ")) + "<b>" + KATA[item.kata].w + "</b>. " + L(KATA[item.kata].how[0], KATA[item.kata].how[1]) + (item.sasaran ? "<br>" + L("Sasaran soalan sudah digariskan di atas. Jawapan kamu mesti sampai ke situ.", "The target of the question is underlined above. Your answer has to reach it.") : "")) : "") + "</div>" +
+      '<div class="card" style="margin-top:10px"><b>' + L("Apakah kata tugas soalan ini?", "What is the task word of this question?") + '</b><div class="opts">' + opts.map((k) => { const no = (st.kataNo || []).includes(k); return '<button class="opt' + (st.kata && k === item.kata ? " ok" : no ? " no" : "") + '" data-k="' + k + '"' + (st.kata || no ? " disabled" : "") + ">" + KATA[k].w + "</button>"; }).join("") + "</div>" +
+      (!st.kata && (st.kataNo || []).length ? coach("fikir", "<b>" + L("Belum tepat. ", "Not quite. ") + "</b>" + L("Baca soalan sekali lagi: perkataan tanya yang mana menentukan cara menjawab? Cuba pilihan lain.", "Read the question again: which question word decides how to answer? Try another option.")) : "") +
+      (st.kata ? coach(st.kata === item.kata ? "bagus" : "fikir", ((st.kataNo || []).length ? '<span class="fixchip">✓ ' + L("Dibetulkan", "Put right") + "</span> " : "") + (st.kata === item.kata ? L("Betul. ", "Right. ") : L("Kata tugasnya ialah ", "The task word is ")) + "<b>" + KATA[item.kata].w + "</b>. " + L(KATA[item.kata].how[0], KATA[item.kata].how[1]) + (item.sasaran ? "<br>" + L("Sasaran soalan sudah digariskan di atas. Jawapan kamu mesti sampai ke situ.", "The target of the question is underlined above. Your answer has to reach it.") : "")) : "") + "</div>" +
       (st.kata && fs.length ? '<details class="card kb-asas" style="margin-top:10px"><summary>' + L("Ingat semula fakta sejarah", "Recall the history facts") + "</summary><ul>" + fs.map((f) => "<li>" + esc(f.text) + ' <span class="small muted">(' + L("hlm. ", "p. ") + f.page + ")</span></li>").join("") + "</ul></details>" : ""),
       st.kata ? '<button class="btn wide" id="nx">' + L("Seterusnya: tulis point saya", "Next: write my points") + "</button>" : "");
-    $$("[data-k]").forEach((b) => b.addEventListener("click", () => { st.kata = b.dataset.k; a.snd(st.kata === item.kata ? "ok" : "no"); paint(); }));
+    $$("[data-k]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k; if (k === item.kata) { st.kata = k; a.snd("ok"); } else { st.kataNo = (st.kataNo || []).concat([k]); a.snd("no"); } paint(); }));
     if ($("#nx")) $("#nx").addEventListener("click", () => { st.step = 1; paint(); });
   }
 
@@ -244,6 +245,8 @@ function run(id, from) {
     $("#nx").addEventListener("click", () => {
       const ticks = $$("input[data-t]:checked").map((x) => x.dataset.t), miss = ["H", "C", "I"].filter((e) => $$('input[data-t="' + e + '"]:not(:checked)').length);
       const marks = Math.max(0, Math.min(item.marks, ticks.length) - st.paid), K = store(), r = K[item.id] = K[item.id] || { best: 0, log: [] }, best = r.best || 0;
+      if (st.first != null) { r.log = r.log.concat([{ date: a.today(), marks, d2: st.d2.slice(0, 1200), fixed: 1 }]).slice(-4); a.save(); return done(marks, 0, best, miss); }
+      st.first = marks;
       const xp = marks > best ? a.JE.xpJawab(marks) - a.JE.xpJawab(best) : 0;
       r.best = Math.max(best, marks); r.log = r.log.concat([{ date: a.today(), marks, d1: st.d1.slice(0, 600), d2: st.d2.slice(0, 1200), paid: st.paid, baiki: st.baiki, miss }]).slice(-3);
       a.save(); a.ledger("kbat", xp, item.id); done(marks, xp, best, miss);
@@ -251,11 +254,13 @@ function run(id, from) {
   }
   function done(marks, xp, best, miss) {
     const good = marks >= item.marks * 0.75; if (good) { a.snd("ok"); a.fx.confetti(); }
-    a.view.innerHTML = '<div class="kb" style="max-width:640px;margin:0 auto"><div class="card result">' + a.cikgu(good ? "tepuk" : "bagus", "end-av") + '<div class="big">' + marks + " / " + item.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP baharu: belum melepasi markah terbaik (" + best + ").", "No new XP: not above your best (" + best + ").")) + (st.paid ? '<br><span class="small muted">' + L("Talian hayat: −" + st.paid + " markah", "Lifelines: −" + st.paid + " mark" + (st.paid > 1 ? "s" : "")) + "</span>" : "") + "</p></div>" +
+    const fixed = st.first != null && st.fixN;
+    a.view.innerHTML = '<div class="kb" style="max-width:640px;margin:0 auto"><div class="card result">' + a.cikgu(good ? "tepuk" : "bagus", "end-av") + (fixed ? '<span class="fixchip">✓ ' + L("Dibetulkan", "Put right") + "</span>" : "") + '<div class="big">' + marks + " / " + item.marks + "</div><p>" + (fixed ? L("Cubaan pertama: " + st.first + " / " + item.marks + ". Rekod dan XP ikut cubaan pertama.", "First try: " + st.first + " / " + item.marks + ". Records and XP follow the first try.") : xp ? "+" + xp + " XP" : L("Tiada XP baharu: belum melepasi markah terbaik (" + best + ").", "No new XP: not above your best (" + best + ").")) + (st.paid ? '<br><span class="small muted">' + L("Talian hayat: −" + st.paid + " markah", "Lifelines: −" + st.paid + " mark" + (st.paid > 1 ? "s" : "")) + "</span>" : "") + "</p></div>" +
       '<div class="why coachy kb-coach">' + a.cface(miss.length ? "fikir" : "bagus") + "<span>" + (miss.length ? L("Lain kali, beri perhatian kepada <b>" + miss.map((e) => EL[e].n[0]).join(", ") + "</b>. Itu yang membezakan jawapan sederhana dengan jawapan cemerlang.", "Next time, watch your <b>" + miss.map((e) => EL[e].n[1]).join(", ") + "</b>. That is what separates a fair answer from an excellent one.") : L("Semua elemen ada. Cuba soalan seterusnya dengan kurang hint.", "Every element is there. Try the next question with fewer hints.")) + "</span></div>" +
       '<h3 class="kb-h">' + L("Draf 1 dan Draf 2", "Draft 1 and Draft 2") + '</h3><div class="kb-cmp"><div class="card"><span class="chip">Draf 1</span><p class="kb-pre">' + esc(st.d1) + '</p></div><div class="card"><span class="chip">Draf 2</span><p class="kb-pre">' + esc(st.d2) + "</p></div></div>" +
-      '<div class="stack" style="margin-top:16px"><button class="btn wide" id="more">' + L("Soalan KBAT lain", "Another KBAT question") + '</button><button class="btn ghost wide" id="fin">' + L("Selesai", "Done") + "</button></div></div>";
+      '<div class="stack" style="margin-top:16px">' + (marks < item.marks ? '<button class="btn ghost wide" id="fixd">' + L("Baiki Draf 2 sekali lagi", "Improve Draft 2 once more") + "</button>" : "") + '<button class="btn wide" id="more">' + L("Soalan KBAT lain", "Another KBAT question") + '</button><button class="btn ghost wide" id="fin">' + L("Selesai", "Done") + "</button></div></div>";
     window.scrollTo(0, 0);
+    if ($("#fixd")) $("#fixd").addEventListener("click", () => { st.fixN = (st.fixN || 0) + 1; st.step = 4; paint(); window.scrollTo(0, 0); });
     $("#more").addEventListener("click", () => { if ((location.hash || "").slice(1) === "kbat") view(); else location.hash = "kbat"; });
     $("#fin").addEventListener("click", () => { if (from === "hari") { location.hash = "hari-ini"; a.route(); } else location.hash = "utama"; });
   }

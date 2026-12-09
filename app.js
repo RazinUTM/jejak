@@ -249,6 +249,23 @@ const cikgu = (pose, cls, set) => '<img class="cikgu ' + (cls || "") + '" src="i
 const coach = (pose, html, cls) => '<div class="coach ' + (cls || "") + '">' + cikgu(pose) + '<div class="bubble">' + html + "</div></div>";
 const ic3 = (name, cls) => '<img class="ic3 ' + (cls || "") + '" src="img/ic-' + name + '.webp" alt="" decoding="async">';
 const cface = (pose) => '<span class="cface">' + cikgu(pose) + "</span>";
+/* Try again until right (Dr Razin, 9 Dec 2026). A wrong pick is crossed out and the pupil picks again; only the first pick counts for the
+   score and the records, and a question put right after a miss is marked "dibetulkan". btns: the option buttons; isOk(j) says which is right;
+   on.wrong(tries) paints the "try again" box; on.done({ first, fixed, shown }) runs once. Returns reveal(), for a "show me the answer" button. */
+function retryOpts(btns, isOk, on) {
+  let tries = 0, over = false;
+  const finish = (shown) => { over = true; btns.forEach((x, j) => { x.disabled = true; if (isOk(j)) x.classList.add("ok"); }); on.done({ first: tries === 0 && !shown, fixed: tries > 0 && !shown, shown }); };
+  btns.forEach((b, j) => b.addEventListener("click", () => {
+    if (over || b.disabled) return;
+    if (isOk(j)) { fx.pop(b); snd("ok"); finish(false); }
+    else { tries++; b.disabled = true; b.classList.add("no"); fx.shake(b); snd("no"); if (on.wrong) on.wrong(tries); }
+  }));
+  return () => { if (!over) finish(true); };
+}
+const fixChip = () => '<span class="fixchip">✓ ' + L("Dibetulkan", "Put right") + "</span>";
+const tryBox = (extra) => '<div class="why coachy">' + cface("fikir") + "<div><b>" + L("Belum tepat. ", "Not quite. ") + "</b>" + L("Fikir sekali lagi dan cuba pilihan lain.", "Think again and try another option.") + (extra || "") + "</div></div>";
+/* the explanation after a question: right first time, put right after a miss, or shown */
+const afterBox = (r, text) => r.first ? whyBox(true, text) : '<div class="why coachy">' + cface(r.fixed ? "bagus" : "fikir") + "<div>" + (r.fixed ? fixChip() + " " : "<b>" + L("Ini jawapannya. ", "Here is the answer. ") + "</b>") + esc(text) + "</div></div>";
 const whyBox = (ok, text) => '<div class="why coachy">' + cface(ok ? "bagus" : "fikir") + "<div>" + (ok ? "<b>" + L("Betul. ", "Right. ") + "</b>" : "<b>" + L("Hampir. ", "Close. ") + "</b>") + esc(text) + "</div></div>";
 const MOOD_POSE = { "m-baca": "baca", "m-jawab": "tulis", "m-main": "kad" };
 /* a small scene per chapter for the featured cards: hills, a flag and the chapter number (no photos of real people) */
@@ -512,15 +529,16 @@ function viewJawab() {
 /* Objective practice. The result names what to do next: at most two cards to read again (straight to the card, and back to this result)
    and a retry of only the missed questions. A retry never adds a second "done" record; only the first run is logged in S.practice. */
 function runPractice(chId, redo, title) {
-  const pool = redo ? redo.slice() : shuffle(PACKS[chId].cards.flatMap((k) => k.mcq.map((q, j) => ({ k, q, j })))).slice(0, 10); let i = 0, right = 0, logged = false; const wrong = [];
+  const pool = redo ? redo.slice() : shuffle(PACKS[chId].cards.flatMap((k) => k.mcq.map((q, j) => ({ k, q, j })))).slice(0, 10); let i = 0, right = 0, fixed = 0, logged = false; const wrong = [];
   const fin = () => {
     if (!logged) {
       logged = true; noteDay();
-      if (!redo) { S.practice = S.practice || []; S.practice.push({ date: today(), ch: chId, right, total: pool.length, miss: wrong.map((w) => w.k.id + "#" + w.j) }); if (S.practice.length > 200) S.practice = S.practice.slice(-200); save(); }
+      if (!redo) { S.practice = S.practice || []; S.practice.push({ date: today(), ch: chId, right, total: pool.length, fixed, miss: wrong.map((w) => w.k.id + "#" + w.j) }); if (S.practice.length > 200) S.practice = S.practice.slice(-200); save(); }
     }
     const by = {}; wrong.forEach((w) => (by[w.k.id] = (by[w.k.id] || 0) + 1));
     const topics = Object.keys(by).sort((a, b) => by[b] - by[a]).slice(0, 2);
     view.innerHTML = '<div class="endcard brk">' + ring(right / pool.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + right + "/" + pool.length + "</text>") + "<h1>" + (title ? esc(title) + L(" selesai", " done") : redo ? L("Ulangan selesai", "Retry done") : L("Latihan selesai", "Practice done")) + "</h1>" +
+      '<p class="small muted" style="margin:-4px 0 6px">' + L("Skor ikut cubaan pertama", "Score from first tries") + (fixed ? " · " + fixChip().replace("</span>", " " + fixed + "</span>") : "") + "</p>" +
       (wrong.length
         ? '<p class="muted">' + L("Baca semula kad ini dulu, kemudian cuba soalan yang tersilap.", "Read this card again first, then retry the questions you missed.") + '</p><div class="stack" style="width:100%;max-width:400px">' +
           topics.map((cid) => '<div class="card topicrow"><span><b>' + esc(CARDS[cid].title) + '</b><br><span class="small muted">' + by[cid] + L(" soalan tersilap", by[cid] > 1 ? " questions missed" : " question missed") + '</span></span><button class="btn ghost sm" data-read="' + cid + '">' + L("Baca kad ini", "Read this card") + "</button></div>").join("") +
@@ -538,12 +556,15 @@ function runPractice(chId, redo, title) {
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(title || (redo ? L("Soalan yang tersilap", "Missed questions") : L("Latihan objektif", "Objective practice")), (i + 1) + "/" + pool.length + " · " + esc(k.title)) + '<div class="card"><h2 style="margin-top:0">' + esc(q.q) + '</h2><div class="opts">' + opts.map((o, j) => '<button class="opt" data-o="' + j + '">' + "ABCD"[j] + ". " + esc(o.t) + "</button>").join("") + '</div><div id="why"><button class="skb" id="ghint">' + L("Tersekat? Minta satu petunjuk daripada GURU-AI", "Stuck? Ask GURU-AI for one hint") + "</button></div></div></div>";
     bindBack(() => { location.hash = "jawab"; route(); });
     $("#ghint").addEventListener("click", () => openGuru({ card: k.id, kind: "hint", q: q.q, key: q.o[0], from: "jawab", task: L("soalan latihan", "the practice question"), back: ask }));
-    $$(".opt").forEach((b) => b.addEventListener("click", () => {
-      const o = opts[+b.dataset.o]; $$(".opt").forEach((x, j) => { x.disabled = true; if (opts[j].ok) x.classList.add("ok"); }); if (!o.ok) { wrong.push(pool[i]); b.classList.add("no"); fx.shake(b); snd("no"); } else { right++; snd("ok"); fx.pop(b); }
-      $("#why").innerHTML = '<p class="why">' + (o.ok ? L("Betul. ", "Right. ") : L("Belum tepat. ", "Not quite. ")) + esc(q.w || "") + '</p><button class="btn wide" id="nq" style="margin-top:10px">' + (i + 1 < pool.length ? L("Seterusnya", "Next") : L("Lihat skor", "See score")) + "</button>" + (o.ok ? "" : '<button class="btn ghost wide" id="gwhy" style="margin-top:8px">' + L("Tanya GURU-AI kenapa", "Ask GURU-AI why") + "</button>");
-      $("#nq").addEventListener("click", () => { i++; ask(); });
-      if ($("#gwhy")) $("#gwhy").addEventListener("click", () => openGuru({ card: k.id, kind: "why", q: q.q, key: q.o[0], from: "jawab", task: L("latihan", "the practice"), back: () => { i++; ask(); } }));
-    }));
+    const reveal = retryOpts($$(".opt"), (j) => opts[j].ok, {
+      wrong: (n) => { if (n === 1) wrong.push(pool[i]); $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); },
+      done: (r) => {
+        if (r.first) right++; else if (r.fixed) fixed++;
+        $("#why").innerHTML = afterBox(r, q.w || "") + '<button class="btn wide" id="nq" style="margin-top:10px">' + (i + 1 < pool.length ? L("Seterusnya", "Next") : L("Lihat skor", "See score")) + "</button>" + (r.first ? "" : '<button class="btn ghost wide" id="gwhy" style="margin-top:8px">' + L("Tanya GURU-AI kenapa", "Ask GURU-AI why") + "</button>");
+        $("#nq").addEventListener("click", () => { i++; ask(); });
+        if ($("#gwhy")) $("#gwhy").addEventListener("click", () => openGuru({ card: k.id, kind: "why", q: q.q, key: q.o[0], from: "jawab", task: L("latihan", "the practice"), back: () => { i++; ask(); } }));
+      }
+    });
   };
   ask();
 }
@@ -579,7 +600,7 @@ function distinctEvents(chId, n) {
   return out;
 }
 function gameSusun(chId) {
-  const evs = distinctEvents(chId, 5), right = evs.slice().sort(byTime); let pick = [];
+  const evs = distinctEvents(chId, 5), right = evs.slice().sort(byTime); let pick = [], first = null;
   const draw = () => {
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Susun Masa", "Time Line Rush"), L("Ketik peristiwa paling awal dahulu", "Tap the earliest event first")) +
       '<ol class="tl">' + right.map((_, i) => '<li class="' + (pick[i] ? "filled" : "") + '"><div class="slot">' + (pick[i] ? esc(pick[i].label) : L("Kosong", "Empty")) + "</div></li>").join("") + "</ol>" +
@@ -589,13 +610,17 @@ function gameSusun(chId) {
     $$(".ev").forEach((b) => b.addEventListener("click", () => { pick.push(evs[+b.dataset.e]); snd("tap"); draw(); }));
     $("#undo").addEventListener("click", () => { pick.pop(); draw(); });
     $("#chk").addEventListener("click", () => {
-      const pairs = fairPairs(pick);
-      S.games = S.games || {}; S.games.susun = Math.max(S.games.susun || 0, pairs); save(); noteDay();
-      view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Susun Masa", "Time Line Rush"), pairs + "/" + (evs.length - 1) + L(" pasangan betul", " pairs right")) +
+      const pairs = fairPairs(pick), all = pairs === evs.length - 1, isFirst = first == null;
+      if (isFirst) { first = pairs; S.games = S.games || {}; S.games.susun = Math.max(S.games.susun || 0, pairs); save(); noteDay(); } // the best record counts first tries only
+      view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(L("Susun Masa", "Time Line Rush"), first + "/" + (evs.length - 1) + L(" pasangan betul", " pairs right") + (isFirst ? "" : " · " + L("cubaan pertama", "first try"))) +
+        (!isFirst && all ? '<p style="text-align:center">' + fixChip() + "</p>" : "") +
         '<ol class="tl">' + right.map((e, i) => '<li class="filled' + (sameTime(pick[i], e) ? "" : " bad") + '"><div class="slot"><span class="dt">' + esc(e.show) + "</span>" + esc(e.label) + "</div></li>").join("") + "</ol>" +
+        (all ? "" : '<button class="btn wide" id="fix" style="margin-top:12px">' + L("Betulkan susunan", "Put the order right") + "</button>") +
         '<div class="cta row"><button class="btn ghost" id="bk2">' + L("Tukar game", "Other games") + '</button><button class="btn" style="flex:1" id="ag">' + L("Main lagi", "Play again") + "</button></div></div>";
-      if (pairs === evs.length - 1) fx.confetti(); snd(pairs === evs.length - 1 ? "level" : "ok");
+      if (all) fx.confetti(); snd(all ? "level" : "ok");
       $("#ag").addEventListener("click", () => gameSusun(chId)); $("#bk2").addEventListener("click", () => viewMain());
+      // keep the events already in the right place from the top; the rest go back to be tapped again
+      if ($("#fix")) $("#fix").addEventListener("click", () => { let n = 0; while (n < pick.length && sameTime(pick[n], right[n])) n++; pick = pick.slice(0, n); draw(); });
     });
   };
   draw();
@@ -942,7 +967,7 @@ function stepHook(id) {
       (s.ask ? '<div class="why" style="background:transparent;padding:0"><b>' + L("Teka dulu: ", "Predict: ") + "</b>" + esc(s.ask.q) + '<div class="opts">' + shuffle(s.ask.o.map((o, j) => ({ o, ok: j === 0 }))).map((x) => '<button class="opt" data-ok="' + (x.ok ? 1 : 0) + '">' + esc(x.o) + "</button>").join("") + '</div><div id="why"></div></div>' : "") + "</div>" +
       '<div class="cta row"><button class="btn ghost" id="skip">' + L("Langkau cerita", "Skip story") + '</button><button class="btn" style="flex:1" id="nx"' + (s.ask ? " disabled" : "") + ">" + (last ? L("Mula lukis", "Start drawing") : L("Seterusnya", "Next")) + "</button></div></div>";
     bindBack();
-    $$(".opt").forEach((b) => b.addEventListener("click", () => { $$(".opt").forEach((x) => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("ok"); }); if (b.dataset.ok !== "1") { b.classList.add("no"); fx.shake(b); snd("no"); } else { fx.pop(b); snd("ok"); } $("#why").innerHTML = whyBox(b.dataset.ok === "1", s.ask.w); $("#nx").disabled = false; }));
+    if (s.ask) { const bs = $$(".opt"), reveal = retryOpts(bs, (j) => bs[j].dataset.ok === "1", { wrong: () => { $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); }, done: (r) => { $("#why").innerHTML = afterBox(r, s.ask.w); $("#nx").disabled = false; } }); }
     $("#nx").addEventListener("click", () => { if (last) advance(id, "hook"); else { i++; show(); } });
     $("#skip").addEventListener("click", () => advance(id, "hook"));
   };
@@ -962,24 +987,46 @@ function lukisPlan(k, t) {
     (t < 2 ? plan + (t === 0 ? '<p class="small muted" style="margin:6px 0 0">' + L("Idea ikon ada di bawah setiap fakta. Tak perlu cantik: yang penting kamu faham.", "Icon ideas are under each fact. It needn't be pretty: what matters is that you understand.") + "</p>" : "")
       : '<p class="small muted" style="margin:6px 0">' + L("Lukis bebas. Perlukan struktur?", "Draw freely. Need a structure?") + '</p><button class="btn ghost" id="showplan">' + L("Tunjuk pelan", "Show plan") + '</button><div id="plan" hidden>' + plan + "</div>") + "</div>";
 }
+/* Lukis has two ways in (Dr Razin, 9 Dec 2026): draw on the device, or draw on paper and photograph it. The choice is kept per card
+   (c.flow.lukisMode) and can be switched at any time. On the device: full screen and back, a Text tool and three highlighters. */
+const HLC = ["#FDE047", "#86EFAC", "#F9A8D4"];
 function stepLukis(id) {
   const k = CARDS[id], c = cs(id), secs = DRAW_MIN[k.chapter.form] * 60, t = tier();
   c.flow.ticks = c.flow.ticks || []; c.flow.drawLeft = c.flow.drawLeft != null ? c.flow.drawLeft : secs;
   const cols = has("palette") ? COLS.concat(COLS2) : COLS;
-  view.innerHTML = '<div class="split">' + '<section>' + head(k.title, FLOWN.lukis[0] + " · T" + k.chapter.form + " Bab " + k.chapter.no + " · " + L("Kad ", "Card ") + (k.idx + 1) + "/" + PACKS[k.chapter.id].cards.length, 1, null, '<span class="timer" id="tm"></span>') +
-    '<div class="pad" id="pad"><canvas id="cv"></canvas></div><div class="tools">' + cols.map((x, j) => '<button class="sw' + (j ? "" : " on") + '" style="background:' + x + '" data-c="' + x + '" aria-label="' + L("Warna ", "Colour ") + (j + 1) + '"></button>').join("") +
+  const dk = "lukis:" + id, dkey = "draft:" + dk;
+  let mode = c.flow.lukisMode || (draftGet(dk) ? "device" : "choose");
+  const photoIn = (idn, cam) => '<input type="file" accept="image/*"' + (cam ? ' capture="environment"' : "") + ' id="' + idn + '">';
+  view.innerHTML = '<div class="split">' + '<section class="lk" id="lk" data-mode="' + mode + '">' + head(k.title, FLOWN.lukis[0] + " · T" + k.chapter.form + " Bab " + k.chapter.no + " · " + L("Kad ", "Card ") + (k.idx + 1) + "/" + PACKS[k.chapter.id].cards.length, 1, null, '<span class="timer" id="tm"></span>') +
+    '<div class="lkchoose card"><b>' + L("Macam mana kamu nak lukis kad ini?", "How do you want to draw this card?") + '</b><div class="lkopts">' +
+      '<button class="lkopt" data-lm="device"><span class="lkic">✍️</span><b>' + L("Lukis di phone / tablet", "Draw on the phone / tablet") + '</b><span class="small muted">' + L("Pen, highlighter, teks dan skrin penuh.", "Pen, highlighter, text and full screen.") + "</span></button>" +
+      '<button class="lkopt" data-lm="paper"><span class="lkic">📄</span><b>' + L("Lukis di kertas, ambil gambar", "Draw on paper, take a photo") + '</b><span class="small muted">' + L("Guna pensel warna sendiri. Bila siap, snap gambar.", "Use your own colour pencils. Snap a photo when done.") + "</span></button></div></div>" +
+    '<div class="lkmode" role="group" aria-label="' + L("Cara melukis", "How to draw") + '"><button class="c2" data-lm="device">✍️ ' + L("Di device", "On device") + '</button><button class="c2" data-lm="paper">📄 ' + L("Di kertas", "On paper") + "</button></div>" +
+    '<div class="lkboard" id="board"><div class="fsbar"><b class="small">' + esc(k.title) + '</b><span class="timer" id="tm2"></span><button class="tool" id="fsx">' + L("↙ Skrin biasa", "↙ Normal screen") + "</button></div>" +
+    '<div class="pad" id="pad"><canvas id="cv"></canvas></div><div class="tools" id="tools">' + cols.map((x, j) => '<button class="sw' + (j ? "" : " on") + '" style="background:' + x + '" data-c="' + x + '" aria-label="' + L("Warna ", "Colour ") + (j + 1) + '"></button>').join("") +
+    '<span class="tsep"></span>' + HLC.map((x, j) => '<button class="tool hlb" data-h="' + x + '" aria-label="Highlighter ' + (j + 1) + '"><i style="background:' + x + '"></i></button>').join("") +
+    '<button class="tool" id="tx" aria-label="' + L("Teks", "Text") + '"><b>T</b></button><span class="tsep"></span>' +
     '<button class="tool" data-w="3">S</button><button class="tool on" data-w="6">M</button><button class="tool" data-w="14">L</button>' +
     (has("sticker") ? Object.keys(STK).map((s) => '<button class="tool" data-st="' + s + '" aria-label="' + s + '"><svg viewBox="-1.1 -1.1 2.2 2.2"><path d="' + STK[s] + '"/></svg></button>').join("") : "") +
-    '<button class="tool" id="er">' + L("Padam", "Erase") + '</button><button class="tool" id="un">↶</button><button class="tool" id="cl">' + L("Kosong", "Clear") + "</button>" +
-    '<label class="tool file">' + L("Lukis atas kertas? Ambil gambar", "Drew on paper? Photo") + '<input type="file" accept="image/*" capture="environment" id="pp"></label></div></section>' +
+    '<button class="tool" id="er">' + L("Padam", "Erase") + '</button><button class="tool" id="un" aria-label="Undo">↶</button><button class="tool" id="cl">' + L("Kosong", "Clear") + '</button><button class="tool" id="fs" aria-label="' + L("Skrin penuh", "Full screen") + '">⛶ ' + L("Skrin penuh", "Full screen") + "</button></div>" +
+    '<p class="small muted fsrot">' + L("Pusing phone melintang untuk kertas yang lebih besar.", "Turn the phone sideways for a bigger page.") + "</p>" +
+    '<p class="small muted lkhint" id="txh" hidden>' + L("Mod teks: ketik di mana-mana atas kertas, taip, kemudian tekan Enter.", "Text mode: tap anywhere on the page, type, then press Enter.") + "</p></div>" +
+    '<div class="paperbox card"><p class="small" style="margin:0 0 8px">' + L("Lukis atas kertas (melintang). Susun atur di atas boleh jadi panduan. Bila siap, ambil gambar yang terang dan penuh satu muka.", "Draw on paper (landscape). The layout above can guide you. When done, take a bright photo of the whole page.") + '</p><div class="row"><label class="btn file">📷 ' + L("Ambil gambar", "Take a photo") + photoIn("pp", true) + '</label><label class="btn ghost file">🖼️ ' + L("Pilih dari galeri", "Choose from gallery") + photoIn("pp2", false) + "</label></div></div></section>" +
     '<aside class="side">' + lukisPlan(k, t) + '<div class="row" style="justify-content:space-between;margin:4px 0 8px"><b>' + L("Fakta di atas kertas", "Facts on the page") + ': <span id="fc"></span></b><span class="small muted">' + L("ketik bila dah dilukis", "tap when drawn") + '</span></div><div class="bar" style="margin-bottom:10px"><i id="fbar"></i></div>' +
     '<div class="facts">' + panelsOf(k).map((pn) => (t < 2 ? '<span class="fgrp">' + esc(pn.t) + "</span>" : "") + pn.f.map((fid) => { const f = k.facts.find((x) => x.id === fid), sk = sketchOf(k, fid); return '<div class="fchip' + (c.flow.ticks.includes(f.id) ? " on" : "") + '" data-f="' + f.id + '" role="button" tabindex="0"><span class="id">' + f.id + "</span><span>" + esc(f.text) + (sk ? t === 0 ? '<span class="sk">✏️ ' + esc(sk) + "</span>" : '<button class="skb" data-sk="' + f.id + '">' + L("Idea lukisan", "Sketch idea") + "</button>" : "") + "</span></div>"; }).join("")).join("") + "</div>" +
     '<div class="cta"><button class="btn wide" id="done">' + L("Siap lukis", "Done drawing") + "</button></div></aside></div>";
-  bindBack(() => { stopTimer(); route(); });
+  const lk = $("#lk"), board = $("#board");
+  const setMode = (m) => { mode = m; lk.dataset.mode = m; if (m !== "choose") { c.flow.lukisMode = m; save(); } $$(".lkmode [data-lm]", lk).forEach((b) => b.classList.toggle("on", b.dataset.lm === m)); if (m !== "device") fsOff(); };
+  /* full screen: the board becomes a fixed layer (works on every phone); where the browser allows it, the real Fullscreen API too */
+  const fsOn = () => { board.classList.add("fs"); document.documentElement.classList.add("lkfs"); if (board.requestFullscreen && !document.fullscreenElement) board.requestFullscreen().catch(() => {}); };
+  const fsOff = () => { if (!board.classList.contains("fs")) return; board.classList.remove("fs"); document.documentElement.classList.remove("lkfs"); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); };
+  const onFsc = () => { if (!document.fullscreenElement && board.isConnected) fsOff(); if (!board.isConnected) document.removeEventListener("fullscreenchange", onFsc); };
+  document.addEventListener("fullscreenchange", onFsc);
+  bindBack(() => { fsOff(); stopTimer(); route(); });
   const pad = makePad($("#cv")); pad.setGuide(guideDraw(k, t));
   /* draft: strokes (and a paper photo) are saved shortly after every change, with the fact ticks and the time left already in the state,
      so leaving half-way and coming back shows the same drawing, the same ticks and the same clock */
-  const dk = "lukis:" + id, dkey = "draft:" + dk; let dT = 0, dDirty = false;
+  let dT = 0, dDirty = false;
   const saveDraft = async () => {
     clearTimeout(dT); if (!dDirty) return; dDirty = false; const st = pad.state();
     if (!st.ops.length && !st.bg) { await store.del(dkey); draftDel(dk); } else { await store.set(dkey, st); draftSet(dk, { n: st.ops.length }); }
@@ -991,31 +1038,46 @@ function stepLukis(id) {
     if (d && ((d.ops && d.ops.length) || d.bg)) { pad.load(d); toast(L("Lukisan separuh siap dipulihkan. Sambung dari sini.", "Your half-finished drawing is back. Carry on from here.")); }
     else { const im = await getImg(c.drawingId); if (im) pad.setBg(im); }
   })();
+  setMode(mode);
+  $$("[data-lm]", lk).forEach((b) => b.addEventListener("click", () => setMode(b.dataset.lm)));
   $$("[data-sk]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const sp = document.createElement("span"); sp.className = "sk"; sp.textContent = "✏️ " + sketchOf(k, b.dataset.sk); b.replaceWith(sp); }));
   if ($("#showplan")) $("#showplan").addEventListener("click", () => { $("#plan").hidden = false; $("#showplan").hidden = true; });
   const fc = () => { $("#fc").textContent = c.flow.ticks.length + " / " + k.facts.length; const pb = $("#fbar"); if (pb) pb.style.width = (c.flow.ticks.length / k.facts.length) * 100 + "%"; };
   fc();
   $$(".fchip").forEach((b) => b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } }));
   $$(".fchip").forEach((b) => b.addEventListener("click", () => { const f = b.dataset.f, i = c.flow.ticks.indexOf(f); if (i >= 0) c.flow.ticks.splice(i, 1); else { c.flow.ticks.push(f); snd("tap"); fx.pop(b); } b.classList.toggle("on"); fc(); save(); }));
-  $$(".sw").forEach((b) => b.addEventListener("click", () => { $$(".sw,[data-st],#er").forEach((x) => x.classList.remove("on")); b.classList.add("on"); pad.color = b.dataset.c; pad.mode = "pen"; }));
-  $$("[data-w]").forEach((b) => b.addEventListener("click", () => { $$("[data-w]").forEach((x) => x.classList.remove("on")); b.classList.add("on"); pad.width = +b.dataset.w; }));
-  $$("[data-st]").forEach((b) => b.addEventListener("click", () => { $$("[data-st],#er").forEach((x) => x.classList.remove("on")); b.classList.add("on"); pad.mode = "stamp"; pad.stamp = b.dataset.st; }));
-  $("#er").addEventListener("click", (e) => { $$("[data-st]").forEach((x) => x.classList.remove("on")); e.currentTarget.classList.toggle("on"); pad.mode = e.currentTarget.classList.contains("on") ? "erase" : "pen"; });
+  /* one active tool: pen (the colour swatch), highlighter, text, eraser or a sticker */
+  const tools = $("#tools");
+  const tool = (m, el) => { pad.commitText(); pad.mode = m; $$(".hlb,#tx,#er,[data-st]", tools).forEach((x) => x.classList.toggle("on", x === el)); $("#txh").hidden = m !== "text"; };
+  $$(".sw", tools).forEach((b) => b.addEventListener("click", () => { $$(".sw", tools).forEach((x) => x.classList.remove("on")); b.classList.add("on"); pad.color = b.dataset.c; if (pad.mode !== "text") tool("pen"); }));
+  $$(".hlb", tools).forEach((b) => b.addEventListener("click", () => { if (pad.mode === "hl" && pad.hl === b.dataset.h) return tool("pen"); pad.hl = b.dataset.h; tool("hl", b); }));
+  $("#tx").addEventListener("click", (e) => tool(pad.mode === "text" ? "pen" : "text", pad.mode === "text" ? null : e.currentTarget));
+  $$("[data-w]", tools).forEach((b) => b.addEventListener("click", () => { $$("[data-w]", tools).forEach((x) => x.classList.remove("on")); b.classList.add("on"); pad.width = +b.dataset.w; }));
+  $$("[data-st]", tools).forEach((b) => b.addEventListener("click", () => { pad.stamp = b.dataset.st; tool("stamp", b); }));
+  $("#er").addEventListener("click", (e) => tool(pad.mode === "erase" ? "pen" : "erase", pad.mode === "erase" ? null : e.currentTarget));
   $("#un").addEventListener("click", () => pad.undo()); $("#cl").addEventListener("click", () => pad.clear());
-  $("#pp").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; const u = await shrink(f, 1200, "image/jpeg", 0.82); pad.setBg(u, true); toast(L("Gambar lukisan dimuat naik", "Drawing photo added")); });
-  // hard timer (proposal 5.2): input stops when time runs out
+  $("#fs").addEventListener("click", fsOn); $("#fsx").addEventListener("click", fsOff);
+  const usePhoto = async (f) => { const u = await shrink(f, 1200, "image/jpeg", 0.82); pad.setBg(u, true); toast(L("Gambar lukisan dimuat naik. Tekan Siap lukis bila semua fakta ada.", "Drawing photo added. Press Done drawing when every fact is there.")); };
+  ["#pp", "#pp2"].forEach((s) => $(s).addEventListener("change", (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (!pad.hasInk()) return usePhoto(f);
+    modal("<h2>" + L("Ganti lukisan di device?", "Replace the device drawing?") + "</h2><p>" + L("Gambar kertas akan menggantikan lukisan yang kamu buat di device untuk kad ini.", "The paper photo will replace what you drew on the device for this card.") + '</p><div class="row"><button class="btn" id="rp">' + L("Ya, guna gambar", "Yes, use the photo") + '</button><button class="btn ghost" data-close>' + L("Batal", "Cancel") + "</button></div>", true);
+    $("#rp").addEventListener("click", () => { closeModal(); usePhoto(f); });
+  }));
+  // hard timer (proposal 5.2): drawing stops when time runs out; a paper photo can still be added
   const start = Date.now(), left0 = c.flow.drawLeft;
   const tick = () => {
     const left = Math.max(0, left0 - Math.floor((Date.now() - start) / 1000)); c.flow.drawLeft = left;
     const el = $("#tm"); if (!el) return stopTimer();
-    el.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); el.classList.toggle("low", left < 120);
+    const txt = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); [el, $("#tm2")].forEach((x) => { if (x) { x.textContent = txt; x.classList.toggle("low", left < 120); } });
     if (left <= 0) { stopTimer(); pad.lock(); $("#pad").classList.add("stop"); $("#pad").dataset.msg = L("Masa lukis tamat. Yang penting, semua fakta ada.", "Drawing time is up. What matters is that every fact is there."); }
   };
   stopTimer(); timerId = setInterval(tick, 500); tick();
   $("#done").addEventListener("click", async () => {
-    if (!pad.dirty()) { toast(L("Lukis sesuatu dahulu, atau ambil gambar lukisan kertas.", "Draw something first, or add a photo.")); return; }
+    pad.commitText();
+    if (!pad.dirty()) { toast(mode === "paper" ? L("Ambil gambar lukisan kertas dahulu.", "Take a photo of your paper drawing first.") : mode === "choose" ? L("Pilih dulu: lukis di device atau di kertas.", "Choose first: draw on the device or on paper.") : L("Lukis sesuatu dahulu, atau ambil gambar lukisan kertas.", "Draw something first, or add a photo.")); return; }
     if (c.flow.ticks.length < k.facts.length && !$("#done").dataset.sure) { $("#done").dataset.sure = 1; $("#done").textContent = L("Belum semua fakta. Teruskan juga?", "Not every fact yet. Continue anyway?"); return; }
-    stopTimer();
+    stopTimer(); fsOff();
     const did = "draw-" + id; await putImg(did, pad.export());
     clearTimeout(dT); dDirty = false; flushDraft = null; await store.del(dkey); draftDel(dk); noteDay();
     c.drawingId = did; c.flow.drawSec = secs - c.flow.drawLeft + (c.flow.drawSec || 0) * 0; save();
@@ -1023,9 +1085,11 @@ function stepLukis(id) {
   });
 }
 let timerId = 0; const stopTimer = () => { clearInterval(timerId); timerId = 0; };
+/* Text sizes follow S/M/L; a text mark is stored as a fraction of the page width so it scales with the canvas and the 800×600 export */
+const TXZ = { 3: 0.035, 6: 0.05, 14: 0.075 };
 function makePad(cv) {
-  const ops = [], ctx = cv.getContext("2d"); let curOp = null, bg = null, bgUrl = null, locked = false, guide = null;
-  const pad = { color: COLS[0], width: 6, mode: "pen", stamp: "star", onChange: null };
+  const ops = [], ctx = cv.getContext("2d"); let curOp = null, bg = null, bgUrl = null, locked = false, guide = null, txIn = null;
+  const pad = { color: COLS[0], hl: HLC[0], width: 6, mode: "pen", stamp: "star", onChange: null };
   const changed = () => { if (pad.onChange) pad.onChange(); };
   const size = () => { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); redraw(); };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
@@ -1035,21 +1099,45 @@ function makePad(cv) {
     c.lineCap = "round"; c.lineJoin = "round";
     ops.forEach((o) => {
       if (o.t === "st") { c.save(); c.translate(o.x * W, o.y * H); const s = W * 0.05; c.scale(s, s); c.fillStyle = o.c; c.fill(new Path2D(STK[o.s])); c.restore(); return; }
-      c.strokeStyle = o.t === "er" ? "#fff" : o.c; c.lineWidth = (o.w * W) / 600 * (o.t === "er" ? 3 : 1);
+      if (o.t === "tx") { c.save(); c.fillStyle = o.c; c.textBaseline = "top"; c.font = "600 " + o.z * W + "px Poppins, Inter, sans-serif"; c.fillText(o.s, o.x * W, o.y * H); c.restore(); return; }
+      c.save();
+      if (o.t === "hl") { c.globalAlpha = 0.45; c.globalCompositeOperation = "multiply"; c.lineCap = "butt"; }
+      c.strokeStyle = o.t === "er" ? "#fff" : o.c; c.lineWidth = (o.w * W) / 600 * (o.t === "er" ? 3 : o.t === "hl" ? 3.5 : 1);
       c.beginPath(); o.p.forEach(([x, y], j) => (j ? c.lineTo(x * W, y * H) : c.moveTo(x * W, y * H))); if (o.p.length === 1) c.lineTo(o.p[0][0] * W + 0.5, o.p[0][1] * H); c.stroke();
+      c.restore();
     });
   }
   function redraw() { paint(ctx, cv.width, cv.height); }
-  cv.addEventListener("pointerdown", (e) => { if (locked) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const [x, y] = pos(e);
+  /* Text tool: a small input appears where the pupil tapped; Enter (or tapping elsewhere) turns it into a mark on the page */
+  pad.commitText = () => {
+    if (!txIn) return; const el = txIn; txIn = null; const s = el.value.trim();
+    if (s) { ops.push({ t: "tx", s: s.slice(0, 120), c: el.dataset.c, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z }); redraw(); changed(); }
+    el.remove();
+  };
+  const openText = (x, y) => {
+    const z = TXZ[pad.width] || TXZ[6], r = cv.getBoundingClientRect(), el = document.createElement("input");
+    el.type = "text"; el.className = "txin"; el.maxLength = 120; el.enterKeyHint = "done"; el.setAttribute("aria-label", L("Teks", "Text"));
+    Object.assign(el.dataset, { x, y, z, c: pad.color });
+    el.style.left = x * 100 + "%"; el.style.top = y * 100 + "%"; el.style.fontSize = z * r.width + "px"; el.style.color = pad.color;
+    cv.parentNode.appendChild(el); txIn = el; setTimeout(() => el.focus(), 0);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pad.commitText(); } else if (e.key === "Escape") { el.value = ""; pad.commitText(); } });
+    el.addEventListener("blur", () => setTimeout(() => { if (txIn === el) pad.commitText(); }, 0));
+  };
+  cv.addEventListener("pointerdown", (e) => { if (locked) return; e.preventDefault();
+    if (txIn) { pad.commitText(); return; }
+    const [x, y] = pos(e);
+    if (pad.mode === "text") { openText(x, y); return; }
+    cv.setPointerCapture(e.pointerId);
     if (pad.mode === "stamp") { ops.push({ t: "st", s: pad.stamp, c: pad.color, x, y }); redraw(); changed(); return; }
-    curOp = { t: pad.mode === "erase" ? "er" : "pen", c: pad.color, w: pad.width, p: [[x, y]] }; ops.push(curOp); redraw(); });
+    curOp = { t: pad.mode === "erase" ? "er" : pad.mode === "hl" ? "hl" : "pen", c: pad.mode === "hl" ? pad.hl : pad.color, w: pad.width, p: [[x, y]] }; ops.push(curOp); redraw(); });
   cv.addEventListener("pointermove", (e) => { if (!curOp || locked) return; curOp.p.push(pos(e)); redraw(); });
   const end = () => { if (curOp) { curOp = null; changed(); } }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-  pad.undo = () => { if (!locked) { ops.pop(); redraw(); changed(); } };
-  pad.clear = () => { if (!locked) { ops.length = 0; bg = null; bgUrl = null; redraw(); changed(); } };
-  pad.lock = () => { locked = true; curOp = null; };
+  pad.undo = () => { if (!locked) { if (txIn) { txIn.value = ""; pad.commitText(); return; } ops.pop(); redraw(); changed(); } };
+  pad.clear = () => { if (!locked) { if (txIn) { txIn.value = ""; pad.commitText(); } ops.length = 0; bg = null; bgUrl = null; redraw(); changed(); } };
+  pad.lock = () => { pad.commitText(); locked = true; curOp = null; };
   pad.setGuide = (fn) => { guide = fn; redraw(); };
   pad.dirty = () => ops.length > 0 || !!bg;
+  pad.hasInk = () => ops.length > 0;
   pad.setBg = (url, replace) => { const im = new Image(); im.onload = () => { bg = im; bgUrl = url; if (replace) { ops.length = 0; changed(); } redraw(); }; im.src = url; };
   pad.state = () => ({ ops: ops.slice(), bg: bgUrl });
   pad.load = (st) => { ops.length = 0; (st.ops || []).forEach((o) => ops.push(o)); if (st.bg) pad.setBg(st.bg); else redraw(); };
@@ -1060,10 +1148,11 @@ function makePad(cv) {
 
 /* Susun: order event chips; dates hidden until checked; score = adjacent correct pairs */
 function stepSusun(id) {
-  const k = CARDS[id], ev = k.sequence, m = ev.length; let pool = shuffle(ev), placed = [];
+  const k = CARDS[id], ev = k.sequence, m = ev.length; let pool = shuffle(ev), placed = [], first = null, bad = new Set();
   const show = () => {
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(k.title, FLOWN.susun[0] + " · " + L("ikut masa, paling awal di atas", "earliest at the top"), 2) +
-      '<ol class="tl">' + Array.from({ length: m }, (_, i) => '<li class="' + (placed[i] ? "filled" : "") + '"><button class="slot' + (placed[i] ? " full" : "") + '" data-i="' + i + '">' + (placed[i] ? esc(placed[i].label) : L("(letak di sini)", "(place here)")) + "</button></li>").join("") + "</ol>" +
+      '<ol class="tl">' + Array.from({ length: m }, (_, i) => '<li class="' + (placed[i] ? (bad.has(placed[i]) ? "filled bad" : "filled") : "") + '"><button class="slot' + (placed[i] ? " full" : "") + '" data-i="' + i + '">' + (placed[i] ? esc(placed[i].label) : L("(letak di sini)", "(place here)")) + "</button></li>").join("") + "</ol>" +
+      (first != null ? '<p class="small" style="margin-top:10px">' + L("Yang bertanda merah belum di tempatnya. Ketik untuk keluarkan, kemudian letak semula.", "The ones marked red are not in place yet. Tap to take them out, then place them again.") + "</p>" : "") +
       '<p class="small muted" style="margin-top:14px">' + L("Belum disusun: ketik untuk letak di slot kosong seterusnya. Ketik slot untuk keluarkan.", "Not placed: tap to put in the next empty slot. Tap a slot to remove.") + '</p><div class="pool">' + pool.map((e, j) => '<button class="ev" data-j="' + j + '">' + esc(e.label) + "</button>").join("") + "</div>" +
       '<div class="cta"><button class="btn wide" id="chk"' + (placed.filter(Boolean).length < m ? " disabled" : "") + ">" + L("Semak urutan", "Check order") + "</button></div></div>";
     bindBack();
@@ -1071,14 +1160,18 @@ function stepSusun(id) {
     $$(".slot.full").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.i; pool.push(placed[i]); placed[i] = null; show(); }));
     $("#chk").addEventListener("click", () => check());
   };
+  /* the first check gives the XP and the record; after that the pupil may put the wrong ones right (no XP, marked "dibetulkan") */
   const check = () => {
-    const a = fairPairs(placed), xp = JE.xpSusun(a, m), right = ev.slice().sort(byTime);
-    ledger("susun", xp, id); noteDay(); const c = cs(id); c.flow.susunScore = [a, m - 1]; snd(a === m - 1 ? "ok" : "tap"); if (a === m - 1) setTimeout(() => fx.confetti(), 200);
-    view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(k.title, FLOWN.susun[0], 2) + '<div class="card result"><div class="big">' + a + "/" + (m - 1) + '</div><p class="muted">' + L("pasangan bersebelahan betul", "adjacent pairs correct") + "</p><p><b>+" + xp + ' XP</b></p></div><h3 style="margin-top:16px">' + L("Urutan kamu, dengan tarikh", "Your order, with dates") + '</h3><ol class="tl">' +
+    const a = fairPairs(placed), right = ev.slice().sort(byTime), c = cs(id), all = a === m - 1, isFirst = first == null; let xp = 0;
+    if (isFirst) { first = a; xp = JE.xpSusun(a, m); ledger("susun", xp, id); noteDay(); c.flow.susunScore = [a, m - 1]; } else if (all) { c.flow.susunFixed = 1; save(); }
+    snd(all ? "ok" : "tap"); if (all) setTimeout(() => fx.confetti(), 200);
+    bad = new Set(placed.filter((e, i) => !sameTime(e, right[i])));
+    view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(k.title, FLOWN.susun[0], 2) + '<div class="card result"><div class="big">' + first + "/" + (m - 1) + '</div><p class="muted">' + L("pasangan bersebelahan betul", "adjacent pairs correct") + (isFirst ? "" : " · " + L("cubaan pertama", "first try")) + "</p>" + (isFirst ? "<p><b>+" + xp + " XP</b></p>" : all ? "<p>" + fixChip() + "</p>" : "") + '</div><h3 style="margin-top:16px">' + L("Urutan kamu, dengan tarikh", "Your order, with dates") + '</h3><ol class="tl">' +
       placed.map((e, i) => '<li class="' + (sameTime(e, right[i]) ? "filled" : "bad") + '"><div class="slot full"><span class="dt">' + esc(e.show) + "</span>" + esc(e.label) + "</div></li>").join("") + "</ol>" +
-      (a < m - 1 ? '<p class="small muted">' + L("Urutan sebenar: ", "Correct order: ") + right.map((e) => esc(e.show)).join(" → ") + "</p>" : "") +
-      '<div class="cta"><button class="btn wide" id="nx">' + L("Teruskan ke Ingat", "Continue to Recall") + "</button></div></div>";
+      (all ? "" : '<p class="small muted">' + L("Tarikh sudah ditunjuk. Cuba susun semula sampai semuanya betul.", "The dates are shown now. Try ordering again until all are right.") + "</p>") +
+      '<div class="cta">' + (all ? "" : '<button class="btn wide" id="fix" style="margin-bottom:8px">' + L("Betulkan susunan", "Put the order right") + "</button>") + '<button class="btn ' + (all ? "" : "ghost ") + 'wide" id="nx">' + L("Teruskan ke Ingat", "Continue to Recall") + "</button></div></div>";
     bindBack(); $("#nx").addEventListener("click", () => advance(id, "susun"));
+    if ($("#fix")) $("#fix").addEventListener("click", () => { placed.forEach((e, i) => { if (bad.has(e)) { pool.push(e); placed[i] = null; } }); show(); });
   };
   show();
 }
@@ -1156,14 +1249,39 @@ async function result(id, res, mult, prevStatus, isNew) {
     (prev ? '<div class="delta"><span>' + prev.c + "<small>" + esc(prev.date) + '</small></span><span class="arrow">→</span><span>' + a.c + "<small>" + L("hari ni", "today") + "</small></span></div>" : "") +
     '<p class="row chips" style="justify-content:center">' + (res.parts.length ? res.parts.map(([ev, xp]) => '<span class="chip xpchip">+' + xp * mult + " " + esc(names[ev] || ev) + "</span>").join("") : '<span class="chip">0 XP</span>') + (mult > 1 ? '<span class="chip st-gold">× 2 Gandaan</span>' : "") + "</p>" +
     coach(res.early ? "satu" : improved || p >= 0.9 ? "tepuk" : p >= JE.CFG.PASS ? "bagus" : "fikir", esc(msg), "rescoach") + (a.missed && a.missed.length ? '<p class="muted small">' + L("Belum lekat: ", "Not yet: ") + a.missed.join(", ") + "</p>" : "") + stLabel(status(id)) + "</div>" +
-    '<div class="cta"><button class="btn wide big3d" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+    '<div class="cta">' + (a.missed && a.missed.length ? '<button class="btn ghost wide" id="fixm" style="margin-bottom:8px">' + L("Betulkan " + a.missed.length + " fakta yang terlepas", "Put right the " + a.missed.length + " missed fact" + (a.missed.length > 1 ? "s" : "")) + "</button>" : "") + '<button class="btn wide big3d" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
   fx.count($("#sc"), a.c, 800);
   const arc = $(".scorering .arc"); if (arc && !RM()) arc.animate([{ strokeDasharray: "0 999" }, { strokeDasharray: arc.getAttribute("stroke-dasharray") }], { duration: 900, easing: "cubic-bezier(.3,0,.2,1)" });
   setTimeout(() => { const rf = $("#rf"); if (rf) rf.style.opacity = fogTo; }, 350);
   $$(".xpchip").forEach((x, i) => setTimeout(() => fx.pop(x), 600 + i * 160));
   if (improved && !res.early) setTimeout(() => fx.confetti(), 500);
   snd(p >= JE.CFG.PASS || improved ? "ok" : "tap");
-  $("#nx").addEventListener("click", () => { if (isNew) runNew(id); else { location.hash = "hari-ini"; route(); } });
+  const next = () => { if (isNew) runNew(id); else { location.hash = "hari-ini"; route(); } };
+  $("#nx").addEventListener("click", next);
+  if ($("#fixm")) $("#fixm").addEventListener("click", () => fixMissed(id, a, next));
+}
+/* Put right the facts missed in Ingat (Dr Razin, 9 Dec 2026): each missed fact shows only its box and sketch idea; the pupil says it aloud
+   or writes it, then opens it and confirms. The score, the schedule and the XP stay with the first try; the facts put right are
+   kept on the attempt (a.fixed) for the parent view. */
+function fixMissed(id, a, next) {
+  const k = CARDS[id], P = panelsOf(k), got = new Set(a.fixed || []), seen = new Set();
+  const paint = () => {
+    view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head(k.title, L("Betulkan yang terlepas", "Put right what was missed")) +
+      coach("fikir", L("Untuk setiap fakta, cuba sebut atau tulis dulu. Kemudian buka dan semak. Markah tadi tak berubah: ini untuk kamu kuasai fakta itu.", "For each fact, say or write it first. Then open it and check. Your score stays: this is for mastering the fact.")) +
+      '<div class="stack" style="margin-top:12px">' + a.missed.map((fid) => { const f = k.facts.find((x) => x.id === fid), pn = P.find((p) => p.f.includes(fid)), sk = sketchOf(k, fid), ok = got.has(fid), op = ok || seen.has(fid);
+        return '<div class="card fixrow' + (op ? " open" : "") + (ok ? " ok" : "") + '"><span class="small muted"><b>' + fid + "</b>" + (pn ? " · " + esc(pn.t) : "") + (sk ? " · ✏️ " + esc(sk) : "") + "</span>" +
+          '<p class="fx-t" style="margin:0"><b>' + esc(f ? f.text : fid) + "</b></p>" +
+          (ok ? "<div>" + fixChip() + "</div>" : op ? '<div class="row"><button class="btn sm" data-ok="' + fid + '">' + L("Betul, saya ingat", "Yes, I had it") + '</button><span class="small muted">' + L("Belum? Baca sekali lagi, tutup, dan cuba nanti.", "Not yet? Read it again, close it, and try later.") + "</span></div>" : '<div class="row"><button class="btn sm" data-see="' + fid + '">' + L("Buka dan semak", "Open and check") + "</button></div>") + "</div>"; }).join("") + "</div>" +
+      '<div class="cta"><button class="btn wide" id="nx2">' + (got.size === a.missed.length ? L("Semua dibetulkan · Teruskan", "All put right · Continue") : L("Teruskan", "Continue")) + "</button></div></div>";
+    bindBack(next);
+    $$("[data-see]").forEach((b) => b.addEventListener("click", () => { seen.add(b.dataset.see); snd("tap"); paint(); }));
+    $$("[data-ok]").forEach((b) => b.addEventListener("click", () => {
+      got.add(b.dataset.ok); a.fixed = [...got]; save(); snd("ok"); paint();
+      if (got.size === a.missed.length) setTimeout(() => fx.confetti(), 150);
+    }));
+    $("#nx2").addEventListener("click", next);
+  };
+  paint();
 }
 
 /* Jawab: one structured item (10 marks) against the scheme checklist; XP 5 per mark, only for improvement on best */
@@ -1172,8 +1290,8 @@ function stepJawab(id, inFlow) {
   /* the answer, the clues used and the scheme ticks live here, not in the DOM, so they survive every redraw; the text and clues are also
      kept as a draft until a valid submission ("Kira markah"), so leaving half-way loses nothing and does not hand back spent clues */
   const vals = it.parts.map((_, j) => (d0.vals && d0.vals[j]) || ""), hints = it.parts.map((_, j) => (d0.hints && d0.hints[j]) || []), ticks = new Set(); let usedJ = d0.usedJ || 0;
-  const resumed = vals.some((v) => v.trim());
-  const keep = () => { if (vals.some((v) => v.trim()) || usedJ) draftSet(dk, { vals: vals.slice(), hints, usedJ }); else draftDel(dk); };
+  const resumed = vals.some((v) => v.trim()); let fixing = null; // after "Kira markah": { first } while the pupil puts the answer right
+  const keep = () => { if (fixing) return; if (vals.some((v) => v.trim()) || usedJ) draftSet(dk, { vals: vals.slice(), hints, usedJ }); else draftDel(dk); };
   const mine = (v) => '<div class="mine"><span class="small muted">' + L("Jawapan saya", "My answer") + "</span><p>" + (v.trim() ? esc(v.trim()).replace(/\n/g, "<br>") : '<i class="muted">' + L("Tiada jawapan ditaip. Semak jawapan atas kertas kamu.", "Nothing typed. Check your answer on paper.") + "</i>") + "</p></div>";
   const starter = (q) => /^\(?.\)?\s*Nyatakan/i.test(q) ? L("Antara … ialah …", "One … was …") : /Jelaskan|Huraikan/i.test(q) ? L("Pertama, … Hal ini kerana …", "First, … This is because …") : /pendapat/i.test(q) ? L("Pada pendapat saya, … kerana …", "In my view, … because …") : /Mengapa/i.test(q) ? L("… kerana …", "… because …") : "";
   const partHelp = (q, j) => '<div class="jhelp">' + (t < 2 ? '<span class="small muted">' + L("Perlu ", "Needs ") + q.m + L(" isi", " points") + (t === 0 && starter(q.q) ? " · " + L("Mula dengan: ", "Start with: ") + "<i>" + esc(starter(q.q)) + "</i>" : "") + "</span>" : "") +
@@ -1181,10 +1299,10 @@ function stepJawab(id, inFlow) {
     (hints[j].length < q.scheme.length ? '<button class="skb" data-jk="' + j + '">' + (usedJ < freeJ ? L("Klu (percuma " + (freeJ - usedJ) + ")", "Clue (" + (freeJ - usedJ) + " free)") : L("Talian hayat: klu (−1 markah)", "Lifeline: clue (−1 mark)")) + "</button>" : "") + "</div>";
   const paint = () => {
     view.innerHTML = '<div style="max-width:680px;margin:0 auto">' + head(k.title, FLOWN.jawab[0] + " · " + it.marks + " " + L("markah", "marks") + " · ~12 min", inFlow ? 4 : null) +
-      (resumed ? '<p class="small draftnote">' + L("Draf kamu dipulihkan. Sambung dari sini.", "Your draft is back. Carry on from here.") + "</p>" : "") +
+      (fixing ? '<p class="small draftnote">' + L("Baiki jawapan kamu guna apa yang kamu nampak dalam skema. Markah cubaan pertama (" + fixing.first + ") kekal sebagai rekod.", "Improve your answer using what you saw in the scheme. Your first-try mark (" + fixing.first + ") stays on record.") + "</p>" : resumed ? '<p class="small draftnote">' + L("Draf kamu dipulihkan. Sambung dari sini.", "Your draft is back. Carry on from here.") + "</p>" : "") +
       '<div class="card"><p><b>' + esc(it.stem) + "</b></p>" + it.parts.map((q, j) => '<p style="margin:12px 0 4px"><b>' + esc(q.q) + '</b> <span class="chip">' + q.m + "</span></p>" + partHelp(q, j) + "<textarea data-j='" + j + "' placeholder='" + L("Tulis di sini atau atas kertas…", "Write here or on paper…") + "'></textarea>").join("") +
       '<p class="small muted" style="margin:10px 0 0">' + L("Disimpan sendiri sebagai draf. Boleh keluar dan sambung kemudian.", "Saved as a draft by itself. You can leave and carry on later.") + ' <button class="skb" id="ghint">' + L("Minta satu petunjuk daripada GURU-AI", "Ask GURU-AI for one hint") + "</button></p></div>" +
-      '<div class="cta row">' + (inFlow ? '<button class="btn ghost" id="later">' + L("Nanti", "Later") + "</button>" : "") + '<button class="btn" style="flex:1" id="sch">' + L("Semak dengan skema", "Check against scheme") + "</button></div></div>";
+      '<div class="cta row">' + (inFlow && !fixing ? '<button class="btn ghost" id="later">' + L("Nanti", "Later") + "</button>" : "") + '<button class="btn" style="flex:1" id="sch">' + L("Semak dengan skema", "Check against scheme") + "</button></div></div>";
     bindBack(() => { keep(); route(); });
     $$("textarea[data-j]").forEach((x, i) => { x.value = vals[i]; x.addEventListener("input", () => { vals[i] = x.value; keep(); }); });
     $$("[data-jk]").forEach((b) => b.addEventListener("click", () => {
@@ -1205,12 +1323,23 @@ function stepJawab(id, inFlow) {
     $$("input[data-i]").forEach((x) => x.addEventListener("change", () => { const key = x.dataset.j + ":" + x.dataset.i; if (x.checked) ticks.add(key); else ticks.delete(key); }));
     $("#tot").addEventListener("click", () => {
       let tot = 0; it.parts.forEach((q, j) => { const cost = hints[j].filter((h) => h.paid).length; tot += Math.max(0, Math.min(q.m, $$('input[data-j="' + j + '"]:checked').length) - cost); });
-      const best = c.jawabBest || 0, xp = tot > best ? JE.xpJawab(tot) - JE.xpJawab(best) : 0, rec = { date: today(), marks: tot };
+      const best = c.jawabBest || 0, rec = { date: today(), marks: tot };
       if (vals.some((v) => v.trim())) rec.ans = vals.map((v) => v.trim());
-      // a valid submission: only now do the best mark, the XP and the study day change, and the draft is cleared
-      c.jawabBest = Math.max(best, tot); c.jawabLog = (c.jawabLog || []).concat([rec]); ledger("jawab", xp, id); draftDel(dk); noteDay(); save();
-      view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><div class="big">' + tot + " / " + it.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP: belum melepasi markah terbaik (" + best + ").", "No XP: not above your best (" + best + ").")) + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+      if (fixing) {
+        // a corrected answer after seeing the scheme: kept in the log as "fixed", but no XP and no new best mark
+        rec.fixed = 1; c.jawabLog = (c.jawabLog || []).concat([rec]); save();
+        view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result">' + fixChip() + '<div class="big">' + tot + " / " + it.marks + '</div><p class="small muted">' + L("Cubaan pertama: " + fixing.first + " / " + it.marks + ". Rekod dan XP ikut cubaan pertama; versi yang dibaiki disimpan untuk ibu bapa.", "First try: " + fixing.first + " / " + it.marks + ". Records and XP follow the first try; the improved version is kept for parents.") + "</p></div>" +
+          '<div class="cta">' + (tot < it.marks ? '<button class="btn ghost wide" id="fix" style="margin-bottom:8px">' + L("Baiki lagi", "Improve again") + "</button>" : "") + '<button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+      } else {
+        const xp = tot > best ? JE.xpJawab(tot) - JE.xpJawab(best) : 0;
+        // a valid submission: only now do the best mark, the XP and the study day change, and the draft is cleared
+        c.jawabBest = Math.max(best, tot); c.jawabLog = (c.jawabLog || []).concat([rec]); ledger("jawab", xp, id); draftDel(dk); noteDay(); save();
+        view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result"><div class="big">' + tot + " / " + it.marks + "</div><p>" + (xp ? "+" + xp + " XP" : L("Tiada XP: belum melepasi markah terbaik (" + best + ").", "No XP: not above your best (" + best + ").")) + '</p></div><div class="cta">' +
+          (tot < it.marks ? '<button class="btn ghost wide" id="fix" style="margin-bottom:8px">' + L("Baiki jawapan saya", "Improve my answer") + "</button>" : "") + '<button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+        fixing = { first: tot };
+      }
       $("#nx").addEventListener("click", () => { if (inFlow) runNew(id); else route(); });
+      if ($("#fix")) $("#fix").addEventListener("click", () => { ticks.clear(); paint(); window.scrollTo(0, 0); });
     });
   };
   paint();
@@ -1219,23 +1348,25 @@ function stepJawab(id, inFlow) {
 /* Kilat: 5 minutes of Kertas 1 items from learned cards; no XP; feeds diagnostics */
 function runKilat() {
   const pool = shuffle(Object.keys(CARDS).filter(learned).flatMap((id) => CARDS[id].mcq.map((q, j) => ({ id, j, q })))).slice(0, 15);
-  let n = 0, right = 0, combo = 0; const end = Date.now() + MIN.kilat * 60000, miss = [];
+  let n = 0, right = 0, fixed = 0, combo = 0; const end = Date.now() + MIN.kilat * 60000, miss = [];
   const one = () => {
     if (n >= pool.length || Date.now() > end) return fin();
     const it = pool[n], o = shuffle(it.q.o.map((x, j) => ({ x, ok: j === 0 })));
     view.innerHTML = '<div style="max-width:640px;margin:0 auto">' + head("Kilat", (n + 1) + "/" + pool.length + " · " + esc(CARDS[it.id].title), null, null, (combo > 1 ? '<span class="combo">×' + combo + "</span>" : "") + '<span class="timer" id="tm"></span>') + '<div class="card"><h2 style="font-size:1.15em">' + esc(it.q.q) + '</h2><div class="opts">' + o.map((x, j) => '<button class="opt" data-j="' + j + '">' + "ABCD"[j] + ". " + esc(x.x) + "</button>").join("") + '</div><div id="why"></div></div></div>';
     bindBack(() => { stopTimer(); fin(); });
     stopTimer(); const tk = () => { const el = $("#tm"); if (!el) return stopTimer(); const l = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = Math.floor(l / 60) + ":" + String(l % 60).padStart(2, "0"); }; tk(); timerId = setInterval(tk, 1000);
-    $$(".opt").forEach((b) => b.addEventListener("click", () => {
-      const j = +b.dataset.j, ok = o[j].ok; if (ok) { right++; combo++; snd("ok"); fx.pop(b); } else { combo = 0; miss.push(it.id + "#" + it.j); snd("no"); fx.shake(b); }
-      $$(".opt").forEach((x, i) => { x.disabled = true; if (o[i].ok) x.classList.add("ok"); else if (i === j) x.classList.add("no"); });
-      $("#why").innerHTML = whyBox(ok, it.q.w) + '<div class="row" style="margin-top:10px"><button class="btn" id="nq">' + L("Seterusnya", "Next") + "</button></div>";
-      $("#nq").focus(); $("#nq").addEventListener("click", () => { n++; one(); });
-    }));
+    const reveal = retryOpts($$(".opt"), (j) => o[j].ok, {
+      wrong: (t) => { if (t === 1) { combo = 0; miss.push(it.id + "#" + it.j); } $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); },
+      done: (r) => {
+        if (r.first) { right++; combo++; } else if (r.fixed) fixed++;
+        $("#why").innerHTML = afterBox(r, it.q.w) + '<div class="row" style="margin-top:10px"><button class="btn" id="nq">' + L("Seterusnya", "Next") + "</button></div>";
+        $("#nq").focus(); $("#nq").addEventListener("click", () => { n++; one(); });
+      }
+    });
   };
   const fin = () => {
-    stopTimer(); S.kilat.push({ date: today(), right, total: n, miss }); markDone("kilat"); if (n) noteDay(); save();
-    view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result">' + cikgu(n && right / n >= 0.8 ? "tepuk" : "kad", "end-av") + '<h2>Kilat</h2><div class="big">' + right + " / " + n + '</div><p class="muted">' + L("Pemanasan sahaja; tiada XP.", "Warm-up only; no XP.") + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
+    stopTimer(); S.kilat.push({ date: today(), right, total: n, fixed, miss }); markDone("kilat"); if (n) noteDay(); save();
+    view.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="card result">' + cikgu(n && right / n >= 0.8 ? "tepuk" : "kad", "end-av") + '<h2>Kilat</h2><div class="big">' + right + " / " + n + '</div>' + (fixed ? "<p>" + fixChip().replace("</span>", " " + fixed + "</span>") + "</p>" : "") + '<p class="muted">' + L("Skor ikut cubaan pertama. Pemanasan sahaja; tiada XP.", "Score from first tries. Warm-up only; no XP.") + '</p></div><div class="cta"><button class="btn wide" id="nx">' + L("Teruskan", "Continue") + "</button></div></div>";
     $("#nx").addEventListener("click", () => { location.hash = "hari-ini"; route(); });
   };
   one();
@@ -1342,6 +1473,12 @@ function viewSaya() {
   $$("button[data-cikgu]", view).forEach((b) => b.addEventListener("click", () => { S.profile.cikgu = b.dataset.cikgu; save(); snd("ok"); viewSaya(); }));
   $("#par").addEventListener("click", () => askPin(() => { location.hash = "ibu-bapa"; }, L("Masukkan PIN ibu bapa.", "Enter the parent PIN.")));
 }
+/* change the parent PIN from inside the parent view (already unlocked), typed twice */
+function changePin() {
+  modal("<h2>" + L("Tukar PIN ibu bapa", "Change the parent PIN") + "</h2><p class='small muted'>" + L("4 hingga 8 digit. Taip dua kali.", "4 to 8 digits. Type it twice.") + '</p><input type="password" inputmode="numeric" maxlength="8" id="np1" autocomplete="off" placeholder="' + L("PIN baharu", "New PIN") + '"><input type="password" inputmode="numeric" maxlength="8" id="np2" autocomplete="off" style="margin-top:8px" placeholder="' + L("Ulang PIN baharu", "Repeat the new PIN") + '"><div class="row" style="margin-top:12px"><button class="btn" id="npok">' + L("Simpan", "Save") + '</button><button class="btn ghost" data-close>' + L("Batal", "Cancel") + "</button></div>", true);
+  const go = () => { const v = $("#np1").value.trim(); if (!/^\d{4,8}$/.test(v)) return toast(L("Guna 4 hingga 8 digit", "Use 4 to 8 digits")); if (v !== $("#np2").value.trim()) return toast(L("Dua PIN tidak sama", "The two PINs differ")); S.profile.pin = v; save(); closeModal(); toast(L("PIN baharu disimpan", "New PIN saved")); };
+  $("#npok").addEventListener("click", go); $("#np2").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+}
 function askPin(ok, prompt) {
   const setting = !S.profile.pin;
   modal("<h2>" + (setting ? L("Tetapkan PIN ibu bapa", "Set a parent PIN") : "PIN") + "</h2><p class='small muted'>" + esc(setting ? L("4 digit. PIN ini cuma halangan kecil, bukan keselamatan.", "4 digits. This PIN is friction, not security.") : prompt) + '</p><input type="password" inputmode="numeric" maxlength="8" id="pin" autocomplete="off"><div class="row" style="margin-top:12px"><button class="btn" id="pok">OK</button><button class="btn ghost" data-close>' + L("Batal", "Cancel") + "</button></div>", true);
@@ -1358,6 +1495,9 @@ async function viewParent() {
   const act = activeDays(), w = weekDays(), n = w.filter((x) => act.has(x)).length, R = JE.retention(S.cards), b = brightness();
   const unver = []; Object.values(S.cards).forEach((c) => (c.attempts || []).forEach((a, i) => { if ((a.photoId || a.typed) && !a.verified) unver.push([c.cardId, i, a]); }));
   const drawT = Object.values(S.cards).map((c) => c.flow && c.flow.drawSec).filter((x) => x != null).sort((a, b2) => a - b2), med = drawT.length ? drawT[Math.floor(drawT.length / 2)] / 60 : null;
+  /* answers put right after a miss this week (objective practice, Kilat, Ingat facts); scores stay with the first try */
+  const inWk = (d) => d && w.includes(JE.dayOf(d)), fixedN = (S.practice || []).concat(S.kilat || []).filter((x) => inWk(x.date)).reduce((s, x) => s + (x.fixed || 0), 0) +
+    Object.values(S.cards).reduce((s, c) => s + (c.attempts || []).filter((x) => inWk(x.date)).reduce((t, x) => t + ((x.fixed || []).length), 0), 0);
   const sug = [];
   if ((R[0] != null && R[0] < 0.6) || (R[1] != null && R[1] < 0.6)) sug.push(L("R1 atau R2 bawah 60%: kecilkan kad ke 8–10 fakta, atau kuatkan Lukis.", "R1 or R2 below 60%: cut cards to 8–10 facts."));
   if (R.slice(2).some((x) => x != null && x < 0.6)) sug.push(L("R3+ bawah 60%: pendekkan interval ke 2, 5, 14, 30, 60 hari.", "R3+ below 60%: shorten intervals to 2, 5, 14, 30, 60."));
@@ -1365,10 +1505,11 @@ async function viewParent() {
   if (med != null && med > 20) sug.push(L("Median masa lukis melebihi 20 minit: kuatkuasakan timer.", "Median drawing time over 20 min: enforce the timer."));
   const lastWk = w.map((x) => x - 7).filter((x) => act.has(x)).length; if (S.profile.start && n < 3 && lastWk < 3 && tday() - JE.dayOf(S.profile.start) >= 14) sug.push(L("Hari aktif bawah 3 dua minggu berturut-turut: berbincang dengan dia dan ubah satu mekanik. Jangan tambah hukuman.", "Active days below 3 for two weeks: talk with him and change one mechanic. No penalties."));
   const allFacts = Object.values(CARDS).flatMap((k) => k.facts.map((f) => [k, f])), withPage = allFacts.filter(([k, f]) => factPage(k.id, f) != null).length;
-  view.innerHTML = '<div class="row" style="justify-content:space-between"><h1 style="margin:0">' + L("Ringkasan mingguan", "Weekly summary") + '</h1><button class="btn ghost" id="lock">' + L("Kunci", "Lock") + "</button></div>" +
+  view.innerHTML = '<div class="row" style="justify-content:space-between"><h1 style="margin:0">' + L("Ringkasan mingguan", "Weekly summary") + '</h1><span class="row"><button class="btn ghost" id="cpin">' + L("Tukar PIN", "Change PIN") + '</button><button class="btn ghost" id="lock">' + L("Kunci", "Lock") + "</button></span></div>" +
     '<p class="small muted">' + L("Buka bersama dia seminggu sekali. Tunjuk trend, bukan untuk pemantauan harian.", "Open together once a week. Trends, not daily monitoring.") + "</p>" +
     '<div class="pw" style="margin-top:10px"><div class="card"><span class="small muted">' + L("Hari aktif", "Active days") + '</span><div class="big" style="font-size:36px">' + n + ' / 4</div></div><div class="card"><span class="small muted">' + L("Peta cerah", "Map bright") + '</span><div class="big" style="font-size:36px">' + b.pct + '%</div></div><div class="card"><span class="small muted">Retention R1–R5</span><div style="font:600 1.1em \'Space Grotesk\'">' + R.map((x, i) => "R" + (i + 1) + " " + (x == null ? "–" : Math.round(x * 100) + "%")).join("  ") + "</div></div>" +
     '<div class="card"><span class="small muted">' + L("Median masa lukis", "Median drawing time") + '</span><div class="big" style="font-size:36px">' + (med == null ? "–" : med.toFixed(1) + "m") + "</div></div></div>" +
+    '<p class="small muted" style="margin:10px 0 0">' + L("Dibetulkan sendiri minggu ini (selepas silap): ", "Put right after a miss this week: ") + "<b>" + fixedN + "</b>. " + L("Markah dan rekod di atas ikut cubaan pertama.", "Scores and records above follow the first try.") + "</p>" +
     (sug.length ? '<div class="card" style="margin-top:12px"><b>' + L("Cadangan", "Suggestions") + "</b><ul>" + sug.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
     "<h2 style='margin-top:20px'>" + L("Markah sekolah (ukuran utama)", "School marks (primary outcome)") + '</h2><div class="row"><input type="text" id="smd" placeholder="' + L("Ujian / tarikh", "Test / date") + '" style="max-width:200px"><input type="number" id="sk1" placeholder="K1 /40" style="max-width:110px"><input type="number" id="sk2" placeholder="K2 /100" style="max-width:120px"><button class="btn ghost" id="sma">' + L("Tambah", "Add") + "</button></div>" +
     (S.profile.schoolMarks.length ? "<table style='margin-top:8px'><tr><th>" + L("Ujian", "Test") + "</th><th>K1</th><th>K2</th></tr>" + S.profile.schoolMarks.map((m) => "<tr><td>" + esc(m.label) + "</td><td class='n'>" + esc(m.k1) + "</td><td class='n'>" + esc(m.k2) + "</td></tr>").join("") + "</table>" : "") +
@@ -1392,6 +1533,7 @@ async function viewParent() {
     }
   }
   $("#lock").addEventListener("click", () => { parentOK = false; location.hash = "saya"; });
+  $("#cpin").addEventListener("click", changePin);
   $("#sma").addEventListener("click", () => { const l = $("#smd").value.trim(); if (!l) return; S.profile.schoolMarks.push({ label: l, k1: $("#sk1").value, k2: $("#sk2").value }); save(); viewParent(); });
   $$("[data-pg]").forEach((x) => x.addEventListener("change", () => { const v = x.value.trim(); if (v === "") delete S.pages[x.dataset.pg]; else S.pages[x.dataset.pg] = +v; save(); }));
   const ver = $("#ver");
