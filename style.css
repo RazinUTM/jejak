@@ -216,7 +216,7 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); v
 th { font-size: .82em; color: var(--muted); font-weight: 600; } td.n { text-align: right; white-space: nowrap; }
 td input { padding: 6px 8px; width: 70px; }
 
-.toast { position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 20px); opacity: 0; visibility: hidden; background: var(--text); color: var(--night); padding: 12px 18px; border-radius: 14px; font-weight: 700; z-index: 50; transition: transform .2s; max-width: 92vw; }
+.toast { position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 20px); opacity: 0; visibility: hidden; background: var(--text); color: var(--night); padding: 12px 18px; border-radius: 14px; font-weight: 700; z-index: 60; transition: transform .2s; max-width: 92vw; }
 .toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 .toast { transition: transform .2s, opacity .2s, visibility .2s; }
 .modal { position: fixed; inset: 0; z-index: 40; background: rgba(5, 6, 18, .6); display: grid; place-items: end center; padding: 0; }
@@ -886,3 +886,41 @@ h1, h2, h3 { letter-spacing: 0; }
 /* "new version ready" bar (service worker update) */
 .swnew { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); padding: 10px 12px 10px 16px; border-radius: 16px; background: var(--surface); color: var(--text); border: 1px solid var(--primary); box-shadow: 0 8px 24px rgba(0, 0, 0, .25); font-size: .9em; }
 .swnew .btn { padding: 8px 14px; white-space: nowrap; }
+
+/* Lukis (9 Dec 2026): device or paper, full screen, text tool, highlighters */
+.lk[data-mode="choose"] .lkmode, .lk[data-mode="choose"] .lkboard, .lk[data-mode="choose"] .paperbox { display: none; }
+.lk:not([data-mode="choose"]) .lkchoose { display: none; }
+.lk[data-mode="paper"] .tools, .lk[data-mode="paper"] .lkhint, .lk[data-mode="device"] .paperbox { display: none; }
+.lkopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+.lkopt { display: grid; gap: 4px; justify-items: start; text-align: left; padding: 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.lkopt:hover { border-color: var(--primary); }
+.lkic { font-size: 30px; line-height: 1; }
+.lkmode { display: flex; gap: 6px; margin: 0 0 8px; }
+.paperbox { margin-top: 10px; }
+.tsep { width: 1px; align-self: stretch; background: var(--line); margin: 0 2px; }
+.hlb i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; transform: skewX(-12deg); vertical-align: middle; }
+.hlb.on { background: var(--surface); color: var(--text); box-shadow: 0 0 0 3px var(--primary); }
+#tx b { font: 700 17px Poppins, serif; }
+.txin { position: absolute; z-index: 2; min-width: 7em; max-width: 90%; padding: 0 4px; margin: 0; border: 1px dashed #64748b; border-radius: 4px; background: rgba(255,255,255,.85); font-family: Poppins, Inter, sans-serif; font-weight: 600; line-height: 1.1; outline: none; }
+.fsbar { display: none; }
+.lkboard.fs { position: fixed; inset: 0; z-index: 55; background: var(--night); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+.lkboard.fs .fsbar { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+.lkboard.fs .fsbar b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.lkboard.fs .pad { flex: none; width: min(100%, calc((100vh - 128px) * 4 / 3)); width: min(100%, calc((100dvh - 128px) * 4 / 3)); }
+.lkboard.fs .tools { flex-wrap: nowrap; overflow-x: auto; width: 100%; margin-top: 0; padding-bottom: 2px; justify-content: safe center; }
+.lkboard.fs .tools > * { flex: none; }
+.lkboard.fs #fs, .lkboard.fs .lkhint { display: none; }
+html.lkfs, html.lkfs body { overflow: hidden; }
+
+/* Try again until right: a crossed-out wrong pick, and the "dibetulkan" mark */
+.opt.no:disabled { text-decoration: line-through; }
+.fixchip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--green) 20%, var(--surface)); color: var(--text); border: 1px solid var(--green); }
+.fixrow { display: grid; gap: 6px; }
+.fixrow .fx-t { display: none; }
+.fixrow.open .fx-t { display: block; }
+.fixrow.ok { border-color: var(--green); }
+.fsrot { display: none; }
+@media (orientation: portrait) {
+  .lkboard.fs .tools { flex-wrap: wrap; overflow-x: visible; justify-content: center; }
+  .lkboard.fs .fsrot { display: block; margin: 0; text-align: center; }
+}
