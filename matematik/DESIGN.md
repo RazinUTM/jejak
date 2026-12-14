@@ -1,0 +1,238 @@
+# Design · JEJAK Matematik
+
+> Drafted by AI from the author's description (the handover note of 7 Dec 2026 and his answers of the
+> same day) - reviewed and amended by: ___ on ___
+>
+> Until that line is filled in, read this file as a proposal. Where it describes what was built, it was
+> checked against the code on 14 Dec 2026.
+
+## 1. What it is
+
+A bilingual (Bahasa Melayu and English) static web app for teaching and learning KSSM Mathematics (SPM
+subject code 1449), Form 4 and Form 5, on the owner's four-region teaching template: header · contents ·
+guide panel · footer. One HTML file per chapter, no framework, nothing loaded from another site at run
+time.
+
+| Item | Decision | Status |
+| --- | --- | --- |
+| Subject | Mathematics 1449, not Additional Mathematics | owner, 7 Dec 2026 ("MATEMATIK SPM") |
+| Name | JEJAK Matematik | owner, 7 Dec 2026 |
+| Place | `matematik/` in the repository `RazinUTM/jejak`, beside the Sejarah app | owner, 7 Dec 2026 |
+| Holder | Ahmad Razin Zainal Abidin and Universiti Teknologi Malaysia | owner, 7 Dec 2026 |
+| Pilot | Form 4 Chapter 1, Quadratic Functions and Equations in One Variable | owner, 7 Dec 2026 |
+| Primary user | a teacher in class (PdP), with a projector | assumed in the handover; not yet confirmed |
+| Secondary user | a pupil revising on a phone | assumed in the handover; not yet confirmed |
+| Languages | BM and EN on every page; Malay shown first | BM/EN from the handover; "Malay first" is the builder's choice |
+| Tutor | scripted guide only, no AI chat | fixed: the pupils are under 18 |
+| Accounts and data | none; progress lives in the pupil's own browser | fixed |
+
+It shares a repository with JEJAK Sejarah but no code: the Sejarah app is a single-page PWA with its own
+engine, and this folder is a set of static pages built by Python scripts.
+
+## 2. Constraints that are not negotiable
+
+1. **Textbook copyright.** The KSSM textbooks are © Kementerian Pendidikan Malaysia. They are a reference
+   for scope and sequence only: no text, worked example, exercise, answer or figure is copied, and the same
+   holds for SPM and trial papers. Notes are written from the mathematics, figures are drawn as original
+   SVG, questions come from generators. The textbook files are never committed (`.gitignore`).
+2. **Pupils under 18.** No login, no names, no endpoint that stores or lists pupil data, nothing sent to
+   any AI service. Progress is stored in `localStorage` only and is described on the page as the pupil's
+   own record, not a gradebook.
+3. **Marking conventions.** The K/N/P marks of a model answer must be checked by an experienced SPM
+   teacher before release. Until then every mark on the pages carries the label "unverified".
+4. **Records from the first commit**, an SPDX header on every source file, commits in the owner's name.
+
+## 3. Known weak points
+
+- **Content, not code, is the bottleneck.** 18 chapters × 7 views × 2 languages. The handover estimates
+  3–4 working days per chapter including review. The pilot does not calibrate that figure: it was drafted
+  by an AI assistant in one long session, and the cost that matters, the author's and a teacher's review
+  time, has not been spent yet.
+- **SPM examines Form 1 to Form 5.** A Form 4–5 app cannot claim complete SPM preparation. It is
+  positioned as "PdP Form 4–5", says so on its home page, and needs a Form 1–3 refresher layer later.
+- **Curriculum shelf life.** Kurikulum Persekolahan 2027 starts with Form 1 in 2027 and Form 2 in 2028. By
+  extrapolation (not a KPM statement) Form 4 changes around 2030 and Form 5 around 2031.
+- **Taxation chapter (Form 5 Chapter 4).** Rates and reliefs change by year of assessment: they must live
+  in a data table labelled with the year, never in the notes.
+- **No teacher has seen it.** There is no SPM teacher yet to check the marks, the DSKP wording or the Malay,
+  or to try it in a class (Phase 2).
+- **The Malay was drafted with AI assistance.** It follows KSSM terminology as far as the builder knows it;
+  it has not been read by the author or a Mathematics teacher.
+
+## 4. Product concept
+
+**Class mode (teacher, projector)**
+- Slides (1920 × 1080, full screen) and a full-screen Explorer.
+- A set code: a short code the teacher gives the class, so that everyone gets the same generated
+  questions without accounts.
+- A timer, and a printable worksheet with an answer key made from the same code.
+- Every section, example and exercise tagged with its DSKP learning standard (SP), and the exercises
+  with a performance level (TP), for lesson records.
+- An annotation toolbar for writing on any screen while teaching (the owner's `annotate.js`).
+
+**Pupil mode (phone)**
+- Short notes, examples in answer-scheme form (given · required · steps · check), exercises with a hint
+  ladder before the solution, new numbers on request.
+- Progress, and a can-do checklist by performance level (TP), stored in the browser only.
+- A scripted guide (Dr RJ) that leads through the chapter one step at a time.
+
+**SPM hub (planned, not built)**
+- Paper 1 simulator: 40 objective questions, 1 hour 30 minutes, 40 marks.
+- Paper 2 drill, 100 marks: Section A 10 questions (40 marks), Section B 5 questions (45 marks),
+  Section C 1 of 2 (15 marks). To be confirmed against the official examination format before building.
+- Common mistakes per topic.
+
+The exercise generators are the most valuable component: they remove the copying risk, give unlimited
+practice and make the set code possible.
+
+## 5. Content map
+
+Chapter titles follow the contents pages of the textbooks; titles in the other language are to be
+confirmed against the official editions. Only Form 4 Chapter 1 is built.
+
+| Form | Ch | Title (EN / BM) | Explorer idea | Status |
+| --- | --- | --- | --- | --- |
+| 4 | 1 | Quadratic Functions and Equations in One Variable / Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | sliders a, b, c → shape, axis of symmetry, roots | **pilot, drafted** |
+| 4 | 2 | Number Bases / Asas Nombor | place-value blocks, converter, add and subtract in base n | planned |
+| 4 | 3 | Logical Reasoning / Penaakulan Logik | converse, inverse, contrapositive builder; argument check | planned |
+| 4 | 4 | Operations on Sets / Operasi Set | click Venn regions to shade | planned |
+| 4 | 5 | Network in Graph Theory / Rangkaian dalam Teori Graf | draw a graph, sum of degrees, shortest path, tree | planned |
+| 4 | 6 | Linear Inequalities in Two Variables / Ketaksamaan Linear dalam Dua Pemboleh Ubah | shade a region, test a point | planned |
+| 4 | 7 | Graphs of Motion / Graf Gerakan | moving object tied to both graphs, area under the graph | planned |
+| 4 | 8 | Measures of Dispersion for Ungrouped Data / Sukatan Serakan Data Tak Terkumpul | drag data points → range, IQR, variance, box plot | planned |
+| 4 | 9 | Probability of Combined Events / Kebarangkalian Peristiwa Bergabung | tree diagram builder, dice and coin simulation | planned |
+| 4 | 10 | Consumer Mathematics: Financial Management / Matematik Pengguna: Pengurusan Kewangan | budget planner, cash flow, SMART goals | planned |
+| 5 | 1 | Variation / Ubahan | table ↔ graph, find the constant k | planned |
+| 5 | 2 | Matrices / Matriks | step-by-step operations, inverse, simultaneous equations | planned |
+| 5 | 3 | Consumer Mathematics: Insurance / Matematik Pengguna: Insurans | premium, deductible, co-insurance calculator | planned |
+| 5 | 4 | Consumer Mathematics: Taxation / Matematik Pengguna: Percukaian | tax calculator driven by a year-labelled rate table | planned |
+| 5 | 5 | Congruency, Enlargement and Combined Transformations / Kekongruenan, Pembesaran dan Gabungan Transformasi | transformation sandbox, scale factor, tessellation | planned |
+| 5 | 6 | Ratios and Graphs of Trigonometric Functions / Nisbah dan Graf Fungsi Trigonometri | unit circle ↔ sine, cosine, tangent graphs | planned |
+| 5 | 7 | Measures of Dispersion for Grouped Data / Sukatan Serakan Data Terkumpul | histogram, ogive, quartiles, percentiles | planned |
+| 5 | 8 | Mathematical Modelling / Pemodelan Matematik | walk through the modelling cycle on one case | planned |
+
+### The pilot chapter against the DSKP
+
+Content standard 1.1, learning standards 1.1.1 to 1.1.8. The codes are from the public DSKP; the wording
+on the pages is a paraphrase, checked against a secondary source for 1.1.1 only, and marked
+"unverified" for the rest.
+
+| SP | In short | Notes | Examples | Exercises | Explorer |
+| --- | --- | --- | --- | --- | --- |
+| 1.1.1 | recognise a quadratic expression in one variable | §1 | 1 | A1, B1 | |
+| 1.1.2 | a quadratic function as a many-to-one relation | §2 | | A2, B2 | task 1 |
+| 1.1.3 | what a, b and c do to the graph | §3 | | A3, A4, B3 | tasks 2–4 |
+| 1.1.4 | form a quadratic function or equation from a situation | §4 | 4 | B8 | |
+| 1.1.5 | what a root is | §5 | | A5, B6 | tasks 5–6 |
+| 1.1.6 | roots by factorisation | §5 | 2 | A6, B4, B5, C1 | |
+| 1.1.7 | sketch a graph | §6 | 3 | B7 | |
+| 1.1.8 | solve a problem | §6 | 4 | B8 | |
+
+The same map is on the Start tab of the chapter page ("DSKP map"), written by the build from
+`DSKP` in `src/tools/content_t4b01.py`.
+
+## 6. Architecture
+
+```
+matematik/
+  index.html                 course home: Form 4 | Form 5 | SPM hub (planned)       [built]
+  t4/bab-01/index.html       one page per chapter, eight tabs                        [built]
+  t4/bab-01/slides/deck.html the chapter's slides on their own                       [built]
+  labs/quad.html             Explorer of the chapter, also usable on its own         [built]
+  shared/
+    course.js  course.css    the engine: tabs, routes, progress, slides, exercises, search, worksheet
+    guide.js                 the scripted guide (Dr RJ)
+    generators/core.js       seeded random numbers, the set code, number formatting, answer checking
+    generators/t4b01.js      the eight generated exercises of Form 4 Chapter 1
+    annotate.js  rz-share.js teaching toolbar and QR button (the owner's modules)
+    fonts/  avatar/
+  src/
+    tools/   sitelib.py · build_chapter.py · build_home.py · content_t4b01.py · deck_t4b01.py · build.sh
+    figs/    figlib.py · figs_t4b01.py          figures as SVG, written by Python
+    eq/      eqlib.py · render_eq.js            equations as SVG, rendered by MathJax at build time
+    labs/    quad.html                          source of the Explorer; the tasks are injected by the build
+    tests/   test_generators.js · check_pages.cjs
+```
+
+A page is one self-contained HTML file: the engine, the generators, the guide's script, the figures and
+the equations are inlined by the build, so the page works from a file, in a hall with poor Wi-Fi, and when
+printed. Only the fonts, the avatar images, the slide deck's own copy and the Explorer are separate files.
+
+**Four regions.** Header (breadcrumbs back to "For My Students", contact line, title, search, Short notes,
+QR, BM/EN · theme · AA · ⓘ, tab bar with `done/total` badges, progress bar) · contents · guide panel
+(below the contents at ≤ 900 px, with a round button that scrolls to it) · footer (course line,
+independence statement, privacy statement, licence line).
+
+**Eight views.** Start · Notes · Slides · Examples · Exercises · Explorer · Glossary · Feedback, one
+`<section class="view" data-view="…">` each; hash routes `#view` or `#view-anchor`; internal links use
+`data-goto="view/anchor"`.
+
+**Bilingual text.** Paired spans `<span class="en">…</span><span class="ms">…</span>`; CSS shows one.
+In Malay the mathematical terms follow KSSM usage (punca, pekali, paksi simetri, pemfaktoran): this is a
+deliberate departure from the owner's university pages, where technical terms stay in English, because the
+pupils sit the paper in the language of their stream. Product words (Explorer, Slides) stay in English.
+The glossary gives every term in both languages.
+
+**Equations and figures.** Equations are rendered to SVG at build time, with the LaTeX kept in
+`data-tex`. Figures are drawn by Python as SVG with both languages inside.
+
+**Exercises.** `EX.specs[id] = { sp, tp, marks, title, gen(rng) → P, text(P), fields[], hints[],
+solution(P) }`. A field has a reference value `fn(P)` and a tolerance; answers may be typed as `3`, `-3`,
+`0.5`, `0,5` or `3/2`; the two roots of an equation are accepted in either order. Part A is one-try
+multiple choice, Part B is generated calculation, Part C is spot-the-error. Before checking, the pupil
+says "Sure" or "Not sure", and the summary compares that with the result.
+
+**Set code.** The seed of an exercise is FNV-1a of `CODE | chapter | exercise id`, so a code such as `4A1`
+gives every pupil the same numbers in every exercise, with no server. While a code is on, "New numbers" is
+hidden. The worksheet and the answer key are made from the same code. Frozen seeds are tested in Node,
+and the browser test checks that the page and Node agree.
+
+**Progress.** One versioned `localStorage` key per chapter (`jejakmat-t4b01-v1`), one for the preferences
+of the whole site (`jejakmat-prefs`), one per Explorer (`jejakmat-lab-quad`); every access in try/catch;
+the page works with storage blocked. The progress bar is the mean of six parts: Notes read, Slides seen,
+Examples revealed to the end, Exercises answered, Explorer tasks done, can-do checklist rated.
+
+**Explorer.** A stand-alone page with sliders a, b, c, a graph, readouts and six tasks. A task is ticked
+only by what the pupil does with the controls, and is reported to the chapter page through the Explorer's
+own storage key and a message to the parent page. The same six tasks appear in "Try it yourself" boxes in
+the notes, each before the Key points of the section it practises; the build fails unless every task is
+placed exactly once.
+
+**Guide.** Fixed steps `{id, pose, go, target, text, hint, need}`; a step is done when its `need` is met
+by the page's state (for example "section 3 is marked as read"). Go to · Hint · Skip, and a list of all
+steps to jump back. It reads the state of the page and writes only its own position: nothing leaves the
+browser. Voice: *anda / saya / kita*, courteous, no slang.
+
+## 7. Checks
+
+| Check | Command | What it shows | What it does not show |
+| --- | --- | --- | --- |
+| Generators | `node src/tests/test_generators.js` | for 3,000 seeds per exercise: the reference answers satisfy the equation, wrong answers are rejected, texts in both languages are well formed, frozen seeds give frozen questions | that a question is well pitched for SPM, or that its marks are right |
+| Pages | `node src/tests/check_pages.cjs` | at 1440 px and 390 px, light and dark, BM and EN: no page error, no request to another site, no sideways overflow, buttons 30 × 30; one walk through progress, set code, all eight exercises, worksheet, Explorer, guide, text size, search, routes; storage blocked; opened from a file | how it reads on a real phone or projector, Safari and Firefox, a screen reader, print layout on paper |
+| Build | `src/tools/build.sh` | every Explorer task is placed once, every SP is served by a section or an exercise | |
+
+## 8. Phased plan (from the handover)
+
+| Phase | Output | Status |
+| --- | --- | --- |
+| 0 Setup | folder, records, this file, DSKP mapping of the pilot | done for the pilot; the mapping of the other 17 chapters is open |
+| 1 Pilot | one complete chapter plus the shared shell | drafted, awaiting the owner's review |
+| 2 Class trial | 1–2 teachers use it, feedback, template frozen | blocked: no teacher yet |
+| 3 Scale | Form 4 in teaching order, then Form 5 | not started |
+| 4 SPM hub | simulators, Form 1–3 refresher | not started |
+| 5 Release | licence scan, BM audit, ICC clearance | not started |
+
+Chosen approach: pilot one chapter end to end, with its generators, then scale. Rejected: 18 empty shells
+first (nothing testable), and a drill bank alone (does not serve classroom teaching).
+
+## 9. Open questions for the owner
+
+1. Is there an SPM teacher to check the marks and try the pilot in a class?
+2. Should mathematical terms in the Malay pages follow KSSM usage (as built), or stay in English as on
+   the university pages?
+3. Should the header carry the owner's UTM email address on a site for school pupils, or a separate
+   contact?
+4. Is "Malay first" the right default?
+5. Should the vertex shortcut x = −b/(2a) stay in the notes? It is standard in the chapter, but a teacher
+   should say whether Form 4 pupils are expected to quote it.
+6. ICC clearance before the site is made public, since UTM is named as a holder.
