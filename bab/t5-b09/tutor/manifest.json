@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b09",
+ "title": "Tingkatan 5 Bab 9: Dasar Luar Malaysia",
+ "folder": "bab/t5-b09",
+ "sections": [
+  {
+   "id": "t5-b09-k1",
+   "view": "kad",
+   "anchor": "t5-b09-k1",
+   "title_en": "Latar belakang dan asas dasar luar",
+   "title_ms": "Latar belakang dan asas dasar luar"
+  },
+  {
+   "id": "t5-b09-k2",
+   "view": "kad",
+   "anchor": "t5-b09-k2",
+   "title_en": "PBB, Komanwel dan cabaran dasar luar",
+   "title_ms": "PBB, Komanwel dan cabaran dasar luar"
+  },
+  {
+   "id": "t5-b09-k3",
+   "view": "kad",
+   "anchor": "t5-b09-k3",
+   "title_en": "ASEAN, NAM dan OIC",
+   "title_ms": "ASEAN, NAM dan OIC"
+  }
+ ]
+}

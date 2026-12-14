@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b04",
+ "title": "Tingkatan 5 Bab 4: Sistem Persekutuan",
+ "folder": "bab/t5-b04",
+ "sections": [
+  {
+   "id": "t5-b04-k1",
+   "view": "kad",
+   "anchor": "t5-b04-k1",
+   "title_en": "Sejarah sistem persekutuan 1895 hingga 1963",
+   "title_ms": "Sejarah sistem persekutuan 1895 hingga 1963"
+  },
+  {
+   "id": "t5-b04-k2",
+   "view": "kad",
+   "anchor": "t5-b04-k2",
+   "title_en": "Pembahagian kuasa dan faktor pengukuh",
+   "title_ms": "Pembahagian kuasa dan faktor pengukuh"
+  },
+  {
+   "id": "t5-b04-k3",
+   "view": "kad",
+   "anchor": "t5-b04-k3",
+   "title_en": "Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri",
+   "title_ms": "Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri"
+  }
+ ]
+}

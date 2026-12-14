@@ -1,0 +1,213 @@
+{
+  "schema": "jejak-kbat/1",
+  "note": "Practice KBAT items (Kertas 2 style) for Tingkatan 4. Original wording. 'asas' points to facts in the content packs (card id : fact id), so textbook pages come from the packs. 'isi' is a guide, not a closed list: any reasonable equivalent point is accepted. 'model' is one sample answer tagged by element: F fakta/isi, H huraian, C contoh, I implikasi/kesan. Marks follow a practice rubric (1 mark per element); a real paper follows that item's own scheme.",
+  "items": [
+    {
+      "id": "t4-b01-h1", "ch": "t4-b01", "marks": 4, "kata": "bagaimanakah",
+      "q": "Bagaimanakah iktibar daripada pembahagian tugas pembesar Melaka boleh anda amalkan semasa mengurus pameran sejarah di sekolah?",
+      "sasaran": "mengurus pameran sejarah di sekolah",
+      "asas": ["t4-b01-k3:F1", "t4-b01-k3:F2", "t4-b01-k3:F3", "t4-b01-k3:F5"],
+      "isi": [
+        { "f": "Setiap ahli diberi tugas yang jelas", "kw": ["tugas", "tanggungjawab", "peranan", "bahagi"], "tanya": "Pembesar Berempat tidak buat kerja yang sama. Apa yang kita belajar daripada cara itu?", "h": "Ahli tahu kerja sendiri dan tidak bertindih dengan orang lain" },
+        { "f": "Ada ketua yang menyelaras semua kumpulan", "kw": ["ketua", "selaras", "pimpin", "bendahara"], "tanya": "Bendahara ialah ketua pentadbir. Siapa yang memainkan peranan itu dalam pameran kamu?", "h": "Keputusan dibuat dengan cepat dan semua kumpulan bergerak sehala" },
+        { "f": "Tugas diberi mengikut kebolehan ahli", "kw": ["kebolehan", "kemahiran", "pakar", "bakat", "mahir", "sesuai"], "tanya": "Laksamana dipilih untuk laut, bukan untuk perbendaharaan. Mengapa?", "h": "Kerja lebih bermutu kerana dibuat oleh orang yang mahir" },
+        { "f": "Ahli tahu kepada siapa masalah perlu dirujuk", "kw": ["rujuk", "hierarki", "lapor", "susun"], "tanya": "Pentadbiran Melaka berhierarki. Apa gunanya susunan itu apabila timbul masalah?", "h": "Masalah sampai kepada orang yang betul dan cepat diselesaikan" }
+      ],
+      "tanya": { "h": "Mengapa cara itu membantu kerja kumpulan?", "c": "Dalam pameran itu, siapa buat apa?", "i": "Jika ada masalah, misalnya tarikh pada label tersilap, apa kesannya apabila tugas sudah jelas?" },
+      "model": [
+        ["F", "Sebagaimana pembesar Melaka mempunyai peranan masing-masing, saya akan menetapkan tugas yang jelas bagi setiap kumpulan."],
+        ["H", "Hal ini kerana ahli akan tahu kerja sendiri dan kepada siapa masalah perlu dirujuk."],
+        ["C", "Contohnya, satu kumpulan menyemak fakta pada label dan satu lagi menyusun bahan pameran."],
+        ["I", "Kesannya, jika kumpulan penyusun mengesan tarikh yang meragukan, mereka boleh terus merujuk kumpulan penyemak supaya tarikh itu dibetulkan sebelum pengunjung datang."]
+      ]
+    },
+    {
+      "id": "t4-b02-h1", "ch": "t4-b02", "marks": 4, "kata": "bagaimanakah",
+      "konteks": "Tokoh nasionalis menggunakan akhbar dan majalah seperti Al-Imam untuk menyedarkan bangsa.",
+      "q": "Bagaimanakah anda boleh menggunakan media sosial untuk memupuk semangat cinta akan negara?",
+      "sasaran": "memupuk semangat cinta akan negara",
+      "asas": ["t4-b02-k2:F7", "t4-b02-k2:F12", "t4-b02-k3:F5"],
+      "isi": [
+        { "f": "Berkongsi kandungan tentang sejarah dan tokoh negara", "kw": ["kongsi", "sejarah", "tokoh", "patriotik", "kandungan", "video", "poster"], "tanya": "Al-Imam menyedarkan pembacanya. Apa yang boleh kamu siarkan untuk menyedarkan rakan?", "h": "Rakan yang membacanya lebih mengenali dan menghargai perjuangan terdahulu" },
+        { "f": "Menyemak kesahihan berita sebelum berkongsi", "kw": ["semak", "sahih", "palsu", "tepat", "sumber"], "tanya": "Apa yang patut kamu buat sebelum menekan butang kongsi?", "h": "Berita palsu boleh mengelirukan rakyat dan menimbulkan kebencian" },
+        { "f": "Menulis dengan bahasa yang sopan dan menghormati semua kaum", "kw": ["sopan", "hormat", "kaum", "bahasa", "komen"], "tanya": "Penulis dahulu menulis untuk menyatukan bangsa. Bagaimana pula cara kamu menulis komen?", "h": "Tulisan yang berhemah mengeratkan hubungan antara rakyat" },
+        { "f": "Menyokong pencapaian dan produk negara", "kw": ["sokong", "pencapaian", "produk", "atlet", "bangga", "tempatan"], "tanya": "Apabila atlet atau produk negara berjaya, apa yang boleh kamu lakukan dalam talian?", "h": "Rasa bangga terhadap negara tersebar kepada orang lain" }
+      ],
+      "tanya": { "h": "Mengapa tindakan itu boleh menyemai rasa cinta akan negara?", "c": "Apa yang akan kamu siarkan, dan di mana?", "i": "Apa kesannya kepada rakan yang melihat hantaran kamu?" },
+      "model": [
+        ["F", "Saya boleh berkongsi kandungan tentang sejarah dan tokoh negara di media sosial."],
+        ["H", "Hal ini kerana kandungan seperti itu menyedarkan pembaca, sama seperti akhbar Al-Imam menyedarkan masyarakat pada zamannya."],
+        ["C", "Contohnya, menjelang Hari Kebangsaan saya menyiarkan video pendek tentang pengorbanan Leftenan Adnan Saidi."],
+        ["I", "Kesannya, rakan yang menontonnya lebih menghargai kemerdekaan dan terdorong untuk berkongsi kisah pejuang yang lain."]
+      ]
+    },
+    {
+      "id": "t4-b03-h1", "ch": "t4-b03", "marks": 8, "kata": "sejauh",
+      "konteks": "Kekuatan tentera sahaja sudah memadai untuk mempertahankan negara daripada ancaman luar.",
+      "q": "Sejauh manakah anda bersetuju dengan pernyataan ini?",
+      "sasaran": "Kekuatan tentera sahaja sudah memadai",
+      "asas": ["t4-b03-k1:F9", "t4-b03-k1:F11", "t4-b03-k3:F1", "t4-b03-k3:F3", "t4-b03-k3:F6"],
+      "isi": [
+        { "f": "Kekuatan tentera tetap penting sebagai benteng pertama", "kw": ["tentera", "senjata", "askar", "pertahanan", "benteng"], "tanya": "Siapakah yang bertempur di Bukit Candu, dan apa yang mereka pertahankan?", "h": "Tanpa pasukan yang terlatih, musuh mudah menawan wilayah" },
+        { "f": "Kesetiaan dan perpaduan rakyat turut menentukan", "kw": ["rakyat", "perpaduan", "bersatu", "setia", "kerjasama", "kaum"], "tanya": "Gurchan Singh dan Sybil Kathigasu bukan askar. Apa peranan mereka?", "h": "Rakyat yang bersatu memberi maklumat dan bantuan serta sukar dipengaruhi propaganda musuh" },
+        { "f": "Kerjasama dengan negara lain menguatkan pertahanan", "kw": ["antarabangsa", "negara lain", "pakatan", "sekutu", "diplomasi", "force 136"], "tanya": "MPAJA mendapat senjata, ubat dan latihan daripada siapa?", "h": "Bantuan senjata, latihan dan maklumat dari luar menampung kelemahan sendiri" },
+        { "f": "Ekonomi yang kukuh menampung keperluan pertahanan", "kw": ["ekonomi", "bahan mentah", "bekalan", "makanan", "kewangan"], "tanya": "Mengapa Jepun mahukan bijih timah, getah dan minyak di Miri?", "h": "Peperangan memerlukan bekalan; negara yang kehabisan sumber akan lemah" }
+      ],
+      "tanya": { "h": "Mengapa faktor itu membantu mempertahankan negara?", "c": "Peristiwa atau tokoh manakah semasa pendudukan Jepun yang menunjukkan hal ini?", "i": "Jadi, cukupkah tentera sahaja? Apa kesimpulan kamu?" },
+      "model": [
+        ["F", "Saya bersetuju pada tahap yang sederhana kerana kekuatan tentera ialah benteng pertama negara."],
+        ["H", "Pasukan yang terlatih dan berani dapat melengahkan kemaraan musuh."],
+        ["C", "Misalnya, Rejimen Askar Melayu pimpinan Leftenan Adnan Saidi bertempur habis-habisan di Bukit Candu."],
+        ["I", "Namun begitu, Singapura tetap jatuh pada 15 Februari 1942, maka kekuatan tentera sahaja belum menjamin kemenangan."],
+        ["F", "Kesetiaan dan perpaduan rakyat turut menentukan keupayaan negara bertahan."],
+        ["H", "Rakyat yang bersatu sanggup membantu pasukan penentang walaupun nyawa terancam."],
+        ["C", "Contohnya, jururawat Sybil Kathigasu di Ipoh dan Gurchan Singh menentang Jepun dengan cara masing-masing."],
+        ["I", "Kesimpulannya, tentera yang kuat perlu disokong oleh rakyat yang setia dan bersatu barulah negara dapat dipertahankan."]
+      ]
+    },
+    {
+      "id": "t4-b04-h1", "ch": "t4-b04", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah perpaduan rakyat penting apabila kedaulatan negara dicabar? Jelaskan berdasarkan iktibar penentangan terhadap Malayan Union.",
+      "sasaran": "apabila kedaulatan negara dicabar",
+      "asas": ["t4-b04-k2:F4", "t4-b04-k2:F7", "t4-b04-k2:F8", "t4-b04-k2:F9", "t4-b04-k2:F12"],
+      "isi": [
+        { "f": "Suara yang bersatu lebih kuat dan sukar diketepikan", "kw": ["suara", "kuat", "tekanan", "desak", "ramai"], "tanya": "41 pertubuhan Melayu hadir ke Kongres Melayu 1946. Apa bezanya dengan satu pertubuhan yang membantah seorang diri?", "h": "Pihak yang mencabar terpaksa mengambil kira bantahan yang datang serentak dari seluruh negeri" },
+        { "f": "Pemimpin dan rakyat bergerak sehaluan", "kw": ["pemimpin", "raja", "sehaluan", "sokong", "umno", "onn"], "tanya": "Apa yang dilakukan oleh Raja-raja Melayu pada hari pelantikan Gabenor Malayan Union?", "h": "Tindakan pemimpin lebih berkesan apabila disokong oleh rakyat di belakangnya" },
+        { "f": "Perjuangan dapat dijalankan secara aman dan tersusun", "kw": ["aman", "tersusun", "kongres", "rapat", "demonstrasi", "damai"], "tanya": "Senaraikan cara orang Melayu membantah. Adakah mereka mengangkat senjata?", "h": "Perjuangan yang tersusun mencapai matlamat tanpa mengorbankan nyawa" },
+        { "f": "Pihak luar sukar memecahbelahkan rakyat", "kw": ["pecah", "belah", "hasut", "adu domba", "pengaruh"], "tanya": "Apa akan jadi jika setiap negeri membantah dengan cara dan tuntutan yang berbeza?", "h": "Rakyat yang sepakat tidak mudah dilaga-lagakan" }
+      ],
+      "tanya": { "h": "Mengapa perpaduan memberi kelebihan itu?", "c": "Peristiwa manakah semasa penentangan Malayan Union yang membuktikannya?", "i": "Apakah hasil akhirnya kepada kedaulatan negara?" },
+      "model": [
+        ["F", "Perpaduan rakyat penting kerana suara yang bersatu lebih kuat dan sukar diketepikan."],
+        ["H", "Pihak yang mencabar kedaulatan terpaksa mengambil kira bantahan yang datang serentak daripada seluruh rakyat."],
+        ["C", "Contohnya, 41 pertubuhan Melayu berhimpun dalam Kongres Melayu pada Mac 1946 dan kemudian menubuhkan UMNO untuk menentang Malayan Union."],
+        ["I", "Kesannya, British berunding semula dan Malayan Union digantikan dengan Persekutuan Tanah Melayu 1948 yang mengembalikan kedaulatan Raja-raja Melayu."]
+      ]
+    },
+    {
+      "id": "t4-b05-h1", "ch": "t4-b05", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah rundingan lebih berkesan daripada keganasan untuk menyelesaikan pertikaian? Gunakan iktibar penubuhan Persekutuan Tanah Melayu 1948.",
+      "sasaran": "menyelesaikan pertikaian",
+      "asas": ["t4-b05-k2:F4", "t4-b05-k2:F10", "t4-b05-k2:F11", "t4-b05-k3:F9", "t4-b05-k3:F12"],
+      "isi": [
+        { "f": "Tiada nyawa dan harta benda yang terkorban", "kw": ["nyawa", "korban", "darah", "harta", "selamat"], "tanya": "Bandingkan: berapa ramai terkorban di meja rundingan Kuala Kangsar dan King's House?", "h": "Rakyat boleh meneruskan kehidupan seperti biasa sementara pemimpin berunding" },
+        { "f": "Semua pihak didengar, maka keputusan mudah diterima", "kw": ["dengar", "terima", "setuju", "pandangan", "cadangan", "persetujuan"], "tanya": "Dalam rundingan 1946, siapa yang diberi peluang mengemukakan cadangan balas?", "h": "Keputusan yang dipersetujui bersama tidak dibantah semula" },
+        { "f": "Hubungan baik antara kedua-dua pihak terpelihara", "kw": ["hubungan", "kerjasama", "percaya", "baik"], "tanya": "Selepas 1948, adakah pemimpin tempatan masih boleh bekerjasama dengan British ke arah kemerdekaan?", "h": "Pihak yang tidak bermusuh boleh terus bekerjasama dalam hal lain" },
+        { "f": "Hasilnya lebih berkekalan", "kw": ["kekal", "asas", "jangka panjang", "merintis", "stabil"], "tanya": "Persekutuan 1948 merintis jalan kepada apa?", "h": "Penyelesaian yang dipersetujui menjadi asas bagi langkah seterusnya" }
+      ],
+      "tanya": { "h": "Mengapa rundingan memberi kelebihan itu?", "c": "Rundingan manakah sebelum 1948 yang menunjukkan hal ini?", "i": "Apakah hasilnya kepada Tanah Melayu?" },
+      "model": [
+        ["F", "Rundingan lebih berkesan kerana semua pihak didengar, maka keputusannya mudah diterima."],
+        ["H", "Apabila setiap pihak diberi peluang menyatakan cadangan, tiada pihak yang berasa dipaksa."],
+        ["C", "Contohnya, Raja-raja Melayu dan UMNO mengemukakan cadangan balas kepada British dalam rundingan pada 1946."],
+        ["I", "Kesannya, Perjanjian Persekutuan Tanah Melayu ditandatangani pada 21 Januari 1948 dan kedaulatan Raja-raja Melayu dikembalikan tanpa pertumpahan darah."]
+      ]
+    },
+    {
+      "id": "t4-b06-h1", "ch": "t4-b06", "marks": 8, "kata": "bagaimanakah",
+      "konteks": "Semasa Darurat, kerajaan berusaha memenangi hati dan fikiran rakyat kerana pengganas komunis bergantung pada bekalan dan maklumat daripada orang ramai.",
+      "q": "Bagaimanakah rakyat hari ini boleh membantu pihak berkuasa menangani ancaman terhadap keselamatan negara, seperti fahaman ekstrem?",
+      "sasaran": "membantu pihak berkuasa menangani ancaman terhadap keselamatan negara",
+      "asas": ["t4-b06-k1:F9", "t4-b06-k2:F5", "t4-b06-k2:F7", "t4-b06-k2:F8", "t4-b06-k2:F11"],
+      "isi": [
+        { "f": "Menyalurkan maklumat tentang kegiatan yang mencurigakan", "kw": ["maklumat", "lapor", "mencurigakan", "adu", "beritahu"], "tanya": "Min Yuen membekalkan maklumat kepada pengganas. Kepada siapa pula rakyat patut memberi maklumat?", "h": "Pihak berkuasa dapat bertindak awal sebelum ancaman merebak" },
+        { "f": "Tidak menyebarkan dan tidak terpengaruh dengan propaganda", "kw": ["propaganda", "sebar", "terpengaruh", "hasut", "tapis", "kongsi"], "tanya": "Kerajaan menggunakan risalah dan Radio Malaya dalam perang saraf. Apa pula peranan kamu apabila menerima hantaran yang menghasut?", "h": "Fahaman ekstrem hilang pengikut apabila mesejnya tidak disebarkan" },
+        { "f": "Menyertai pasukan sukarelawan keselamatan", "kw": ["sukarela", "sertai", "home guard", "rukun tetangga", "rondaan", "pasukan"], "tanya": "Semasa Darurat, orang awam menyertai Home Guard. Apa yang setara dengannya di kawasan kamu?", "h": "Rakyat menjadi mata dan telinga pasukan keselamatan di kawasan sendiri" },
+        { "f": "Mengeratkan perpaduan dalam masyarakat", "kw": ["perpaduan", "bersatu", "kaum", "jiran", "muhibah"], "tanya": "Mengapa masyarakat yang berpecah lebih mudah dipengaruhi fahaman ekstrem?", "h": "Masyarakat yang saling mempercayai sukar dipecahbelahkan" }
+      ],
+      "tanya": { "h": "Mengapa tindakan itu membantu pihak berkuasa?", "c": "Apa yang akan kamu sendiri lakukan? Beri satu situasi.", "i": "Apa kesannya kepada keselamatan negara?" },
+      "model": [
+        ["F", "Rakyat boleh menyalurkan maklumat tentang kegiatan yang mencurigakan kepada pihak berkuasa."],
+        ["H", "Hal ini kerana pihak berkuasa dapat bertindak awal, sebagaimana pengganas komunis menjadi lemah apabila bekalan dan maklumat daripada rakyat terputus."],
+        ["C", "Contohnya, jika saya terjumpa kumpulan dalam talian yang mengajak ahlinya melakukan keganasan, saya akan melaporkannya kepada polis."],
+        ["I", "Kesannya, kegiatan itu dapat disekat sebelum ada orang yang terpengaruh atau tercedera."],
+        ["F", "Selain itu, rakyat tidak wajar menyebarkan propaganda fahaman ekstrem."],
+        ["H", "Fahaman seperti itu hilang pengikut apabila mesejnya tidak dikongsi."],
+        ["C", "Misalnya, saya tidak akan memanjangkan video yang menghasut kebencian dan akan menasihati rakan supaya memadamkannya."],
+        ["I", "Dengan itu, masyarakat kekal tenang dan pasukan keselamatan dapat menumpukan tugas menjaga keamanan negara."]
+      ]
+    },
+    {
+      "id": "t4-b07-h1", "ch": "t4-b07", "marks": 4, "kata": "bagaimanakah",
+      "q": "Bagaimanakah semangat tolak ansur dalam Jawatankuasa Hubungan Antara Kaum (CLC) boleh anda amalkan apabila berlaku perselisihan pendapat dalam kumpulan projek di sekolah?",
+      "sasaran": "perselisihan pendapat dalam kumpulan projek di sekolah",
+      "asas": ["t4-b07-k2:F2", "t4-b07-k2:F4", "t4-b07-k2:F5", "t4-b07-k2:F6"],
+      "isi": [
+        { "f": "Mendengar pandangan semua ahli terlebih dahulu", "kw": ["dengar", "pandangan", "pendapat", "giliran", "peluang"], "tanya": "CLC menghimpunkan pemimpin pelbagai kaum di satu meja. Apa langkah pertama mereka?", "h": "Setiap ahli berasa dihargai dan punca perselisihan dapat difahami" },
+        { "f": "Sanggup memberi dan menerima", "kw": ["beri", "terima", "mengalah", "lepas", "tolak ansur", "kompromi"], "tanya": "Dalam CLC, setiap pihak melepaskan sesuatu dan mendapat sesuatu. Apa pula yang sanggup kamu lepaskan?", "h": "Tiada pihak yang menang semua atau kalah semua" },
+        { "f": "Mencari matlamat bersama", "kw": ["matlamat", "sama", "tujuan", "persamaan", "sepakat"], "tanya": "Pemimpin CLC berbeza pandangan tetapi mahukan perkara yang sama. Apakah itu, dan apa pula matlamat kumpulan kamu?", "h": "Ahli menumpukan perkara yang dipersetujui, bukan perbezaan" },
+        { "f": "Berbincang dengan tenang, tanpa memaksa", "kw": ["tenang", "bincang", "runding", "paksa", "sopan", "marah"], "tanya": "Moto CLC ialah kesamaan dan keadilan. Bagaimana cara berbincang yang adil?", "h": "Perbincangan yang tenang menghasilkan keputusan yang rasional" }
+      ],
+      "tanya": { "h": "Mengapa cara itu dapat meredakan perselisihan?", "c": "Apa perselisihannya, dan apa yang akan kamu lakukan?", "i": "Apa kesannya kepada projek kumpulan kamu?" },
+      "model": [
+        ["F", "Saya akan mengamalkan sikap sanggup memberi dan menerima seperti pemimpin dalam CLC."],
+        ["H", "Hal ini kerana perselisihan reda apabila tiada pihak yang menang semua atau kalah semua."],
+        ["C", "Contohnya, jika dua orang ahli berebut mahu membuat pembentangan, saya mencadangkan seorang membentang dan seorang lagi mengetuai sesi soal jawab."],
+        ["I", "Kesannya, kedua-duanya berpuas hati dan projek dapat disiapkan mengikut jadual."]
+      ]
+    },
+    {
+      "id": "t4-b08-h1", "ch": "t4-b08", "marks": 4, "kata": "mengapakah",
+      "q": "Mengapakah setiap warganegara yang layak perlu keluar mengundi dalam pilihan raya?",
+      "sasaran": "perlu keluar mengundi",
+      "asas": ["t4-b08-k1:F9", "t4-b08-k2:F1", "t4-b08-k2:F12", "t4-b08-k3:F1"],
+      "isi": [
+        { "f": "Memilih pemimpin yang berwibawa", "kw": ["pilih", "pemimpin", "wakil", "berwibawa", "calon"], "tanya": "Pada 1955, siapakah yang menentukan parti mana membentuk kerajaan?", "h": "Wakil yang dipilih akan membawa suara rakyat ke dalam dewan" },
+        { "f": "Menentukan hala tuju negara", "kw": ["hala tuju", "dasar", "masa depan", "tentu", "arah"], "tanya": "Pilihan raya umum 1955 merintis jalan ke arah apa?", "h": "Dasar kerajaan yang dipilih mempengaruhi kehidupan rakyat selama beberapa tahun" },
+        { "f": "Memberi mandat yang sah kepada kerajaan", "kw": ["mandat", "sah", "sokongan", "majoriti", "keabsahan"], "tanya": "Mengapa kerajaan yang menang besar lebih mudah berunding dengan pihak lain?", "h": "Kerajaan yang disokong ramai lebih stabil dan dihormati" },
+        { "f": "Menunaikan hak dan tanggungjawab sebagai warganegara", "kw": ["hak", "tanggungjawab", "demokrasi", "sivik", "kewajipan"], "tanya": "Pilihan raya awal menyedarkan rakyat tentang apa?", "h": "Demokrasi hanya berfungsi apabila rakyat mengambil bahagian" }
+      ],
+      "tanya": { "h": "Mengapa mengundi membawa kepada perkara itu?", "c": "Pilihan raya manakah dalam sejarah negara yang menunjukkannya?", "i": "Apa kesannya kepada negara jika ramai yang keluar mengundi?" },
+      "model": [
+        ["F", "Warganegara perlu keluar mengundi untuk memberi mandat yang sah kepada kerajaan."],
+        ["H", "Kerajaan yang dipilih oleh ramai pengundi lebih stabil dan dihormati."],
+        ["C", "Contohnya, kemenangan besar Parti Perikatan dalam pilihan raya umum 1955 membolehkan Tunku Abdul Rahman membentuk Kerajaan Persekutuan."],
+        ["I", "Kesannya, kerajaan itu mempunyai kedudukan yang kukuh untuk merundingkan kemerdekaan dengan British."]
+      ]
+    },
+    {
+      "id": "t4-b09-h1", "ch": "t4-b09", "marks": 8, "kata": "sejauh",
+      "konteks": "Permuafakatan antara kaum merupakan faktor utama kejayaan penggubalan Perlembagaan Persekutuan Tanah Melayu 1957.",
+      "q": "Sejauh manakah anda bersetuju dengan pernyataan ini?",
+      "sasaran": "faktor utama",
+      "asas": ["t4-b09-k1:F9", "t4-b09-k2:F1", "t4-b09-k2:F7", "t4-b09-k2:F9", "t4-b09-k3:F8", "t4-b09-k3:F9", "t4-b09-k3:F12"],
+      "isi": [
+        { "f": "Kaum-kaum bertolak ansur dalam isu yang sensitif", "kw": ["tolak ansur", "toleransi", "kewarganegaraan", "kedudukan istimewa", "jus soli", "kaum"], "tanya": "Apa yang diterima oleh orang bukan Melayu, dan apa pula yang diiktiraf bagi orang Melayu?", "h": "Isu yang boleh menggagalkan rundingan dapat diselesaikan apabila setiap kaum sanggup memberi dan menerima" },
+        { "f": "Pandangan semua pihak didengar", "kw": ["memorandum", "dengar", "pandangan", "terbuka", "perjumpaan"], "tanya": "Berapa banyak memorandum yang diterima oleh Suruhanjaya Reid, dan daripada siapa?", "h": "Perlembagaan yang mengambil kira pandangan ramai lebih mudah diterima" },
+        { "f": "Raja-raja Melayu memberi persetujuan dan cadangan", "kw": ["raja", "sultan", "perkenan", "agong"], "tanya": "Suruhanjaya Reid diumumkan selepas mendapat persetujuan siapa?", "h": "Sokongan Raja-raja Melayu memberi keabsahan kepada perlembagaan" },
+        { "f": "Suruhanjaya bebas dan rundingan dengan British turut menyumbang", "kw": ["suruhanjaya", "reid", "british", "london", "bebas", "pakar"], "tanya": "Siapakah yang merangka draf perlembagaan, dan di mana isu yang belum selesai dirundingkan?", "h": "Kepakaran undang-undang diperlukan untuk menterjemahkan persetujuan menjadi perlembagaan" }
+      ],
+      "tanya": { "h": "Mengapa faktor itu penting kepada kejayaan penggubalan perlembagaan?", "c": "Apakah buktinya daripada peristiwa 1956 hingga 1957?", "i": "Jadi, adakah permuafakatan faktor utama? Apa kesimpulan kamu?" },
+      "model": [
+        ["F", "Saya bersetuju pada tahap yang tinggi kerana kaum-kaum bertolak ansur dalam isu yang sensitif."],
+        ["H", "Isu seperti kewarganegaraan boleh menggagalkan rundingan jika setiap kaum hanya mementingkan diri."],
+        ["C", "Contohnya, kedudukan istimewa orang Melayu diiktiraf, manakala kepentingan sah kaum lain tetap dipelihara dan syarat kewarganegaraan dibuka."],
+        ["I", "Hasilnya, Perikatan dapat mengemukakan satu memorandum bersama kepada Suruhanjaya Reid."],
+        ["F", "Namun begitu, kepakaran suruhanjaya bebas turut menyumbang."],
+        ["H", "Persetujuan antara kaum perlu ditulis sebagai undang-undang oleh pakar yang tidak memihak."],
+        ["C", "Misalnya, Suruhanjaya Reid mengadakan 118 perjumpaan dan meneliti 131 memorandum sebelum menyiapkan draf."],
+        ["I", "Kesimpulannya, permuafakatan kaum ialah faktor utama kerana tanpa persetujuan itu suruhanjaya tidak mempunyai asas untuk merangka perlembagaan."]
+      ]
+    },
+    {
+      "id": "t4-b10-h1", "ch": "t4-b10", "marks": 4, "kata": "bagaimanakah",
+      "konteks": "Tunku Abdul Rahman menyifatkan kemerdekaan ibarat tempat perhentian dalam perjalanan jauh membina negara baharu.",
+      "q": "Bagaimanakah generasi muda boleh mengisi kemerdekaan negara?",
+      "sasaran": "mengisi kemerdekaan negara",
+      "asas": ["t4-b10-k1:F2", "t4-b10-k1:F4", "t4-b10-k2:F12"],
+      "isi": [
+        { "f": "Menguasai ilmu dan kemahiran", "kw": ["ilmu", "belajar", "kemahiran", "pendidikan", "teknologi"], "tanya": "Negara yang merdeka perlu mentadbir dan membangun sendiri. Apa yang diperlukan untuk itu?", "h": "Negara memerlukan tenaga mahir supaya tidak bergantung pada kuasa luar" },
+        { "f": "Menjaga perpaduan antara kaum", "kw": ["perpaduan", "kaum", "bersatu", "muhibah", "hormat"], "tanya": "Kemerdekaan dicapai hasil kerjasama siapa?", "h": "Negara yang berpecah mudah dikuasai semula oleh pihak luar" },
+        { "f": "Menghormati lambang dan undang-undang negara", "kw": ["lambang", "bendera", "negaraku", "undang", "jalur gemilang", "patuh"], "tanya": "Apa yang dinaikkan dan diperdengarkan pada tengah malam 31 Ogos 1957?", "h": "Rasa hormat itu menunjukkan kita menghargai kedaulatan negara" },
+        { "f": "Berbakti kepada masyarakat", "kw": ["bakti", "sukarela", "khidmat", "masyarakat", "sumbang", "bantu"], "tanya": "Selain belajar, apa sumbangan yang boleh kamu berikan di kawasan kamu?", "h": "Kesejahteraan rakyat ialah tujuan sebenar kemerdekaan" }
+      ],
+      "tanya": { "h": "Mengapa tindakan itu dianggap mengisi kemerdekaan?", "c": "Apa yang boleh kamu sendiri lakukan sekarang?", "i": "Apa kesannya kepada negara pada masa depan?" },
+      "model": [
+        ["F", "Generasi muda boleh mengisi kemerdekaan dengan menguasai ilmu dan kemahiran."],
+        ["H", "Hal ini kerana negara yang merdeka perlu mentadbir dan membangun dengan tenaga rakyatnya sendiri."],
+        ["C", "Contohnya, saya belajar bersungguh-sungguh dalam bidang sains dan teknologi serta menyertai pertandingan reka cipta."],
+        ["I", "Kesannya, negara mempunyai tenaga mahir sendiri dan tidak perlu bergantung pada kepakaran luar."]
+      ]
+    }
+  ]
+}

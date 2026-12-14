@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b10",
+ "title": "Tingkatan 5 Bab 10: Kecemerlangan Malaysia di Persada Dunia",
+ "folder": "bab/t5-b10",
+ "sections": [
+  {
+   "id": "t5-b10-k1",
+   "view": "kad",
+   "anchor": "t5-b10-k1",
+   "title_en": "Isu global dan ekonomi antarabangsa",
+   "title_ms": "Isu global dan ekonomi antarabangsa"
+  },
+  {
+   "id": "t5-b10-k2",
+   "view": "kad",
+   "anchor": "t5-b10-k2",
+   "title_en": "Kemanusiaan, keamanan dan kelestarian",
+   "title_ms": "Kemanusiaan, keamanan dan kelestarian"
+  },
+  {
+   "id": "t5-b10-k3",
+   "view": "kad",
+   "anchor": "t5-b10-k3",
+   "title_en": "Wawasan Malaysia menuju masa hadapan",
+   "title_ms": "Wawasan Malaysia menuju masa hadapan"
+  }
+ ]
+}

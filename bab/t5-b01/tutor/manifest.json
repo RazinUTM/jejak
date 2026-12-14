@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b01",
+ "title": "Tingkatan 5 Bab 1: Kedaulatan Negara",
+ "folder": "bab/t5-b01",
+ "sections": [
+  {
+   "id": "t5-b01-k1",
+   "view": "kad",
+   "anchor": "t5-b01-k1",
+   "title_en": "Konsep dan jenis kedaulatan",
+   "title_ms": "Konsep dan jenis kedaulatan"
+  },
+  {
+   "id": "t5-b01-k2",
+   "view": "kad",
+   "anchor": "t5-b01-k2",
+   "title_en": "Ciri dan kepentingan negara berdaulat",
+   "title_ms": "Ciri dan kepentingan negara berdaulat"
+  },
+  {
+   "id": "t5-b01-k3",
+   "view": "kad",
+   "anchor": "t5-b01-k3",
+   "title_en": "Langkah mempertahankan kedaulatan",
+   "title_ms": "Langkah mempertahankan kedaulatan"
+  }
+ ]
+}

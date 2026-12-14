@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b02",
+ "title": "Tingkatan 5 Bab 2: Perlembagaan Persekutuan",
+ "folder": "bab/t5-b02",
+ "sections": [
+  {
+   "id": "t5-b02-k1",
+   "view": "kad",
+   "anchor": "t5-b02-k1",
+   "title_en": "Asas dan sejarah penggubalan perlembagaan",
+   "title_ms": "Asas dan sejarah penggubalan perlembagaan"
+  },
+  {
+   "id": "t5-b02-k2",
+   "view": "kad",
+   "anchor": "t5-b02-k2",
+   "title_en": "Ciri utama Perlembagaan Persekutuan",
+   "title_ms": "Ciri utama Perlembagaan Persekutuan"
+  },
+  {
+   "id": "t5-b02-k3",
+   "view": "kad",
+   "anchor": "t5-b02-k3",
+   "title_en": "Pindaan Perlembagaan 1963 dan 1965",
+   "title_ms": "Pindaan Perlembagaan 1963 dan 1965"
+  }
+ ]
+}

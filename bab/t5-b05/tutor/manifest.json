@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b05",
+ "title": "Tingkatan 5 Bab 5: Pembentukan Malaysia",
+ "folder": "bab/t5-b05",
+ "sections": [
+  {
+   "id": "t5-b05-k1",
+   "view": "kad",
+   "anchor": "t5-b05-k1",
+   "title_en": "Idea dan rasional pembentukan Malaysia",
+   "title_ms": "Idea dan rasional pembentukan Malaysia"
+  },
+  {
+   "id": "t5-b05-k2",
+   "view": "kad",
+   "anchor": "t5-b05-k2",
+   "title_en": "Reaksi dan langkah pembentukan Malaysia",
+   "title_ms": "Reaksi dan langkah pembentukan Malaysia"
+  },
+  {
+   "id": "t5-b05-k3",
+   "view": "kad",
+   "anchor": "t5-b05-k3",
+   "title_en": "Perjanjian Malaysia, pengisytiharan dan konfrontasi",
+   "title_ms": "Perjanjian Malaysia, pengisytiharan dan konfrontasi"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "app": "jejak",
+ "part": "t5b08",
+ "title": "Tingkatan 5 Bab 8: Membina Kemakmuran Negara",
+ "folder": "bab/t5-b08",
+ "sections": [
+  {
+   "id": "t5-b08-k1",
+   "view": "kad",
+   "anchor": "t5-b08-k1",
+   "title_en": "Dasar Ekonomi Baru: matlamat dan pelaksanaan",
+   "title_ms": "Dasar Ekonomi Baru: matlamat dan pelaksanaan"
+  },
+  {
+   "id": "t5-b08-k2",
+   "view": "kad",
+   "anchor": "t5-b08-k2",
+   "title_en": "Dasar Pembangunan Nasional",
+   "title_ms": "Dasar Pembangunan Nasional"
+  },
+  {
+   "id": "t5-b08-k3",
+   "view": "kad",
+   "anchor": "t5-b08-k3",
+   "title_en": "Pencapaian DEB dan DPN",
+   "title_ms": "Pencapaian DEB dan DPN"
+  }
+ ]
+}
