@@ -645,7 +645,7 @@ function gamePadan(chId) {
    GURU-AI · chat. Questions leave the device only when a parent has switched it on (PIN) and
    the Worker answers that the AI is on; otherwise it answers locally from the cards.
    ===================================================================== */
-const GURU_DEFAULT_ENDPOINT = ""; // the rz-tutor-worker address once deployed; the parent can also set it under Ibu bapa
+const GURU_DEFAULT_ENDPOINT = "https://rz-tutor.arazin.workers.dev"; // rz-tutor-worker; nothing is sent until a parent ticks GURU-AI on (PIN) and the Worker says the AI is on
 const G = { hist: [], part: null, health: null, busy: false, ctx: null };
 /* Open GURU-AI from a task. ctx = { card, kind: "hint" | "why", q, key?, from, task, back }. The chapter and card travel with the question,
    and "Kembali" returns to the task exactly where it was (drafts are kept by the task itself). */
@@ -660,7 +660,7 @@ const guruSession = () => { let s = null; try { s = localStorage.getItem("jejak.
 async function guruHealth() {
   if (!S.profile.guruOn || !guruEndpoint()) return (G.health = { ai: false, why: "off" });
   if (G.health && G.health.at > Date.now() - 300000) return G.health;
-  try { const r = await fetch(guruEndpoint() + "/v1/health?app=jejak", { cache: "no-store" }); const j = await r.json(); G.health = { ai: !!j.ai, why: j.ai ? "on" : "nokey", at: Date.now() }; }
+  try { const r = await fetch(guruEndpoint() + "/v1/health?app=jejak", { cache: "no-store" }); const j = await r.json(); G.health = { ai: !!j.ai, why: j.ai ? "on" : "paused", at: Date.now() }; }
   catch (e) { G.health = { ai: false, why: "error", at: Date.now() }; }
   return G.health;
 }
@@ -678,7 +678,7 @@ async function viewGuru() {
   if ($("#gback")) $("#gback").addEventListener("click", leaveGuru);
   renderMsgs(); renderSugg();
   const h = await guruHealth(), st = $("#gst"); if (!st) return;
-  st.innerHTML = h.ai ? '<i class="dot on"></i>' + L("Dalam talian · jawapan dari kad JEJAK", "Online · answers from the JEJAK cards") : '<i class="dot"></i>' + (h.why === "off" ? L("Mod luar talian · cari dalam kad kamu", "Offline mode · searches your cards") : L("Tak dapat dihubungi · cari dalam kad kamu", "Unreachable · searches your cards"));
+  st.innerHTML = h.ai ? '<i class="dot on"></i>' + L("Dalam talian · jawapan dari kad JEJAK", "Online · answers from the JEJAK cards") : '<i class="dot"></i>' + (h.why === "off" ? L("Mod luar talian · cari dalam kad kamu", "Offline mode · searches your cards") : h.why === "paused" ? L("Belum dihidupkan di pelayan · cari dalam kad kamu", "Not switched on at the server · searches your cards") : L("Tak dapat dihubungi · cari dalam kad kamu", "Unreachable · searches your cards"));
 }
 function renderSugg() {
   const box = $("#sugg"); if (!box || G.hist.length) { if (box) box.innerHTML = ""; return; }
@@ -695,17 +695,27 @@ function renderSugg() {
 function renderMsgs() {
   const box = $("#msgs"); if (!box) return;
   const intro = { role: "assistant", content: L("Assalamualaikum! Saya GURU-AI. Tanya apa-apa tentang bab yang kamu pilih. Saya akan bantu kamu faham dan tunjuk kad mana untuk diulang, bukan bagi jawapan untuk disalin.", "Hi! I'm GURU-AI. Ask anything about the chapter you picked. I'll help you understand and point you to the right card, not hand you answers to copy.") };
-  box.innerHTML = [intro, ...G.hist].map((m) => '<div class="bub ' + (m.role === "user" ? "me" : "ai") + (m.local ? " local" : "") + '">' + (m.role === "user" ? "" : cface("satu")) + '<div class="bt">' + esc(m.content).replace(/\n/g, "<br>") +
+  box.innerHTML = [intro, ...G.hist].map((m) => '<div class="bub ' + (m.role === "user" ? "me" : "ai") + (m.local ? " local" : "") + '">' + (m.role === "user" ? "" : cface(m.nc ? "fikir" : "satu")) + '<div class="bt">' + esc(m.content).replace(/\n/g, "<br>") +
     (m.targets && m.targets.length ? '<div class="tg">' + m.targets.map((t) => '<button class="tgb" data-card="' + esc(t.id) + '">' + L("Buka kad: ", "Open card: ") + esc(t.label) + "</button>").join("") + "</div>" : "") + "</div></div>").join("") +
     (G.busy ? '<div class="bub ai">' + cface("fikir") + '<div class="bt typing"><i></i><i></i><i></i></div></div>' : "");
   $$("[data-card]", box).forEach((b) => b.addEventListener("click", () => { if (CARDS[b.dataset.card]) cardSheet(b.dataset.card); }));
   const gf = $("#gface"); if (gf) gf.innerHTML = cikgu(G.busy ? "fikir" : "phone");
   box.scrollTop = box.scrollHeight; const last = box.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: "end", behavior: RM() ? "auto" : "smooth" });
 }
-function localAnswer(q, why) {
-  const lead = why === "off" ? L("GURU-AI belum disambung ke internet, jadi saya cari dalam kad kamu.", "GURU-AI isn't connected yet, so I searched your cards.")
+/* Why GURU-AI answered from the cards on the device: off (a parent has not switched it on), paused (the Worker's switch is off),
+   capped (today's limit), unsure (the Worker could not check an answer against the cards, or the model declined), incomplete
+   (the answer was cut off), error (anything else: no network, Worker down, no key). */
+function guruLead(why) {
+  return why === "off" ? L("GURU-AI belum disambung ke internet, jadi saya cari dalam kad kamu.", "GURU-AI isn't connected yet, so I searched your cards.")
+    : why === "paused" ? L("GURU-AI belum dihidupkan di pelayan, jadi saya cari dalam kad kamu.", "GURU-AI isn't switched on at the server yet, so I searched your cards.")
     : why === "capped" ? L("GURU-AI dah capai had hari ini. Ini yang saya jumpa dalam kad kamu.", "GURU-AI has reached today's limit. Here is what your cards say.")
+    : why === "unsure" ? L("GURU-AI tak dapat menyemak jawapannya dengan kad untuk soalan ini. Ini yang saya jumpa dalam kad kamu.", "GURU-AI couldn't check its answer against the cards for this question. Here is what your cards say.")
+    : why === "incomplete" ? L("GURU-AI tak sempat menyiapkan jawapan. Cuba soalan yang lebih pendek. Ini yang saya jumpa dalam kad kamu.", "GURU-AI couldn't finish its answer. Try a shorter question. Here is what your cards say.")
     : L("GURU-AI tak dapat dihubungi sekarang. Ini yang saya jumpa dalam kad kamu.", "GURU-AI can't be reached right now. Here is what your cards say.");
+}
+const GURU_MODE_WHY = { off: "paused", capped: "capped", fallback: "unsure", refused: "unsure", incomplete: "incomplete" };
+function localAnswer(q, why) {
+  const lead = guruLead(why);
   const c = G.ctx, pg = (h) => (h.page != null ? L(" (hlm. ", " (p. ") + h.page + ")" : "");
   if (c && c.kind === "hint") { // a hint, not the answer: say where to look (card, part, page)
     const k = CARDS[c.card], hit = searchFacts(c.q + " " + (c.key || ""), 12, k.chapter.id).find((h) => h.id === c.card && h.fid), pn = hit && panelsOf(k).find((x) => x.f.includes(hit.fid));
@@ -721,26 +731,28 @@ async function askGuru(text) {
   if (h.ai && !S.profile.guruNotice) return guruNotice(() => askGuru(text));
   G.hist.push({ role: "user", content: text.slice(0, 1000) }); G.busy = true; renderMsgs(); renderSugg();
   let msg;
-  if (!h.ai) { await new Promise((r) => setTimeout(r, RM() ? 0 : 450)); msg = localAnswer(text, h.why === "off" ? "off" : "error"); }
+  if (!h.ai) { await new Promise((r) => setTimeout(r, RM() ? 0 : 450)); msg = localAnswer(text, h.why === "off" || h.why === "paused" ? h.why : "error"); }
   else {
     const part = G.part.startsWith("t4-") ? G.part.split("-")[1] : G.part.replace("-", ""), hist = G.hist.filter((m) => !m.local || m.role === "user").slice(-12).map((m) => ({ role: m.role, content: m.content }));
     try {
       const r = await fetch(guruEndpoint() + "/v1/chat?app=jejak", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ app: "jejak", part, lang: prefs.lang === "en" ? "en" : "ms", session: guruSession(), code: S.profile.guruCode || "", where: { view: G.ctx ? G.ctx.from : "guru", anchor: G.ctx ? G.ctx.card : "" }, messages: hist }) });
-      if (r.status === 401) { msg = { role: "assistant", local: true, content: L("Kod GURU-AI belum betul. Minta ibu atau ayah semak di Ibu bapa → GURU-AI.", "The GURU-AI code isn't right. Ask a parent to check it under Parents → GURU-AI.") }; }
+        // the card of the task goes along only while its chapter is the one chosen (a chapter chip can change G.part)
+        body: JSON.stringify({ app: "jejak", part, lang: prefs.lang === "en" ? "en" : "ms", session: guruSession(), code: S.profile.guruCode || "", where: { view: G.ctx ? G.ctx.from : "guru", anchor: G.ctx && CARDS[G.ctx.card].chapter.id === G.part ? G.ctx.card : "" }, messages: hist }) });
+      if (r.status === 401 || r.status === 429) { msg = { role: "assistant", local: true, content: r.status === 401 ? L("Kod GURU-AI belum betul. Minta ibu atau ayah semak di Ibu bapa → GURU-AI.", "The GURU-AI code isn't right. Ask a parent to check it under Parents → GURU-AI.") : L("Terlalu banyak cubaan kod yang salah. Tunggu 10 minit, kemudian minta ibu atau ayah semak kod di Ibu bapa → GURU-AI.", "Too many wrong codes. Wait 10 minutes, then ask a parent to check the code under Parents → GURU-AI.") }; }
       else {
         const j = await r.json();
         if (!r.ok || !j.answer) throw new Error(j.error || r.status);
         const ok = /^claude/.test(j.mode || "");
-        msg = ok ? { role: "assistant", content: j.answer, targets: (j.targets || []).filter((t) => CARDS[t.anchor || t.id]).map((t) => ({ id: t.anchor || t.id, label: CARDS[t.anchor || t.id].title })) } : localAnswer(text, j.mode === "capped" ? "capped" : "error");
+        if (j.mode === "off") G.health = null;   // switched off at the Worker since the last check: the status line asks again
+        msg = ok ? { role: "assistant", content: j.answer, nc: j.grounding === "not-covered", targets: (j.targets || []).filter((t) => CARDS[t.anchor || t.id]).map((t) => ({ id: t.anchor || t.id, label: CARDS[t.anchor || t.id].title })) } : localAnswer(text, GURU_MODE_WHY[j.mode] || "error");
       }
     } catch (e) { msg = localAnswer(text, "error"); }
   }
   G.busy = false; G.hist.push(msg); if (G.hist.length > 40) G.hist = G.hist.slice(-40); renderMsgs();
 }
 function guruNotice(then) {
-  modal("<h2>" + L("Sebelum mula", "Before you start") + "</h2><p>" + L("Soalan yang kamu taip di sini dihantar ke perkhidmatan AI (Anthropic) melalui pelayan ayah. Jangan tulis nama, nama sekolah atau butiran peribadi. GURU-AI boleh tersilap: semak dengan buku teks. Guna GURU-AI untuk faham, bukan untuk menyalin jawapan kerja sekolah.", "Questions you type here go to an AI service (Anthropic) through your parent's server. Don't type names, your school or personal details. GURU-AI can be wrong: check with the textbook. Use it to understand, not to copy homework answers.") + "</p>" +
-    '<p class="small muted">' + L("Lukisan, markah dan rekod kamu tidak dihantar. Hanya soalan yang kamu taip.", "Your drawings, marks and records are not sent. Only the questions you type.") + '</p><button class="btn wide" id="gok">' + L("Faham", "I understand") + "</button>", true);
+  modal("<h2>" + L("Sebelum mula", "Before you start") + "</h2><p>" + L("Soalan yang kamu taip atau pilih di sini dihantar ke perkhidmatan AI (Anthropic) melalui pelayan ayah. Jangan tulis nama, nama sekolah atau butiran peribadi. GURU-AI boleh tersilap: semak dengan buku teks. Guna GURU-AI untuk faham, bukan untuk menyalin jawapan kerja sekolah.", "Questions you type or pick here go to an AI service (Anthropic) through your parent's server. Don't type names, your school or personal details. GURU-AI can be wrong: check with the textbook. Use it to understand, not to copy homework answers.") + "</p>" +
+    '<p class="small muted">' + L("Lukisan, markah dan rekod kamu tidak dihantar. Hanya soalan kamu, dan Draf 2 bila kamu minta komen KBAT.", "Your drawings, marks and records are not sent. Only your questions, and your Draft 2 when you ask for a KBAT comment.") + '</p><button class="btn wide" id="gok">' + L("Faham", "I understand") + "</button>", true);
   $("#gok").addEventListener("click", () => { S.profile.guruNotice = true; save(); closeModal(); then(); });
 }
 
@@ -1527,7 +1539,7 @@ async function viewParent() {
     "<h2 style='margin-top:20px'>" + L("Teach-back (Malam Arkib)", "Teach-back night") + '</h2><p class="small muted">' + L("10 minit seminggu. Dia terangkan satu kad dari lukisannya. Tanya \"kenapa?\" dan \"lepas tu?\" sahaja.", "10 minutes weekly. He explains one card from his drawing. Ask only \"why?\" and \"then what?\".") + "</p>" + '<div id="arkib"></div><details style="margin-top:10px"><summary class="btn ghost">' + L("Soalan teach-back lain", "Other teach-back prompts") + "</summary><ul>" + (Object.values(PACKS).filter((p) => p.cards.some((c) => learned(c.id))).length ? Object.values(PACKS).filter((p) => p.cards.some((c) => learned(c.id))) : Object.values(PACKS).slice(0, 1)).flatMap((p) => p.teach.map((x) => "<li><span class='small muted'>T" + p.chapter.form + " Bab " + p.chapter.no + ":</span> " + esc(x) + "</li>")).join("") + "</ul></details>" +
     (window.DETEKTIF ? window.DETEKTIF.parentHtml() : "") + // Detektif Sejarah pilot record (detektif.js)
     "<h2 style='margin-top:20px'>" + L("Tahap panduan", "Guidance level") + "</h2><p class='small muted'>" + L("Ikut level: Level 1–3 panduan penuh (pelan lukisan, idea ikon, 3 klu percuma), Level 4–6 separa (1 klu percuma), Level 7+ ringan (tiada klu percuma). Klu tambahan ialah talian hayat: fakta dikira separuh, atau −1 markah dalam Jawab. Sekarang: ", "By level: 1–3 full (drawing plan, icon ideas, 3 free clues), 4–6 partial (1 free clue), 7+ light (no free clues). Extra clues are a lifeline: the fact counts half, or −1 mark in Jawab. Now: ") + esc(tierName(tier())) + '</p><select id="gt" style="max-width:280px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)">' + [["auto", L("Ikut level (cadangan)", "By level (recommended)")], ["0", tierName(0)], ["1", tierName(1)], ["2", tierName(2)]].map(([v, n]) => '<option value="' + v + '"' + (String(S.profile.guideTier || "auto") === v ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select>" +
-    "<h2 style='margin-top:20px'>GURU-AI</h2><p class=\"small muted\">" + L("Chat AI untuk bertanya soalan Sejarah. Bila dihidupkan, hanya soalan yang ditaip dihantar ke Anthropic melalui Worker ayah (kunci API kekal di Worker, tidak dalam app). Lukisan, markah dan rekod tidak dihantar. Bila dimatikan, GURU-AI cuma mencari dalam kad di device ini.", "AI chat for History questions. When on, only typed questions go to Anthropic through your Worker (the API key stays in the Worker, never in the app). Drawings, marks and records are not sent. When off, GURU-AI only searches the cards on this device.") + '</p><div class="card stack"><label class="check"><input type="checkbox" id="gon"' + (S.profile.guruOn ? " checked" : "") + "><span><b>" + L("Hidupkan GURU-AI dalam talian", "Turn on online GURU-AI") + '</b></span></label><label class="small"><b>' + L("Alamat Worker", "Worker address") + '</b><input type="url" id="gep" placeholder="https://rz-tutor.<akaun>.workers.dev" value="' + esc(S.profile.guruEndpoint || GURU_DEFAULT_ENDPOINT) + '"></label><label class="small"><b>' + L("Kod GURU-AI (jika ditetapkan di Worker)", "GURU-AI code (if set in the Worker)") + '</b><input type="text" id="gcd" autocomplete="off" value="' + esc(S.profile.guruCode || "") + '"></label><div class="row"><button class="btn ghost" id="gsv">' + L("Simpan dan uji", "Save and test") + '</button><span class="small muted" id="gtest"></span></div></div>' +
+    "<h2 style='margin-top:20px'>GURU-AI</h2><p class=\"small muted\">" + L("Chat AI untuk bertanya soalan Sejarah. Bila dihidupkan, hanya soalan yang ditaip atau dipilih, dan Draf 2 KBAT bila diminta komen, dihantar ke Anthropic melalui Worker ayah (kunci API kekal di Worker, tidak dalam app). Lukisan, markah dan rekod tidak dihantar. Bila dimatikan, GURU-AI cuma mencari dalam kad di device ini.", "AI chat for History questions. When on, only typed or picked questions, and the KBAT Draft 2 when a comment is asked for, go to Anthropic through your Worker (the API key stays in the Worker, never in the app). Drawings, marks and records are not sent. When off, GURU-AI only searches the cards on this device.") + '</p><div class="card stack"><label class="check"><input type="checkbox" id="gon"' + (S.profile.guruOn ? " checked" : "") + "><span><b>" + L("Hidupkan GURU-AI dalam talian", "Turn on online GURU-AI") + '</b></span></label><label class="small" style="display:block"><b>' + L("Alamat Worker", "Worker address") + '</b><input type="url" id="gep" placeholder="https://rz-tutor.<akaun>.workers.dev" value="' + esc(S.profile.guruEndpoint || GURU_DEFAULT_ENDPOINT) + '"></label><label class="small" style="display:block"><b>' + L("Kod keluarga GURU-AI", "GURU-AI family code") + '</b><input type="text" id="gcd" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="' + esc(S.profile.guruCode || "") + '"></label><div class="row"><button class="btn ghost" id="gsv">' + L("Simpan dan uji", "Save and test") + '</button><span class="small muted" id="gtest"></span></div></div>' +
     "<h2 style='margin-top:20px'>" + L("Sandaran", "Backup") + '</h2><p class="small muted">' + L("Satu fail JSON (keadaan + gambar). Data tidak keluar dari device kecuali melalui fail ini.", "One JSON file (state + images). Data leaves the device only through this file.") + '</p><div class="row"><button class="btn ghost" id="exp">' + L("Eksport", "Export") + '</button><label class="btn ghost file">' + L("Import", "Import") + '<input type="file" accept="application/json,.json" id="imp"></label><button class="btn ghost" id="wipe" style="color:var(--coral)">' + L("Padam semua", "Erase all") + "</button></div>" +
     "<h2 style='margin-top:20px'>" + L("Mod ujian tarikh", "Date test mode") + '</h2><p class="small muted">' + L("Untuk menguji jadual (hijau → kuning → kelabu). Kembalikan ke 0 selepas menguji.", "For testing the schedule. Set back to 0 afterwards.") + '</p><div class="row"><input type="number" id="off" value="' + (S.profile.testOffset || 0) + '" style="max-width:120px"><button class="btn ghost" id="offs">' + L("Guna", "Apply") + "</button></div>";
   { // this week's pick: one of his own drawings (it changes weekly), with an opening question and one follow-up from that chapter
@@ -1552,7 +1564,20 @@ async function viewParent() {
     ver.insertAdjacentHTML("beforeend", '<div class="card"><b>' + esc(CARDS[cid] ? CARDS[cid].title : cid) + "</b> · " + esc(a.date) + " · " + a.c + "/" + a.n + (im ? '<img class="photo" style="margin-top:8px" src="' + im + '" alt="">' : a.typed ? ' <span class="chip st-amber">' + L("tanpa foto", "no photo") + '</span><p class="small typedproof">' + esc(a.typed).replace(/\n/g, "<br>") + "</p>" : "") + '<div class="row" style="margin-top:8px"><button class="btn ghost" data-v="' + cid + "|" + i + '">' + L("Sah", "Verified") + "</button></div></div>");
   }
   $$("[data-v]").forEach((x) => x.addEventListener("click", () => { const [cid, i] = x.dataset.v.split("|"); S.cards[cid].attempts[+i].verified = true; save(); viewParent(); }));
-  $("#gsv").addEventListener("click", async () => { S.profile.guruOn = $("#gon").checked; S.profile.guruEndpoint = $("#gep").value.trim(); S.profile.guruCode = $("#gcd").value.trim(); save(); G.health = null; const h = await guruHealth(); $("#gtest").textContent = !S.profile.guruOn ? L("Mod luar talian.", "Offline mode.") : h.ai ? L("Bersambung: AI hidup.", "Connected: AI is on.") : h.why === "nokey" ? L("Worker dijumpai, tetapi AI belum dihidupkan untuk JEJAK.", "Worker found, but the AI is not switched on for JEJAK.") : L("Worker tidak dapat dihubungi.", "Worker unreachable."); });
+  $("#gsv").addEventListener("click", async () => {
+    S.profile.guruOn = $("#gon").checked; S.profile.guruEndpoint = $("#gep").value.trim(); S.profile.guruCode = $("#gcd").value.trim(); save(); G.health = null;
+    const out = $("#gtest"); out.textContent = "…"; const h = await guruHealth();
+    if (!S.profile.guruOn) return (out.textContent = L("Mod luar talian.", "Offline mode."));
+    if (h.why === "error") return (out.textContent = L("Worker tidak dapat dihubungi.", "Worker unreachable."));
+    // the code is checked without a question to the model (/v1/code); an older Worker without that route says nothing about it
+    let code = "?";
+    try { const r = await fetch(guruEndpoint() + "/v1/code?app=jejak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: S.profile.guruCode }) }); code = r.ok ? (await r.json()).code || "?" : r.status === 401 ? "wrong" : r.status === 429 ? "locked" : "?"; } catch (e) {}
+    out.textContent = code === "wrong" ? L("Kod salah. Semak kod keluarga dan cuba lagi.", "Wrong code. Check the family code and try again.")
+      : code === "locked" ? L("Terlalu banyak cubaan kod salah. Tunggu 10 minit.", "Too many wrong codes. Wait 10 minutes.")
+      : h.ai ? (code === "right" ? L("Bersambung: AI hidup dan kod betul.", "Connected: the AI is on and the code is right.") : L("Bersambung: AI hidup.", "Connected: the AI is on."))
+      : code === "right" ? L("Kod betul, tetapi AI belum dihidupkan untuk JEJAK di Worker.", "The code is right, but the AI is not switched on for JEJAK in the Worker yet.")
+      : L("Worker dijumpai, tetapi AI belum dihidupkan untuk JEJAK.", "Worker found, but the AI is not switched on for JEJAK.");
+  });
   $("#gt").addEventListener("change", (e) => { S.profile.guideTier = e.target.value; save(); toast(L("Tahap panduan: ", "Guidance: ") + tierName(tier())); });
   $("#exp").addEventListener("click", exportBackup);
   $("#imp").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) importBackup(f); });
@@ -1654,7 +1679,7 @@ function showQr() {
 }
 
 /* helpers for kbat.js (the KBAT module lives in its own file; it reads these at call time) */
-window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, JE, route: () => route(), get S() { return S; } };
+window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, guruLead, JE, route: () => route(), get S() { return S; } };
 
 /* A new version took over (new service worker): the screen still shows the old files. Offer a reload at once, and apply it
    by itself the next time the app comes back from the background, so an update never needs two or three openings. */
