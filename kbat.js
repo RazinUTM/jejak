@@ -213,19 +213,29 @@ function run(id, from) {
   async function aiKomen() {
     const out = (html) => { st.aiHtml = html; const el = $("#aiout"); if (el) el.innerHTML = html; };
     const S = A().S, h = await a.guruHealth();
-    if (!h.ai) return out('<p class="why">' + L("GURU-AI tak dapat dihubungi sekarang. Teruskan dengan semakan skema.", "GURU-AI can't be reached right now. Carry on with the scheme check.") + "</p>");
+    if (!h.ai) return out('<p class="why">' + (h.why === "paused" ? L("GURU-AI belum dihidupkan di pelayan. Teruskan dengan semakan skema.", "GURU-AI isn't switched on at the server yet. Carry on with the scheme check.") : L("GURU-AI tak dapat dihubungi sekarang. Teruskan dengan semakan skema.", "GURU-AI can't be reached right now. Carry on with the scheme check.")) + "</p>");
     if (!S.profile.guruNotice) return a.guruNotice(() => aiKomen());
-    const d2 = ($("#d2") ? $("#d2").value : st.d2).trim().slice(0, 700); if (d2.length < 15) return;
+    const d2 = ($("#d2") ? $("#d2").value : st.d2).trim().slice(0, 1500); if (d2.length < 15) return;
     st.ai++; if ($("#aib")) $("#aib").disabled = true; out('<div class="bt typing" style="margin-top:10px"><i></i><i></i><i></i></div>');
     const part = item.ch.startsWith("t4-") ? item.ch.split("-")[1] : item.ch.replace("-", "");
-    const ask = "[Latihan KBAT] Soalan (" + item.marks + " markah): " + (item.konteks ? item.konteks + " " : "") + item.q + "\nJawapan saya: " + d2 + "\nSemak ikut rangka F-H-C-I (Fakta/isi, Huraian, Contoh, Implikasi). Balas ringkas: 1) apa yang sudah baik, petik frasa saya; 2) unsur yang masih kabur atau tiada; 3) satu soalan susulan untuk saya fikirkan; 4) ayat saya yang paling lemah, dikemaskan tatabahasanya tanpa menambah isi baharu. Jangan tulis jawapan penuh untuk saya.";
+    // the question and the draft only: how to comment (F-H-C-I, four parts, no full answer) is in the Worker's rules (KBAT COMMENTS),
+    // so the message stays short and a long draft can no longer push those instructions past the Worker's length cap.
+    // The first card the item builds on goes as where.anchor, so the comment starts from that card.
+    const ask = "[KBAT] Soalan (" + item.marks + " markah): " + (item.konteks ? item.konteks + " " : "") + item.q + "\nDraf 2 saya: " + d2;
+    const anchor = String((item.asas || [])[0] || "").split(":")[0];
+    const fail = (text) => { st.ai--; out('<p class="why">' + text + "</p>"); };   // a comment that did not come does not count
     try {
       const r = await fetch(a.guruEndpoint() + "/v1/chat?app=jejak", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ app: "jejak", part, lang: "ms", session: a.guruSession(), code: S.profile.guruCode || "", where: { view: "kbat", anchor: "" }, messages: [{ role: "user", content: ask }] }) });
-      if (r.status === 401) return out('<p class="why">' + L("Kod GURU-AI belum betul. Minta ibu atau ayah semak di Ibu bapa → GURU-AI.", "The GURU-AI code isn't right. Ask a parent to check it under Parents → GURU-AI.") + "</p>");
-      const j = await r.json(); if (!r.ok || !j.answer || !/^claude/.test(j.mode || "")) throw new Error(j.error || j.mode || r.status);
-      out('<div class="why coachy" style="margin-top:10px">' + a.cface("phone") + "<span>" + esc(j.answer).replace(/\n/g, "<br>") + '<br><span class="small muted">' + L("GURU-AI boleh tersilap. Kamu yang putuskan apa yang mahu dibaiki.", "GURU-AI can be wrong. You decide what to change.") + "</span></span></div>");
-    } catch (e) { st.ai--; out('<p class="why">' + L("GURU-AI tak dapat memberi komen sekarang. Teruskan dengan semakan skema.", "GURU-AI couldn't comment right now. Carry on with the scheme check.") + "</p>"); }
+        body: JSON.stringify({ app: "jejak", part, lang: "ms", session: a.guruSession(), code: S.profile.guruCode || "", where: { view: "kbat", anchor }, messages: [{ role: "user", content: ask }] }) });
+      if (r.status === 401) fail(L("Kod GURU-AI belum betul. Minta ibu atau ayah semak di Ibu bapa → GURU-AI.", "The GURU-AI code isn't right. Ask a parent to check it under Parents → GURU-AI."));
+      else if (r.status === 429) fail(L("Terlalu banyak cubaan kod yang salah. Tunggu 10 minit.", "Too many wrong codes. Wait 10 minutes."));
+      else {
+        const j = await r.json();
+        if (j.mode === "capped") fail(L("GURU-AI dah capai had hari ini. Teruskan dengan semakan skema.", "GURU-AI has reached today's limit. Carry on with the scheme check."));
+        else if (!r.ok || !j.answer || !/^claude/.test(j.mode || "")) throw new Error(j.error || j.mode || r.status);
+        else out('<div class="why coachy" style="margin-top:10px">' + a.cface("phone") + "<span>" + esc(j.answer).replace(/\n/g, "<br>") + '<br><span class="small muted">' + L("GURU-AI boleh tersilap. Kamu yang putuskan apa yang mahu dibaiki.", "GURU-AI can be wrong. You decide what to change.") + "</span></span></div>");
+      }
+    } catch (e) { fail(L("GURU-AI tak dapat memberi komen sekarang. Teruskan dengan semakan skema.", "GURU-AI couldn't comment right now. Carry on with the scheme check.")); }
     if ($("#aib")) $("#aib").disabled = st.ai >= 2;
   }
 
