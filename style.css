@@ -854,6 +854,8 @@ h1, h2, h3 { letter-spacing: 0; }
 .kb .result .end-av { height: 120px; width: auto; }
 /* ---------- Detektif Sejarah (detektif.js): a labelled illustration, "Apa bukti kamu?", then F-H-C-I ---------- */
 .dt .opt.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+/* the app's see-through disabled button lay over the claim question while scrolling; keep it solid here */
+.dt .cta .btn:disabled { opacity: 1; background: var(--surface2); color: var(--muted); border: 1px solid var(--line); box-shadow: none; }
 .dt-claim { grid-template-columns: 1fr 1fr; } .dt-claim .opt { text-align: center; font-weight: 600; } .dt-claim .opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .dt-story h2.dt-title { margin: 8px 0 4px; } .dt-story p { margin: 6px 0 0; line-height: 1.5; }
 .dt-fig { margin: 12px 0 0; } .dt-pic { position: relative; }
