@@ -106,6 +106,23 @@
     return R.map(([ok, n]) => (n ? ok / n : null));
   }
 
-  const JE = { CFG, dayOf, isoOf, todayISO, grace, status, fog, attempt, xpSusun, xpJawab, xpBoss, adjacentPairs, levelOf, totalXP, retention, RANKS };
+  /* ---- answer scaffold (perancah) by what a Kertas 2 question asks (owner's brief of 8 Dec 2026, Kelompok 3) ----
+   *   "F"    state the points: Nyatakan, Namakan, Senaraikan, Apakah …
+   *   "FHC"  point, explanation, example: Jelaskan, Huraikan, Mengapakah … about the past (the default)
+   *   "FHCI" add the implication when the question asks for his own view, a lesson or a link to today.
+   * A view or a lesson anywhere in the question wins over the opening task word ("Jelaskan iktibar …" is FHCI).
+   * Returns { el, cue }: cue is the word that decided, so the app can say why. Checked by tools/test_detektif.js. */
+  const KBAT_CUE = /\b(pendapat anda|pandangan anda|ulasan anda|iktibar|pengajaran|sejauh manakah|wajarkah|bincangkan|cadangkan|anda|hari ini|masa kini|masa depan|generasi muda|sebagai (?:pelajar|remaja|murid|rakyat|warganegara|belia))\b/;
+  function perancah(q) {
+    const s = String(q || "").toLowerCase().replace(/^\s*\(?[a-z]\)\s*/, "").replace(/\s+/g, " ").trim();
+    let m = s.match(KBAT_CUE);
+    if (m) return { el: "FHCI", cue: m[1] };
+    if (/^mengapakah\b.*\bperlu\b/.test(s)) return { el: "FHCI", cue: "perlu" };     // "Mengapakah … perlu …?" asks him to justify a value
+    if (/^bagaimanakah\b.*\bboleh\b/.test(s)) return { el: "FHCI", cue: "boleh" };   // "Bagaimanakah … boleh …?" asks what can be done
+    if ((m = s.match(/^(nyatakan|namakan|senaraikan|sebutkan|apakah|siapakah|bilakah)\b/))) return { el: "F", cue: m[1] };
+    m = s.match(/^([a-z-]+)/); return { el: "FHC", cue: m ? m[1] : "" };
+  }
+
+  const JE = { CFG, dayOf, isoOf, todayISO, grace, status, fog, attempt, xpSusun, xpJawab, xpBoss, adjacentPairs, levelOf, totalXP, retention, perancah, RANKS };
   if (typeof module !== "undefined" && module.exports) module.exports = JE; else root.JE = JE;
 })(typeof window !== "undefined" ? window : globalThis);

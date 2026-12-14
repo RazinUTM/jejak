@@ -1,0 +1,174 @@
+{
+ "schema": "jejak-detektif/1",
+ "note": "Detektif Sejarah, pilot (Kelompok 3 of the owner's brief of 8 Dec 2026). Each case has one labelled illustration that says it is an illustration, one clue (petunjuk) and the question \"Apa bukti kamu?\". The story is invented for practice and says so; every fact and model sentence comes from the KSSM Sejarah T4 textbook, page in 'page' or 'pages'. Label roles: kunci (the evidence that decides), sokong (supports it), sama (on both letters, so it decides nothing), umpan (looks convincing, proves nothing). 'at' is the label marker in the illustration, in percent of width and height. 'contoh' and 'kertas2.model' are tagged F (point or decision), H (explanation or reason), C (example or evidence), I (implication). Checked by node tools/test_detektif.js.",
+ "cases": [
+  {
+   "id": "t4-b01-d1",
+   "ch": "t4-b01",
+   "card": "t4-b01-k2",
+   "no": 1,
+   "title": "Dua surat, satu titah",
+   "min": 8,
+   "img": "img/detektif-t4-b01-1.svg",
+   "alt": "Ilustrasi dua surat di atas meja. Surat 1 ada cap bulat merah di bahagian atas. Surat 2 berbingkai bunga, tetapi bahagian atasnya kosong. Satu perkataan ditandakan pada kedua-dua surat. Label A hingga D menunjuk ciri-ciri ini.",
+   "sumber": "Kes rekaan untuk latihan. Fakta daripada buku teks Sejarah Tingkatan 4, hlm. 7, 9 dan 10.",
+   "cerita": [
+    "Pelabuhan Melaka, abad ke-15.",
+    "Dua utusan menghadap Syahbandar, pegawai yang mengutip cukai di pelabuhan. Kedua-duanya membawa surat yang katanya titah Sultan: kapal mereka tidak perlu membayar cukai.",
+    "Hanya satu surat benar-benar daripada Sultan. Kamu pembantu Syahbandar."
+   ],
+   "dakwaan": {
+    "q": "Surat mana yang membawa titah Sultan yang sah?",
+    "opts": [
+     {
+      "t": "Surat 1",
+      "ok": true,
+      "why": "Betul. Surat 1 ada cap mohor."
+     },
+     {
+      "t": "Surat 2",
+      "why": "Surat 2 nampak lebih berhias, tetapi tiada cap mohor. Hiasan tidak mengesahkan arahan sultan."
+     },
+     {
+      "t": "Kedua-duanya sah",
+      "why": "Kedua-dua surat ada perkataan “titah”, tetapi hanya Surat 1 ada cap mohor yang mengesahkan arahan sultan."
+     }
+    ]
+   },
+   "labels": [
+    {
+     "id": "A",
+     "t": "Perkataan “titah”",
+     "on": "kedua-dua surat",
+     "role": "sama",
+     "at": [
+      50.0,
+      42.2
+     ],
+     "why": "Perkataan ini ada pada kedua-dua surat, jadi ia tidak membezakan surat yang sah daripada yang palsu."
+    },
+    {
+     "id": "B",
+     "t": "Cap bulat merah",
+     "on": "Surat 1",
+     "role": "kunci",
+     "at": [
+      5.0,
+      24.3
+     ],
+     "page": 7,
+     "why": "Bukti utama. Cap ini ialah cap mohor, dan cap mohor digunakan untuk mengesahkan arahan daripada sultan."
+    },
+    {
+     "id": "C",
+     "t": "Bingkai berbunga",
+     "on": "Surat 2",
+     "role": "umpan",
+     "at": [
+      95.0,
+      65.2
+     ],
+     "why": "Hiasan menjadikan surat nampak hebat, tetapi ia tidak mengesahkan arahan. Ia bukan cap mohor."
+    },
+    {
+     "id": "D",
+     "t": "Ruang kosong di bahagian atas",
+     "on": "Surat 2",
+     "role": "sokong",
+     "at": [
+      95.0,
+      24.3
+     ],
+     "page": 7,
+     "why": "Bukti yang menyokong: Surat 1 ada cap mohor di tempat ini, tetapi Surat 2 kosong. Arahannya tidak disahkan."
+    }
+   ],
+   "petunjuk": {
+    "t": "Antara lambang kebesaran Kesultanan Melayu Melaka termasuklah adat istiadat, penggunaan warna, nobat, regalia dan cap mohor.",
+    "page": 7
+   },
+   "kw": [
+    "cap",
+    "sah",
+    "mengesah",
+    "pengesahan",
+    "rasmi"
+   ],
+   "contoh": [
+    [
+     "F",
+     "Surat 1 membawa titah Sultan yang sah."
+    ],
+    [
+     "C",
+     "Buktinya, Surat 1 ada cap mohor (B), manakala bahagian atas Surat 2 kosong (D)."
+    ],
+    [
+     "H",
+     "Hal ini kerana cap mohor digunakan untuk mengesahkan arahan daripada sultan."
+    ]
+   ],
+   "tahukah": [
+    {
+     "t": "Dalam Fasal 4 Hukum Kanun Melaka, hukuman bunuh dikenakan kepada sesiapa yang ingkar arahan dan memalsukan titah sultan.",
+     "page": 10
+    },
+    {
+     "t": "Perkataan titah, murka, kurnia dan anugerah hanya boleh digunakan oleh raja. Rakyat tidak dibenarkan mempersendakan dan menuturkan perkataan tersebut.",
+     "page": 10
+    }
+   ],
+   "kertas2": {
+    "q": "Pada pendapat anda, mengapakah lambang kebesaran seperti cap mohor penting kepada Kesultanan Melayu Melaka?",
+    "marks": 4,
+    "banding": {
+     "ref": "t4-b01-k2:A1:0",
+     "contoh": [
+      "Cap mohor",
+      "Nobat"
+     ]
+    },
+    "tanya": {
+     "f": "Mengapakah lambang kebesaran penting? Jawab dalam satu ayat.",
+     "h": "Apakah lambang kebesaran bagi kerajaan dan bagi sultan?",
+     "c": "Lambang kebesaran yang mana kamu jumpa dalam kes tadi, dan apakah kegunaannya?",
+     "i": "Apakah kesannya kepada arahan sultan, dan kepada orang yang memalsukannya?"
+    },
+    "mula": {
+     "f": "Lambang kebesaran penting kerana …",
+     "h": "Hal ini kerana …",
+     "c": "Contohnya, …",
+     "i": "Kesannya, …"
+    },
+    "model": [
+     [
+      "F",
+      "Lambang kebesaran penting kerana ia menjadi simbol kedaulatan sultan yang memerintah."
+     ],
+     [
+      "H",
+      "Hal ini kerana lambang kebesaran merupakan identiti kerajaan dan keistimewaan Sultan Melaka."
+     ],
+     [
+      "C",
+      "Contohnya, cap mohor digunakan untuk mengesahkan arahan daripada sultan."
+     ],
+     [
+      "I",
+      "Kesannya, arahan palsu dapat dikesan dan kedaulatan sultan terpelihara. Malah, Fasal 4 Hukum Kanun Melaka mengenakan hukuman bunuh kepada sesiapa yang ingkar arahan dan memalsukan titah sultan."
+     ]
+    ],
+    "pages": [
+     7,
+     10
+    ]
+   },
+   "asas": [
+    "t4-b01-k2:F11",
+    "t4-b01-k2:F12",
+    "t4-b01-k3:F4",
+    "t4-b01-k3:F7"
+   ]
+  }
+ ]
+}
