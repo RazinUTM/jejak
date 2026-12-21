@@ -3,7 +3,8 @@
 Last run 21 Dec 2026 on the `app/` folder (ScanCode over its 58 files) after the changes for the author's decisions of
 that day (mastery names from the pack, the feedback after a known misconception, the personal holder line, the
 content licence, the item-family files under the content licence) and the content fixes of that evening (ten
-misconception texts without fixed example numbers, no internal paths in the pack): build cache `mspm-9adc700141`. Earlier runs: 14 Dec (`mspm-3acaa8a3c7`, then `mspm-b9defc138e`)
+misconception texts without fixed example numbers, no internal paths in the pack), and the fix that applies a saved
+language to the first screen: build cache `mspm-e0456c72c9`. Earlier runs: 14 Dec (`mspm-3acaa8a3c7`, then `mspm-b9defc138e`)
 and 15 Dec after content v0.4.1 (`mspm-7388e2c8a6`). The project files copy differs from a local build only by the
 provenance metadata that store adds to the icons.
 
@@ -16,7 +17,7 @@ provenance metadata that store adds to the icons.
 | Non-code material | pass (21 Dec) | Fonts OFL-1.1 (unmodified Fontsource files, licence texts kept). Icons drawn for this app. No PDF, image or dataset from others. The two content-pack points of 15 Dec are closed by decision A6: the SP and TP descriptions are now the content team's own short wording with the DSKP codes, and the Lembaga Peperiksaan reports are cited by title and year without links. |
 | Accounts and data | n/a | No accounts, no server, no endpoints, no secrets. |
 | Records | complete | README, DESIGN (AI-drafted, awaiting the author's review), DECISIONS (the author's 47 choices of 21 Dec; all 17 proposals decided), AI_USAGE, THIRD_PARTY_LICENSES, LICENSE (MIT, personal holder), `content/LICENSE.md` (generated), CITATION.cff (valid, cffconvert, schema 1.2.0, no affiliation). Git authorship: commit as the author with the `Assisted-by` trailer. |
-| Validation | pass (automated) | Unit 1,144,914 checks and browser 575 checks, 0 failures (21 Dec). Not yet: the author's review of the content, a teacher's review of the examiner conventions, a think-aloud with pupils, a class trial. |
+| Validation | pass (automated) | Unit 1,144,914 checks and browser 581 checks, 0 failures (21 Dec). Not yet: the author's review of the content, a teacher's review of the examiner conventions, a think-aloud with pupils, a class trial. |
 | Institution | open | Holder line personal by the author's decision A4 (21 Dec 2026). Still the author's to do: record the basis (made outside his UTM duties; the Copyright Act 1987 s.26(2) deems a work made in the course of employment transferred to the employer unless agreed otherwise) in `DECISIONS.md`, and, recommended before a public release, one written query to ICC. Does not block a draft or a trial. |
 | Patent triage | none | Teaching software built on published methods (worked examples with fading, spaced review, mastery streaks). |
 | Tag + DOI | not yet | Repository decided (A1: `RazinUTM/jejak`, folder `matematik/app/`, by pull request). After release: tag, GitHub release, Zenodo DOI, then add it to README and CITATION.cff. |

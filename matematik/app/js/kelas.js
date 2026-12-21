@@ -117,6 +117,7 @@
 
   /* ---------- state ---------- */
   var prefs = UI.loadPrefs(PKEY);
+  UI.ui.lang = prefs.lang;      /* the saved language from the first screen on (applyPrefs runs once the header exists) */
   var store = UI.store.get(KEY, null) || {};
   if (!store.code) store.code = newCode();
   store.size = Math.min(50, Math.max(4, +store.size || 32));

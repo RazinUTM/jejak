@@ -629,6 +629,8 @@ async function prefs() {
       await p.page.reload();
       const kept = await p.page.evaluate((k) => ({ s: JSON.parse(localStorage.getItem(k) || '{}'), lang: document.documentElement.lang, theme: document.documentElement.dataset.theme, font: getComputedStyle(document.documentElement).getPropertyValue('--font-scale').trim() }), key);
       ok(kept.lang === 'en' && kept.theme === t2 && kept.font === '1.15', what + ': choices survive a reload (' + JSON.stringify(kept) + ')');
+      const words = await p.page.evaluate(() => [...document.querySelectorAll('.mu-tabs a, .kl-setup h1, .kl-go .btn')].map((x) => x.textContent.trim()).join('|'));
+      ok(/^Home\|Chapter\|Practise\|Formulas\|Me$|^Set up the lesson\|Start the lesson\|/.test(words), what + ': the first screen after a reload is in the language chosen (' + words.slice(0, 80) + ')');
       /* keyboard: Tab reaches the buttons and the focus ring shows */
       await p.page.evaluate(() => document.activeElement && document.activeElement.blur());
       const reached = new Set();

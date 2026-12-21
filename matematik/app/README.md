@@ -60,7 +60,7 @@ node tests/e2e.cjs kelas       # one section: murid, kelas, cetak, prefs or robu
 ```
 
 Latest results (21 Dec 2026, content v0.4.1 with the author's decisions): unit 1,144,914 checks, 0 failures (200
-seeds per family and rung); browser 575 checks, 0 failures; build check up to date (40 files). The project files copy gives the same results;
+seeds per family and rung); browser 581 checks, 0 failures; build check up to date (40 files). The project files copy gives the same results;
 its cache name differs from a local build only because that store adds provenance metadata to image files.
 
 What the tests cover, in short (each test file's header lists its sections):

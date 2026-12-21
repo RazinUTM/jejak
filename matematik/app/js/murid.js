@@ -188,6 +188,7 @@
 
   /* ---------- state ---------- */
   var prefs = UI.loadPrefs(PKEY);
+  UI.ui.lang = prefs.lang;      /* the saved language from the first screen on (applyPrefs runs once the header exists) */
   function load() {
     var s = UI.store.get(KEY, null);
     if (!s || s.v !== 4 || !s.skills) s = LD.fresh();             /* earlier pilot builds (v1) start afresh */
