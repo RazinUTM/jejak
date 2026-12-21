@@ -19,16 +19,28 @@ def it(s):
     return f'<tspan font-style="italic">{s}</tspan>'
 
 
-def sub(s, size):
+def shift(size):
+    """How far a subscript of font size `size` (px) drops below the baseline, or a superscript rises above it, in
+    user units: half the line height of IBM Plex Sans (ascent 1.025 em plus descent 0.275 em, each rounded to whole
+    pixels). That is where Chromium places baseline-shift="sub" and "super", which the figures were drawn and checked
+    with; written as dy, the same offset holds in every browser (Firefox ignores baseline-shift in SVG text)."""
+    return ((1025 * size + 500) // 1000 + (275 * size + 500) // 1000) / 2
+
+
+def sub(s, size, after=""):
     """A subscript inside a <text>, at font size `size` (px): the base of a numeral, 43 + sub(5, 14) for 43 in base
-    five. Text after it in the same <text> returns to the baseline."""
-    return f'<tspan baseline-shift="sub" font-size="{size}">{s}</tspan>'
+    five. It is moved down with dy. Text that follows it in the same <text> must be passed as `after`, which is
+    moved back up onto the baseline: "2304" + sub(5, 16, " = 329" + sub(10, 16))."""
+    d = shift(size)
+    return f'<tspan dy="{d:g}" font-size="{size}">{s}</tspan>' + (f'<tspan dy="{-d:g}">{after}</tspan>' if after else "")
 
 
-def sup(s, size):
+def sup(s, size, after=""):
     """A superscript inside a <text>, at font size `size` (px): an index, 5 + sup(3, 13) for 5 cubed. Written as a
-    tspan rather than a Unicode superscript, which the self-hosted font lacks for 0."""
-    return f'<tspan baseline-shift="super" font-size="{size}">{s}</tspan>'
+    tspan rather than a Unicode superscript, which the self-hosted font lacks for 0. It is moved up with dy; text
+    that follows it in the same <text> must be passed as `after`, which is moved back down onto the baseline."""
+    d = shift(size)
+    return f'<tspan dy="{-d:g}" font-size="{size}">{s}</tspan>' + (f'<tspan dy="{d:g}">{after}</tspan>' if after else "")
 
 
 class Panel:

@@ -40,9 +40,19 @@ PART = {
                "Satu standard kandungan, SK 2.1, dengan empat standard pembelajaran (SP 2.1.1 hingga 2.1.4). Bab ini bermula dengan membilang objek dalam kumpulan dan berakhir dengan masalah yang melibatkan digit, asas atau jumlah yang tidak diketahui. Bab ini menggunakan asas 2 hingga 10 dan nombor bulat sahaja."),
     "minutes": {"n1": 6, "n2": 7, "n3": 7, "n4": 6, "n5": 9, "n6": 8},
     "target_min": 60,
-    "lab": {"id": "bases", "file": "../../labs/bases.html", "name": "Number Base Explorer", "inclass": "group"},
+    "lab": {"id": "bases", "file": "../../labs/bases.html", "name": "Number Base Explorer", "inclass": "group",
+            # the Explorer tab's "What to do" ({n}: the number of tasks) and its line for the projector on the Start tab
+            "todo": ("Group blocks, convert step by step and work in column form. Say what you expect before each step, then do the {n} tasks. On a phone, open the Explorer in its own tab.",
+                     "Kumpulkan blok, tukar asas langkah demi langkah dan kira dalam bentuk lazim. Nyatakan jangkaan anda sebelum setiap langkah, kemudian buat {n} tugasan. Di telefon, buka Explorer dalam tab baharu."),
+            "class": ("full screen; type the class’s prediction and press “Predict” before you group the blocks, and ask for the next digit before you press “Next step”.",
+                      "skrin penuh; taip ramalan kelas dan tekan “Ramal” sebelum mengumpulkan blok, dan minta kelas menyebut digit seterusnya sebelum anda menekan “Langkah seterusnya”.")},
     "recall_title": ("Recall: place value and indices", "Ingat semula: nilai tempat dan indeks"),
     "eqs": "t4b02", "figs": "t4b02", "gen": "t4b02",
+    # the page around the content (src/tools/build_chapter.py): the content standard, the example SP code of the screen
+    # guide, how a Part B answer is typed, and the words suggested when a search of the page finds nothing
+    "sk": "2.1", "sp_example": "2.1.2",
+    "typing": ("A numeral is typed as its digits only, without the base: 1015 for 1015<sub>6</sub>.", "Angka ditaip sebagai digitnya sahaja, tanpa asas: 1015 bagi 1015<sub>6</sub>."),
+    "search_eg": ("base or digit", "asas atau digit"),
 }
 
 EQS = {
@@ -588,9 +598,9 @@ def short_notes(A):
 
 # class mode: what the teacher does with the page in one lesson (not tracked)
 INCLASS = [
-    ("Slides 1–5 on the projector: the collection process, the digits of a base, place value and digit value.", "Slides 1–5 pada projektor: proses pengumpulan, digit sesuatu asas, nilai tempat dan nilai digit."),
+    ("Slides 1–5 on the projector: the collection process, the digits of a base, place value, digit value and number value.", "Slides 1–5 pada projektor: proses pengumpulan, digit sesuatu asas, nilai tempat, nilai digit dan nilai nombor."),
     ("Explorer tab 1 on the full screen: the class says the numeral before each grouping, then the teacher groups the blocks.", "Tab 1 Explorer pada skrin penuh: kelas menyebut angkanya sebelum setiap pengumpulan, kemudian guru mengumpulkan blok."),
-    ("Slides 6–10, then Exercises Part B with a set code, 15 minutes on the timer; answers discussed from the answer key.", "Slides 6–10, kemudian Latihan Bahagian B dengan kod set, 15 minit pada pemasa; jawapan dibincangkan daripada skema jawapan."),
+    ("Slides 6–11, then Exercises Part B with a set code, 15 minutes on the timer; answers discussed from the answer key. Slide 12 closes the lesson: the summary and the exit question.", "Slides 6–11, kemudian Latihan Bahagian B dengan kod set, 15 minit pada pemasa; jawapan dibincangkan daripada skema jawapan. Slide 12 menutup pelajaran: rumusan dan soalan penutup."),
 ]
 
 # ---- the scripted guide (Dr RJ): fixed steps, no chat. Evaluated in the page by shared/guide.js ----
@@ -645,7 +655,7 @@ window.GUIDE = {
       need: [{ state: function (S) { return !!(S.read.n6 && S.read.x4); } }] },
     { id: "b8", pose: "think", go: "exercises/b8", target: "#b8",
       text: ["Now a packing problem of your own: solve B8 until every field is marked&nbsp;✓.", "Sekarang satu masalah pembungkusan untuk anda: selesaikan B8 sehingga setiap ruang ditanda&nbsp;✓."],
-      hint: ["Each pack holds the same number of the pack below it. That number is the base.", "Setiap peringkat bungkusan mengandungi bilangan yang sama bagi peringkat yang lebih kecil. Bilangan itulah asasnya."],
+      hint: ["The number of objects in a packet, of packets in a box and of boxes in a carton is the same. That number is the base.", "Bilangan objek dalam satu paket, bilangan paket dalam satu kotak dan bilangan kotak dalam satu karton adalah sama. Bilangan itulah asasnya."],
       need: [{ state: function (S) { return !!(S.ex.chk.b8 && S.ex.chk.b8.ok); } }] },
     { id: "c1", pose: "arms-crossed", go: "exercises/c1", target: "#c1",
       text: ["Can you catch a mistake? In Part C, find the line that contains the slip.", "Bolehkah anda mengesan kesilapan? Dalam Bahagian C, cari baris yang mengandungi kesilapan."],

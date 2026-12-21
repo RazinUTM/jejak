@@ -741,7 +741,8 @@
       if (tt.indexOf(q) === 0) scr += 2; return { e: e, s: scr }; }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
     hsel = hhits.length ? 0 : -1;
     hres.innerHTML = hhits.length ? hhits.map(function (h, i) { var e = h.e; return '<button type="button" role="option" id="hr' + i + '" aria-selected="' + (i === hsel) + '"><span class="tg">' + esc(e.tag[l === "ms" ? 1 : 0]) + '</span><span>' + markUp(e.t[l], toks) + '</span><span class="sn">' + markUp(snippet(e.b[l], e.nb[l], toks[0]), toks) + '</span></button>'; }).join("")
-      : '<div class="none">' + esc(L2("Nothing on this page matches. Try a shorter word, e.g. root or axis.", "Tiada padanan dalam halaman ini. Cuba perkataan yang lebih pendek, contohnya punca atau paksi.")) + '</div>';
+      : '<div class="none">' + esc(L2("Nothing on this page matches. Try a shorter word" + (C.searchEg ? ", e.g. " + C.searchEg[0] : "") + ".",   /* the chapter's own words (PART["search_eg"]) */
+                                      "Tiada padanan dalam halaman ini. Cuba perkataan yang lebih pendek" + (C.searchEg ? ", contohnya " + C.searchEg[1] : "") + ".")) + '</div>';
     hres.hidden = false; hq.setAttribute("aria-expanded", "true");
     $$("button", hres).forEach(function (b, i) { b.addEventListener("click", function () { pickRes(i); }); });
   }

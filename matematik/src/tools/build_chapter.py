@@ -4,8 +4,17 @@
 
 Reads the chapter's content module (notes, examples, concept questions, glossary, guide steps), its exercise
 generators (shared/generators/<chapter>.js: titles, marks and curriculum tags come from that file, so they are
-written once), its slide deck (src/deck/deck_<chapter>.py) and its Explorer (src/labs/<id>.html), and writes
+written once), its slide deck (src/tools/deck_<chapter>.py) and its Explorer (src/labs/<id>.html), and writes
 <form>/<chapter>/index.html, <form>/<chapter>/slides/deck.html and labs/<id>.html.
+
+The texts of the page around the content that differ from chapter to chapter come from the content module's PART;
+each has a default, so a module without it still builds:
+  PART["sk"]           the content standard(s) of the DSKP card, "1.1" or a list (default: from the DSKP codes)
+  PART["sp_example"]   the SP code shown as an example in the screen guide's list of symbols (default: the first)
+  PART["typing"]       (EN, MS) how an answer of Part B is typed (default: nothing added)
+  PART["search_eg"]    (EN, MS) words to try when a search of the page finds nothing (default: none suggested)
+  PART["lab"]["todo"]  (EN, MS) the Explorer tab's "What to do"; {n} stands for the number of tasks
+  PART["lab"]["class"] (EN, MS) the Explorer line of "In class, on the projector", after "Explorer: "
 
 Adapted on 7 Dec 2026 from the owner's T&L app template (RazinUTM/My_Lectures, SEAA4243-FEM/src/tools/build_part.py,
 MIT, the same holders).
@@ -20,6 +29,25 @@ REL = "../" * PART["slug"].count("/") + "../"            # from the page to mate
 A = Assets(PART["eqs"], mod.EQS, SRC / "figs" / "out" / PART["figs"])
 FORM_N, CH = PART["form"], PART["ch"]
 LAB = PART["lab"]
+
+# ---- the chapter's own texts of the page shell (see the docstring), with their defaults --------------------------
+SK = PART.get("sk") or sorted({".".join(d[0].split(".")[:2]) for d in mod.DSKP}, key=lambda c: [int(x) for x in c.split(".")])
+SK = [SK] if isinstance(SK, str) else list(SK)
+if any(not any(d[0].startswith(c + ".") for c in SK) for d in mod.DSKP):
+    raise SystemExit(f"{sys.argv[1]}: a learning standard in DSKP is not under the content standard(s) {SK}")
+SP_EG = PART.get("sp_example") or mod.DSKP[0][0]
+TYPING, SEARCH_EG = PART.get("typing"), PART.get("search_eg")
+LAB_TODO = LAB.get("todo") or ("Say what you expect before each change, then do the {n} tasks. On a phone, open the Explorer in its own tab.",
+                               "Nyatakan jangkaan anda sebelum setiap perubahan, kemudian buat {n} tugasan. Di telefon, buka Explorer dalam tab baharu.")
+LAB_CLASS = LAB.get("class") or ("full screen, so that the whole class sees each change.", "skrin penuh, supaya seluruh kelas melihat setiap perubahan.")
+
+
+def and_list(items, word):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {word} " + items[-1]
+
+
+SK_EN = ("Content standard " if len(SK) == 1 else "Content standards ") + and_list([f"SK {c}" for c in SK], "and") + "."
+SK_MS = "Standard kandungan " + and_list([f"SK {c}" for c in SK], "dan") + "."
 
 # ---- the exercise generators: one source for titles, marks, SP and TP --------------------------------
 GEN_JS = SHARED / "generators" / f'{PART["gen"]}.js'
@@ -48,7 +76,8 @@ deck = importlib.import_module(f'deck_{PART["id"]}')
 SLIDES = deck.slides(A)                                  # [(title EN, title MS, <section>…</section>)]
 deck_html = "\n".join(f'<div class="sl" data-title="{html.escape(te)}" data-title-ms="{html.escape(tm)}">{sec}</div>' for te, tm, sec in SLIDES)
 (OUT / "slides").mkdir(exist_ok=True)
-(OUT / "slides" / "deck.html").write_text(spdx_html() + "\n" + deck_html)
+# deck.html is a fragment with no head of its own: a meta at its start is placed in the head when the file is opened alone
+(OUT / "slides" / "deck.html").write_text(spdx_html() + "\n" + NOINDEX + "\n" + deck_html)
 nslides = len(SLIDES)
 
 # ---- Explorer: the task list is injected from LAB_TASKS, so the task text is written once ----------------
@@ -66,7 +95,8 @@ cfg = {"title": f"{COURSE} · {FORM[FORM_N][1]} · Bab {CH}: {title_ms}", "descr
                   "lab": {"id": LAB["id"], "milestones": [{"id": t} for t in task_ids]}, "cando": len(mod.CANDO), "targetMin": PART["target_min"],
                   "regions": REGIONS, "slideTitles": [[te, tm] for te, tm, _ in SLIDES],
                   "titles": [f"Chapter {CH}: {title_en}", f"Bab {CH}: {title_ms}"], "course": COURSE, "form": list(FORM[FORM_N]), "genVersion": GEN["version"],
-                  "wsNote": ["original questions written for this site; the marks are suggestions, not yet checked by an SPM teacher", "soalan asal yang ditulis untuk laman ini; markah ialah cadangan, belum disemak oleh guru SPM"]}}
+                  "wsNote": ["original questions written for this site; the marks are suggestions, not yet checked by an SPM teacher", "soalan asal yang ditulis untuk laman ini; markah ialah cadangan, belum disemak oleh guru SPM"],
+                  **({"searchEg": list(SEARCH_EG)} if SEARCH_EG else {})}}
 
 # neighbours in the syllabus order
 pos = [c[2] for c in CHAPTERS].index(PART["slug"])
@@ -108,7 +138,7 @@ head = f'''
   </div>
   <div class="prog"><span class="pct">{B("Progress", "Kemajuan")}</span><div class="bar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Kemajuan" data-al-en="Progress" data-al-ms="Kemajuan"><i></i></div><span class="pct" id="ppct">0 %</span></div>
 </div>
-{screen_guide()}
+{screen_guide(sp=SP_EG)}
 <div class="cols">
 <main>
 '''
@@ -150,7 +180,7 @@ dskp_rows = "".join(f'<tr><td><span class="sp">SP {c}</span></td><td>{B(e, m)}</
 modes = f'''<div class="modes">
   <div class="mode"><h3>{B("In class, on the projector (teacher)", "Dalam kelas, pada projektor (guru)")}</h3>
     {LI([(f'{golink("slides", "Slides", "Slides")}: {nslides} slides, full screen, ← → to move; the pencil at the bottom right writes on the screen.', f'{golink("slides", "Slides", "Slides")}: {nslides} slide, skrin penuh, ← → untuk bergerak; pensel di sudut kanan bawah untuk menulis pada skrin.'),
-         (f'{golink("lab", "Explorer", "Explorer")}: full screen; “Predict first” hides the graph until the class has answered.', f'{golink("lab", "Explorer", "Explorer")}: skrin penuh; “Ramal dahulu” menyembunyikan graf sehingga kelas menjawab.'),
+         (f'{golink("lab", "Explorer", "Explorer")}: {LAB_CLASS[0]}', f'{golink("lab", "Explorer", "Explorer")}: {LAB_CLASS[1]}'),
          (f'{golink("exercises/setbar", "Set code", "Kod set")}: one short code gives the whole class the same numbers; the worksheet and its answer key print from the same code.', f'{golink("exercises/setbar", "Kod set", "Kod set")}: satu kod pendek memberi seluruh kelas nombor yang sama; lembaran kerja dan skema jawapannya dicetak daripada kod yang sama.'),
          ("The QR button in the header puts this page on the pupils’ phones, at the tab on your screen.", "Butang QR di bahagian atas membuka halaman ini di telefon murid, pada tab yang ada di skrin anda.")])}</div>
   <div class="mode"><h3>{B("On your own, on a phone (pupil)", "Sendiri, di telefon (murid)")}</h3>
@@ -182,7 +212,7 @@ start = f'''
     <div class="card" id="cando"><h2>{B("Can-do checklist", "Senarai semak kendiri")}</h2><p class="lead">{B("Rate yourself after the exercises. “Without notes” is the examination condition and counts in full; “With notes” counts half. TP is the performance level, 1 to 6.", "Nilai diri anda selepas latihan. “Tanpa nota” ialah keadaan peperiksaan dan dikira penuh; “Dengan nota” dikira separuh. TP ialah tahap penguasaan, 1 hingga 6.")}</p><div class="cando">{cando_rows}</div></div>
   </div>
   <div class="card" style="margin-top:18px" id="dskp"><h2>{B("Curriculum map (DSKP)", "Peta kurikulum (DSKP)")} {UNVER}</h2>
-    <p class="lead">{B("Content standard SK 1.1. Each learning standard (SP) is linked to where this page serves it. The wording is a paraphrase written for this site; the codes and the wording are still to be checked against the official DSKP document.", "Standard kandungan SK 1.1. Setiap standard pembelajaran (SP) dipautkan ke tempat halaman ini memenuhinya. Ayatnya ialah parafrasa yang ditulis untuk laman ini; kod dan ayat itu masih perlu disemak dengan dokumen DSKP rasmi.")}</p>
+    <p class="lead">{B(SK_EN + " Each learning standard (SP) is linked to where this page serves it. The wording is a paraphrase written for this site; the codes and the wording are still to be checked against the official DSKP document.", SK_MS + " Setiap standard pembelajaran (SP) dipautkan ke tempat halaman ini memenuhinya. Ayatnya ialah parafrasa yang ditulis untuk laman ini; kod dan ayat itu masih perlu disemak dengan dokumen DSKP rasmi.")}</p>
     <div class="tbl"><table class="dskp"><tr><th>SP</th><th>{B("What the pupil does", "Apa yang murid lakukan")}</th><th>{B("Where on this page", "Di mana dalam halaman ini")}</th></tr>{dskp_rows}</table></div></div>
   <div class="card" style="margin-top:18px" id="files">
     <h2>{B("Files and settings", "Fail dan tetapan")}</h2>
@@ -265,7 +295,7 @@ ex_v = f'''
   <p class="slipnote">{B("All questions are written for this site in the style of the SPM paper; none is taken from a past paper. The marks are suggestions", "Semua soalan ditulis untuk laman ini mengikut gaya kertas SPM; tiada yang diambil daripada kertas peperiksaan lepas. Markah ialah cadangan")} {UNVER}.</p>
   {parthead("A", "Concept questions", "Soalan konsep", f"{marks_a} × 1 " + B("mark", "markah"), "Click one option. One try: the right answer is marked ✓ and explained.", "Klik satu pilihan. Satu cubaan: jawapan betul ditanda ✓ dan diterangkan.")}
   <div class="card">{"".join(mod.QUICK)}</div>
-  {parthead("B", "Calculation, new numbers each time", "Pengiraan, nombor baharu setiap kali", f"{marks_b} " + B("marks", "markah"), "Type your answers and press Check; each field is marked ✓ or ✗. A fraction is typed as 3/2, a negative number as -3. Try again as often as you like, open the hints one at a time, or show the solution. New numbers gives a fresh version.", "Taip jawapan anda dan tekan Semak; setiap ruang ditanda ✓ atau ✗. Pecahan ditaip sebagai 3/2, nombor negatif sebagai -3. Cuba semula sekerap yang anda mahu, buka petunjuk satu demi satu, atau tunjukkan penyelesaian. Nombor baharu memberi versi baharu.")}
+  {parthead("B", "Calculation, new numbers each time", "Pengiraan, nombor baharu setiap kali", f"{marks_b} " + B("marks", "markah"), "Type your answers and press Check; each field is marked ✓ or ✗. " + (TYPING[0] + " " if TYPING else "") + "Try again as often as you like, open the hints one at a time, or show the solution. New numbers gives a fresh version.", "Taip jawapan anda dan tekan Semak; setiap ruang ditanda ✓ atau ✗. " + (TYPING[1] + " " if TYPING else "") + "Cuba semula sekerap yang anda mahu, buka petunjuk satu demi satu, atau tunjukkan penyelesaian. Nombor baharu memberi versi baharu.")}
   {setbar}
   <div class="card">{calc}</div>
   {parthead("C", "Find the slip", "Cari kesilapan", f"{marks_c} " + B("marks", "markah"), "Click the line that contains the error. One try.", "Klik baris yang mengandungi kesilapan. Satu cubaan.")}
@@ -278,7 +308,7 @@ ex_v = f'''
 tasks = "".join(f'<div class="tk" data-ms="{mid}"><header><h4><span class="tkn">{i+1}</span>{B(*t)}</h4><span class="tkok" aria-label="selesai" data-al-en="done" data-al-ms="selesai">✓</span></header><p class="how">{B("Ticks itself: ", "Ditandakan automatik: ")}{B(*how)} · <button class="linkbtn tkself" type="button">{B("not ticked? mark done", "tidak ditandakan? tandakan selesai")}</button></p></div>' for i, (mid, t, how) in enumerate(mod.LAB_TASKS))
 lab_v = f'''
 <section class="view" data-view="lab" id="v-lab" role="tabpanel" aria-labelledby="t-lab" hidden>
-  {vhead("Explorer", "Explorer", f"Move <i>a</i>, <i>b</i> and <i>c</i> and watch the graph. Say what you expect before you move a slider, then do the {len(task_ids)} tasks. On a phone, open the Explorer in its own tab.", f"Gerakkan <i>a</i>, <i>b</i> dan <i>c</i> dan perhatikan graf. Nyatakan jangkaan anda sebelum mengubah sebarang nilai, kemudian buat {len(task_ids)} tugasan. Di telefon, buka Explorer dalam tab baharu.",
+  {vhead("Explorer", "Explorer", LAB_TODO[0].replace("{n}", str(len(task_ids))), LAB_TODO[1].replace("{n}", str(len(task_ids))),
          "tasks done.", "tugasan yang selesai.", f'<button class="btn ghost vbtn" id="labfull" type="button">{B("Full screen", "Skrin penuh")}</button>')}
   <div class="labgrid">
     <div><iframe class="labframe" id="labframe" src="{LAB["file"]}" title="{LAB["name"]}" loading="lazy" allowfullscreen></iframe>
@@ -311,7 +341,7 @@ fb_v = f'''
            ("The Malay text: drafted with AI assistance; to be read by the author and a Mathematics teacher.", "Teks bahasa Melayu: didraf dengan bantuan AI; perlu dibaca oleh pengarang dan seorang guru Matematik.")])}</div>
   </div>
   <div class="card" style="margin-top:18px"><h2>{B("What’s new", "Apa yang baharu")}</h2>
-    {LI([("14 Dec 2026 · first draft of Chapter 1: notes, slides, four examples, exercises A, B and C, the Explorer and the guide.", "14 Dis 2026 · draf pertama Bab 1: nota, slides, empat contoh, latihan A, B dan C, Explorer dan panduan.")])}</div>
+    {LI(NEWS)}</div>
 </section>'''
 
 

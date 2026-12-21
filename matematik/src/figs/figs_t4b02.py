@@ -34,14 +34,15 @@ def tx(x, y, s, size=15, anchor="middle", color=INK, weight=None, opacity=None):
     return f'<text x="{f1(x)}" y="{f1(y)}" font-size="{size}" text-anchor="{anchor}" fill="{color}"{w}{o}>{s}</text>'
 
 
-def num(digits, base, size):
-    """A numeral with its base as a subscript, inside a <text> of font size `size`: num("43", 5, 22)."""
-    return f"{digits}{sub(base, max(13, round(size * 0.65)))}"
+def num(digits, base, size, after=""):
+    """A numeral with its base as a subscript, inside a <text> of font size `size`: num("43", 5, 22). Text that
+    follows it in the same <text> goes in `after`, so that it is set back on the baseline (figlib.sub)."""
+    return f"{digits}{sub(base, max(13, round(size * 0.65)), after)}"
 
 
-def pw(b, e, size):
-    """The power b^e, inside a <text> of font size `size`."""
-    return f"{b}{sup(e, max(13, round(size * 0.72)))}"
+def pw(b, e, size, after=""):
+    """The power b^e, inside a <text> of font size `size`; text that follows it goes in `after` (figlib.sup)."""
+    return f"{b}{sup(e, max(13, round(size * 0.72)), after)}"
 
 
 def line(d, color=INK, w=1.6, extra=""):
@@ -166,7 +167,7 @@ def placechart():
         out.append(tx(cx, ys[2] + 34, digits[i], 26, color=ACC, weight=700))
         out.append(tx(cx, ys[3] + 23, f"{digits[i]} × {pv[i]}", 15, color=MUTED) + tx(cx, ys[3] + 51, str(dv[i]), 22, color=BLUE, weight=600))
     out.append(tx(x0 + w0 + n * w / 2, ys[4] + 32, " + ".join(map(str, dv)) + f' = <tspan font-weight="700">{total}</tspan>', 20))
-    out.append(tx(320, ys[5] + 42, num(digits, b, 24) + " = " + num(str(total), 10, 24), 24, weight=600))
+    out.append(tx(320, ys[5] + 42, num(digits, b, 24, " = " + num(str(total), 10, 24)), 24, weight=600))
     save("placechart", figure(640, ys[5] + 62, out, "2304 in base five in a place-value chart: the digit values 250, 75, 0 and 4 add up to 329"))
 
 

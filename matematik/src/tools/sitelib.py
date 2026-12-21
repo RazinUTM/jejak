@@ -32,7 +32,7 @@ FORM = {4: ("Form 4", "Tingkatan 4"), 5: ("Form 5", "Tingkatan 5")}
 # (form, chapter, slug, title EN, title MS, built). Titles as in the KSSM syllabus; only the built ones are linked.
 CHAPTERS = [
     (4, 1, "t4/bab-01", "Quadratic Functions and Equations in One Variable", "Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah", True),
-    (4, 2, "t4/bab-02", "Number Bases", "Asas Nombor", False),
+    (4, 2, "t4/bab-02", "Number Bases", "Asas Nombor", True),
     (4, 3, "t4/bab-03", "Logical Reasoning", "Penaakulan Logik", False),
     (4, 4, "t4/bab-04", "Operations on Sets", "Operasi Set", False),
     (4, 5, "t4/bab-05", "Network in Graph Theory", "Rangkaian dalam Teori Graf", False),
@@ -50,6 +50,18 @@ CHAPTERS = [
     (5, 7, "t5/bab-07", "Measures of Dispersion for Grouped Data", "Sukatan Serakan Data Terkumpul", False),
     (5, 8, "t5/bab-08", "Mathematical Modelling", "Pemodelan Matematik", False),
 ]
+
+# What is new on the site, newest first: one list for the course, shown on the Feedback tab of every chapter page
+NEWS = [
+    ("21 Dec 2026 · first draft of Chapter 2 (Number Bases): notes, slides, four examples, exercises A, B and C, the Explorer and the guide.",
+     "21 Dis 2026 · draf pertama Bab 2 (Asas Nombor): nota, slides, empat contoh, latihan A, B dan C, Explorer dan panduan."),
+    ("14 Dec 2026 · first draft of Chapter 1: notes, slides, four examples, exercises A, B and C, the Explorer and the guide.",
+     "14 Dis 2026 · draf pertama Bab 1: nota, slides, empat contoh, latihan A, B dan C, Explorer dan panduan."),
+]
+
+# The site is a draft until its release step (licence scan, Malay audit, the university's clearance): every page asks
+# search engines not to index it. Written into the head of every page, slide deck and Explorer; remove at release.
+NOINDEX = '<meta name="robots" content="noindex">'
 
 
 # ---- bilingual helpers -------------------------------------------------------
@@ -202,14 +214,16 @@ def fold_h1(title_html):
             f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="vh">Hide description</span></button></div>')
 
 
-def screen_guide(symbols=True):
+def screen_guide(symbols=True, sp=None):
+    """sp: the learning-standard code shown as the example of an SP tag in the list of symbols (a chapter page)."""
+    assert sp or not symbols, "screen_guide: the list of symbols needs an example SP code"
     sym = f"""
   <h3>{B("Symbols", "Simbol")}</h3>
   <ul class="sgsym">
     <li><b class="bdx">2/6</b> {B("done out of the total in that tab; it turns green when complete.", "selesai daripada jumlah dalam tab itu; bertukar hijau apabila lengkap.")}</li>
     <li><b>○ ✓ –</b> {B("in the plan on Start: to do, done, and done in class (not tracked here).", "dalam pelan di Mula: belum, selesai, dan dibuat dalam kelas (tidak direkodkan di sini).")}</li>
     <li><b>✓ ✗</b> {B("your answer is right or not yet right. Exercises in Part B can be tried again with new numbers.", "jawapan anda betul atau belum betul. Latihan Bahagian B boleh dicuba semula dengan nombor baharu.")}</li>
-    <li><b class="sp">SP 1.1.6</b> {B("the learning standard of the national curriculum (DSKP) that the item serves.", "standard pembelajaran dalam kurikulum kebangsaan (DSKP) yang dipenuhi oleh item itu.")}</li>
+    <li><b class="sp">SP {sp}</b> {B("the learning standard of the national curriculum (DSKP) that the item serves.", "standard pembelajaran dalam kurikulum kebangsaan (DSKP) yang dipenuhi oleh item itu.")}</li>
     <li><b class="tp">TP3</b> {B("the performance level (1 to 6) the item is pitched at.", "tahap penguasaan (1 hingga 6) yang disasarkan oleh item itu.")}</li>
     <li><b>← →</b> {B("previous or next slide in the Slides tab.", "slide sebelum atau seterusnya dalam tab Slides.")}</li>
     <li><b>/</b> {B("jumps to the search box.", "terus ke kotak carian.")}</li>
@@ -373,6 +387,7 @@ def page(cfg, body, rel, canonical, scripts=()):
 <meta charset="utf-8">
 {spdx_html()}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{NOINDEX}
 <title>{html.escape(cfg['title'])}</title>
 {prepaint()}
 <meta name="description" content="{html.escape(cfg.get('description', ''))}">

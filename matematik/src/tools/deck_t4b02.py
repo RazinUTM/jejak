@@ -35,10 +35,22 @@ def nw(h):
     return f'<span style="white-space:nowrap">{h}</span>'
 
 
+# The notes draw every figure 640 units wide. The ladder fills only the left part of that width, so on a slide it is
+# shown without its empty side margins: its digits are then about 37 px high instead of 28 px. Measured in the
+# browser with the site fonts, in both languages, its drawing spans x 98 to 534 of the viewBox "0 0 640 364". A figure
+# that has been redrawn since (another viewBox) is shown whole.
+TRIM = {"ladder": ("0 0 640 364", 74, 558)}
+
+
 def fig(A, name, w):
     """A figure of the notes at width w px; its clip-path ids are renamed so the slide copy stands on its own."""
     s = A.fig_svg(name)
     mm = re.search(r'width="([\d.]+)" height="([\d.]+)"', s); w0, h0 = float(mm.group(1)), float(mm.group(2))
+    t = TRIM.get(name)
+    if t and f'viewBox="{t[0]}"' in s:
+        vb, x0, x1 = t
+        s = s.replace(f'viewBox="{vb}"', f'viewBox="{x0} 0 {x1 - x0} {h0:g}"', 1)
+        w0 = x1 - x0
     s = re.sub(r'width="[\d.]+" height="[\d.]+"', f'width="{w:.0f}" height="{h0 * w / w0:.0f}"', s, count=1)
     s = re.sub(r'\b(id="|url\(#)cp(\d+)', r'\1dk-cp\2', s)
     return f'<div style="background:#fff;border:2px solid {LINE};border-radius:18px;padding:18px;display:inline-block">{s}</div>'
@@ -85,9 +97,10 @@ def cols(left, right, lw=900, gap=60):
     return f'<div style="display:flex;gap:{gap}px;align-items:flex-start"><div style="width:{lw}px;flex:none">{left}</div><div style="flex:1;min-width:0">{right}</div></div>'
 
 
-def row(*parts, gap=40, align="stretch"):
-    """Boxes side by side, sharing the width."""
-    return f'<div style="display:flex;gap:{gap}px;align-items:{align}">' + "".join(f'<div style="flex:1;min-width:0;display:flex;flex-direction:column">{p}</div>' for p in parts) + "</div>"
+def row(*parts, gap=40, align="stretch", fill=False):
+    """Boxes side by side, sharing the width; fill: every box as tall as the tallest one."""
+    cell = "display:grid" if fill else "display:flex;flex-direction:column"
+    return f'<div style="display:flex;gap:{gap}px;align-items:{align}">' + "".join(f'<div style="flex:1;min-width:0;{cell}">{p}</div>' for p in parts) + "</div>"
 
 
 def ul(items, size=40, gap=16):
@@ -118,7 +131,7 @@ def valuechart():
     """The table of the notes' figure "placechart" (2304 base 5) at projector sizes: the figure's row names are too
     small to read from the back of a classroom when it is scaled to a slide. Same rows, numbers and words."""
     c0 = f"border:2px solid {LINE};text-align:center;vertical-align:middle;padding:4px 6px"
-    c = f"{c0};width:150px"                # one width for every place, as in the figure
+    c = f"{c0};width:160px"                # one width for every place, as in the figure
     lab = f"border:2px solid {LINE};background:{HEAD};text-align:left;vertical-align:middle;padding:4px 18px;font-weight:600;white-space:nowrap"
     powers = "".join(f'<td style="{c};background:{HEAD};color:{MUTED}">5<sup>{e}</sup></td>' for e in (3, 2, 1, 0))
     places = "".join(f'<td style="{c}">{v}</td>' for v in (125, 25, 5, 1))
@@ -137,7 +150,9 @@ def valuechart():
 def colform(rows, base):
     """A sum or a difference in column form (bentuk lazim), drawn as CF() draws it in the notes. rows: [(kind, sign,
     digits)], kind "pv" for the place values above the columns, "cy" for the small figures (each column of the top
-    number after regrouping), "n" for a number, "res" for the answer under the rule; one entry per column."""
+    number after regrouping), "n" for a number, "res" for the answer under the rule; one entry per column. The rule is
+    one bar across all the columns: drawn as the top border of each cell, it shows a seam at every cell edge on a
+    scaled screen."""
     trs = ""
     for kind, sign, cells in rows:
         if kind == "pv":
@@ -145,7 +160,9 @@ def colform(rows, base):
         elif kind == "cy":
             st = f"font-size:50px;font-weight:600;color:{ACC};padding:0 26px"
         else:
-            st = "font-size:84px;line-height:1.15;padding:0 26px" + (f";border-top:5px solid {INK};font-weight:600;padding-top:10px" if kind == "res" else "")
+            st = "font-size:84px;line-height:1.15;padding:0 26px" + (";font-weight:600" if kind == "res" else "")
+        if kind == "res":
+            trs += f'<tr><td colspan="{len(cells) + 2}" style="border:0;padding:0 0 10px"><div style="height:5px;background:{INK}"></div></td></tr>'
         # every cell on the baseline of its row, so that the base in the last cell sits low, as a subscript
         bs = f'<sub style="font-size:.6em">{base}</sub>' if kind in ("n", "res") else ""
         trs += (f'<tr><td style="border:0;{st};vertical-align:baseline;text-align:right;padding-right:10px">{sign}</td>'
@@ -167,8 +184,9 @@ def slides(A):
 
     # 1 · title: one number written in five bases is the question the chapter answers
     t_en, t_ms = "Number Bases", "Asas Nombor"
-    flow = [("1", "Numerals and place value", "Angka dan nilai tempat"), ("2", "Converting between bases", "Penukaran antara asas"),
-            ("3", "Addition and subtraction", "Penambahan dan penolakan"), ("4", "Solving problems", "Penyelesaian masalah")]
+    # a term never breaks across two lines, and no line holds one word alone
+    flow = [("1", "Numerals and place&nbsp;value", "Angka dan nilai&nbsp;tempat"), ("2", "Converting between&nbsp;bases", "Penukaran antara&nbsp;asas"),
+            ("3", "Addition and&nbsp;subtraction", "Penambahan dan&nbsp;penolakan"), ("4", "Solving problems", "Penyelesaian masalah")]
     chips = "".join(f'<div style="flex:1;background:#fff;border:2px solid {LINE};border-radius:18px;padding:22px 26px"><b style="font-size:44px;color:{ACC};display:block">{c}</b><span style="font-size:40px;line-height:1.3;display:block">{B(e, s)}</span></div>' for c, e, s in flow)
     same = " = ".join(N(d, base, True) for d, base in (("23", 10), ("10111", 2), ("212", 3), ("43", 5), ("27", 8)))
     S.append((t_en, t_ms,
@@ -176,7 +194,7 @@ def slides(A):
               f'<div style="padding:130px 110px 0 146px">'
               f'<div style="font-size:30px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:{ACC}">{COURSE} · {B("Mathematics KSSM · Form 4 · Chapter 2", "Matematik KSSM · Tingkatan 4 · Bab 2")}</div>'
               f'<h1 style="font-size:120px;line-height:1.08;margin-top:26px;letter-spacing:-.02em">{B(t_en, t_ms)}</h1>'
-              f'<p style="font-size:38px;color:{MUTED};margin-top:22px">SK 2.1 · SP 2.1.1 – 2.1.4</p>'
+              f'<p style="font-size:40px;color:{MUTED};margin-top:22px">SK 2.1 · SP 2.1.1 – 2.1.4</p>'
               f'<p style="font-size:64px;font-weight:600;color:{ACC};margin-top:54px">{nw(same)}</p>'
               f'<p style="font-size:40px;margin-top:6px">{B("One number, five numerals. How?", "Satu nombor, lima angka. Bagaimana?")}</p>'
               f'<div style="display:flex;gap:26px;margin-top:64px">{chips}</div></div></section>'))
@@ -189,8 +207,8 @@ def slides(A):
                                "Asas sesuatu nombor ialah saiz kumpulan yang digunakan untuk membilangnya."), None, "#fff", ACC, "22px 30px")
                          + p(f"In base {b}, a full group of {b} moves one place to the left.",
                              f"Dalam asas {b}, kumpulan {b} yang penuh beralih satu tempat ke kiri.", 40, "margin:30px 0 34px")
-                         + ask("Collect the same 23 marbles in threes. What is the numeral?",
-                               "Kumpulkan 23 biji guli yang sama tiga-tiga. Apakah angkanya?"), 1040))))
+                         + ask("Collect the same 23 marbles in&nbsp;threes. What is the&nbsp;numeral?",
+                               "Kumpulkan 23 biji guli yang&nbsp;sama tiga-tiga. Apakah&nbsp;angkanya?"), 1040))))
 
     # 3 · the digits of base b, and how a numeral is read
     digs = "".join(f'<div style="flex:1;background:#fff;border:2px solid {LINE};border-radius:18px;padding:12px 26px">'
@@ -210,7 +228,7 @@ def slides(A):
                         "Tiada digit 5 dalam asas lima: lima sa sudah menjadi satu kumpulan lima di tempat seterusnya.")
                     + f'<div style="margin-top:40px">'
                     + cols(read, ask(f"Which is NOT a number in base&nbsp;5?<br>{nw(N('4031', 5) + ' &nbsp;·&nbsp; ' + N('2150', 5) + ' &nbsp;·&nbsp; ' + N('1004', 5))}",
-                                     f"Yang manakah BUKAN nombor dalam asas&nbsp;5?<br>{nw(N('4031', 5) + ' &nbsp;·&nbsp; ' + N('2150', 5) + ' &nbsp;·&nbsp; ' + N('1004', 5))}"), 820)
+                                     f"Yang manakah BUKAN nombor dalam&nbsp;asas&nbsp;5?<br>{nw(N('4031', 5) + ' &nbsp;·&nbsp; ' + N('2150', 5) + ' &nbsp;·&nbsp; ' + N('1004', 5))}"), 820)
                     + "</div>")))
 
     # 4 · place values (blocks of base five)
@@ -219,19 +237,19 @@ def slides(A):
                     f'<div style="text-align:center">{fig(A, "blocks", 1080)}</div>'
                     f'<div style="margin-top:26px">'
                     + row(box(f'<div style="margin:2px 0 12px">{eq(A, "pv", 1.25)}</div>'
-                              + p(f"In every base the first place is the ones place: {m(b + '<sup>0</sup> = 1')}.",
-                                  f"Dalam setiap asas, tempat pertama ialah tempat sa: {m(b + '<sup>0</sup> = 1')}."), None, "#fff", LINE, "18px 30px"),
-                          ask("The first four place values of base&nbsp;3?", "Empat nilai tempat pertama bagi asas&nbsp;3?"))
+                              + p(f"In every base the first place on the right is the ones&nbsp;place: {m(b + '<sup>0</sup> = 1')}.",
+                                  f"Dalam setiap asas, tempat pertama di&nbsp;sebelah&nbsp;kanan ialah tempat&nbsp;sa: {m(b + '<sup>0</sup> = 1')}."), None, "#fff", LINE, "18px 30px"),
+                          ask("What are the first four place&nbsp;values&nbsp;of&nbsp;base&nbsp;3?", "Apakah empat nilai tempat pertama bagi&nbsp;asas&nbsp;3?"))
                     + "</div>")))
 
     # 5 · place value, digit value and number value of 2304 base 5
     S.append(("Place value, digit value and number value", "Nilai tempat, nilai digit dan nilai nombor",
               slide(5, NS, "SP 2.1.1", ("Place value, digit value and number value", "Nilai tempat, nilai digit dan nilai nombor"),
                     cols(valuechart(),
-                         box(p("<b>Digit value</b> = digit × place value", "<b>Nilai digit</b> = digit × nilai tempat", 40, "margin-bottom:18px")
-                             + p("<b>Number value</b> = the sum of the digit values, in base ten", "<b>Nilai nombor</b> = hasil tambah nilai digit, dalam asas sepuluh"),
+                         box(p("<b>Digit value</b> = digit × place&nbsp;value", "<b>Nilai digit</b> = digit × nilai&nbsp;tempat", 40, "margin-bottom:18px")
+                             + p("<b>Number value</b> = the sum of the digit&nbsp;values, in base&nbsp;ten", "<b>Nilai nombor</b> = hasil tambah nilai&nbsp;digit, dalam asas&nbsp;sepuluh"),
                              None, "#fff", ACC, "22px 30px")
-                         + p("The 0 adds nothing, but it keeps the places.", "Digit 0 tidak menambah nilai, tetapi mengekalkan tempat.", 40, "margin:30px 0 34px")
+                         + p("The 0 adds nothing, but it keeps the&nbsp;places.", "Digit 0 tidak menambah nilai, tetapi mengekalkan&nbsp;tempat.", 40, "margin:30px 0 34px")
                          + ask(f"Is {N('234', 5)} the same number as&nbsp;{N('2304', 5)}?", f"Adakah {N('234', 5)} nombor yang sama dengan&nbsp;{N('2304', 5)}?"), 960))))
 
     # 6 · base ten to base b, method 1: repeated division
@@ -239,12 +257,12 @@ def slides(A):
               slide(6, NS, "SP 2.1.2", ("Method 1: repeated division", "Kaedah 1: pembahagian berulang"),
                     cols(fig(A, "ladder", 740),
                          p(f"Base ten to base {b}:", f"Asas sepuluh kepada asas {b}:", 40, f"font-weight:600;color:{ACC};margin-bottom:10px")
-                         + ol([(f"Divide by {b}. Write the quotient and the remainder.", f"Bahagi dengan {b}. Tulis hasil bahagi dan baki."),
+                         + ol([(f"Divide by {b}. Write the quotient and the&nbsp;remainder.", f"Bahagi dengan {b}. Tulis hasil bahagi dan&nbsp;baki."),
                                (f"Divide the quotient by {b} again, until the quotient is 0.", f"Bahagi hasil bahagi itu dengan {b} lagi, sehingga hasil bahagi menjadi 0."),
                                ("Read the remainders from the bottom up.", "Baca baki dari bawah ke atas.")], 40, 14)
                          + f'<div style="margin-top:26px">'
-                         + mistake(f"Reading downward. For 11 in base 2 the remainders are 1, 1, 0, 1: upward {nw(N('1011', 2) + ' = 11 ' + yn(True))}, downward {nw(N('1101', 2) + ' = 13 ' + yn(False))}",
-                                   f"Membaca dari atas ke bawah. Bagi 11 dalam asas 2, bakinya ialah 1, 1, 0, 1: dari bawah ke atas {nw(N('1011', 2) + ' = 11 ' + yn(True))}, dari atas ke bawah {nw(N('1101', 2) + ' = 13 ' + yn(False))}")
+                         + mistake(f"Reading downward. For 11 in base&nbsp;2 the remainders are 1, 1, 0, 1: upward {nw(N('1011', 2) + ' = 11 ' + yn(True))}, downward {nw(N('1101', 2) + ' = 13 ' + yn(False))}",
+                                   f"Membaca dari&nbsp;atas&nbsp;ke&nbsp;bawah. Bagi 11 dalam asas&nbsp;2, bakinya ialah 1, 1, 0, 1: dari&nbsp;bawah&nbsp;ke&nbsp;atas {nw(N('1011', 2) + ' = 11 ' + yn(True))}, dari&nbsp;atas&nbsp;ke&nbsp;bawah {nw(N('1101', 2) + ' = 13 ' + yn(False))}")
                          + "</div>", 780))))
 
     # 7 · base ten to base b, method 2: by place values
@@ -271,7 +289,7 @@ def slides(A):
                          f'{B("three digits of base two make one digit of base eight.", "tiga digit asas dua membentuk satu digit asas lapan.")}</p>'
                          + f'<div style="margin:18px 0 10px">'
                          + ol([("Group the digits in threes from the right.", "Kumpulkan digit tiga-tiga dari kanan."),
-                               ("Fill the last group with zeros.", "Lengkapkan kumpulan terakhir dengan sifar."),
+                               ("Fill the last group with&nbsp;zeros.", "Lengkapkan kumpulan terakhir dengan&nbsp;sifar."),
                                ("Read each group with 4, 2, 1.", "Baca setiap kumpulan dengan 4, 2, 1.")], 40, 10)
                          + "</div>"
                          + box(label("Base 8 to base 2", "Asas 8 kepada asas 2")
@@ -283,31 +301,32 @@ def slides(A):
               slide(9, NS, "SP 2.1.3", ("Addition with regrouping", "Penambahan dengan mengumpul semula"),
                     f'<div style="text-align:center">{fig(A, "carry", 1160)}</div>'
                     f'<div style="margin-top:26px">'
-                    + row(box(p(f"A column total of {b} or more: write {nw('the total − ' + b)}, and regroup 1 to the left.",
-                                f"Jumlah lajur {b} atau lebih: tulis {nw('jumlah − ' + b)}, dan kumpul semula 1 ke kiri."), None, "#fff", ACC, "18px 30px"),
+                    + row(box(p(f"A column total of {b} or more: write {nw('the total − ' + b)}, and regroup 1 to the&nbsp;left.",
+                                f"Jumlah lajur {b} atau lebih: tulis {nw('jumlah − ' + b)}, dan kumpul semula 1 ke&nbsp;kiri."), None, "#fff", ACC, "18px 30px"),
                           box(p(f"Check through base ten: {nw('73 + 42 = 115 = ' + N('430', 5) + ' ' + yn(True))}",
-                                f"Semak melalui asas sepuluh: {nw('73 + 42 = 115 = ' + N('430', 5) + ' ' + yn(True))}"), None, "#fff", LINE, "18px 30px"))
+                                f"Semak melalui asas sepuluh: {nw('73 + 42 = 115 = ' + N('430', 5) + ' ' + yn(True))}"), None, "#fff", LINE, "18px 30px"), fill=True)
                     + "</div>")))
 
     # 10 · subtraction with regrouping, across a 0
     cf = colform([("pv", "", ["5<sup>2</sup>", "5<sup>1</sup>", "5<sup>0</sup>"]), ("cy", "", "347"), ("n", "", "402"), ("n", "−", "143"), ("res", "", "204")], 5)
+    two5 = "dua&nbsp;puluh&nbsp;lima"            # one number (twenty-five): never split across two lines
     S.append(("Subtraction with regrouping", "Penolakan dengan mengumpul semula",
               slide(10, NS, "SP 2.1.3", ("Subtraction with regrouping", "Penolakan dengan mengumpul semula"),
-                    cols(box(cf + p("Small figures: each column after regrouping.", "Angka kecil: nilai setiap lajur selepas mengumpul semula.", 36, f"color:{MUTED};margin-top:14px;line-height:1.3"),
+                    cols(box(cf + p("Small figures: each column after&nbsp;regrouping.", "Angka kecil: setiap lajur selepas mengumpul&nbsp;semula.", 40, f"color:{MUTED};margin-top:14px;line-height:1.3"),
                              None, "#fff", LINE, "20px 30px 24px"),
-                         ol([("Ones: 3 cannot be taken from 2, and the fives column holds 0. First regroup 1 from the twenty-fives: 4 becomes 3, the fives get 5.",
-                              "Lajur sa: 3 tidak boleh ditolak daripada 2, dan lajur lima mempunyai 0. Kumpul semula 1 daripada lajur dua puluh lima dahulu: 4 menjadi 3, lajur lima mendapat 5."),
-                             (f"Regroup 1 from the fives: 5 becomes 4, the ones get {nw('2 + 5 = 7')}, and {nw('7 − 3 = 4')}.",
-                              f"Kumpul semula 1 daripada lajur lima: 5 menjadi 4, lajur sa menjadi {nw('2 + 5 = 7')}, dan {nw('7 − 3 = 4')}."),
-                             (f"Fives: {nw('4 − 4 = 0')}. Twenty-fives: {nw('3 − 1 = 2')}.", f"Lajur lima: {nw('4 − 4 = 0')}. Lajur dua puluh lima: {nw('3 − 1 = 2')}.")], 40, 14)
+                         ol([(f"Ones: 3 cannot be taken from 2, and the fives column holds 0. First regroup 1 from the twenty-fives: {nw('4 becomes 3')}, the fives get&nbsp;5.",
+                              f"Lajur&nbsp;sa: 3 tidak boleh ditolak daripada 2, dan lajur&nbsp;lima mempunyai 0. Kumpul semula 1 daripada lajur&nbsp;{two5} dahulu: {nw('4 menjadi 3')}, lajur&nbsp;lima mendapat&nbsp;5."),
+                             (f"Regroup 1 from the fives: {nw('5 becomes 4')}, the ones get {nw('2 + 5 = 7')}, and {nw('7 − 3 = 4')}.",
+                              f"Kumpul semula 1 daripada lajur&nbsp;lima: {nw('5 menjadi 4')}, lajur&nbsp;sa menjadi {nw('2 + 5 = 7')}, dan {nw('7 − 3 = 4')}."),
+                             (f"Fives: {nw('4 − 4 = 0')}. Twenty-fives: {nw('3 − 1 = 2')}.", f"Lajur&nbsp;lima: {nw('4 − 4 = 0')}. Lajur&nbsp;{two5}: {nw('3 − 1 = 2')}.")], 40, 14)
                          + p(f"A regrouped 1 is worth 5 here, not 10: {nw('2 + 5 = 7')}, not 12.", f"1 yang dikumpul semula bernilai 5 di sini, bukan 10: {nw('2 + 5 = 7')}, bukan 12.", 40, f"color:{BAD};font-weight:600;margin:20px 0 14px")
                          + p(f"Check: {nw('102 − 48 = 54 = ' + N('204', 5) + ' ' + yn(True))}", f"Semak: {nw('102 − 48 = 54 = ' + N('204', 5) + ' ' + yn(True))}", 40, f"color:{GOOD};font-weight:600"), 600))))
 
     # 11 · an unknown digit, an unknown base
     def unknown(en, ms, given_en, given_ms, rows, chk_en, chk_ms):
         return box(label(en, ms)
-                   + p(given_en, given_ms, 44, "margin:8px 0 14px")
-                   + working(rows)
+                   + p(given_en, given_ms, 48, "margin:8px 0 14px")
+                   + working(rows, 48)
                    + p(chk_en, chk_ms, 40, f"color:{GOOD};font-weight:600;margin-top:14px"), None, "#fff", LINE, "22px 32px")
     S.append(("An unknown digit or an unknown base", "Digit atau asas yang tidak diketahui",
               slide(11, NS, "SP 2.1.4", ("An unknown digit or an unknown base", "Digit atau asas yang tidak diketahui"),
@@ -319,20 +338,20 @@ def slides(A):
                                 f"Given {m('21<sub><i>n</i></sub> = 13<sub>10</sub>')}, find {n}.", f"Diberi {m('21<sub><i>n</i></sub> = 13<sub>10</sub>')}, cari {n}.",
                                 [(f"2 × {n} + 1", "13"), (f"2{n}", "12"), (n, "6")],
                                 f"Check: 2 and 1 are less than 6 {yn(True)}<br>{nw(N('21', 6) + ' = 12 + 1 = 13 ' + yn(True))}",
-                                f"Semak: 2 dan 1 kurang daripada 6 {yn(True)}<br>{nw(N('21', 6) + ' = 12 + 1 = 13 ' + yn(True))}"))
+                                f"Semak: 2 dan 1 kurang daripada 6 {yn(True)}<br>{nw(N('21', 6) + ' = 12 + 1 = 13 ' + yn(True))}"), fill=True)
                     + p("Every digit must be less than the base.", "Setiap digit mesti kurang daripada asas.", 44, f"color:{ACC};font-weight:600;margin-top:28px"))))
 
     # 12 · summary, and an exit question for the end of the lesson
     S.append(("Summary and exit question", "Rumusan dan soalan penutup",
               slide(12, NS, "SP 2.1.1 – 2.1.4", ("Summary and exit question", "Rumusan dan soalan penutup"),
                     cols(ul([(f"Base {b}: the digits 0 to {b} − 1; place values 1, {b}, {b}<sup>2</sup>, {b}<sup>3</sup>, …", f"Asas {b}: digit 0 hingga {b} − 1; nilai tempat 1, {b}, {b}<sup>2</sup>, {b}<sup>3</sup>, …"),
-                             ("Digit value = digit × place value; their sum is the number value.", "Nilai digit = digit × nilai tempat; hasil tambahnya ialah nilai nombor."),
+                             ("Digit value = digit × place value; their sum is the number&nbsp;value.", "Nilai digit = digit × nilai tempat; hasil tambahnya ialah nilai&nbsp;nombor."),
                              (f"Base ten to base {b}: divide by {b}, read the remainders from the bottom up.", f"Asas sepuluh kepada asas {b}: bahagi dengan {b}, baca baki dari bawah ke atas."),
                              ("Base 2 and base 8: groups of three from the right; base&nbsp;4: pairs.", "Asas 2 dan asas 8: kumpulan tiga digit dari kanan; asas&nbsp;4: dua-dua digit."),
-                             (f"Add and subtract in column form: a regrouped 1 is worth {b}, not 10.", f"Tambah dan tolak dalam bentuk lazim: 1 yang dikumpul semula bernilai {b}, bukan 10."),
+                             (f"Add and subtract in column form: a regrouped 1 is worth&nbsp;{b}, not&nbsp;10.", f"Tambah dan tolak dalam bentuk lazim: 1&nbsp;yang&nbsp;dikumpul&nbsp;semula bernilai {b}, bukan&nbsp;10."),
                              ("Check: every digit is less than the base; convert back.", "Semak: setiap digit kurang daripada asas; tukar semula.")], 40, 14),
                          box(label("Exit question", "Soalan penutup")
-                             + p("Are all three the same number?", "Adakah ketiga-tiganya nombor yang sama?", 44, "margin:10px 0 22px")
+                             + p("Are all three the same&nbsp;number?", "Adakah ketiga-tiganya nombor yang&nbsp;sama?", 44, "margin:10px 0 22px")
                              + "".join(f'<p style="font-size:68px;font-weight:600;line-height:1.3">{x}</p>' for x in (N("2012", 3, True), N("135", 6, True), N("111011", 2, True)))
                              + p("Show your working.", "Tunjukkan jalan kerja anda.", 40, f"color:{MUTED};margin-top:22px"), None, TINT, ACC, "28px 36px"), 1060))))
     assert len(S) == NS

@@ -23,7 +23,7 @@
   if (!S.guide || typeof S.guide !== "object") S.guide = { i: 0, done: [], skipped: [] };
   var gs = S.guide; if (!Array.isArray(gs.done)) gs.done = []; if (!Array.isArray(gs.skipped)) gs.skipped = [];
   gs.i = Math.max(0, Math.min(+gs.i || 0, N));
-  var seen = {}, hintOn = false, advT = null, flashT = null, coachT = null, coachEl = null;
+  var seen = {}, hintOn = false, advT = null, flashT = null, coachT = null, coachEl = null, poseT = null, poseSrc = "";
   var reduced = false; try { reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 
   function has(a, id) { return a.indexOf(id) >= 0; }
@@ -62,10 +62,15 @@
   function manual(st) { return (st.need || [{ manual: true }]).some(function (c) { return c.manual; }); }
 
   /* ---------- drawing ---------- */
+  /* one swap at a time: a pose asked for while a swap is under way replaces the picture that swap will show, so that
+     a step that is already done when it is drawn (its own pose, then thumbs-up at once) loads one picture, not two */
   function pose(name) {
-    var src = (window.RZ_AVS || {})[name] || (window.RZ_AVS || {}).explain; if (!av || !src || av.getAttribute("src") === src) return;
+    var src = (window.RZ_AVS || {})[name] || (window.RZ_AVS || {}).explain; if (!av || !src) return;
+    if (poseT) { poseSrc = src; return; }
+    if (av.getAttribute("src") === src) return;
     if (reduced) { av.src = src; return; }
-    av.classList.add("swap"); setTimeout(function () { av.src = src; av.classList.remove("swap"); }, 110);
+    poseSrc = src; av.classList.add("swap");
+    poseT = setTimeout(function () { poseT = null; if (av.getAttribute("src") !== poseSrc) av.src = poseSrc; av.classList.remove("swap"); }, 110);
   }
   function flash(cls) { if (!bubble) return; bubble.classList.remove("task-new", "task-ok"); bubble.classList.add(cls); clearTimeout(flashT); flashT = setTimeout(function () { bubble.classList.remove(cls); }, 1600); }
   function dots() { return steps.map(function (s, k) { return '<i class="' + (has(gs.done, s.id) ? "d" : has(gs.skipped, s.id) ? "k" : "") + (k === gs.i ? " c" : "") + '"></i>'; }).join(""); }
@@ -93,7 +98,7 @@
     clearTimeout(advT); advT = null; hintOn = false; task.innerHTML = "";
     if (fab) { var n = fab.querySelector(".rjn"); if (!n) { n = el("span", "rjn"); fab.appendChild(n); } n.textContent = gs.i >= N ? "✓" : String(gs.i + 1); }
     if (gs.i >= N) {
-      if (say) say.innerHTML = bi(G.done[0], G.done[1]); pose("cheer");
+      if (say) { say.innerHTML = bi(G.done[0], G.done[1]); say.hidden = false; } pose("cheer");   /* the earlier steps may have hidden it */
       var left = steps.filter(function (s) { return !has(gs.done, s.id); });
       if (left.length) { task.appendChild(el("p", "ttext", bi("Steps you skipped are in the list below: click one to go back to it.", "Langkah yang anda langkau ada dalam senarai di bawah: klik satu untuk kembali kepadanya."))); }
       drawList(); return;
