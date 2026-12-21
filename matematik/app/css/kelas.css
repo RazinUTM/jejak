@@ -1,0 +1,215 @@
+/* SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 Ahmad Razin Zainal Abidin
+ *
+ * Kelas (projector): body text scales with the screen width and is 28 px on a 1280 x 720 screen (design doc:
+ * "Body at least 28 px on a 1280 x 720 screen"), times the AA setting. The chrome (top bar, footer) uses px so that it
+ * stays small. High contrast, no colour-only meaning: right answers also carry a tick or a label.
+ */
+body.kelas { font-size: calc(clamp(18px, 2.1875vw, 44px) * var(--font-scale)); overflow: hidden; }
+.kl { height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
+.kl.kl-setup-mode { height: auto; min-height: 100vh; overflow: visible; }
+body.kelas:has(.kl-setup-mode) { overflow: auto; }
+
+/* chrome */
+.kl-top { flex: none; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 15px; }
+.kl-brand { display: flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
+.kl-brand svg { width: 30px; height: 30px; flex: none; }
+.kl-title { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; max-width: 26%; }
+.kl-title b { font: 600 15px Poppins, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kl-title small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.kl-line { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.seg-chip { flex: none; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 9px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.seg-chip span { font-size: 11px; opacity: .8; font-weight: 500; }
+.seg-chip.done { background: var(--surface2); }
+.seg-chip.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.seg-chip.on.late { background: var(--warm); border-color: var(--warm); }
+.kl-clock { font: 600 15px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.kl-tools { display: flex; align-items: center; gap: 6px; }
+.kl-tools .prefs { margin-left: 4px; gap: 6px; }
+.kbtn { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.kbtn:hover { border-color: var(--line2); }
+.kbtn.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.kbtn:disabled { opacity: .45; }
+.kb-clock { min-width: 64px; }
+.kl-body { flex: 1; display: flex; min-height: 0; }
+.kl-stage { flex: 1; overflow: auto; padding: .7em 1.4em 1em; display: flex; flex-direction: column; gap: .55em; }
+.kl-panel { flex: none; width: 34%; max-width: 520px; overflow: auto; background: var(--surface); border-left: 1px solid var(--line); padding: 16px 18px; font-size: 16px; line-height: 1.5; }
+.kl-panel h2 { font-size: 18px; margin-bottom: 8px; } .kl-panel h3 { font-size: 14px; color: var(--muted); margin: 14px 0 4px; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.kl-panel ul { margin: 0; padding-left: 1.2em; }
+.kl-foot { flex: none; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--surface); border-top: 1px solid var(--line); }
+.kl-where { flex: 1; text-align: center; font-size: 14px; color: var(--muted); font-weight: 600; }
+.kb-big { height: 46px; padding: 0 20px; font-size: 16px; border-radius: 12px; }
+.kb-mid { height: 40px; font-size: 14px; }
+.kb-p { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* stage content */
+.k-tag { font-size: .55em; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.k-q { display: flex; flex-direction: column; gap: .2em; }
+.k-ask { font-size: 1.08em; line-height: 1.4; font-weight: 500; }
+.k-ask .m { font-size: 1.1em; }
+.k-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1em; align-items: start; }
+.k-left, .k-right { display: flex; flex-direction: column; gap: .5em; min-width: 0; }
+.k-fig .fig { max-width: 100%; max-height: calc(42vh * var(--fit, 1)); width: auto; margin: 0 auto; }
+.k-fig .fg-lab { font-size: 15px; }
+.k-routine { padding: .45em .7em; border-radius: 14px; background: var(--warm-tint); color: var(--warm-ink); font-size: .78em; line-height: 1.4; }
+.k-routine.small { font-size: .62em; }
+.k-intro { margin: auto; max-width: 30em; display: flex; flex-direction: column; gap: .5em; text-align: left; }
+.k-intro h1 { font-size: 1.6em; }
+.k-intro .muted { font-size: .8em; }
+.k-intro .k-routine { font-size: 1em; }
+.k-big { font-size: .9em; font-weight: 600; }
+.k-slots { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4em 1.3em; }
+.k-slot.k-choice { flex-basis: 100%; }
+.k-slot { display: flex; align-items: center; gap: .35em; flex-wrap: wrap; font-size: 1em; }
+.k-box { display: inline-flex; align-items: center; justify-content: center; min-width: 3.2em; height: 1.7em; padding: 0 .35em; border: .08em dashed var(--line2); border-radius: .3em; background: var(--surface); }
+.k-box.on { border-style: solid; border-color: var(--primary); background: var(--primary-tint); }
+.k-chs { display: inline-flex; flex-wrap: wrap; gap: .3em; align-items: center; }
+.k-ch { padding: .1em .45em; border-radius: .3em; border: .06em solid var(--line2); background: var(--surface); font-size: .8em; }
+.k-ch.on { border: .1em solid var(--primary); background: var(--primary-tint); font-weight: 600; }
+.k-ch.on::before { content: "✓ "; color: var(--primary); }
+.k-or { font-size: .65em; color: var(--muted); }
+.k-errs { line-height: 1.45; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .5em .8em; }
+.k-errs h3, .k-right h3 { font-size: .9em; margin-bottom: .2em; }
+.k-right > h3 { font-size: .6em; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-family: Inter, sans-serif; }
+.k-errs ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: .25em; }
+.k-if { font-weight: 600; }
+.k-opts { display: flex; flex-direction: column; gap: .35em; }
+.k-opts4 { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; }
+.k-opt { position: relative; display: flex; align-items: center; gap: .45em; padding: .35em .55em; border-radius: 16px; border: 3px solid var(--line); background: var(--surface); font-size: .95em; line-height: 1.3; }
+.k-opt .opt-l { width: 1.4em; height: 1.4em; border-radius: .3em; font-size: .8em; }
+.k-opt.right { border-color: var(--primary); background: var(--primary-tint); }
+.k-opt.right .opt-l { background: var(--primary); color: var(--on-primary); }
+.k-opt.right .opt-l::after { content: " ✓"; }
+.k-opt.dim { opacity: .78; }
+.k-opt .fig { max-width: 7em; }
+.k-mis { display: block; font-size: .62em; color: var(--warm-ink); font-weight: 600; margin-top: .1em; }
+.k-count { position: absolute; top: -.45em; right: -.3em; min-width: 1.5em; height: 1.5em; border-radius: 99px; background: var(--ink); color: var(--surface); font: 700 .6em/1.5em Inter, sans-serif; text-align: center; padding: 0 .3em; }
+.k-fb { font-size: .85em; }
+.k-kenal { display: flex; flex-direction: column; gap: .4em; }
+.k-kenal h1 { font-size: 1.25em; }
+.k-body { font-size: 1em; line-height: 1.55; }
+/* fit to screen: when a screen is too tall for the projector, kelas.js lowers --fit (down to .7) on the stage, which
+ * shrinks the secondary blocks (steps, options, answer boxes, error notes, figures) but never the question text */
+.k-steps, .k-opts, .k-slots, .k-errs, .k-teams, .k-drows, .k-score { font-size: calc(1em * var(--fit, 1)); }
+.k-errs { font-size: calc(.8em * var(--fit, 1)); }
+.k-steps { gap: .3em; }
+.k-steps .st-row { padding: .3em .5em; border-radius: 14px; gap: .4em; }
+.k-steps .st-n { width: 1.1em; height: 1.1em; font-size: .55em; margin-top: .25em; }
+.k-steps .st-say { font-size: .78em; line-height: 1.35; }
+.k-steps .st-math { font-size: .82em; line-height: 1.5; }
+.k-steps .st-text { font-size: .62em; }
+.k-steps .mk { font-size: .5em; }
+.k-steps .k-slots { margin-top: .2em; font-size: .85em; }
+.k-teams { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .3em; }
+.k-team { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+.k-exit h1 { font-size: 1.15em; margin: .2em 0 .3em; }
+.k-exit-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: .5em; }
+.k-exit-list .k-ask { font-size: 1em; }
+.k-small .k-opt { font-size: .72em; }
+.k-score { display: flex; flex-direction: column; gap: .3em; min-width: 14em; }
+.k-sc { display: grid; grid-template-columns: 5em 1fr 2em; align-items: center; gap: .5em; font-size: .8em; }
+.k-sc-bar { height: .6em; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+.k-sc-bar i { display: block; height: 100%; background: var(--primary); }
+.k-ex .explorer.big { gap: .4em; }
+.explorer.big .ex-cols { flex-direction: row; gap: 1em; align-items: flex-start; }
+.explorer.big .ex-left { flex: 1.2; } .explorer.big .ex-right { flex: 1; }
+.explorer.big .task p { font-size: .85em; }
+.explorer.big .ex-eq { font-size: 1.1em; }
+.explorer.big .fig { max-height: calc(52vh * var(--fit, 1)); width: auto; max-width: 100%; margin: 0 auto; }
+.explorer.big .sl { min-height: 2em; } .explorer.big .sl label { font-size: .85em; width: 5em; }
+.explorer.big .sl .step-b { width: 1.7em; height: 1.7em; font-size: .9em; }
+.explorer.big .vt { font-size: .6em; }
+.explorer.big .ex-tab summary { font-size: .55em; }
+
+/* overlays */
+.kl-ov { position: fixed; inset: 56px 0 64px 0; background: rgba(15, 18, 38, .45); display: flex; align-items: center; justify-content: center; z-index: 30; }
+.k-ovbox { background: var(--surface); border-radius: 20px; padding: 20px 24px; width: min(980px, 94vw); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 12px; font-size: 18px; box-shadow: var(--shadow); }
+.k-ovbox h2 { font-size: 22px; }
+.k-ovbox .k-big, .k-ovbox .k-sc { font-size: 18px; }
+.k-tally { display: flex; flex-direction: column; gap: 8px; }
+.k-trow { display: grid; grid-template-columns: 34px 46px 56px 46px minmax(120px, 1fr) minmax(0, 2fr); align-items: center; gap: 8px; padding: 6px; border-radius: 12px; }
+.k-trow.right { background: var(--primary-tint); }
+.k-trow .opt-l { width: 34px; height: 34px; }
+.k-trow .kbtn { height: 46px; font-size: 22px; }
+.k-tn { font: 700 28px Poppins, sans-serif; text-align: center; }
+.k-tbar { height: 14px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+.k-tbar i { display: block; height: 100%; background: var(--ink); }
+.k-tmis { font-size: 15px; line-height: 1.35; }
+
+/* set-up */
+.kl-setup { max-width: 1100px; width: 100%; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
+.kl-setup h1 { font-size: 28px; }
+.kl-box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.kl-box h2 { font-size: 18px; }
+.kl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.kl-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); text-align: left; }
+.kl-card.on { border-color: var(--primary); background: var(--primary-tint); }
+.kl-card b { display: block; font-weight: 600; font-size: 15px; } .kl-card small { color: var(--muted); font-size: 13px; }
+.kl-plan { width: 100%; border-collapse: collapse; font-size: 15px; }
+.kl-plan td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+.kp-min { width: 6.5em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.kl-opts { flex-direction: row; flex-wrap: wrap; gap: 24px; }
+.kl-opts > div { display: flex; flex-direction: column; gap: 8px; }
+.kl-go { display: flex; flex-wrap: wrap; gap: 10px; }
+.kl-setup .seg button { min-width: 44px; }
+@media (max-width: 900px) { .kl-title { display: none; } .kl-tools .kbtn[data-k="full"] { display: none; } }
+
+/* content schema 0.4: segment screens, decision points d1-d4, sentence frames, Cari Silap reasons, team scores */
+.k-seg h1 { font-size: 1.7em; }
+.k-does { font-size: .85em; line-height: 1.45; }
+.k-steplist { margin: 0; padding-left: 1.3em; display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: .15em 1.2em; font-size: .72em; font-weight: 600; }
+.k-dec-rule { margin: 0; padding: .3em .6em; border-left: .15em solid var(--gold); border-radius: .3em; background: var(--surface); font-size: .55em; line-height: 1.4; color: var(--ink); }
+.k-dec-rule b { color: var(--primary); }
+.k-dec { display: flex; flex-direction: column; gap: .45em; max-width: 34em; margin: 0 auto; width: 100%; }
+.k-dec h1 { font-size: 1.15em; line-height: 1.3; }
+.k-drows { display: flex; flex-direction: column; gap: .3em; }
+.k-drow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(5.5em, auto) auto; align-items: center; gap: .3em .6em; padding: .3em .5em; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); }
+.k-drow.over { border-color: var(--warm); background: var(--warm-tint); }
+.k-drows.k-two { display: grid; grid-template-columns: 1fr 1fr; }
+.k-drows.k-two .k-drow { grid-template-columns: minmax(0, 1fr) auto; }
+.k-dl { font-size: .75em; font-weight: 600; line-height: 1.3; }
+.k-dv { font-size: .55em; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-drow .pill { font-size: 15px; height: 32px; }
+.k-drow .kbtn { height: 44px; font-size: 15px; }
+.k-drow.over .k-dv { color: var(--warm-ink); }
+.k-cnt { display: inline-flex; align-items: center; gap: 6px; }
+.k-cnt .kbtn { width: 44px; height: 44px; padding: 0; font-size: 22px; }
+.k-cnt b { min-width: 2.2em; text-align: center; font: 700 .9em Poppins, sans-serif; font-variant-numeric: tabular-nums; }
+.k-frame { padding: .25em .55em; border-left: .15em solid var(--gold); border-radius: .3em; background: var(--surface); font-size: calc(.6em * var(--fit, 1)); line-height: 1.4; }
+.k-reasons .k-opt { font-size: .78em; }
+.k-tl { font-size: 15px; font-weight: 600; color: var(--muted); align-self: center; }
+.k-teams .kbtn { height: 34px; font-size: 13px; }
+.k-tgrid { display: flex; flex-direction: column; gap: 6px; }
+.k-trow2 { display: grid; grid-template-columns: 10em minmax(0, 1fr); align-items: center; gap: 10px; padding: 4px 6px; border-radius: 12px; border: 1px solid var(--line); }
+.k-trow2 small { display: block; font-size: 13px; }
+.k-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.k-pick .kbtn { min-width: 46px; height: 42px; font-size: 18px; }
+.k-sc { grid-template-columns: auto minmax(3em, 1fr) 2.6em minmax(0, auto); }
+.k-sc > span:first-child { white-space: nowrap; }
+.k-sc > b { text-align: right; font-variant-numeric: tabular-nums; }
+.k-sc small { font-size: .72em; color: var(--muted); white-space: nowrap; }
+.k-score.k-many { display: grid; grid-template-columns: 1fr 1fr; gap: .3em 1.4em; }
+.k-end { max-width: 40em; }
+.k-end h1 { font-size: 1.4em; }
+.k-end p { font-size: .8em; margin: 0; }
+.k-end .k-big { font-size: .85em; }
+.k-end .btn { font-size: 18px; }
+.k-best { color: var(--gold); }
+.inp.inp-num { width: 5.5em; text-transform: none; letter-spacing: 0; }
+.k-steps .st-tag { font-size: .55em; }
+.k-steps .step.carried .st-row, .k-steps .step.planted .st-row { border-width: 3px; }
+.kl-setup .k-dec-rule { font-size: 14px; }
+/* explanation prompt (pack explain): three reasons inside the step; the step's say comes at the next reveal */
+.k-steps .st-whyq { font-size: .78em; }
+.k-steps .st-why { font-size: .66em; }
+.k-why { margin-top: .25em; gap: .25em; }
+.k-why .k-opt { font-size: .74em; border-width: 2px; padding: .25em .5em; border-radius: 12px; }
+/* Gaya SPM Kertas 2 in the exam layout: the English line keeps the projector size (min_body_px), only in italics */
+.k-ask.exam .bi-en { font-size: 1em; }
+.k-ask .bi-mk { font-size: .62em; }
+.k-part { display: flex; flex-direction: column; gap: .3em; }
+.k-part .k-ask { font-size: 1em; }
+.k-part.k-part-ans .k-ask { font-size: .8em; }      /* once its result is shown, the part's question steps back for the scheme */
+.k-part-done { display: block; font-size: .7em; line-height: 1.45; color: var(--muted); margin-top: .3em; }
+.k-part-done b { color: var(--ink); }
+.k-opt.right .opt-l { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 1.4em; padding: 0 .25em; white-space: nowrap; }   /* the letter and its tick on one line */

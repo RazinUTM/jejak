@@ -1,0 +1,130 @@
+# Design: Kelas and Murid players
+
+Drafted by AI from the author's description - reviewed and amended by: ___ on ___
+
+Sources: the author's decisions in the project thread (14 Dec 2026), the project doc "Matematik SPM: module content
+design and pilot chapter" (v0.4.1, sections on the learning ladder, lesson and session templates, Kelas mode,
+"Changes in v0.4" and "Changes in v0.4.1"), the content pack in `../pack` (schema `mspm.pack/0.4`, content
+v0.4.1), the phone mockup canvas, and the author's JEJAK Sejarah app as the house style.
+
+## 1. Goal and gate
+
+One renderer turns a content pack into projector screens with printed, set-coded worksheets (Kelas) and into
+phone screens (Murid). Gate for the pilot: a teacher runs one 40-minute lesson from it without help, and a pupil
+finishes a 10-minute phone session alone. The author chose to build both players for Form 4 Chapter 1 before
+any trial (14 Dec 2026).
+
+The learner the author set: intermediate skill in Mathematics, low interest, learns fast when the screen is
+attractive and easy to start and understand. Hence short screens, one action per screen, a keypad instead of
+free typing, and no marks on first guesses.
+
+## 2. One content source, two players
+
+```
+ ../pack (schema 0.4)                       tools/build.cjs                app/content/
+ prereq/pack.json, t4-b01/pack.json  ----->  copy + packs.js + sw.js -----> packs.js, lib/, families
+ lib/mathlib.js, lib/familylib.js                                             |
+ */families.js                                                                v
+                                       js/core/items.js (CT): look-ups, policies, items, variants, plans
+                                          |                         |                          |
+                             js/core/ladder.js (LD)        js/core/lesson.js (LS)      tex.js, fig.js,
+                             js/core/session.js (SS)          |            |           widgets.js, explorer.js
+                                          |                  kelas.js    cetak.js      (shared rendering)
+                                       murid.js            (projector)   (A4 print)
+                                       (phone)
+```
+
+Everything the players decide comes from the pack: the ladder and fading, mastery, hints, feedback, schedule,
+variants, Kelas plans and decision points, bilingual frames and logging. A change of a number in the pack
+changes both players with no code change. Items are generated from seeded families, so the same seed (Murid)
+or set code (Kelas) always gives the same item.
+
+## 3. Murid (phone)
+
+Tabs: Utama (the next card, "Mula 10 minit", a tap-once guess), Bab (cards, lessons and the prerequisite
+checks), Latih (practice and the variants for secured skills), Formula, Saya (progress, coming reviews, a
+summary for the teacher, the counts file).
+
+A session of about 10 minutes: Ulang kaji (about 4 minutes: a fallen skill's Mula item first, remedy items,
+then at most 4 due skills, mixed), Sambung (the next rung of the current skill until the budget is spent), one
+variant, then Rehat. The budget is checked only between activities, so no item is cut short; "5 minit lagi"
+adds five minutes.
+
+Ladder per skill: R0 Contoh berlangkah (worked example) → R1 Mula (faded example, backward fading) → R2 Biasa →
+R3a Gaya SPM Kertas 1. Secured today ("Dikuasai", the pack's `mastery.secured_today.name`) after 3 first-try,
+unhinted R2 answers in a row (5 for the choice-only skills); then one R3a item, and reviews start that day; two
+later reviews on different days, an R3a among them, make the skill "Mahir" (`mastery.mastered.name`). Hints come
+on demand, one level at least 5 seconds after the last; the bottom-out step appears only after a genuine attempt.
+A hinted, retried or bottom-out answer never counts and has no XP penalty. A known misconception (the author's
+decision B5, 21 Dec 2026) gets its own sentence, then the step where that error happens written in full with the
+item's numbers, then the answer; the item ends without a retry and does not count, and in a ladder a similar
+item (same family and rung, new seed) follows at once. An unknown error gets the first hint and one retry; after
+the retry, the full worked solution.
+
+Each skill's first worked example is the simplest of 40 draws of its family (the pack's `simpleOk` kind, smallest
+numbers), whatever the plan says. "Kenapa?" prompts (content v0.4.1): on a worked example whose family a plan marks
+`explain`, one step shows its maths and asks why it is right, with three rules from the pack's principles (one
+right, two true but beside the point). The step's explanation stays hidden until the pupil taps a reason; then it
+shows, with the misconception sentence if a wrong reason names one. The same prompt follows the bottom-out line of
+a Biasa item where the pack gives one. One tap, never scored, never a reason to hold the pupil back; only the
+counts are kept on the device.
+
+Gaya SPM uses the exam layout: the Malay stem with the English beneath, options and marks in both languages (the
+pack's provisional exception to one language per screen). A multi-part Paper 2 item (Latih R3b for f10, f12a and
+f12c) opens one part at a time: Semak marks the part, then its confirmed answer opens the next. A part done on
+paper (the sketch) is self-marked: the pupil ticks the marked lines against the expected sketch. A part that is
+right earns all its marks; otherwise the right check lines earn theirs and the pupil may claim the other marked
+lines.
+
+## 4. Kelas (projector)
+
+Set-up screen: card, lesson, set code, class size (teams of four from it), team score on or off, the plan table,
+the print link. Then the lesson's screens in the plan's order, segment by segment, with a segment card between
+segments showing the advisory minutes.
+
+Every item screen shows the question first; parts are revealed by the teacher (Right or Space). Semua Jawab:
+everyone commits before the reveal. Kira Kelas: the teacher enters how many chose each option and the screen
+shows the misconception behind each wrong one. Decision points: d1 after Semak Asas (more than 1 in 3 still wrong
+after the second attempt → a 5-minute Baiki), d2 after Engsel (fewer than 4 in 5 right → another worked example
+and a second hinge), d3 after Biasa (a misconception on many boards → solve it together), d4 after Tiket Keluar
+(pupils wrong on the exit ticket → that skill goes into the next lesson's Ulang). The teacher always decides; the screen only shows the
+count against the threshold.
+
+On a worked example with a "Kenapa?" prompt, the screen shows the step's maths and three reasons; pairs write A, B
+or C on a mini whiteboard (Kira Kelas may tally them), and the next reveal shows the right reason and the
+explanation. A multi-part Paper 2 item keeps the stem and figure on the left and one part at a time on the right:
+each reveal gives the part's answer and mark scheme, then the next part with the confirmed answer. The Gaya SPM K2
+screen uses the exam layout; R3a items in Engsel, Pasukan, Campur and the exit ticket stay in one language, to
+keep the reading load low at projector size.
+
+Projector rules: no scrolling before a reveal; long screens shrink to fit; main text is sized for the back row;
+keyboard and clicker keys only.
+
+## 5. Cetak (print)
+
+From the same set code as the projector: the Biasa worksheet, the Paper 2 item with working space and marks, the
+exit slips (two per A4 page, with a confidence scale), and the teacher's key for every item of the lesson in screen
+order, including Semak Asas second attempts and items carried from the last exit ticket on that laptop. The Paper 2
+page uses the exam layout, with working space in proportion to each part's marks (80 mm for a sketch); the key
+gives each part's answer and marked lines, and the right reason of each "Kenapa?" prompt.
+
+## 6. Data, privacy and offline
+
+Pupils are under 18: no account, no name, no AI, no analytics, no network request. Murid progress stays in the
+pupil's browser; Kelas keeps only class-level counts on the teacher's laptop. Exports are counts only and happen
+only when a person chooses. The service worker caches every file, so both players work offline after the first
+visit.
+
+## 7. Look and controls
+
+House style from JEJAK Sejarah: Poppins headings, Inter text, STIX Two Text for equations, teal accent, 16 px
+radius, light first with a dark theme. Settings buttons follow the author's standard (language, theme, text
+size AA with four steps, screen guide). Nothing depends on dragging, timing or colour alone: sliders have − and +
+buttons, answers come from a per-question keypad or number chips, and every formula has a plain-text label. Graph
+labels are placed together so that none covers another label, a point or the edge of the figure, and they keep
+clear of the curve where they can.
+
+## 8. Not built in this pilot
+
+Catalogue module types that no pilot plan uses (for example Konteks Sepunya and Cabaran); Form 5 content; the
+GURU-AI tutor (a separate thread, off for pupils here); any sharing or syncing between devices.

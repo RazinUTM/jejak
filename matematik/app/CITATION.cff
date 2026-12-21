@@ -1,0 +1,21 @@
+# Draft: not released. Add date-released and repository-code when the players are published.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Matematik SPM: Kelas and Murid players (pilot, Form 4 Chapter 1)"
+abstract: >-
+  Two offline players for a bilingual (BM/EN) KSSM Mathematics SPM app, built from one content pack:
+  a projector mode for a teacher-led 40-minute lesson with printed set-coded worksheets, and a phone mode
+  for a pupil's 10-minute session with spaced reviews.
+type: software
+authors:
+  - family-names: Zainal Abidin
+    given-names: Ahmad Razin
+version: 0.1.0
+license: MIT
+keywords:
+  - mathematics education
+  - SPM
+  - KSSM
+  - spaced practice
+  - worked examples
+  - progressive web app
