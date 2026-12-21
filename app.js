@@ -647,6 +647,22 @@ function gamePadan(chId) {
    ===================================================================== */
 const GURU_DEFAULT_ENDPOINT = "https://rz-tutor.arazin.workers.dev"; // rz-tutor-worker; nothing is sent until a parent ticks GURU-AI on (PIN) and the Worker says the AI is on
 const G = { hist: [], part: null, health: null, busy: false, ctx: null };
+/* Chat log for parents (owner's decision E2, 21 Dec 2026). Every question that went to the Worker, from the chat or as a KBAT
+   comment, is kept on this device with the reply the child saw: newest last, at most GURU_LOG_MAX rows, read under Ibu bapa
+   (PIN). It never leaves the device: no request carries it and the backup file leaves it out. A restore keeps it; "Padam semua"
+   and "Padam sejarah chat" remove it. Offline searches of the cards are not kept, because nothing was sent. */
+const GURU_LOG_KEY = "guru:log", GURU_LOG_MAX = 300;
+async function guruLogGet() { const v = await store.get(GURU_LOG_KEY); return Array.isArray(v) ? v : []; }
+let guruLogQ = Promise.resolve(); // one write at a time, so two replies close together cannot overwrite each other
+const guruLogRun = (fn) => (guruLogQ = guruLogQ.then(fn).catch(() => {}));
+function guruLog(e) {
+  const row = { at: Date.now(), ch: e.ch || "", view: e.view || "guru", card: e.card || "", src: e.src === "ai" ? "ai" : "app", q: String(e.q || "").slice(0, 2000), a: String(e.a || "").slice(0, 2000) };
+  return guruLogRun(async () => { const log = await guruLogGet(); log.push(row); await store.set(GURU_LOG_KEY, log.slice(-GURU_LOG_MAX)); });
+}
+const guruLogClear = () => guruLogRun(() => store.del(GURU_LOG_KEY));
+/* The notice before the first question has a version, so a child who agreed to an earlier text sees the new one once.
+   2 = what is sent, and its reply, is also kept on this device for a parent (E2). */
+const GURU_NOTICE = 2, guruNoticeOk = () => S.profile.guruNotice === GURU_NOTICE;
 /* Open GURU-AI from a task. ctx = { card, kind: "hint" | "why", q, key?, from, task, back }. The chapter and card travel with the question,
    and "Kembali" returns to the task exactly where it was (drafts are kept by the task itself). */
 function openGuru(ctx) { G.ctx = ctx; G.part = CARDS[ctx.card].chapter.id; G.hist = []; if (location.hash === "#guru") route(); else location.hash = "guru"; }
@@ -728,16 +744,17 @@ function localAnswer(q, why) {
 async function askGuru(text) {
   if (G.busy) return;
   const h = await guruHealth();
-  if (h.ai && !S.profile.guruNotice) return guruNotice(() => askGuru(text));
+  if (h.ai && !guruNoticeOk()) return guruNotice(() => askGuru(text));
   G.hist.push({ role: "user", content: text.slice(0, 1000) }); G.busy = true; renderMsgs(); renderSugg();
   let msg;
+  // the card of the task goes along only while its chapter is the one chosen (a chapter chip can change G.part, even while waiting)
+  const ch = G.part, where = { view: G.ctx ? G.ctx.from : "guru", anchor: G.ctx && CARDS[G.ctx.card].chapter.id === ch ? G.ctx.card : "" };
   if (!h.ai) { await new Promise((r) => setTimeout(r, RM() ? 0 : 450)); msg = localAnswer(text, h.why === "off" || h.why === "paused" ? h.why : "error"); }
   else {
-    const part = G.part.startsWith("t4-") ? G.part.split("-")[1] : G.part.replace("-", ""), hist = G.hist.filter((m) => !m.local || m.role === "user").slice(-12).map((m) => ({ role: m.role, content: m.content }));
+    const part = ch.startsWith("t4-") ? ch.split("-")[1] : ch.replace("-", ""), hist = G.hist.filter((m) => !m.local || m.role === "user").slice(-12).map((m) => ({ role: m.role, content: m.content }));
     try {
       const r = await fetch(guruEndpoint() + "/v1/chat?app=jejak", { method: "POST", headers: { "content-type": "application/json" },
-        // the card of the task goes along only while its chapter is the one chosen (a chapter chip can change G.part)
-        body: JSON.stringify({ app: "jejak", part, lang: prefs.lang === "en" ? "en" : "ms", session: guruSession(), code: S.profile.guruCode || "", where: { view: G.ctx ? G.ctx.from : "guru", anchor: G.ctx && CARDS[G.ctx.card].chapter.id === G.part ? G.ctx.card : "" }, messages: hist }) });
+        body: JSON.stringify({ app: "jejak", part, lang: prefs.lang === "en" ? "en" : "ms", session: guruSession(), code: S.profile.guruCode || "", where, messages: hist }) });
       if (r.status === 401 || r.status === 429) { msg = { role: "assistant", local: true, content: r.status === 401 ? L("Kod GURU-AI belum betul. Minta ibu atau ayah semak di Ibu bapa → GURU-AI.", "The GURU-AI code isn't right. Ask a parent to check it under Parents → GURU-AI.") : L("Terlalu banyak cubaan kod yang salah. Tunggu 10 minit, kemudian minta ibu atau ayah semak kod di Ibu bapa → GURU-AI.", "Too many wrong codes. Wait 10 minutes, then ask a parent to check the code under Parents → GURU-AI.") }; }
       else {
         const j = await r.json();
@@ -749,11 +766,13 @@ async function askGuru(text) {
     } catch (e) { msg = localAnswer(text, "error"); }
   }
   G.busy = false; G.hist.push(msg); if (G.hist.length > 40) G.hist = G.hist.slice(-40); renderMsgs();
+  if (h.ai) guruLog({ ch, view: where.view, card: where.anchor, src: msg.local ? "app" : "ai", q: text.slice(0, 1000), a: msg.content }); // sent to the Worker: kept for a parent (E2)
 }
 function guruNotice(then) {
   modal("<h2>" + L("Sebelum mula", "Before you start") + "</h2><p>" + L("Soalan yang kamu taip atau pilih di sini dihantar ke perkhidmatan AI (Anthropic) melalui pelayan ayah. Jangan tulis nama, nama sekolah atau butiran peribadi. GURU-AI boleh tersilap: semak dengan buku teks. Guna GURU-AI untuk faham, bukan untuk menyalin jawapan kerja sekolah.", "Questions you type or pick here go to an AI service (Anthropic) through your parent's server. Don't type names, your school or personal details. GURU-AI can be wrong: check with the textbook. Use it to understand, not to copy homework answers.") + "</p>" +
+    "<p>" + L("Apa yang kamu hantar ke GURU-AI, dan balasannya, juga disimpan di device ini. Ibu atau ayah boleh membacanya di Ibu bapa.", "What you send to GURU-AI, and its replies, are also kept on this device. A parent can read them under Parents.") + "</p>" +
     '<p class="small muted">' + L("Lukisan, markah dan rekod kamu tidak dihantar. Hanya soalan kamu, dan Draf 2 bila kamu minta komen KBAT.", "Your drawings, marks and records are not sent. Only your questions, and your Draft 2 when you ask for a KBAT comment.") + '</p><button class="btn wide" id="gok">' + L("Faham", "I understand") + "</button>", true);
-  $("#gok").addEventListener("click", () => { S.profile.guruNotice = true; save(); closeModal(); then(); });
+  $("#gok").addEventListener("click", () => { S.profile.guruNotice = GURU_NOTICE; save(); closeModal(); then(); });
 }
 
 /* =====================================================================
@@ -1526,6 +1545,7 @@ async function viewParent() {
   if (med != null && med > 20) sug.push(L("Median masa lukis melebihi 20 minit: kuatkuasakan timer.", "Median drawing time over 20 min: enforce the timer."));
   const lastWk = w.map((x) => x - 7).filter((x) => act.has(x)).length; if (S.profile.start && n < 3 && lastWk < 3 && tday() - JE.dayOf(S.profile.start) >= 14) sug.push(L("Hari aktif bawah 3 dua minggu berturut-turut: berbincang dengan dia dan ubah satu mekanik. Jangan tambah hukuman.", "Active days below 3 for two weeks: talk with him and change one mechanic. No penalties."));
   const allFacts = Object.values(CARDS).flatMap((k) => k.facts.map((f) => [k, f])), withPage = allFacts.filter(([k, f]) => factPage(k.id, f) != null).length;
+  const glog = await guruLogGet();
   view.innerHTML = '<div class="row" style="justify-content:space-between"><h1 style="margin:0">' + L("Ringkasan mingguan", "Weekly summary") + '</h1><span class="row"><button class="btn ghost" id="cpin">' + L("Tukar PIN", "Change PIN") + '</button><button class="btn ghost" id="lock">' + L("Kunci", "Lock") + "</button></span></div>" +
     '<p class="small muted">' + L("Buka bersama dia seminggu sekali. Tunjuk trend, bukan untuk pemantauan harian.", "Open together once a week. Trends, not daily monitoring.") + "</p>" +
     '<div class="pw" style="margin-top:10px"><div class="card"><span class="small muted">' + L("Hari aktif", "Active days") + '</span><div class="big" style="font-size:36px">' + n + ' / 4</div></div><div class="card"><span class="small muted">' + L("Peta cerah", "Map bright") + '</span><div class="big" style="font-size:36px">' + b.pct + '%</div></div><div class="card"><span class="small muted">Retention R1–R5</span><div style="font:600 1.1em \'Space Grotesk\'">' + R.map((x, i) => "R" + (i + 1) + " " + (x == null ? "–" : Math.round(x * 100) + "%")).join("  ") + "</div></div>" +
@@ -1540,6 +1560,9 @@ async function viewParent() {
     (window.DETEKTIF ? window.DETEKTIF.parentHtml() : "") + // Detektif Sejarah pilot record (detektif.js)
     "<h2 style='margin-top:20px'>" + L("Tahap panduan", "Guidance level") + "</h2><p class='small muted'>" + L("Ikut level: Level 1–3 panduan penuh (pelan lukisan, idea ikon, 3 klu percuma), Level 4–6 separa (1 klu percuma), Level 7+ ringan (tiada klu percuma). Klu tambahan ialah talian hayat: fakta dikira separuh, atau −1 markah dalam Jawab. Sekarang: ", "By level: 1–3 full (drawing plan, icon ideas, 3 free clues), 4–6 partial (1 free clue), 7+ light (no free clues). Extra clues are a lifeline: the fact counts half, or −1 mark in Jawab. Now: ") + esc(tierName(tier())) + '</p><select id="gt" style="max-width:280px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)">' + [["auto", L("Ikut level (cadangan)", "By level (recommended)")], ["0", tierName(0)], ["1", tierName(1)], ["2", tierName(2)]].map(([v, n]) => '<option value="' + v + '"' + (String(S.profile.guideTier || "auto") === v ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select>" +
     "<h2 style='margin-top:20px'>GURU-AI</h2><p class=\"small muted\">" + L("Chat AI untuk bertanya soalan Sejarah. Bila dihidupkan, hanya soalan yang ditaip atau dipilih, dan Draf 2 KBAT bila diminta komen, dihantar ke Anthropic melalui Worker ayah (kunci API kekal di Worker, tidak dalam app). Lukisan, markah dan rekod tidak dihantar. Bila dimatikan, GURU-AI cuma mencari dalam kad di device ini.", "AI chat for History questions. When on, only typed or picked questions, and the KBAT Draft 2 when a comment is asked for, go to Anthropic through your Worker (the API key stays in the Worker, never in the app). Drawings, marks and records are not sent. When off, GURU-AI only searches the cards on this device.") + '</p><div class="card stack"><label class="check"><input type="checkbox" id="gon"' + (S.profile.guruOn ? " checked" : "") + "><span><b>" + L("Hidupkan GURU-AI dalam talian", "Turn on online GURU-AI") + '</b></span></label><label class="small" style="display:block"><b>' + L("Alamat Worker", "Worker address") + '</b><input type="url" id="gep" placeholder="https://rz-tutor.<akaun>.workers.dev" value="' + esc(S.profile.guruEndpoint || GURU_DEFAULT_ENDPOINT) + '"></label><label class="small" style="display:block"><b>' + L("Kod keluarga GURU-AI", "GURU-AI family code") + '</b><input type="text" id="gcd" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="' + esc(S.profile.guruCode || "") + '"></label><div class="row"><button class="btn ghost" id="gsv">' + L("Simpan dan uji", "Save and test") + '</button><span class="small muted" id="gtest"></span></div></div>' +
+    "<h3 style='margin-top:16px'>" + L("Chat GURU-AI di device ini", "GURU-AI chat on this device") + '</h3><p class="small muted">' + L("Setiap soalan yang dihantar ke GURU-AI dalam talian, dan balasan yang dia lihat, disimpan di device ini sahaja (" + GURU_LOG_MAX + " yang terakhir). Ia tidak dihantar ke mana-mana dan tidak masuk dalam fail sandaran. Dia diberitahu tentang ini sebelum soalan pertama. Carian dalam kad semasa luar talian tidak disimpan kerana tiada apa yang dihantar.", "Every question sent to online GURU-AI, and the reply your child saw, is kept on this device only (the last " + GURU_LOG_MAX + "). It is not sent anywhere and is not in the backup file. Your child is told about this before the first question. Offline searches of the cards are not kept, because nothing was sent.") + "</p>" +
+    (glog.length ? '<details id="glogd"><summary class="btn ghost">' + L("Buka chat", "Open chat") + " (" + glog.length + ')</summary><div id="glog" class="stack" style="margin-top:8px"></div></details><div class="row" style="margin-top:8px"><button class="btn ghost" id="glogx">' + L("Padam sejarah chat", "Erase chat history") + "</button></div>"
+      : '<p class="small muted" id="glog0">' + L("Belum ada soalan yang dihantar ke GURU-AI dalam talian.", "No question has been sent to online GURU-AI yet.") + "</p>") +
     "<h2 style='margin-top:20px'>" + L("Sandaran", "Backup") + '</h2><p class="small muted">' + L("Satu fail JSON (keadaan + gambar). Data tidak keluar dari device kecuali melalui fail ini.", "One JSON file (state + images). Data leaves the device only through this file.") + '</p><div class="row"><button class="btn ghost" id="exp">' + L("Eksport", "Export") + '</button><label class="btn ghost file">' + L("Import", "Import") + '<input type="file" accept="application/json,.json" id="imp"></label><button class="btn ghost" id="wipe" style="color:var(--coral)">' + L("Padam semua", "Erase all") + "</button></div>" +
     "<h2 style='margin-top:20px'>" + L("Mod ujian tarikh", "Date test mode") + '</h2><p class="small muted">' + L("Untuk menguji jadual (hijau → kuning → kelabu). Kembalikan ke 0 selepas menguji.", "For testing the schedule. Set back to 0 afterwards.") + '</p><div class="row"><input type="number" id="off" value="' + (S.profile.testOffset || 0) + '" style="max-width:120px"><button class="btn ghost" id="offs">' + L("Guna", "Apply") + "</button></div>";
   { // this week's pick: one of his own drawings (it changes weekly), with an opening question and one follow-up from that chapter
@@ -1578,18 +1601,37 @@ async function viewParent() {
       : code === "right" ? L("Kod betul, tetapi AI belum dihidupkan untuk JEJAK di Worker.", "The code is right, but the AI is not switched on for JEJAK in the Worker yet.")
       : L("Worker dijumpai, tetapi AI belum dihidupkan untuk JEJAK.", "Worker found, but the AI is not switched on for JEJAK.");
   });
+  { // GURU-AI chat log (E2): newest first, 30 at a time
+    const box = $("#glog"), rev = glog.slice().reverse(), VIEWN = { guru: L("Chat", "Chat"), jawab: L("Dari Jawab", "From Jawab"), "hari-ini": L("Dari Hari Ini", "From Today"), kbat: L("Komen KBAT", "KBAT comment") };
+    const when = (t) => { try { return new Date(t).toLocaleString(prefs.lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return new Date(t).toISOString().slice(0, 16).replace("T", " "); } };
+    const row = (r) => { const p = PACKS[r.ch], k = CARDS[r.card];
+      return '<div class="card glog"><span class="small muted">' + esc(when(r.at)) + (p ? " · T" + p.chapter.form + " Bab " + p.chapter.no : "") + " · " + esc(VIEWN[r.view] || r.view) + (k ? " · " + esc(k.title) : "") + "</span>" +
+        "<p><b>" + L("Soalan: ", "Question: ") + "</b>" + esc(r.q).replace(/\n/g, "<br>") + "</p><p><b>" + (r.src === "ai" ? L("Jawapan GURU-AI: ", "GURU-AI's answer: ") : L("Balasan app (bukan AI): ", "App reply (not AI): ")) + "</b>" + esc(r.a).replace(/\n/g, "<br>") + "</p></div>"; };
+    let shown = 0;
+    const more = () => {
+      const b = $("#glogm"); if (b) b.remove();
+      box.insertAdjacentHTML("beforeend", rev.slice(shown, shown + 30).map(row).join("")); shown = Math.min(rev.length, shown + 30);
+      if (shown < rev.length) { box.insertAdjacentHTML("beforeend", '<button class="btn ghost" id="glogm">' + L("Tunjuk lagi", "Show more") + " (" + (rev.length - shown) + ")</button>"); $("#glogm").addEventListener("click", more); }
+    };
+    if (box) more();
+    if ($("#glogx")) $("#glogx").addEventListener("click", () => {
+      modal("<h2>" + L("Padam sejarah chat GURU-AI?", "Erase the GURU-AI chat history?") + "</h2><p>" + L("Semua soalan dan balasan yang disimpan di device ini dipadam. Tidak boleh dibatalkan.", "Every question and reply kept on this device is erased. This cannot be undone.") + '</p><button class="btn boss" id="glogy">' + L("Ya, padam", "Yes, erase") + "</button>");
+      $("#glogy").addEventListener("click", async () => { await guruLogClear(); closeModal(); toast(L("Sejarah chat dipadam", "Chat history erased")); viewParent(); });
+    });
+  }
   $("#gt").addEventListener("change", (e) => { S.profile.guideTier = e.target.value; save(); toast(L("Tahap panduan: ", "Guidance: ") + tierName(tier())); });
   $("#exp").addEventListener("click", exportBackup);
   $("#imp").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) importBackup(f); });
   $("#wipe").addEventListener("click", () => {
-    modal("<h2>" + L("Padam semua data?", "Erase all data?") + "</h2><p>" + L("XP, jadual, lukisan dan gambar dipadam dari device ini. Tidak boleh dibatalkan. Eksport sandaran dulu.", "XP, schedule, drawings and photos are erased from this device. Export a backup first.") + '</p><button class="btn boss" id="sure">' + L("Ya, padam", "Yes, erase") + "</button>");
+    modal("<h2>" + L("Padam semua data?", "Erase all data?") + "</h2><p>" + L("XP, jadual, lukisan, gambar dan sejarah chat GURU-AI dipadam dari device ini. Tidak boleh dibatalkan. Eksport sandaran dulu.", "XP, schedule, drawings, photos and the GURU-AI chat history are erased from this device. Export a backup first.") + '</p><button class="btn boss" id="sure">' + L("Ya, padam", "Yes, erase") + "</button>");
     $("#sure").addEventListener("click", async () => { for (const k of await store.keys()) await store.del(k); for (const k in IMG) delete IMG[k]; S = blank(); await store.set("state", S); parentOK = false; closeModal(); location.hash = "utama"; route(); });
   });
   $("#offs").addEventListener("click", () => { S.profile.testOffset = +$("#off").value || 0; save(); testbar(); toast(L("Tarikh app: ", "App date: ") + today()); });
 }
 function testbar() { const o = S.profile.testOffset || 0, el = $("#testbar"); el.hidden = !o; el.textContent = L("Mod ujian: tarikh app ", "Test mode: app date ") + today() + " (" + (o > 0 ? "+" : "") + o + L(" hari)", " days)"); }
 
-/* backup: deterministic JSON so an export → import → export round trip is byte-identical */
+/* backup: deterministic JSON so an export → import → export round trip is byte-identical. It carries the state, images and
+   drafts only: the GURU-AI chat log (guru:log) stays on the device on purpose, and a restore leaves it as it is. */
 async function backupText() {
   const keys = (await store.keys()).filter((k) => String(k).indexOf("img:") === 0).sort(), images = {};
   for (const k of keys) images[k.slice(4)] = await store.get(k);
@@ -1610,7 +1652,7 @@ async function importBackup(file) {
   try {
     const o = JSON.parse(await file.text());
     if (o.schema !== "jejak-backup/1" || !o.state || !o.state.profile) throw new Error("schema");
-    for (const k of await store.keys()) await store.del(k); for (const k in IMG) delete IMG[k];
+    for (const k of await store.keys()) if (k !== GURU_LOG_KEY) await store.del(k); for (const k in IMG) delete IMG[k];
     for (const id of Object.keys(o.images || {})) await putImg(id, o.images[id]);
     for (const k of Object.keys(o.drafts || {})) await store.set(k, o.drafts[k]);
     S = o.state; ["days", "practice"].forEach((key) => { if (!Array.isArray(S[key])) S[key] = []; }); if (!S.drafts) S.drafts = {}; await store.set("state", S); toast(L("Sandaran dipulihkan", "Backup restored")); testbar(); route();
@@ -1679,7 +1721,7 @@ function showQr() {
 }
 
 /* helpers for kbat.js (the KBAT module lives in its own file; it reads these at call time) */
-window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, guruLead, JE, route: () => route(), get S() { return S; } };
+window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, guruNoticeOk, guruLog, guruLead, JE, route: () => route(), get S() { return S; } };
 
 /* A new version took over (new service worker): the screen still shows the old files. Offer a reload at once, and apply it
    by itself the next time the app comes back from the background, so an update never needs two or three openings. */

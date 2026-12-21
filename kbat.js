@@ -214,7 +214,7 @@ function run(id, from) {
     const out = (html) => { st.aiHtml = html; const el = $("#aiout"); if (el) el.innerHTML = html; };
     const S = A().S, h = await a.guruHealth();
     if (!h.ai) return out('<p class="why">' + (h.why === "paused" ? L("GURU-AI belum dihidupkan di pelayan. Teruskan dengan semakan skema.", "GURU-AI isn't switched on at the server yet. Carry on with the scheme check.") : L("GURU-AI tak dapat dihubungi sekarang. Teruskan dengan semakan skema.", "GURU-AI can't be reached right now. Carry on with the scheme check.")) + "</p>");
-    if (!S.profile.guruNotice) return a.guruNotice(() => aiKomen());
+    if (!a.guruNoticeOk()) return a.guruNotice(() => aiKomen());
     const d2 = ($("#d2") ? $("#d2").value : st.d2).trim().slice(0, 1500); if (d2.length < 15) return;
     st.ai++; if ($("#aib")) $("#aib").disabled = true; out('<div class="bt typing" style="margin-top:10px"><i></i><i></i><i></i></div>');
     const part = item.ch.startsWith("t4-") ? item.ch.split("-")[1] : item.ch.replace("-", "");
@@ -223,7 +223,9 @@ function run(id, from) {
     // The first card the item builds on goes as where.anchor, so the comment starts from that card.
     const ask = "[KBAT] Soalan (" + item.marks + " markah): " + (item.konteks ? item.konteks + " " : "") + item.q + "\nDraf 2 saya: " + d2;
     const anchor = String((item.asas || [])[0] || "").split(":")[0];
-    const fail = (text) => { st.ai--; out('<p class="why">' + text + "</p>"); };   // a comment that did not come does not count
+    // what was sent and the reply shown are kept on this device for a parent (E2), as in the chat
+    const log = (reply, src) => a.guruLog({ ch: item.ch, view: "kbat", card: anchor, src, q: ask, a: reply });
+    const fail = (text) => { st.ai--; out('<p class="why">' + text + "</p>"); log(text, "app"); };   // a comment that did not come does not count
     try {
       const r = await fetch(a.guruEndpoint() + "/v1/chat?app=jejak", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ app: "jejak", part, lang: "ms", session: a.guruSession(), code: S.profile.guruCode || "", where: { view: "kbat", anchor }, messages: [{ role: "user", content: ask }] }) });
@@ -233,7 +235,7 @@ function run(id, from) {
         const j = await r.json();
         if (j.mode === "capped") fail(L("GURU-AI dah capai had hari ini. Teruskan dengan semakan skema.", "GURU-AI has reached today's limit. Carry on with the scheme check."));
         else if (!r.ok || !j.answer || !/^claude/.test(j.mode || "")) throw new Error(j.error || j.mode || r.status);
-        else out('<div class="why coachy" style="margin-top:10px">' + a.cface("phone") + "<span>" + esc(j.answer).replace(/\n/g, "<br>") + '<br><span class="small muted">' + L("GURU-AI boleh tersilap. Kamu yang putuskan apa yang mahu dibaiki.", "GURU-AI can be wrong. You decide what to change.") + "</span></span></div>");
+        else { out('<div class="why coachy" style="margin-top:10px">' + a.cface("phone") + "<span>" + esc(j.answer).replace(/\n/g, "<br>") + '<br><span class="small muted">' + L("GURU-AI boleh tersilap. Kamu yang putuskan apa yang mahu dibaiki.", "GURU-AI can be wrong. You decide what to change.") + "</span></span></div>"); log(j.answer, "ai"); }
       }
     } catch (e) { fail(L("GURU-AI tak dapat memberi komen sekarang. Teruskan dengan semakan skema.", "GURU-AI couldn't comment right now. Carry on with the scheme check.")); }
     if ($("#aib")) $("#aib").disabled = st.ai >= 2;

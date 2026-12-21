@@ -75,7 +75,7 @@ Second group of the owner's improvement brief.
 - **GURU-AI** (`#guru`): a chat for Sejarah questions.
   - Off by default. While off, or when the Worker cannot be reached, it searches the cards on the device and offers "Open card" buttons; nothing leaves the device.
   - On only when a parent ticks it under Ibu bapa (behind the PIN) and enters the Worker address and the GURU-AI code. The child sees a one-time notice before the first question.
-  - Only the typed or picked question, the chapter id, the card of the task on the screen (when GURU-AI is opened from a task) and a random session id are sent, and the KBAT Draft 2 when a comment is asked for; drawings, marks and records are not. **This is the one exception to "no child data leaves the device"**, and it exists only after the parent switches it on.
+  - Only the typed or picked question, the chapter id, the card of the task on the screen (when GURU-AI is opened from a task) and a random session id are sent, and the KBAT Draft 2 when a comment is asked for; drawings, marks and records are not. **This is the one exception to "no child data leaves the device"**, and it exists only after the parent switches it on. A copy of each question and reply stays on the device for the parent to read (see "GURU-AI chat log for parents" below).
   - The API key never enters the app. It lives in the owner's Cloudflare Worker (`RazinUTM/rz-tutor-worker`, branch `jejak-guru-ai`: app `jejak`, prompt `prompts/guru-ai-sejarah.txt`, golden set `examples/jejak/golden.jsonl`).
 - **Tutor files** for the Worker: `python3 tools/build_tutor.py` writes `tutor/course.json` and `bab/<chapter>/tutor/{manifest,blocks-*}.json` from the content packs. They carry the facts, time lines and opening stories, never the Jawab or Boss answer schemes or MCQ keys.
 - **Go-live order for GURU-AI**: publish the app on GitHub Pages (`https://razinutm.github.io/jejak/`, the address in `apps.json`) → Console workspace with a spend limit and a key → Worker secrets `ANTHROPIC_KEY_JEJAK`, `CODE_JEJAK` (leave `AI_JEJAK` unset) → golden set → set `AI_JEJAK=on` → in the app, Ibu bapa → GURU-AI: tick, Worker address, code, "Simpan dan uji".
@@ -88,6 +88,15 @@ Second group of the owner's improvement brief.
 - **KBAT comment:** the message is the question and Draf 2 only (`[KBAT] Soalan (n markah): …` / `Draf 2 saya: …`, the draft up to 1,500 characters); how to comment is in the Worker's rules. The first card in the item's `asas` goes as `where.anchor`.
 - **When the AI does not answer**, the chat answers from the cards and says why: not switched on (by the parent, or at the Worker), today's limit, an answer the Worker could not check against the cards, an answer cut off, or no connection. The service worker no longer caches anything from another origin, so a Worker answer is never served from the app's cache (`sw.js`, cache `jejak-v33`).
 - **Checked** locally with the Worker under `wrangler dev`, a stand-in for the model (`tools/mock_anthropic.mjs` of the Worker) and the app in headless Chromium at 390 × 844: see the pull request for the list. The golden set against the real model runs before `AI_JEJAK` is set.
+
+## GURU-AI chat log for parents (21 Dec 2026)
+
+The owner's decision E2: before `AI_JEJAK` is switched on, a parent can read what the child sent to GURU-AI online and what came back, on the device and behind the PIN. The Worker still logs counts only, never the text.
+
+- **What is kept:** every question that went to the Worker, a chat question or a KBAT comment (the question and Draf 2 exactly as sent), with the reply the child saw: the AI's answer, or the app's own reply when the AI did not answer (wrong code, today's limit, no connection). Each row also has the time, the chapter, where it was asked (chat, from Jawab, from Hari Ini, KBAT comment) and the card. Offline searches of the cards are not kept, because nothing was sent.
+- **Where:** the IndexedDB key `guru:log` on the device, at most 300 rows (the oldest go first), each text cut at 2,000 characters. It is never sent, and the backup file leaves it out: it is a record of this device, not progress. A restore keeps it; "Padam semua" and the new "Padam sejarah chat" button erase it.
+- **Reading it:** Ibu bapa → GURU-AI → "Chat GURU-AI di device ini", newest first, 30 at a time.
+- **The child is told:** the notice before the first question now also says that what is sent, and its reply, is kept on this device and that a parent can read it under Ibu bapa. The notice has a version (`GURU_NOTICE = 2` in `app.js`), so anyone who agreed to the earlier text sees the new one once.
 
 ## Daily modules (7 Dec 2026)
 
