@@ -1,5 +1,7 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
  * Copyright (c) 2026 Ahmad Razin Zainal Abidin
+ * Licence: this file holds the item wording (stems, steps, hints), so it is content under CC BY-NC-SA 4.0
+ * (owner decision, 21 Dec 2026). The engine in lib/ stays MIT.
  *
  * Prerequisite checks from Form 1 and Form 2 for T4 Bab 1 (Semak Asas, and Baiki when a check fails).
  * Eight item families. Chapter numbers for Form 1 are from memory and must be checked against the DSKP.

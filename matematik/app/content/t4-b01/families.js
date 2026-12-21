@@ -1,5 +1,7 @@
-/* SPDX-License-Identifier: MIT
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
  * Copyright (c) 2026 Ahmad Razin Zainal Abidin
+ * Licence: this file holds the item wording (stems, steps, hints), so it is content under CC BY-NC-SA 4.0
+ * (owner decision, 21 Dec 2026). The engine in lib/ stays MIT.
  *
  * T4 Bab 1: Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah (KSSM Matematik, DSKP SP 1.1.1 to 1.1.8).
  * 19 item families for 13 skills, and 4 Explorer tasks. Every item is generated from the mathematics;

@@ -18,10 +18,13 @@ his typed list; the list is later and specific, so it stands. For the players:
   LICENSE, README, every SPDX header, CITATION.cff, package.json and RELEASE_CHECK. Basis to be recorded by the
   author: whether the work was made outside his UTM duties (Copyright Act 1987 s.26(2) deems a work made in the
   course of employment transferred to the employer unless agreed otherwise). Author's sentence: (to be added).
-- Content licence CC BY-NC-SA 4.0; code stays MIT (A5). The build writes `content/LICENSE.md` from the pack's
-  `provenance` and gives `content/packs.js` its own SPDX header.
+- Content licence CC BY-NC-SA 4.0; code stays MIT (A5). Later the same day (23:56 MYT, decision card in the
+  content thread) the author decided that the two item-family files, which hold the wording of every item, are
+  content too: `content/prereq/families.js` and `content/t4-b01/families.js` carry CC BY-NC-SA 4.0, and `lib/`
+  stays MIT. The build gives `content/packs.js` its own SPDX header and writes `content/LICENSE.md` from the
+  pack's `provenance` and each copied file's SPDX header.
 - XP with badges (B3, not the recommendation, which was XP for first attempts only). No individual leaderboard
-  was asked for. The badges are not designed yet.
+  was asked for. The badge list was decided the same day: option A of the proposal (see P18).
 - Mastery names "Dikuasai" (secured today) and "Mahir" (B4; see P2).
 - After a known misconception: show the full correct step and skip the retry (B5; see P3).
 - P1 and P4 to P17 adopted as proposed. Review by skill. Cikgu avatar from JEJAK (female by default, the pupil
@@ -54,7 +57,7 @@ Decided by: Ahmad Razin Zainal Abidin (standing decision)
 Status: replaced for this project by A4 of 2026-12-21 (personal holder line, above). The standing line still
 applies to his other projects.
 
-## Proposed while building (decided by the author on 2026-12-21: P2 and P3 changed, the rest adopted)
+## Proposed while building (decided by the author on 2026-12-21: P2 and P3 changed, the rest adopted; P18 proposed and decided the same day)
 
 ### P1 Rules and numbers from the pack's v0.4 policies
 Proposal: the players take every rule and number from the pack (secured today = 3 first-try unhinted R2 answers
@@ -198,3 +201,20 @@ mark, at least 30 mm; 80 mm for a sketch).
 Rationale: the pack's part structure (`check`, `paperOnly`, `confirm`); claims keep method marks the keypad cannot
 see.
 Status: adopted by the author on 2026-12-21 (his list of 47 choices in the project thread).
+
+### P18 Badges (B3)
+Proposal: 13 badges in Murid, each earned once with its date and never taken back. Asas sedia: all 8
+prerequisite checks done, right at once or after Baiki. Kad 1 to 4 Dikuasai and Bab 1 Dikuasai: every skill of
+the card or chapter secured at least once. Kad 1 to 4 Mahir and Bab 1 Mahir: every skill mastered. Ingat
+semula: a first review right on the first try, on a later day than the day its skill was secured. Belajar dari
+silap: after a known misconception, the similar item that follows right on the first try. In Kelas, "Rekod
+baharu pasukan" (a team beats its own last score), kept with the team scores. No badge for speed, number of
+items, daily streaks or ranking; badges give no XP. Names are player strings (BM/EN); the rules read the pack's
+cards, skills and prerequisites, so the pack needs no new fields.
+Alternatives: B, the mastery badges only (11 badges); C, one badge per skill and state (29 badges).
+Rationale: badges only for evidence of learning, with two early wins for a low-interest pupil. Competition
+between teams, each against its own record, is the one gamification contrast with support (Sailer and Homner
+2020, in research report 1). Main risk: badges live in the phone's browser storage with the progress, so clearing
+it or sharing one phone loses or mixes them.
+Status: decided by the author on 2026-12-21 (option A on the decision card in the project thread, 23:55 MYT). Not
+yet built.

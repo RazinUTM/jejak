@@ -132,9 +132,11 @@ without help; a pupil finishes a session alone).
 
 Code (HTML, CSS, JavaScript, tests, tools): MIT, Copyright (c) 2026 Ahmad Razin Zainal Abidin. See `LICENSE`.
 
-Content (the generated `content/packs.js`: lessons, items, worked examples, hints, feedback and the glossary):
-CC BY-NC-SA 4.0, by the same holder. See `content/LICENSE.md`. The licence and holder line follow the author's
-decisions A4 and A5 of 21 Dec 2026 in `DECISIONS.md`.
+Content: CC BY-NC-SA 4.0, by the same holder. That covers the generated `content/packs.js` (lessons, items,
+worked examples, hints, feedback and the glossary) and the two item-family files `content/prereq/families.js`
+and `content/t4-b01/families.js`, which are JavaScript but hold the wording of every item. The engine in
+`content/lib/` is MIT. See `content/LICENSE.md`. The licences and the holder line follow the author's decisions
+of 21 Dec 2026 in `DECISIONS.md`.
 
 ## Authorship
 

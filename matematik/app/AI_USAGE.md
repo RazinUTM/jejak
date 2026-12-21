@@ -19,7 +19,8 @@ P2 and P3 changed) and the licence and holder line; he reviews the content first
 code review.
 
 Last updated: 21 Dec 2026 (the author's decisions: mastery names from the pack, B4; full step and no retry after a
-known misconception, B5; personal holder line, A4; content licence CC BY-NC-SA 4.0 written by the build, A5)
+known misconception, B5; personal holder line, A4; content licence CC BY-NC-SA 4.0 written by the build, A5,
+also for the two item-family files)
 
 | Component | Origin | Human role | Verified by |
 | --- | --- | --- | --- |
