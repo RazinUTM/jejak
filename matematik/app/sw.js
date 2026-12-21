@@ -5,7 +5,7 @@
  * Offline-first for the files below. On activate it deletes only its own older caches (names starting "mspm-"),
  * never another app's caches on the same origin (JEJAK Sejarah uses "jejak-").
  */
-const CACHE = 'mspm-e0456c72c9';
+const CACHE = 'mspm-f5c9b05c0f';
 const FILES = ["./",
   "cetak.html",
   "content/lib/familylib.js",
@@ -33,6 +33,7 @@ const FILES = ["./",
   "icon.svg",
   "index.html",
   "js/cetak.js",
+  "js/core/badges.js",
   "js/core/explorer.js",
   "js/core/fig.js",
   "js/core/items.js",

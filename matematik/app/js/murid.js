@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var UI = window.UI, CT = window.CT, LD = window.LD, SS = window.SS, W = window.W, EX = window.EX,
+  var UI = window.UI, CT = window.CT, LD = window.LD, SS = window.SS, BG = window.BG, W = window.W, EX = window.EX,
     F = window.F, ML = window.ML, TX = window.TX, JE = window.JE;
   var t = UI.t, L = UI.L, R = UI.R, esc = TX.esc;
   var KEY = 'mspm.murid.v1', PKEY = 'mspm.prefs';
@@ -158,6 +158,20 @@
     'rehat.saved': ['Semua kemajuan sudah disimpan dalam telefon ini.', 'All progress is saved on this phone.'],
     'rehat.stop': ['Berhenti', 'Stop'], 'rehat.more': ['Teruskan 5 minit lagi', 'Carry on 5 more minutes'], 'rehat.min': ['{m} minit', '{m} min'],
     'rehat.allclear': ['Tiada lagi kerja untuk hari ini. Datang semula apabila ulang kaji tiba.', 'Nothing more for today. Come back when a review is due.'],
+    /* badges (P18): names and rules; the two mastery names come from the pack */
+    'bg.h': ['Badge', 'Badges'], 'bg.count': ['{n} daripada {m}', '{n} of {m}'], 'bg.none': ['Belum ada badge.', 'No badge yet.'],
+    'bg.next': ['Badge seterusnya', 'Next badges'], 'bg.all': ['Semua badge dan syaratnya', 'All badges and how to earn them'],
+    'bg.new': ['Badge baharu: {x}', 'New badge: {x}'], 'bg.new2': ['Badge baharu: {x}', 'New badges: {x}'], 'bg.rehat': ['Badge baharu', 'New badges'],
+    'bg.on': ['diperoleh {d}', 'earned {d}'], 'bg.prog.skill': ['{a} daripada {b} kemahiran', '{a} of {b} skills'], 'bg.prog.pre': ['{a} daripada {b} semakan', '{a} of {b} checks'],
+    'bg.keep': ['Badge kekal walaupun satu kemahiran perlu diulang kemudian. Badge tidak memberi XP.', 'A badge stays even if a skill needs relearning later. Badges give no XP.'],
+    'bg.card': ['Kad {n}', 'Card {n}'], 'bg.asas': ['Asas sedia', 'Basics ready'], 'bg.ingat': ['Ingat semula', 'Remembered'], 'bg.silap': ['Belajar dari silap', 'Learnt from a mistake'],
+    'bg.c.asas': ['Semua {n} Semak Asas (Tingkatan 1 dan 2) selesai, sama ada sedia terus atau selepas Baiki.', 'All {n} basics checks (Forms 1 and 2) done, ready at once or after a repair.'],
+    'bg.c.sec': ['Setiap kemahiran {x} pernah ' + lo(SEC.ms) + '.', 'Every skill of {x} ' + lo(SEC.en) + ' at least once.'],
+    'bg.c.mas': ['Setiap kemahiran {x} di tahap ' + MAS.ms + ' pada masa yang sama.', 'Every skill of {x} ' + lo(MAS.en) + ' at the same time.'],
+    'bg.c.ingat': ['Lulus satu ulang kaji: setiap soalannya betul pada cubaan pertama, tanpa petunjuk. Ulang kaji pertama tiba {g} hari selepas kemahiran ' + lo(SEC.ms) + '.',
+      'Pass a review: every question right on the first try, with no hint. The first review comes {g} days after a skill is ' + lo(SEC.en) + '.'],
+    'bg.c.silap': ['Selepas satu kesilapan yang dikenal pasti, soalan serupa yang menyusul betul pada cubaan pertama, tanpa petunjuk.', 'After a mistake the app recognises, the similar question that follows right on the first try, with no hint.'],
+    'd.yesterday': ['semalam', 'yesterday'],
     'rev.pass': ['lulus', 'passed'], 'rev.hold': ['separuh', 'half'], 'rev.fail': ['ulang', 'again'],
     'd.today': ['hari ini', 'today'], 'd.tomorrow': ['esok', 'tomorrow'],
     'guide.utama': ['Mula 10 minit membuka satu sesi: ulang kaji, sambung kad semasa, satu variasi, kemudian rehat. Teka dulu: ketuk sekali, tiada markah. Senarai kad menunjukkan kemajuan setiap kad.',
@@ -167,7 +181,7 @@
     'guide.latih': ['Pilih kemahiran dan aras, kemudian mula. Latihan campur mencampurkan soalan daripada beberapa kemahiran, cara yang membantu ingatan. Petunjuk dibuka apabila kamu minta; tiada markah ditolak.',
       'Pick a skill and a level, then start. Mixed practice mixes items from several skills, which helps memory. Hints open when you ask; no marks are taken off.'],
     'guide.formula': ['Ringkasan idea utama setiap kad dan glosari istilah dalam dua bahasa.', 'A summary of the key idea of each card, and a glossary of terms in two languages.'],
-    'guide.saya': ['Kemajuan kamu, jadual ulang kaji, XP pilihan, kod set daripada guru, ringkasan untuk guru, dan data dalam telefon ini.', 'Your progress, the review schedule, optional XP, a set code from your teacher, a summary for your teacher, and the data on this phone.']
+    'guide.saya': ['Kemajuan kamu, badge, jadual ulang kaji, XP pilihan, kod set daripada guru, ringkasan untuk guru, dan data dalam telefon ini.', 'Your progress, badges, the review schedule, optional XP, a set code from your teacher, a summary for your teacher, and the data on this phone.']
   });
 
   /* ---------- icons ---------- */
@@ -184,6 +198,14 @@
     check: svg('<path d="M5 12.5l4.2 4L19 7"/>'),
     star: svg('<path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1L4.5 10l5.2-.8z"/>')
   };
+  /* one icon per kind of badge, drawn for this app */
+  var BGIC = {
+    asas: svg('<path d="M3.5 19.5h17"/><rect x="5" y="13" width="6" height="6.5" rx="1.2"/><rect x="13" y="13" width="6" height="6.5" rx="1.2"/><rect x="9" y="6" width="6" height="6.5" rx="1.2"/>'),
+    sec: svg('<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>'),
+    mas: svg('<path d="M12 3.5l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.3l-5 2.65.95-5.6L3.9 9.4l5.6-.8z"/>'),
+    ingat: svg('<path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><path d="M19.5 4.5v3.6h-3.6"/><path d="M12 8.5V12l2.4 1.6"/>'),
+    silap: svg('<path d="M9.2 17.2h5.6"/><path d="M10.2 20.2h3.6"/><path d="M12 3.6a5.8 5.8 0 0 0-3.4 10.5c.7.5 1 1.3 1 2.1V17h4.8v-.8c0-.8.3-1.6 1-2.1A5.8 5.8 0 0 0 12 3.6z"/>')
+  };
   var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F766E"/><path d="M7 9c3 13.5 15 13.5 18 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="19" r="2.3" fill="#FDE68A"/></svg>';
 
   /* ---------- state ---------- */
@@ -194,6 +216,8 @@
     if (!s || s.v !== 4 || !s.skills) s = LD.fresh();             /* earlier pilot builds (v1) start afresh */
     s.remedy = s.remedy || []; s.sessions = s.sessions || []; s.pre = s.pre || {}; s.cards = s.cards || {};
     s.log = s.log || {}; s.log.items = s.log.items || {}; s.log.rev = s.log.rev || []; s.log.flags = s.log.flags || 0; s.log.cap = s.log.cap || {}; s.log.why = s.log.why || {};
+    s.badges = s.badges && typeof s.badges === 'object' ? s.badges : {};
+    BG.sweep(s, today());        /* badges the record already shows (P18), kept quietly with the dates it gives */
     return s;
   }
   var S = load();
@@ -207,6 +231,14 @@
     if (d === 1) return t('d.tomorrow');
     var p = iso.split('-');
     return (+p[2]) + ' ' + MON[UI.ui.lang][+p[1] - 1];
+  }
+  /* a day that has passed (the date a badge was earned): today, yesterday, else "21 Dis" (with the year if not this one) */
+  function fmtPast(iso) {
+    if (!iso) return '';
+    var d = JE.dayOf(iso) - JE.dayOf(today()), p = iso.split('-');
+    if (d === 0) return t('d.today');
+    if (d === -1) return t('d.yesterday');
+    return (+p[2]) + ' ' + MON[UI.ui.lang][+p[1] - 1] + (p[0] !== today().slice(0, 4) ? ' ' + p[0] : '');
   }
   function rungName(r) { return t('p.' + r); }
   function sname(sid) { return ML.textOf(L(CT.skills[sid].title)); }
@@ -434,6 +466,34 @@
     return html;
   }
 
+  /* ---------- badges (P18): names, rules and tiles ---------- */
+  function bgWhere(b) { return b.bab ? t('home.chapter') : t('bg.card', { n: b.n }); }
+  function bgName(id) {
+    var b = BG.BY[id];
+    return b.kind === 'sec' || b.kind === 'mas' ? bgWhere(b) + ' ' + L(b.kind === 'sec' ? SEC : MAS) : t('bg.' + b.kind);
+  }
+  function bgRule(id) {
+    var b = BG.BY[id];
+    if (b.kind === 'asas') return t('bg.c.asas', { n: BG.CHECKS.length });
+    if (b.kind === 'sec' || b.kind === 'mas') return t('bg.c.' + b.kind, { x: bgWhere(b) });
+    return b.kind === 'ingat' ? t('bg.c.ingat', { g: P.schedule.offsets_days[0] }) : t('bg.c.silap');
+  }
+  function bgTile(id, mode) {
+    var b = BG.BY[id], pr = BG.progress(S, id), on = mode === 'on';
+    var sub = on ? t('bg.on', { d: fmtPast(S.badges[id]) }) : (pr ? t(b.kind === 'asas' ? 'bg.prog.pre' : 'bg.prog.skill', { a: pr.have, b: pr.need }) + ' · ' : '') + bgRule(id);
+    return '<div class="bg bg-' + b.kind + (on ? ' on' : ' next') + '" data-badge="' + esc(id) + '"><span class="bg-ic">' + BGIC[b.kind] + '</span><span class="bg-t"><b>' + esc(bgName(id)) + '</b><small>' + esc(sub) + '</small></span></div>';
+  }
+  function badgeCard() {
+    var have = BG.earned(S), nx = BG.next(S, 2, heroCard());
+    var html = '<section class="card bg-card"><div class="sec-h"><h2>' + esc(t('bg.h')) + '</h2><small>' + esc(t('bg.count', { n: have.length, m: BG.LIST.length })) + '</small></div>';
+    html += have.length ? '<div class="bg-grid">' + have.map(function (x) { return bgTile(x.id, 'on'); }).join('') + '</div>' : '<p class="muted small">' + esc(t('bg.none')) + '</p>';
+    if (nx.length) html += '<p class="lab-h bg-nh">' + esc(t('bg.next')) + '</p><div class="bg-grid bg-one">' + nx.map(function (id) { return bgTile(id, 'next'); }).join('') + '</div>';
+    html += '<details class="rules"><summary>' + esc(t('bg.all')) + '</summary><ul class="bg-all">' + BG.LIST.map(function (b) {
+      var on = BG.has(S, b.id);
+      return '<li' + (on ? ' class="on"' : '') + '><b>' + esc(bgName(b.id)) + '</b>' + (on ? ' · ' + esc(t('bg.on', { d: fmtPast(S.badges[b.id]) })) : '') + '<br><small>' + esc(bgRule(b.id)) + '</small></li>';
+    }).join('') + '</ul><p class="small muted">' + esc(t('bg.keep')) + '</p></details></section>';
+    return html;
+  }
   function vSaya() {
     var td = today(), chap = CH.skills.map(function (x) { return x.id; });
     var nSec = chap.filter(function (sid) { return S.skills[sid] && S.skills[sid].sec; }).length;
@@ -446,6 +506,7 @@
       '<div><b>' + S.sessions.length + '</b><small>' + esc(t('me.sessions')) + '</small></div>' +
       '<div><b>' + week + '</b><small>' + esc(t('me.week')) + '</small></div></div>' +
       '<details class="rules"><summary>' + esc(t('me.rules')) + '</summary><p class="small">' + esc(t('me.rules.t')) + '</p></details></section>';
+    html += badgeCard();
     var sched = Object.keys(S.skills).filter(function (sid) { var s = S.skills[sid]; return CT.skills[sid] && s.sec && s.sched; })
       .sort(function (p, q) { return JE.dayOf(S.skills[p].sched.due) - JE.dayOf(S.skills[q].sched.due); });
     html += '<section class="card"><h2>' + esc(t('me.next')) + '</h2>' + (sched.length ? '<div class="row-list skill-rows">' + sched.slice(0, 8).map(function (sid) {
@@ -596,7 +657,7 @@
   }
   function newRun(kind, queue) {
     RUN = { kind: kind, t0: Date.now(), phase: kind === 'session' ? 'ulang' : 'latih', queue: queue || [], items: 0, right: 0, xp: 0,
-      secured: [], mastered: [], reviews: [], fell: [], rev: {}, semakMiss: false, extra: false, varDone: false,
+      secured: [], mastered: [], reviews: [], fell: [], badges: [], rev: {}, semakMiss: false, extra: false, varDone: false,
       total: (queue || []).length, done: 0, cur: null, answer: null, logged: false, gate: null };
     openRunner();
   }
@@ -628,6 +689,7 @@
   function nextAct() {
     if (!RUN) return;
     RUN.answer = null; RUN.redraw = null; clearTimeout(RUN.gate);
+    var nb = BG.sweep(S, today()); if (nb.length) { save(); badgeNews(nb); }      /* after every activity (P18) */
     if (RUN.queue.length) return play(RUN.queue.shift());
     if (RUN.kind === 'practice') return showRehat();
     var el = elapsed();
@@ -745,16 +807,24 @@
       ev = LD.record(S, sid, act.rung, out, td, m);
       if (out.bottom && m === 'practice') { RUN.queue.unshift(isoAct(act)); RUN.total++; }
       /* a known misconception ends the item with the full step and no retry; a similar item follows (pack wrong_known) */
-      else if (out.known && !act.iso && (m === 'practice' || !m)) { RUN.queue.unshift(isoAct(act)); if (m === 'practice') RUN.total++; }
+      else if (out.known && !act.iso && (m === 'practice' || !m)) { RUN.queue.unshift(isoAct(act, { isoMis: true })); if (m === 'practice') RUN.total++; }
     }
+    var nb = BG.afterItem(S, act, out, td);                     /* Belajar dari silap: that similar item, right first try */
     if (S.xpOn && out.counted && LADDER[act.kind]) { var x = LD.xpFor(act.rung, out); if (x) { S.xp = (S.xp || 0) + x; RUN.xp += x; UI.toast(esc(t('ev.xp', { n: x }))); } }
     if (ev) {
       if (ev.secured) { RUN.secured.push(sid); UI.toast(esc(t('ev.secured', { s: sname(sid), d: fmtDate(S.skills[sid].sched.due) }))); }
       else if (ev.promoted) UI.toast(esc(t('ev.promoted', { r: rungName(ev.promoted) })));
       else if (ev.detour) UI.toast(esc(t('ev.detour')));
     }
+    badgeNews(nb);
     save();
     nextAct();
+  }
+  /* new badges: one toast line joined to the message already showing, and a line on the Rehat screen */
+  function badgeNews(ids) {
+    if (!ids || !ids.length) return;
+    if (RUN) ids.forEach(function (id) { if (RUN.badges.indexOf(id) < 0) RUN.badges.push(id); });
+    UI.toast(esc(t(ids.length > 1 ? 'bg.new2' : 'bg.new', { x: ids.map(bgName).join(', ') })), true);
   }
 
   /* ---------- act handlers ---------- */
@@ -820,6 +890,7 @@
         RUN.reviews.push({ sid: act.sid, c: r.c, n: r.n, result: res.result, due: res.due });
         if (res.mastered && !was) { RUN.mastered.push(act.sid); UI.toast(esc(t('ev.mastered', { s: sname(act.sid) }))); }
         else UI.toast(esc(t(res.result === 'pass' ? 'ev.review.up' : res.result === 'hold' ? 'ev.review.keep' : 'ev.review.down', { d: fmtDate(res.due) })));
+        badgeNews(BG.afterReview(S, act.sid, { c: r.c, n: r.n, result: res.result }, today()));      /* Ingat semula */
         save();
       }
     }
@@ -1413,6 +1484,7 @@
     var html = '<div class="done-big"><div class="h">' + esc(t('run.rehat')) + '</div><p class="muted">' + esc(t('rehat.min', { m: mins })) + '</p>';
     html += '<p>' + esc(RUN.items ? t('rehat.items', { n: RUN.items, r: RUN.right }) : t('rehat.noitems')) + '</p>';
     if (RUN.secured.length) html += '<div class="card left"><b>' + esc(t('rehat.secured')) + '</b><ul>' + RUN.secured.map(function (sid) { return '<li>' + R(CT.skills[sid].title) + '</li>'; }).join('') + '</ul></div>';
+    if (RUN.badges.length) html += '<div class="card left bg-rehat"><b>' + esc(t('bg.rehat')) + '</b><div class="bg-grid">' + RUN.badges.map(function (id) { return bgTile(id, 'on'); }).join('') + '</div></div>';
     if (RUN.reviews.length) html += '<div class="card left"><b>' + esc(t('rehat.reviews')) + '</b><ul>' + RUN.reviews.map(function (x) {
       return '<li>' + R(CT.skills[x.sid].title) + ' · ' + x.c + '/' + x.n + ' · ' + esc(t('rev.' + x.result)) + (RUN.mastered.indexOf(x.sid) >= 0 ? ' · ' + esc(t('st.mastered')) : '') + '</li>';
     }).join('') + '</ul></div>';

@@ -104,6 +104,7 @@
     'sc.team': ['Pasukan {i}', 'Team {i}'], 'sc.h': ['Berapa ahli setiap pasukan betul pada soalan ini?', 'How many members of each team are right on this item?'],
     'sc.reset': ['Set semula skor', 'Reset scores'], 'sc.none': ['Skor diisi pada soalan pusingan pasukan.', 'Scores are entered on the team-round items.'],
     'sc.of': ['{a} daripada {b}', '{a} of {b}'], 'sc.prev': ['kali lepas {p}%', 'last time {p}%'], 'sc.best': ['Rekod baharu pasukan', 'New team record'],
+    'sc.bestn': ['(kali ke-{n})', '({n} so far)'], 'k.recs': ['Rekod baharu pasukan setakat ini:', 'New team records so far:'], 'k.recn': ['{n} kali', '{n}×'],
     'sc.enter': ['Isi skor pasukan (S)', 'Enter team scores (S)'], 'sc.members': ['{n} ahli', '{n} members'],
     'd.h': ['Titik keputusan {id}', 'Decision point {id}'], 'd.ok': ['Teruskan', 'Carry on'], 'd.added': ['Ditambah selepas skrin ini', 'Added after this screen'],
     'd.of': ['{n} daripada {m} murid', '{n} of {m} pupils'],
@@ -124,6 +125,7 @@
   if (store.teamOn == null) store.teamOn = true;
   store.last = store.last || {}; store.place = store.place || {}; store.carry = store.carry || {}; store.log = store.log || [];
   if (!Array.isArray(store.teamPrev)) store.teamPrev = [];
+  if (!Array.isArray(store.teamRec)) store.teamRec = [];       /* the team badge (P18): per team, records so far and the last date */
   if (!store.cid || !CT.cards[store.cid]) store.cid = CARDS[0].id;
   if (CT.lessons(store.cid).indexOf(+store.lesson) < 0) store.lesson = CT.lessons(store.cid)[0];
   function saveStore() { UI.store.set(KEY, store); }
@@ -197,7 +199,7 @@
       '<button type="button" class="btn" data-k="newcode">' + esc(t('k.code.new')) + '</button></div><p class="muted small">' + esc(t('k.code.note')) + '</p></div>' +
       '<div><h2>' + esc(t('k.size')) + '</h2><div class="form-row"><input class="inp inp-num" id="k-size" type="number" inputmode="numeric" min="4" max="50" value="' + store.size + '" aria-label="' + esc(t('k.size')) + '">' +
       '<span class="muted small">' + esc(t('k.teams', { n: sizes.length })) + '</span><label class="switch"><input type="checkbox" id="k-teamon"' + (store.teamOn ? ' checked' : '') + '> ' + esc(t('k.teamOn')) + '</label></div>' +
-      '<p class="muted small">' + esc(t('k.size.note')) + '</p></div></section>';
+      '<p class="muted small">' + esc(t('k.size.note')) + '</p>' + recLine() + '</div></section>';
     html += '<div class="kl-go"><button type="button" class="btn btn-p" data-k="start">' + esc(t('k.start')) + '</button>' +
       (place && (place.si > 0 || place.k > 0) ? '<button type="button" class="btn" data-k="resume">' + esc(t('k.resume', { n: place.n || 1 })) + '</button>' : '') +
       '<a class="btn" href="' + printURL() + '" target="_blank" rel="noopener">' + esc(t('k.print')) + '</a>' +
@@ -208,6 +210,11 @@
     app.innerHTML = html;
     UI.applyPrefs(prefs);
     UI.wirePrefs(prefs, { lang: setup, guide: guideSetup });
+  }
+  /* the teams that have set a new record so far, by number only (no names) */
+  function recLine() {
+    var x = store.teamRec.map(function (r, i) { return r && r.n ? '<span>' + esc(t('sc.team', { i: i + 1 }) + ': ' + t('k.recn', { n: r.n })) + '</span>' : ''; }).filter(Boolean);
+    return x.length ? '<p class="small k-recs">★ ' + esc(t('k.recs')) + ' ' + x.join(' · ') + '</p>' : '';
   }
   function printURL() { return 'cetak.html?kad=' + encodeURIComponent(store.cid) + '&p=' + store.lesson + '&kod=' + encodeURIComponent(store.code) + '&lang=' + prefs.lang; }
   function guideSetup() { UI.sheet('<p>' + esc(t('k.setup.p')) + '</p><p>' + esc(t('p.keys')) + '</p><p class="muted">' + esc(t('pref.guide.line')) + '</p>', { title: t('pref.guide') }); }
@@ -648,9 +655,10 @@
   function scoreTable() {
     var T = totals(), prev = store.teamPrev;
     return '<div class="k-score' + (K.sizes.length > 4 ? ' k-many' : '') + '">' + K.sizes.map(function (sz, i) {
-      var p = T.pct[i], pv = prev[i], best = p != null && pv != null && p > pv;
+      var p = T.pct[i], pv = prev[i], best = p != null && pv != null && p > pv, rn = (store.teamRec[i] && store.teamRec[i].n) || 0;
       return '<div class="k-sc"><span>' + esc(t('sc.team', { i: i + 1 })) + '</span><span class="k-sc-bar"><i style="width:' + (p || 0) + '%"></i></span><b>' + (p == null ? '–' : p + '%') + '</b>' +
-        '<small>' + (T.poss[i] ? T.tot[i] + '/' + T.poss[i] : '') + (pv != null ? ' · ' + esc(t('sc.prev', { p: pv })) : '') + (best ? ' · <b class="k-best">★ ' + esc(t('sc.best')) + '</b>' : '') + '</small></div>';
+        '<small>' + [T.poss[i] ? '<span>' + T.tot[i] + '/' + T.poss[i] + '</span>' : '', pv != null ? '<span>' + esc(t('sc.prev', { p: pv })) + '</span>' : '',
+          best ? '<b class="k-best">★ ' + esc(t('sc.best')) + (rn ? ' ' + esc(t('sc.bestn', { n: rn + 1 })) : '') + '</b>' : ''].filter(Boolean).join(' · ') + '</small></div>';
     }).join('') + '</div>';
   }
   function endHTML(card) {
@@ -770,7 +778,13 @@
     var key = lessonKey(K.cid, K.lesson), lg = lessonLog();
     if (Object.keys(lg.items).length || Object.keys(lg.decisions).length) { store.log.push(lg); if (store.log.length > 60) store.log = store.log.slice(-60); }
     if (cur().type === 'end') {
-      var T = totals(); if (T.pct.some(function (p) { return p != null; })) store.teamPrev = T.pct;
+      var T = totals(), prev = store.teamPrev;
+      if (T.pct.some(function (p) { return p != null; })) {
+        /* "Rekod baharu pasukan" (P18): a team above its own last score keeps a record, counted, with the date; a team
+           with no marks this lesson keeps its last score for next time */
+        T.pct.forEach(function (p, i) { if (p != null && prev[i] != null && p > prev[i]) store.teamRec[i] = { n: ((store.teamRec[i] && store.teamRec[i].n) || 0) + 1, d: today() }; });
+        store.teamPrev = T.pct.map(function (p, i) { return p != null ? p : prev[i] != null ? prev[i] : null; });
+      }
       if (accuracy() != null) store.last[key] = accuracy();
       K.carried.forEach(function (sid) { if (store.carry[sid] && store.carry[sid].from !== key) delete store.carry[sid]; });
       delete store.place[key];

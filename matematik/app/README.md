@@ -10,8 +10,8 @@ into `content/`, and only that generated `content/` is committed with the player
   plan: four segments (Ulang 8, Ajar 12, Latih 15, Semak 5 minutes, advisory) and four decision points (d1–d4).
   Pupils answer alone on mini whiteboards, paper or A–D cards, so no pupil needs a phone. Routines: Semua Jawab,
   Kira Kelas (the teacher taps how many chose A–D and sees the misconception behind each wrong choice) and
-  Pasukan (teams of four; a team's score is the number of members right; recognition for beating the team's own
-  last score; no ranking, no speed bonus). Where the plan marks a worked example, the class first answers a
+  Pasukan (teams of four; a team's score is the number of members right; "Rekod baharu pasukan" when a team
+  beats its own last score, with a count of its records; no ranking, no speed bonus). Where the plan marks a worked example, the class first answers a
   "Kenapa?" prompt in pairs (which of three true rules makes this step right; not scored). A multi-part Paper 2
   item opens one part at a time, and the next part starts from the confirmed answer of the last.
 - **Murid** (`index.html`), the phone mode. A pupil works alone for about 10 minutes: Ulang kaji (reviews due),
@@ -23,6 +23,9 @@ into `content/`, and only that generated `content/` is committed with the player
   prompts (pick the rule that makes a step right, never scored) appear on the worked examples a plan marks and
   after a bottom-out line. Gaya SPM items show the exam layout (Malay stem, English beneath, marks in both
   languages), and a multi-part Paper 2 item is done one part at a time, with paper-only parts self-marked.
+  Thirteen badges mark evidence of learning only (prerequisites ready; each card and the chapter Dikuasai and
+  Mahir; a review remembered on a later day; learning from a known misconception), each earned once with its
+  date; they give no XP, and none is for speed, streaks or rank.
 - **Cetak** (`cetak.html`), the printed worksheet, Paper 2 item, exit slips and answer key of one Kelas lesson.
   The same set code gives the same items on the projector, the paper and the key. The Paper 2 page uses the
   exam layout with working space per part; the key gives each part's answer and marked lines, and the right
@@ -59,8 +62,8 @@ node tests/e2e.cjs             # headless Chrome via Playwright, about 45 s; env
 node tests/e2e.cjs kelas       # one section: murid, kelas, cetak, prefs or robust
 ```
 
-Latest results (21 Dec 2026, content v0.4.1 with the author's decisions): unit 1,144,914 checks, 0 failures (200
-seeds per family and rung); browser 581 checks, 0 failures; build check up to date (40 files). The project files copy gives the same results;
+Latest results (21 Dec 2026, content v0.4.1 with the author's decisions, badges included): unit 1,144,957 checks, 0 failures (200
+seeds per family and rung); browser 634 checks, 0 failures; build check up to date (41 files). The project files copy gives the same results;
 its cache name differs from a local build only because that store adds provenance metadata to image files.
 
 What the tests cover, in short (each test file's header lists its sections):
@@ -74,9 +77,11 @@ What the tests cover, in short (each test file's header lists its sections):
   plan's simple and explain flags (one or two prompts per lesson, the first worked example of each skill
   simple), exam marks in both languages, and multi-part Paper 2 items (parts exactly where the pack lists them,
   marks that add up, each step in one part, part marks for right, wrong and self-claimed lines); every graph's point
-  labels at phone, projector and print sizes inside the figure and clear of each other and of the points.
-- `tests/e2e.cjs`: a quick pupil, reviews over the following weeks, a struggling pupil with a running clock, all
-  six Kelas lessons at 1280 × 720 with every decision point, "Kenapa?" prompts (the say held until a reason is
+  labels at phone, projector and print sizes inside the figure and clear of each other and of the points; the 13
+  badges (each rule, the dates, kept after a skill falls back, the next badges to aim for).
+- `tests/e2e.cjs`: a quick pupil, reviews over the following weeks, a struggling pupil with a running clock (with
+  the badges each earns, their dates, the Rehat card and the message), all six Kelas lessons at 1280 × 720 with
+  every decision point and the team records, "Kenapa?" prompts (the say held until a reason is
   chosen, the tally of reasons), Paper 2 parts opened one at a time, the exam layout, printed sheets against the
   projector, graph labels measured with the real fonts, the settings buttons, blocked storage, phone and projector screen sizes, and offline use. Every page is watched for page
   errors, console errors, answers shown before the reveal, and any request that leaves the local server.
@@ -91,6 +96,7 @@ What the tests cover, in short (each test file's header lists its sections):
 | `js/core/items.js` | the link between the packs and the players: look-ups, policies, items, variants, plans, answers |
 | `js/core/ladder.js` | Murid learning rules as pure functions: ladder, securing, reviews, relearning, mastery |
 | `js/core/session.js` | the 10-minute Murid session: review plan, next activity, variant, remedy items |
+| `js/core/badges.js` | the 13 Murid badges as pure functions: catalogue, rules, dates, the next badges to aim for |
 | `js/core/lesson.js` | one Kelas lesson as a list of screens, shared by the projector and the print page |
 | `js/core/tex.js`, `js/core/fig.js` | the small TeX subset the packs use, rendered to HTML; parabola figures in SVG |
 | `js/core/widgets.js`, `js/core/explorer.js` | steps, options, keypad slots and number chips; the Teroka graph |
@@ -106,10 +112,10 @@ The players are for pupils under 18, so they collect nothing and send nothing:
 
 - No account, no name, no AI, no analytics and no network request after the files load (the browser tests fail on
   any request that leaves the local server).
-- Murid keeps progress in that browser only (`localStorage` keys `mspm.murid.v1` and `mspm.prefs`). The "Untuk
+- Murid keeps progress and badges in that browser only (`localStorage` keys `mspm.murid.v1` and `mspm.prefs`). The "Untuk
   guru" summary and the counts file the pupil may save hold counts only, with no name field.
-- Kelas keeps the class's place, the set code, the class size, carried skills, the teams' last scores and class
-  tallies per item (counts only) on the teacher's laptop (`mspm.kelas.v1`, `mspm.kelas.prefs`). Nothing about a
+- Kelas keeps the class's place, the set code, the class size, carried skills, the teams' last scores and record
+  counts, and class tallies per item (counts only) on the teacher's laptop (`mspm.kelas.v1`, `mspm.kelas.prefs`). Nothing about a
   pupil is stored. Tallies leave the laptop only when the teacher exports them.
 - No Quranic text, hadith or other religious text; no third-party textbook or exam material (items are generated
   by the pack's families).

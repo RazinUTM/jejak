@@ -29,7 +29,8 @@ free typing, and no marks on first guesses.
                                           |                         |                          |
                              js/core/ladder.js (LD)        js/core/lesson.js (LS)      tex.js, fig.js,
                              js/core/session.js (SS)          |            |           widgets.js, explorer.js
-                                          |                  kelas.js    cetak.js      (shared rendering)
+                             js/core/badges.js (BG)           |            |           (shared rendering)
+                                          |                  kelas.js    cetak.js
                                        murid.js            (projector)   (A4 print)
                                        (phone)
 ```
@@ -42,8 +43,8 @@ or set code (Kelas) always gives the same item.
 ## 3. Murid (phone)
 
 Tabs: Utama (the next card, "Mula 10 minit", a tap-once guess), Bab (cards, lessons and the prerequisite
-checks), Latih (practice and the variants for secured skills), Formula, Saya (progress, coming reviews, a
-summary for the teacher, the counts file).
+checks), Latih (practice and the variants for secured skills), Formula, Saya (progress, badges, coming reviews,
+a summary for the teacher, the counts file).
 
 A session of about 10 minutes: Ulang kaji (about 4 minutes: a fallen skill's Mula item first, remedy items,
 then at most 4 due skills, mixed), Sambung (the next rung of the current skill until the budget is spent), one
@@ -76,10 +77,20 @@ paper (the sketch) is self-marked: the pupil ticks the marked lines against the 
 right earns all its marks; otherwise the right check lines earn theirs and the pupil may claim the other marked
 lines.
 
+Badges (the author's decision B3, option A; P18): thirteen, for evidence of learning only, each earned once with
+its date and kept when a skill later falls back. Asas sedia: every prerequisite check done, right at once or after
+Baiki. Kad 1 to 4 Dikuasai and Bab 1 Dikuasai: every skill of the card or chapter secured at least once. Kad 1 to 4
+Mahir and Bab 1 Mahir: every skill of it Mahir at the same time. Ingat semula: a review right on the first try, on
+a later day than the day its skill was secured. Belajar dari silap: after a known misconception, the similar item
+right on the first try. Badges give no XP, and none is for speed, item counts, daily streaks or rank. Saya shows
+the badges earned, the next two to aim for and all thirteen with their rules; Rehat lists the session's new ones,
+and a new badge shows a short message. The rules read the pack's cards, skills and prerequisites; the pack has no
+badge field.
+
 ## 4. Kelas (projector)
 
 Set-up screen: card, lesson, set code, class size (teams of four from it), team score on or off, the plan table,
-the print link. Then the lesson's screens in the plan's order, segment by segment, with a segment card between
+the print link, and each team's count of new team records so far. Then the lesson's screens in the plan's order, segment by segment, with a segment card between
 segments showing the advisory minutes.
 
 Every item screen shows the question first; parts are revealed by the teacher (Right or Space). Semua Jawab:
@@ -97,6 +108,11 @@ each reveal gives the part's answer and mark scheme, then the next part with the
 screen uses the exam layout; R3a items in Engsel, Pasukan, Campur and the exit ticket stay in one language, to
 keep the reading load low at projector size.
 
+Team score (when on): on each Pasukan item the teacher taps how many members of each team are right (S). The end
+screen shows each team's percentage, in team order, beside the same team's score from its last lesson, with
+"Rekod baharu pasukan" and the team's count of records (kali ke-n) when it beats it (P9, P18). No ranking, no
+speed bonus.
+
 Projector rules: no scrolling before a reveal; long screens shrink to fit; main text is sized for the back row;
 keyboard and clicker keys only.
 
@@ -110,8 +126,9 @@ gives each part's answer and marked lines, and the right reason of each "Kenapa?
 
 ## 6. Data, privacy and offline
 
-Pupils are under 18: no account, no name, no AI, no analytics, no network request. Murid progress stays in the
-pupil's browser; Kelas keeps only class-level counts on the teacher's laptop. Exports are counts only and happen
+Pupils are under 18: no account, no name, no AI, no analytics, no network request. Murid progress and badges stay in
+the pupil's browser; Kelas keeps only class-level counts, with each team's last score and record count, on the
+teacher's laptop. Exports are counts only and happen
 only when a person chooses. The service worker caches every file, so both players work offline after the first
 visit.
 

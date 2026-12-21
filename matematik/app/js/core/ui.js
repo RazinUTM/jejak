@@ -160,10 +160,13 @@
 
   /* ---------- toast and sheet ---------- */
   var toastTimer = null;
-  function toast(msg) {
+  /* one message at a time; with add, the message joins the one still showing (a new badge after "secured today")
+   * instead of replacing it, and both stay a little longer */
+  function toast(msg, add) {
     var el = document.getElementById('toast'); if (!el) return;
-    el.innerHTML = msg; el.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+    var join = !!add && el.classList.contains('on') && !!el.innerHTML;
+    el.innerHTML = join ? el.innerHTML + '<br>' + msg : msg; el.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, join ? 4200 : 2600);
   }
   var lastFocus = null;
   function sheet(html, opts) {

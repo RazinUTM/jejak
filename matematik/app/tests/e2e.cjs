@@ -16,6 +16,9 @@
  *   5. Cetak: the printed worksheet, Paper 2 item, exit slips and key are the projector's items for the set code
  *   6. Settings buttons (rz-settings-buttons checks) on both players, light and dark, BM and EN
  *   7. Blocked storage, small and large screens, graph labels measured with the real fonts, service worker offline
+ * Badges (P18) are checked inside 1-4: the order an always-right pupil earns them, Rehat and Saya, Ingat semula on
+ * day 2, badges kept when a skill falls back, Belajar dari silap only for the similar item after a known
+ * misconception, and the Kelas team record counted per team
  * Every page is watched for page errors, console errors and any request that leaves the local server.
  * Usage: node tests/e2e.cjs     env CHROME=/path/to/chrome, PLAYWRIGHT=/path/to/playwright, SHOTS=dir (screenshots)
  */
@@ -97,10 +100,21 @@ async function session(page, t, o, what) {
   await page.click('[data-go="start"]');
   const first = await page.evaluate(() => { const R = window.MU.run(); return { phase: R.phase, mode: R.cur && R.cur.mode, rung: R.cur && R.cur.rung, sid: R.cur && R.cur.sid, ends: R.queue.filter((a) => a.kind === 'rev-end').length + (R.cur && R.cur.kind === 'rev-end' ? 1 : 0) }; });
   const w = await walk(page, Object.assign({ t }, o));
-  const st = await page.evaluate(() => { const R = window.MU.run(); return { reviews: R.reviews, fell: R.fell, mastered: R.mastered, secured: R.secured, seen: Object.assign({}, AUTO.seen) }; });
+  const st = await page.evaluate(() => { const R = window.MU.run(); return { reviews: R.reviews, fell: R.fell, mastered: R.mastered, secured: R.secured, seen: Object.assign({}, AUTO.seen),
+    badges: R.badges.slice(), rehatBg: [...document.querySelectorAll('#run-main .bg-rehat .bg')].map((x) => x.dataset.badge) }; });
   ok(w.last === 'rehat', what + ': session reaches Rehat (last: ' + w.last + ')');
   if (await page.$('#run-main [data-act="stop"]')) await page.click('#run-main [data-act="stop"]');
   return Object.assign(st, { first, w });
+}
+
+/* the badges held agree with the progress record: nothing the record shows is missing, every id is known, no date
+ * after today (P18) */
+async function bgSound(page, what) {
+  const r = await page.evaluate(() => {
+    const S = window.MU.state(), td = UI.today(), copy = JSON.parse(JSON.stringify(S));
+    return { missed: BG.sweep(copy, td), unknown: Object.keys(S.badges).filter((id) => !BG.BY[id]), late: Object.keys(S.badges).filter((id) => !(S.badges[id] <= td)) };
+  });
+  ok(!r.missed.length && !r.unknown.length && !r.late.length, what + ': badges agree with the progress record (' + JSON.stringify(r) + ')');
 }
 
 async function murid() {
@@ -140,6 +154,14 @@ async function murid() {
   head('   ' + w.log.length + ' actions: ' + JSON.stringify(c));
   ['teka', 'kenal', 'teroka', 'contoh-reveal', 'mula-check', 'biasa-check', 'spm1', 'apa'].forEach((k) => ok(c[k] > 0, 'module seen in the walk: ' + k));
   ok((c.silap || 0) + (c.skrip || 0) > 0 || c.apa > 1, 'one variant (Cari Silap, Skrip Belum Lengkap or Apa Diminta) closes the session');
+  /* badges (P18): the record badges in the order of the route; Asas sedia only during card 3 */
+  const K4 = ['t4b01.k1', 't4b01.k2', 't4b01.k3', 't4b01.k4'];
+  const bg = await p.page.evaluate(() => { const S = window.MU.state(), R = window.MU.run(); return { run: R.badges.slice(), dates: [...new Set(Object.values(S.badges))],
+    rehat: [...document.querySelectorAll('#run-main .bg-rehat .bg.on')].map((x) => x.dataset.badge) }; });
+  ok(bg.run.join() === [K4[0] + '.sec', K4[1] + '.sec', 'asas', K4[2] + '.sec', K4[3] + '.sec', 'bab.sec'].join(), 'badges in one session: Kad 1, Kad 2, Asas sedia (during card 3), Kad 3, Kad 4, Bab 1 Dikuasai (' + bg.run.join(',') + ')');
+  ok(bg.rehat.join() === bg.run.join(), 'Rehat shows the new badges (' + bg.rehat.length + ')');
+  ok(bg.dates.length === 1 && bg.dates[0] === iso(T0), 'each badge dated today (' + bg.dates.join(',') + ')');
+  await bgSound(p.page, 'quick pupil');
   await shot(p.page, 'm-rehat');
   await p.page.click('#run-main [data-act="stop"]');
   for (const tb of ['utama', 'bab', 'latih', 'formula', 'saya']) {
@@ -149,6 +171,15 @@ async function murid() {
   }
   const sched = await p.page.evaluate(() => document.querySelectorAll('#main .skill-rows .row').length);
   ok(sched >= 8, 'Saya lists the coming reviews (' + sched + ' rows)');
+  const sy = await p.page.evaluate(() => {
+    const c = document.querySelector('#main .bg-card'), r = c.querySelector('.bg.on').getBoundingClientRect(), q = c.getBoundingClientRect();
+    return { head: c.querySelector('.sec-h small').textContent, on: c.querySelectorAll('.bg.on').length, next: [...c.querySelectorAll('.bg.next')].map((x) => x.dataset.badge),
+      rule: (c.querySelector('.bg.next small') || {}).textContent || '', all: c.querySelectorAll('.bg-all li').length, allOn: c.querySelectorAll('.bg-all li.on').length,
+      inside: r.left >= q.left && r.right <= q.right, h: Math.round(q.height) };
+  });
+  ok(sy.head === '6 daripada 13' && sy.on === 6 && sy.all === 13 && sy.allOn === 6, 'Saya: 6 of 13 badges earned, all 13 listed with their rules (' + sy.head + ', ' + sy.on + ' tiles, ' + sy.allOn + '/' + sy.all + ')');
+  ok(sy.next.join() === 'silap,ingat' && /cubaan pertama/.test(sy.rule), 'Saya: the two next badges, outlined, with their rule (' + sy.next.join(',') + ')');
+  ok(sy.inside && sy.h < 700, 'Saya: badge tiles inside their card at 390 px; the card stays short (' + sy.h + ' px)');
 
   head('2. Murid, reviews over the next weeks');
   const d2 = await session(p.page, T0 + 2 * DAY, {}, 'day 2');
@@ -156,9 +187,12 @@ async function murid() {
   ok(d2.reviews.length === 4 && d2.reviews.every((r) => r.n === 2 && r.c === 2 && r.result === 'pass'), 'at most 4 skills a session, 2 first-try items each, all passed (' + d2.reviews.map((r) => r.c + '/' + r.n).join(' ') + ')');
   ok(d2.reviews.every((r) => r.due === iso(T0 + 7 * DAY)), 'a pass moves the skill to the 7-day offset (' + [...new Set(d2.reviews.map((r) => r.due))].join(',') + ')');
   ok(/^ulang,(sambung,)?(var,)?rehat$/.test(d2.w.phases.join(',')), 'phases in order (' + d2.w.phases.join(',') + ')');
+  const ig = await p.page.evaluate(() => window.MU.state().badges.ingat);
+  ok(d2.badges.indexOf('ingat') >= 0 && d2.rehatBg.indexOf('ingat') >= 0 && ig === iso(T0 + 2 * DAY), 'day 2: a review passed on a later day gives Ingat semula, shown at Rehat (' + d2.badges.join(',') + ', ' + ig + ')');
   for (const d of [3, 4, 5]) await session(p.page, T0 + d * DAY, {}, 'day ' + d);
   const d7 = await session(p.page, T0 + 7 * DAY, {}, 'day 7');
   ok(d7.mastered.length >= 1, 'two clean reviews on different days, with an R3a item: mastered (' + d7.mastered.join(',') + ')');
+  await bgSound(p.page, 'day 7');
   const mast = await p.page.evaluate(() => { const S = window.MU.state(); return Object.keys(S.skills).filter((k) => S.skills[k].mastered).length; });
   await tab(p.page, 'bab');
   const star = await p.page.evaluate(() => document.querySelectorAll('#main .rung-dots.star').length);
@@ -169,6 +203,9 @@ async function murid() {
   ok(d9.seen.relearn > 0, 'a wrong review item is relearned before the session moves on (' + d9.seen.relearn + ' relearning items)');
   ok(d9.seen.misRetry === 0, 'no retry after a known misconception (' + d9.seen.misEnd + ' items ended with the full step)');
   ok(d9.reviews.some((r) => r.result !== 'pass'), 'reviews with wrong first tries hold or fail (' + d9.reviews.map((r) => r.result).join(',') + ')');
+  const kept = await p.page.evaluate(() => { const S = window.MU.state(); return { held: Object.keys(S.badges), lost: CT.chapter.skills.filter((x) => S.skills[x.id] && !S.skills[x.id].sec).length }; });
+  ok(['asas', 'bab.sec', 't4b01.k1.sec', 't4b01.k2.sec', 't4b01.k3.sec', 't4b01.k4.sec', 'ingat'].every((id) => kept.held.indexOf(id) >= 0), 'a bad day takes no badge away (' + kept.lost + ' skills not secured now, ' + kept.held.length + ' badges kept)');
+  await bgSound(p.page, 'day 9');
   if (d9.fell.length) {
     const d10 = await session(p.page, T0 + 10 * DAY, {}, 'day 10');
     ok(d10.first.mode === 'warm' && d10.first.rung === 'R1' && d9.fell.indexOf(d10.first.sid) >= 0, 'a skill that fell back opens the next session with one Mula item (' + JSON.stringify(d10.first) + ')');
@@ -317,8 +354,35 @@ async function murid() {
   ok(r1.mode === 'remedy', 'next day opens with a remedy item for a misconception met before (' + JSON.stringify(r1) + ')');
   const w5 = await walk(q.page, { t: T0 + DAY, clock: true, opts: { wrong: 0.2 } });
   ok(w5.last === 'rehat', 'next-day session reaches Rehat');
+  await bgSound(q.page, 'struggling pupil');
   clean(q, 'murid struggling pupil');
   await q.ctx.close();
+
+  /* Belajar dari silap (P18): only the similar item after a known misconception, right on the first try, unhinted */
+  const z = await open('index.html', { time: T0 });
+  await auto(z.page);
+  /* a typed-answer skill (as in Latih above), so that a wrong answer can also be one the pack does not know */
+  const zs = await z.page.evaluate(() => CT.cards['t4b01.k2'].skills.filter((x) => CT.skills[x].families.some((f) => CT.hasRung(f, 'R2') && CT.fam(f).distractors))[0]);
+  for (const [script, want, label] of [[[0], false, 'an item right first try'], [['b', 0], false, 'the isomorph after a bottom-out'], [[1, 'H'], false, 'the similar item after a hint'],
+    [[1, 1], false, 'the similar item wrong again'], [[1, 0], true, 'the similar item right first try']]) {
+    await z.page.evaluate((sid) => {
+      const S = window.MU.state(), f = CT.skills[sid].families.filter((x) => CT.hasRung(x, 'R2') && CT.fam(x).distractors)[0];
+      delete S.badges.silap; AUTO.used = {}; document.getElementById('toast').innerHTML = '';
+      window.MU.play([{ kind: 'biasa', sid: sid, fid: f, rung: 'R2', seed: LD.seedOf(S, sid, 'R2'), mode: 'practice' }]);
+    }, zs);
+    const s0 = await z.page.evaluate(() => Object.assign({}, AUTO.seen));
+    const wz = await walk(z.page, { opts: { script: { biasa: script } } });
+    const r = await z.page.evaluate(() => ({ held: window.MU.state().badges.silap || null, run: window.MU.run().badges.slice(), tile: !!document.querySelector('#run-main .bg-rehat [data-badge="silap"]'),
+      toast: document.getElementById('toast').textContent, acts: window.MU.run().done, misEnd: AUTO.seen.misEnd, bottom: AUTO.seen.bottom }));
+    const how = script[0] === 1 ? r.misEnd > s0.misEnd : script[0] === 'b' ? r.bottom > s0.bottom : true;      /* the first item went the way the label says */
+    ok(wz.last === 'rehat' && how && !!r.held === want && (!want || (r.held === iso(T0) && r.run.join() === 'silap' && r.tile && /Badge baharu: Belajar dari silap/.test(r.toast))),
+      'Belajar dari silap ' + (want ? 'given' : 'not given') + ' for ' + label + ' (' + r.acts + ' items, ' + JSON.stringify(r) + ')');
+    await z.page.click('#run-main [data-act="stop"]');
+  }
+  const tj = await z.page.evaluate(() => { const el = document.getElementById('toast'); UI.toast('A'); UI.toast('B', true); const a = el.innerHTML; UI.toast('C'); return [a, el.innerHTML]; });
+  ok(tj[0] === 'A<br>B' && tj[1] === 'C', 'a badge toast joins the message still showing; the next message replaces both (' + tj.join(' | ') + ')');
+  clean(z, 'murid Belajar dari silap');
+  await z.ctx.close();
 }
 
 /* what the projector shows now, read from the page */
@@ -362,7 +426,7 @@ async function kelas() {
   await p.page.dispatchEvent('#k-size', 'change');
   const set = await p.page.evaluate(() => ({ size: KL.store().size, code: KL.store().code, teams: document.querySelector('.kl-opts').innerText }));
   ok(set.size === SIZE && set.code === CODE && /8 pasukan/.test(set.teams), 'class size 30 gives 8 teams of four, set code kept (' + JSON.stringify(set) + ')');
-  let carried = null, prevTeam = false, li = 0;
+  let carried = null, prevTeam = false, li = 0; const recs = [];
   for (const [cid, lesson] of LESSONS) {
     li++;
     const what = cid + '/' + lesson;
@@ -445,7 +509,9 @@ async function kelas() {
       if (info.end) break;
       await p.page.keyboard.press('ArrowRight');
     }
-    const end = await p.page.evaluate(() => ({ text: document.getElementById('stage').innerText, scores: document.querySelectorAll('#stage .k-sc').length }));
+    const end = await p.page.evaluate(() => ({ text: document.getElementById('stage').innerText, scores: document.querySelectorAll('#stage .k-sc').length,
+      rows: [...document.querySelectorAll('#stage .k-sc')].map((r) => ({ p: parseInt((r.querySelector(':scope > b') || {}).textContent, 10),
+        prev: (/kali lepas (\d+)%/.exec(r.querySelector('small').textContent) || [])[1], best: (r.querySelector('.k-best') || {}).textContent || '' })) }));
     head('   ' + what + ': ' + n + ' steps, screens ' + JSON.stringify(seen) + (fitted.length ? ', shrunk to fit ' + fitted.length + 'x' : '') + (overR.length ? ', scrolls after reveal: ' + overR.join(' ') : ''));
     ok(seen.end === 1, what + ': end screen reached');
     ok(bad.length === 0, what + ': nothing revealed early ' + bad.slice(0, 4).join('; '));
@@ -467,9 +533,20 @@ async function kelas() {
       ok(end.scores === 8, what + ': team scores on the end screen, one row per team (' + end.scores + ')');
       if (prevTeam) ok(/kali lepas/.test(end.text), what + ': each team sees its own previous score');
       ok(!/kedudukan|ranking|pantas/i.test(end.text), what + ': no ranking or speed in the team scores');
+      /* the team badge (P18): "Rekod baharu pasukan" exactly for a team above its own last score, counted per team */
+      const off = end.rows.filter((r) => !!r.best !== (r.prev != null && r.p > +r.prev));
+      ok(!off.length, what + ': "Rekod baharu pasukan" exactly for the teams above their own last score (' + end.rows.filter((r) => r.best).length + ' teams' + (off.length ? ', wrong ' + JSON.stringify(off) : '') + ')');
+      end.rows.forEach((r, i) => { if (!r.best) return; recs[i] = (recs[i] || 0) + 1; if (recs[i] > 1) ok(r.best.indexOf('kali ke-' + recs[i]) >= 0, what + ': team ' + (i + 1) + ' sees its record count (' + r.best + ')'); });
     }
     await shot(p.page, `k-${cid}-${lesson}-end`);
     await p.page.click('#stage [data-k="setup"]');
+    if (teamItems) {
+      const tr = await p.page.evaluate(() => ({ rec: Array.from(KL.store().teamRec, (r) => r ? r.n + '@' + r.d : '-'), line: (document.querySelector('.kl-setup .k-recs') || {}).textContent || '' }));
+      const want = Array.from({ length: Math.max(tr.rec.length, recs.length) }, (x, i) => recs[i] ? recs[i] + '@' + iso(T0) : '-');
+      ok(tr.rec.join() === want.join(), what + ': each team\'s records kept with the team scores, counted and dated (' + tr.rec.join(',') + ')');
+      ok(recs.some(Boolean) ? recs.every((n, i) => !n || tr.line.indexOf('Pasukan ' + (i + 1) + ': ' + n + ' kali') >= 0) : !tr.line, what + ': set-up lists the team records so far (' + (tr.line || 'none yet') + ')');
+      if (li === LESSONS.length) await shot(p.page, 'k-setup-records', true);
+    }
     carried = did.d4 ? did.d4.split(',').filter((s) => s !== (carried || ''))[0] || null : null;
     prevTeam = prevTeam || teamItems > 0;
   }
@@ -525,7 +602,8 @@ async function kelas() {
   const keys = await p.page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; });
   ok(Object.keys(keys).sort().join(',') === 'mspm.kelas.v1', 'Kelas stores one key (' + Object.keys(keys).join(',') + ')');
   const kv = JSON.parse(keys['mspm.kelas.v1'] || '{}');
-  ok(Object.keys(kv).sort().join(',') === 'carry,cid,code,last,lesson,log,place,size,teamOn,teamPrev', 'Kelas store holds only class settings and counts (' + Object.keys(kv).sort().join(',') + ')');
+  ok(Object.keys(kv).sort().join(',') === 'carry,cid,code,last,lesson,log,place,size,teamOn,teamPrev,teamRec', 'Kelas store holds only class settings and counts (' + Object.keys(kv).sort().join(',') + ')');
+  ok(recs.some((n) => n > 1), 'over six lessons some team beats its own record more than once (' + recs.map((n) => n || 0).join(',') + ')');
   clean(p, 'kelas');
   await p.ctx.close();
 }

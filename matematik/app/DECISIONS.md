@@ -216,5 +216,14 @@ Rationale: badges only for evidence of learning, with two early wins for a low-i
 between teams, each against its own record, is the one gamification contrast with support (Sailer and Homner
 2020, in research report 1). Main risk: badges live in the phone's browser storage with the progress, so clearing
 it or sharing one phone loses or mixes them.
-Status: decided by the author on 2026-12-21 (option A on the decision card in the project thread, 23:55 MYT). Not
-yet built.
+Status: decided by the author on 2026-12-21 (option A on the decision card in the project thread, 23:55 MYT).
+Built on 21 Dec 2026 in `js/core/badges.js`, with these readings, for the author's review. A badge's date is the
+day its record was met (the latest check, securing or review date it rests on), so a pupil whose progress already
+met a rule gets the badge with that earlier date. A badge stays earned when a skill later falls back. Saya shows
+the badges earned, the next two to aim for (the current card's Dikuasai first, then the others in the order a
+pupil usually meets them) and all 13 with their rules; Rehat lists the session's new badges; a new badge shows a
+short message, joined to one already showing. With the pilot's plans Asas sedia comes during card 3, where the
+last prerequisite checks open, so the early wins are Kad 1 Dikuasai, Belajar dari silap and Ingat semula at the
+first review (two days after a skill is secured). In Kelas each team's records are counted with its last score
+(number and date): the end screen shows "Rekod baharu pasukan (kali ke-n)", and the set-up screen one line with
+each team's count. A team with no marks in a lesson keeps its last score. The pack has no badge field.

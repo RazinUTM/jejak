@@ -187,14 +187,19 @@ body.kelas:has(.kl-setup-mode) { overflow: auto; }
 .k-sc { grid-template-columns: auto minmax(3em, 1fr) 2.6em minmax(0, auto); }
 .k-sc > span:first-child { white-space: nowrap; }
 .k-sc > b { text-align: right; font-variant-numeric: tabular-nums; }
-.k-sc small { font-size: .72em; color: var(--muted); white-space: nowrap; }
+.k-sc small { font-size: .72em; color: var(--muted); }
+.k-sc small > span, .k-sc small > b { white-space: nowrap; }      /* the line wraps between its parts, never inside one */
 .k-score.k-many { display: grid; grid-template-columns: 1fr 1fr; gap: .3em 1.4em; }
+.k-score.k-many .k-sc { grid-template-columns: auto minmax(3em, 1fr) 2.6em; row-gap: 0; }
+.k-score.k-many .k-sc small { grid-column: 2 / -1; }              /* two columns of teams: the counts go under the bar */
 .k-end { max-width: 40em; }
 .k-end h1 { font-size: 1.4em; }
 .k-end p { font-size: .8em; margin: 0; }
 .k-end .k-big { font-size: .85em; }
 .k-end .btn { font-size: 18px; }
 .k-best { color: var(--gold); }
+.k-recs { margin-top: 6px; color: var(--gold); font-weight: 600; }   /* team records so far (P18) */
+.k-recs span { white-space: nowrap; }
 .inp.inp-num { width: 5.5em; text-transform: none; letter-spacing: 0; }
 .k-steps .st-tag { font-size: .55em; }
 .k-steps .step.carried .st-row, .k-steps .step.planted .st-row { border-width: 3px; }
