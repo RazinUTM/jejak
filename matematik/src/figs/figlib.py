@@ -19,6 +19,18 @@ def it(s):
     return f'<tspan font-style="italic">{s}</tspan>'
 
 
+def sub(s, size):
+    """A subscript inside a <text>, at font size `size` (px): the base of a numeral, 43 + sub(5, 14) for 43 in base
+    five. Text after it in the same <text> returns to the baseline."""
+    return f'<tspan baseline-shift="sub" font-size="{size}">{s}</tspan>'
+
+
+def sup(s, size):
+    """A superscript inside a <text>, at font size `size` (px): an index, 5 + sup(3, 13) for 5 cubed. Written as a
+    tspan rather than a Unicode superscript, which the self-hosted font lacks for 0."""
+    return f'<tspan baseline-shift="super" font-size="{size}">{s}</tspan>'
+
+
 class Panel:
     """One set of axes of w x h pixels showing x in xr and y in yr."""
     _n = 0

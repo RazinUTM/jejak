@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ms" data-lang="ms">
+<head>
+<meta charset="utf-8">
+<!-- SPDX-License-Identifier: MIT
+     Copyright (c) 2026 Ahmad Razin Zainal Abidin and Universiti Teknologi Malaysia
+
+     JEJAK Matematik · Number Base Explorer (Form 4, Chapter 2). Three tabs: Blocks (put unit blocks on a board, group
+     them in base b and read the place-value chart), Convert (base ten to base n by repeated division; base 2 to base 8
+     or base 4 by grouping the digits) and Add and subtract (column form, one column per step, with regrouping).
+     One file, no dependency, no network request. It follows the course preferences (jejakmat-prefs), keeps the tasks
+     done in this browser (jejakmat-lab-bases) and tells the chapter page through postMessage. The open tab follows the
+     address (#blocks, #convert, #arith), so the chapter page opens a tab by setting it. The task texts are put in by
+     src/tools/build_chapter.py from the chapter's content file (LAB_TASKS). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JEJAK Matematik · Explorer Asas Nombor</title>
+<script>(function(){try{var r=document.documentElement,p=JSON.parse(localStorage.getItem("jejakmat-prefs")||"null")||{};var l=p.lang==="en"?"en":"ms";r.setAttribute("data-lang",l);r.lang=l;if(p.theme==="light"||p.theme==="dark")r.setAttribute("data-theme",p.theme);r.style.setProperty("--ts",String(+p.font||1))}catch(e){}})();</script>
+<link rel="stylesheet" href="../shared/fonts/fonts.css">
+<style>
+:root{--bg:#f7f5f2;--panel:#fff;--panel2:#fbf8f4;--fg:#21191c;--muted:#6b5f63;--line:#ded5d0;--accent:#830f3e;--accent-fg:#fff;--sym:#1f5fa8;
+  --good:#237a4d;--good-bg:#e3f3ea;--bad:#a3341b;--bad-bg:#fcebe6;--hi:#fff0c2;
+  --blk:#d4e3f5;--blk-top:#eaf1fa;--blk-side:#aec6e6;--blk-line:#2b5d97;--g0:#830f3e;--g0-bg:#f9e6ed;--g1:#1f5fa8;--g1-bg:#e3edf9;--ts:1;
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-read:"Source Serif 4",Georgia,"Times New Roman",serif;--font-num:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171315;--panel:#211b1e;--panel2:#272023;--fg:#f2eaec;--muted:#b5a8ad;--line:#40353a;--accent:#f2b44f;--accent-fg:#1d1406;--sym:#8ab8ee;
+  --good:#7fd4a3;--good-bg:#1f3a2c;--bad:#ff9f88;--bad-bg:#3d221c;--hi:#3b3117;
+  --blk:#26405e;--blk-top:#335679;--blk-side:#1b2d44;--blk-line:#9fc5f2;--g0:#f2b44f;--g0-bg:#3a2c15;--g1:#8ab8ee;--g1-bg:#1c2e45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171315;--panel:#211b1e;--panel2:#272023;--fg:#f2eaec;--muted:#b5a8ad;--line:#40353a;--accent:#f2b44f;--accent-fg:#1d1406;--sym:#8ab8ee;
+  --good:#7fd4a3;--good-bg:#1f3a2c;--bad:#ff9f88;--bad-bg:#3d221c;--hi:#3b3117;
+  --blk:#26405e;--blk-top:#335679;--blk-side:#1b2d44;--blk-line:#9fc5f2;--g0:#f2b44f;--g0-bg:#3a2c15;--g1:#8ab8ee;--g1-bg:#1c2e45;color-scheme:dark}
+:root[data-lang="ms"] .en{display:none!important}
+:root:not([data-lang="ms"]) .ms{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:calc(15px*var(--ts))/1.45 var(--font-ui)}
+button,input{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nm{white-space:nowrap}
+.app{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;max-width:1720px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:calc(18px*var(--ts));margin:0;font-weight:600}
+.top .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.prefs{display:flex;gap:4px;margin-left:auto}
+.iconbtn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--fg);font:700 12px/1 var(--font-ui);cursor:pointer}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fontbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fontbtn .aa{font-size:13px;line-height:1}.fontbtn .aa small{font-size:9px}
+.fontbtn .lvl{display:flex;gap:2px}.fontbtn .lvl i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.25}.fontbtn .lvl i.on{opacity:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+h2{font-size:calc(13px*var(--ts));letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h3{font-size:calc(16px*var(--ts));margin:0;font-weight:600}
+.muted{color:var(--muted)}
+
+/* tabs: the chapter page opens one by setting the address to #blocks, #convert or #arith */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--fg);font:600 calc(15px*var(--ts))/1.2 var(--font-ui);cursor:pointer;text-align:center}
+.tab:hover{border-color:var(--accent)}
+.tab .n{flex:none;display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;border:1px solid var(--line);background:var(--panel);font:600 .86em/1 var(--font-num)}
+.tab[aria-selected="true"]{background:var(--panel);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);color:var(--accent)}
+.tab[aria-selected="true"] .n{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+
+/* one tab: controls, the picture, and the task list (moved into the open tab) */
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;grid-template-areas:"ctrl" "stage" "slot";align-items:start}
+.ctrl{grid-area:ctrl;display:grid;gap:12px;align-content:start}
+.stack{display:grid;gap:12px;min-width:0}
+.stage{grid-area:stage;min-height:180px}
+.slot{grid-area:slot;min-width:0}
+.field{display:grid;gap:5px;min-width:0}
+.lbl{font-weight:600;font-size:calc(13.5px*var(--ts));color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.chip{min-width:34px;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--fg);font:600 calc(14.5px*var(--ts))/1.15 var(--font-ui);cursor:pointer}
+.chip.num{padding:4px 0;font-family:var(--font-num)}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--fg);font:600 calc(15px*var(--ts))/1.15 var(--font-ui);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.pri:hover{color:var(--accent-fg);filter:brightness(1.1)}
+.btn.num{min-width:54px;font-family:var(--font-num)}
+.btn.no{text-decoration:line-through;opacity:.6}
+.inp{width:7.5em;max-width:100%;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:600 calc(19px*var(--ts)) var(--font-num)}
+.inp[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.numin{display:inline-flex;align-items:flex-end;gap:2px;max-width:100%}
+.numin sub{font:600 calc(14px*var(--ts))/1 var(--font-num);color:var(--muted);padding-bottom:4px}
+.why{margin:0;padding:9px 12px;border-left:4px solid var(--sym);background:var(--panel2);border-radius:0 8px 8px 0;font-size:calc(15px*var(--ts));min-height:3.1em;overflow-wrap:anywhere}
+.why.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.why.good{border-left-color:var(--good);background:var(--good-bg)}
+.ask{border:1px dashed var(--accent);border-radius:9px;padding:9px 11px;display:grid;gap:8px}
+.ask p{margin:0;font-weight:600}
+.sh{margin:0 0 6px;font:600 calc(17px*var(--ts)) var(--font-read)}
+.result{margin:12px 0 4px;font:600 calc(24px*var(--ts))/1.3 var(--font-num);overflow-wrap:anywhere}
+.result sub{font-size:.55em}
+.check{margin:0;color:var(--muted);font-size:calc(14.5px*var(--ts));overflow-wrap:anywhere}
+
+/* Blocks: the board (drawn in screen pixels) and the place-value chart under it, in the same four columns */
+.boardwrap{width:100%}
+svg.board{display:block;width:100%;height:auto}
+.board .zone{fill:var(--panel2);stroke:var(--line);stroke-width:1}
+.board .zn{fill:var(--muted);font-family:var(--font-ui);font-weight:600}
+.board .zp{fill:var(--fg);font-family:var(--font-num);font-weight:600}
+.board .u,.board .l,.board .f,.board .cf{fill:var(--blk);stroke:var(--blk-line);stroke-width:1.2}
+.board .ct{fill:var(--blk-top);stroke:var(--blk-line);stroke-width:1.2;stroke-linejoin:round}
+.board .cs{fill:var(--blk-side);stroke:var(--blk-line);stroke-width:1.2;stroke-linejoin:round}
+.board .in{stroke:var(--blk-line);stroke-width:.8;opacity:.5}
+.board .grp{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:7 5}
+.board .new .l,.board .new .f,.board .new .cf,.board .new .ct,.board .new .cs{stroke:var(--accent);stroke-width:2.6}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:6px;row-gap:3px;margin-top:10px}
+.chart .rl{grid-column:1 / -1;font-size:calc(12.5px*var(--ts));color:var(--muted);font-weight:600;margin-top:5px}
+.chart .c{border:1px solid var(--line);border-radius:6px;background:var(--panel2);text-align:center;font:600 calc(15px*var(--ts))/1.7 var(--font-num);min-width:0;overflow-wrap:anywhere}
+.chart .c.dg{font-size:calc(20px*var(--ts));line-height:1.5;background:var(--panel)}
+.chart .c.over{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.chart .c.lz{color:var(--muted);opacity:.55}
+dl.read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:calc(15px*var(--ts));align-items:baseline}
+dl.read dt{color:var(--muted);font-weight:600}
+dl.read dd{margin:0;font-family:var(--font-read);font-size:1.06em;overflow-wrap:anywhere}
+.big{font:600 calc(26px*var(--ts)) var(--font-num)}
+.big sub{font-size:.55em}
+.pred .bar{flex-wrap:nowrap}
+.pred .inp{width:5.5em}
+
+/* Convert: the division ladder, and the binary digits in groups */
+.ladder{display:inline-grid;grid-template-columns:auto auto auto auto;font:600 clamp(18px,5.4vw,calc(25px*var(--ts)))/1.25 var(--font-num);margin:4px 0}
+.ladder>div{padding:3px 0}
+.ladder .dv{padding-right:8px;text-align:right;color:var(--muted)}
+.ladder .nb{padding:3px 12px 3px 10px;text-align:right;min-width:3.4em}
+.ladder .nb.ln{border-left:2px solid var(--fg);border-bottom:2px solid var(--fg)}
+.ladder .rm{display:grid;place-items:center;padding:3px 8px}
+.ladder .rm span{display:inline-grid;place-items:center;min-width:1.6em;height:1.4em;border:2px solid var(--sym);border-radius:6px;color:var(--sym)}
+.ladder.read .rm span{border-color:var(--accent);color:var(--accent);background:var(--hi)}
+.ladder .hd{font:600 calc(12px*var(--ts))/1.2 var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;align-self:end;text-align:center}
+.ladder .now{background:var(--hi);border-radius:6px}
+.ladder .up{position:relative;width:30px;margin:4px 0 4px 2px}
+.ladder .up::before{content:"";position:absolute;left:13px;top:14px;bottom:8px;width:3px;border-radius:2px;background:var(--accent)}
+.ladder .up::after{content:"";position:absolute;left:6px;top:0;border-left:8.5px solid transparent;border-right:8.5px solid transparent;border-bottom:15px solid var(--accent)}
+.gp{display:flex;gap:.4em;align-items:flex-start;justify-content:center;font:600 clamp(16px,4.6vw,calc(27px*var(--ts)))/1 var(--font-num);margin:14px 0 6px}
+.gp .grp{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 3px;border-radius:9px;border:2px solid transparent}
+.gp .grp.g0{border-color:var(--g0);background:var(--g0-bg)}
+.gp .grp.g1{border-color:var(--g1);background:var(--g1-bg)}
+.gp .ds{display:flex}
+.gp .d{display:inline-grid;place-items:center;width:1.2em;height:1.45em}
+.gp .d.pad{opacity:.42;border:1.5px dashed currentColor;border-radius:5px}
+.gp .w{display:flex;font-size:.46em;color:var(--muted)}
+.gp .w span{width:2.61em;text-align:center}
+.gp .v{font-size:.95em}
+
+/* Add and subtract: the column form */
+.colf{display:inline-grid;font:600 clamp(18px,5.4vw,calc(28px*var(--ts)))/1.2 var(--font-num);margin:6px 0}
+.colf span{text-align:center;padding:1px 0}
+.colf .pv{font:500 .5em/1.9 var(--font-ui);color:var(--muted)}
+.colf .mk{font-size:.58em;line-height:1.5;color:var(--accent);font-weight:700}
+.colf .st{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.colf .sg{color:var(--muted)}
+.colf .bs{font-size:.5em;align-self:end;color:var(--muted);text-align:left;padding-left:2px}
+.colf .res{border-top:2px solid var(--fg)}
+.colf .on{background:var(--hi)}
+.colf .pv.on{border-radius:6px 6px 0 0}
+
+/* tasks */
+ol.tasks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+ol.tasks li{display:grid;grid-template-columns:1.9em minmax(0,1fr);gap:8px;align-items:start;font-size:calc(14.5px*var(--ts));line-height:1.4}
+ol.tasks .n{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font:600 .86em var(--font-num)}
+ol.tasks li.done .n{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+ol.tasks li.done .t{color:var(--muted)}
+ol.tasks li:not(.done) .ok{display:none}
+.tnote{font-size:calc(12.5px*var(--ts));color:var(--muted);margin:8px 0 0}
+
+@media (min-width:760px){.panel{grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);grid-template-areas:"stage ctrl" "stage slot";grid-template-rows:auto 1fr}}
+@media (max-width:560px){.app{padding:8px;gap:10px}.card{padding:10px}.tab{flex-direction:column;gap:3px;padding:6px 4px;font-size:calc(13.5px*var(--ts))}
+  .seg{gap:3px}.chip.num{min-width:31px}.btn{padding:6px 11px}.btn.num{min-width:48px}}
+@media (min-width:1500px) and (min-height:800px){body{font-size:calc(17px*var(--ts))}.ladder{font-size:calc(32px*var(--ts))}.colf{font-size:calc(36px*var(--ts))}.gp{font-size:calc(34px*var(--ts))}}
+@media (prefers-reduced-motion:no-preference){
+  .board .new{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
+  @keyframes pop{0%{opacity:.2;transform:scale(.7)}100%{opacity:1;transform:none}}
+  ol.tasks li.done .n{transition:background-color .3s}
+  .chip,.tab,.btn{transition:border-color .15s,background-color .15s}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div><div class="k">JEJAK Matematik · <span class="en">Form 4 · Chapter 2</span><span class="ms">Tingkatan 4 · Bab 2</span></div>
+      <h1><span class="en">Number Base Explorer</span><span class="ms">Explorer Asas Nombor</span></h1></div>
+    <div class="prefs" id="prefs" hidden>
+      <button type="button" id="btn-lang" class="iconbtn" title="Language">EN</button>
+      <button type="button" id="btn-theme" class="iconbtn" title="Theme"></button>
+      <button type="button" id="btn-font" class="iconbtn fontbtn" title="Text size"><span class="aa" aria-hidden="true">A<small>A</small></span><span class="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" data-al-en="Explorer tabs" data-al-ms="Tab Explorer">
+    <button type="button" class="tab" role="tab" id="t-blocks" data-tab="blocks" aria-controls="p-blocks" aria-selected="true"><span class="n">1</span><span><span class="en">Blocks</span><span class="ms">Blok</span></span></button>
+    <button type="button" class="tab" role="tab" id="t-convert" data-tab="convert" aria-controls="p-convert" aria-selected="false" tabindex="-1"><span class="n">2</span><span><span class="en">Convert</span><span class="ms">Tukar asas</span></span></button>
+    <button type="button" class="tab" role="tab" id="t-arith" data-tab="arith" aria-controls="p-arith" aria-selected="false" tabindex="-1"><span class="n">3</span><span><span class="en">Add and subtract</span><span class="ms">Tambah dan tolak</span></span></button>
+  </div>
+
+  <!-- Tab 1 · Blocks -->
+  <section class="panel" id="p-blocks" role="tabpanel" aria-labelledby="t-blocks">
+    <div class="card ctrl">
+      <div class="field"><span class="lbl" id="bk-bl"><span class="en">Base</span><span class="ms">Asas</span></span><div class="seg" id="bk-base" role="group" aria-labelledby="bk-bl"></div></div>
+      <div class="field"><span class="lbl"><span class="en">Unit blocks</span><span class="ms">Blok unit</span></span>
+        <div class="bar">
+          <button type="button" class="btn num" id="bk-plus1" data-al-en="Add 1 unit block" data-al-ms="Tambah 1 blok unit">+1</button>
+          <button type="button" class="btn num" id="bk-minus1" data-al-en="Take away 1 unit block" data-al-ms="Keluarkan 1 blok unit">−1</button>
+          <button type="button" class="btn num" id="bk-plusb">+10</button>
+          <button type="button" class="btn" id="bk-reset"><span class="en">Reset</span><span class="ms">Set semula</span></button>
+        </div></div>
+      <div class="bar"><button type="button" class="btn pri" id="bk-group"><span class="en">Group</span><span class="ms">Kumpul</span></button><button type="button" class="btn" id="bk-all"><span class="en">Group all</span><span class="ms">Kumpul semua</span></button></div>
+      <p class="why" id="bk-why" aria-live="polite"></p>
+      <div class="field pred"><label class="lbl" for="bk-pred"><span class="en">Predict the numeral before you group</span><span class="ms">Ramal angka sebelum anda mengumpulkan blok</span></label>
+        <div class="bar"><span class="numin"><input class="inp" id="bk-pred" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done"><sub id="bk-predb">10</sub></span><button type="button" class="btn" id="bk-predbtn"><span class="en">Predict</span><span class="ms">Ramal</span></button></div></div>
+    </div>
+    <div class="card stage">
+      <div class="boardwrap" id="bk-wrap"><svg class="board" id="bk-svg" role="img" aria-label=""></svg></div>
+      <div class="chart" id="bk-chart"></div>
+      <dl class="read" id="bk-read"></dl>
+    </div>
+    <div class="slot">
+      <div class="card" id="taskcard">
+        <h2><span class="en">Tasks</span><span class="ms">Tugasan</span></h2>
+        <ol class="tasks" id="tasks"></ol>
+        <p class="tnote"><span class="en">A task ticks itself when the Explorer shows it. The ticks are kept in this browser only.</span><span class="ms">Tugasan ditandakan secara automatik apabila Explorer menunjukkannya. Tanda itu disimpan dalam pelayar ini sahaja.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 2 · Convert -->
+  <section class="panel" id="p-convert" role="tabpanel" aria-labelledby="t-convert" hidden>
+    <div class="card ctrl">
+      <div class="field"><span class="lbl" id="cv-ml"><span class="en">Method</span><span class="ms">Kaedah</span></span>
+        <div class="seg" id="cv-mode" role="group" aria-labelledby="cv-ml">
+          <button type="button" class="chip" data-m="ld" aria-pressed="true"><span class="en">Base ten → base <i>n</i></span><span class="ms">Asas sepuluh → asas <i>n</i></span></button>
+          <button type="button" class="chip" data-m="gp" aria-pressed="false"><span class="en">Base 2 → base 8 or 4</span><span class="ms">Asas 2 → asas 8 atau 4</span></button>
+        </div></div>
+      <div class="stack" id="cv-ld">
+        <h3><span class="en">Repeated division</span><span class="ms">Pembahagian berulang</span></h3>
+        <div class="field"><label class="lbl" for="ld-n"><span class="en">Number in base ten (1 to 999)</span><span class="ms">Nombor dalam asas sepuluh (1 hingga 999)</span></label>
+          <span class="numin"><input class="inp" id="ld-n" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="30"><sub>10</sub></span></div>
+        <div class="field"><span class="lbl" id="ld-bl"><span class="en">Convert to base</span><span class="ms">Tukar kepada asas</span></span><div class="seg" id="ld-base" role="group" aria-labelledby="ld-bl"></div></div>
+        <div class="bar"><button type="button" class="btn pri" id="ld-next"><span class="en">Next step</span><span class="ms">Langkah seterusnya</span></button><button type="button" class="btn" id="ld-reset"><span class="en">Reset</span><span class="ms">Set semula</span></button></div>
+        <p class="why" id="ld-why" aria-live="polite"></p>
+        <div class="ask" id="ld-ask" hidden><p><span class="en">Read the remainders which way?</span><span class="ms">Baki dibaca dari arah mana?</span></p>
+          <div class="bar"><button type="button" class="btn" data-up="0"><span class="en">From the top down ↓</span><span class="ms">Dari atas ke bawah ↓</span></button><button type="button" class="btn" data-up="1"><span class="en">From the bottom up ↑</span><span class="ms">Dari bawah ke atas ↑</span></button></div></div>
+      </div>
+      <div class="stack" id="cv-gp" hidden>
+        <h3><span class="en">Grouping the digits</span><span class="ms">Mengumpulkan digit</span></h3>
+        <div class="field"><label class="lbl" for="gp-s"><span class="en">Number in base 2 (up to 10 digits)</span><span class="ms">Nombor dalam asas 2 (hingga 10 digit)</span></label>
+          <span class="numin"><input class="inp" id="gp-s" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="11101"><sub>2</sub></span></div>
+        <div class="field"><span class="lbl" id="gp-tl"><span class="en">Convert to</span><span class="ms">Tukar kepada</span></span>
+          <div class="seg" id="gp-t" role="group" aria-labelledby="gp-tl">
+            <button type="button" class="chip" data-t="8" aria-pressed="true"><span class="en">base 8 (threes)</span><span class="ms">asas 8 (tiga-tiga)</span></button>
+            <button type="button" class="chip" data-t="4" aria-pressed="false"><span class="en">base 4 (pairs)</span><span class="ms">asas 4 (dua-dua)</span></button>
+          </div></div>
+        <div class="bar"><button type="button" class="btn pri" id="gp-next"><span class="en">Next step</span><span class="ms">Langkah seterusnya</span></button><button type="button" class="btn" id="gp-reset"><span class="en">Reset</span><span class="ms">Set semula</span></button></div>
+        <p class="why" id="gp-why" aria-live="polite"></p>
+        <div class="ask" id="gp-ask" hidden><p><span class="en">Start the groups from which end?</span><span class="ms">Kumpulan bermula dari hujung mana?</span></p>
+          <div class="bar"><button type="button" class="btn" data-right="0"><span class="en">From the left</span><span class="ms">Dari kiri</span></button><button type="button" class="btn" data-right="1"><span class="en">From the right</span><span class="ms">Dari kanan</span></button></div></div>
+      </div>
+    </div>
+    <div class="card stage"><div id="ld-out"></div><div id="gp-out" hidden></div></div>
+    <div class="slot"></div>
+  </section>
+
+  <!-- Tab 3 · Add and subtract -->
+  <section class="panel" id="p-arith" role="tabpanel" aria-labelledby="t-arith" hidden>
+    <div class="card ctrl">
+      <div class="field"><span class="lbl" id="ar-bl"><span class="en">Base</span><span class="ms">Asas</span></span><div class="seg" id="ar-base" role="group" aria-labelledby="ar-bl"></div></div>
+      <div class="field"><label class="lbl" for="ar-a"><span class="en">First number</span><span class="ms">Nombor pertama</span></label>
+        <span class="numin"><input class="inp" id="ar-a" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="34"><sub class="arb">5</sub></span></div>
+      <div class="field"><span class="lbl" id="ar-ol"><span class="en">Operation</span><span class="ms">Operasi</span></span>
+        <div class="seg" id="ar-op" role="group" aria-labelledby="ar-ol">
+          <button type="button" class="chip" data-op="+" aria-pressed="true"><b>+</b> <span class="en">Add</span><span class="ms">Tambah</span></button>
+          <button type="button" class="chip" data-op="−" aria-pressed="false"><b>−</b> <span class="en">Subtract</span><span class="ms">Tolak</span></button>
+        </div></div>
+      <div class="field"><label class="lbl" for="ar-d"><span class="en">Second number</span><span class="ms">Nombor kedua</span></label>
+        <span class="numin"><input class="inp" id="ar-d" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="23"><sub class="arb">5</sub></span></div>
+      <div class="bar"><button type="button" class="btn pri" id="ar-next"><span class="en">Next step</span><span class="ms">Langkah seterusnya</span></button><button type="button" class="btn" id="ar-reset"><span class="en">Reset</span><span class="ms">Set semula</span></button></div>
+      <p class="why" id="ar-why" aria-live="polite"></p>
+    </div>
+    <div class="card stage"><div id="ar-out"></div></div>
+    <div class="slot"></div>
+  </section>
+</div>
+<script>
+(function () {
+  "use strict";
+  var TASKS = [{"id": "group", "en": "Tab 1: With base 5, put 23 unit blocks and group them until no group can be made. What is the numeral?", "ms": "Tab 1: Dengan asas 5, letakkan 23 blok unit dan kumpulkannya sehingga tiada kumpulan lagi yang boleh dibuat. Apakah angkanya?"}, {"id": "place", "en": "Tab 1: Change to base 3. Find the smallest number of unit blocks that needs four columns.", "ms": "Tab 1: Tukar kepada asas 3. Cari bilangan blok unit paling sedikit yang memerlukan empat lajur."}, {"id": "ladder", "en": "Tab 2: Convert 45<sub>10<\/sub> to base 2 by repeated division, to the last step.", "ms": "Tab 2: Tukarkan 45<sub>10<\/sub> kepada asas 2 dengan pembahagian berulang, hingga langkah terakhir."}, {"id": "octal", "en": "Tab 2: Turn 101101<sub>2<\/sub> into base 8 by grouping the digits in threes.", "ms": "Tab 2: Tukarkan 101101<sub>2<\/sub> kepada asas 8 dengan mengumpulkan digit tiga-tiga."}, {"id": "add", "en": "Tab 3: Add 243<sub>5<\/sub> and 132<sub>5<\/sub> column by column, to the last step.", "ms": "Tab 3: Tambahkan 243<sub>5<\/sub> dan 132<sub>5<\/sub> lajur demi lajur, hingga langkah terakhir."}, {"id": "sub", "en": "Tab 3: Subtract 143<sub>5<\/sub> from 402<sub>5<\/sub> column by column, to the last step.", "ms": "Tab 3: Tolak 143<sub>5<\/sub> daripada 402<sub>5<\/sub> lajur demi lajur, hingga langkah terakhir."}];
+  var PREFS = "jejakmat-prefs", KEY = "jejakmat-lab-bases", LAB = "bases", MSG = "jejakmat-lab";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function ld(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function sv(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function bi(en, ms) { return '<span class="en">' + en + '</span><span class="ms">' + ms + '</span>'; }
+  function say(el, m, kind) { el.innerHTML = bi(m[0], m[1]); el.className = "why" + (kind ? " " + kind : ""); }
+  var root = document.documentElement;
+
+  /* ---------- preferences: the course's own, shared with the chapter pages ---------- */
+  var FONT = [0.9, 1, 1.15, 1.3], P = { lang: "ms", theme: "", font: 1 }, PX = {};
+  function readPrefs() { PX = ld(PREFS, {}) || {}; if (typeof PX !== "object") PX = {}; P.lang = PX.lang === "en" ? "en" : "ms"; P.theme = PX.theme === "light" || PX.theme === "dark" ? PX.theme : ""; P.font = +PX.font || 1; }
+  function savePrefs() { PX.lang = P.lang; PX.theme = P.theme; PX.font = P.font; sv(PREFS, PX); }
+  var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  function dark() { if (P.theme) return P.theme === "dark"; try { return matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { return false; } }
+  function applyPrefs() {
+    var ms = P.lang === "ms"; root.setAttribute("data-lang", P.lang); root.lang = P.lang;
+    if (P.theme) root.setAttribute("data-theme", P.theme); else root.removeAttribute("data-theme");
+    root.style.setProperty("--ts", String(P.font));
+    document.title = "JEJAK Matematik · " + (ms ? "Explorer Asas Nombor" : "Number Base Explorer");
+    var lb = $("#btn-lang"), tb = $("#btn-theme"), fb = $("#btn-font");
+    lb.textContent = ms ? "EN" : "BM"; lb.title = ms ? "Language" : "Bahasa"; lb.setAttribute("aria-label", ms ? "Language: English" : "Bahasa: Melayu");
+    var tt = dark() ? (ms ? "Tema cerah" : "Light theme") : (ms ? "Tema gelap" : "Dark theme"); tb.innerHTML = dark() ? SUN : MOON; tb.title = tt; tb.setAttribute("aria-label", tt);
+    var k = 0; FONT.forEach(function (v, i) { if (Math.abs(v - P.font) < Math.abs(FONT[k] - P.font)) k = i; });
+    $$(".lvl i", fb).forEach(function (d, i) { d.classList.toggle("on", i <= k); });
+    var pct = Math.round(P.font * 100), nx = Math.round(nextFont(P.font, 1) * 100), ft = ms ? "Saiz teks " + pct + "% (klik: " + nx + "%)" : "Text size " + pct + "% (click: " + nx + "%)"; fb.title = ft; fb.setAttribute("aria-label", ft);
+    $$("[data-al-en]").forEach(function (e) { e.setAttribute("aria-label", e.getAttribute(ms ? "data-al-ms" : "data-al-en")); });
+  }
+  function al(e, en, ms) { e.setAttribute("data-al-en", en); e.setAttribute("data-al-ms", ms); e.setAttribute("aria-label", P.lang === "ms" ? ms : en); }
+  function nextFont(f, dir) { var i; if (dir > 0) { for (i = 0; i < FONT.length; i++) if (FONT[i] > f + 1e-6) return FONT[i]; return FONT[0]; } for (i = FONT.length - 1; i >= 0; i--) if (FONT[i] < f - 1e-6) return FONT[i]; return FONT[FONT.length - 1]; }
+  readPrefs();
+  /* inside the chapter page the page's own buttons rule; opened on its own, the Explorer shows the same three */
+  var framed = true; try { framed = window.top !== window.self; } catch (e) {}
+  $("#prefs").hidden = framed;
+  $("#btn-lang").addEventListener("click", function () { P.lang = P.lang === "ms" ? "en" : "ms"; savePrefs(); applyPrefs(); redraw(); });
+  $("#btn-theme").addEventListener("click", function () { P.theme = dark() ? "light" : "dark"; savePrefs(); applyPrefs(); });
+  $("#btn-font").addEventListener("click", function (e) { P.font = nextFont(P.font, e.shiftKey ? -1 : 1); savePrefs(); applyPrefs(); redraw(); });
+  window.addEventListener("storage", function (e) { if (e.key === PREFS) { readPrefs(); applyPrefs(); redraw(); } if (e.key === KEY) { rec = ld(KEY, {}) || {}; if (typeof rec !== "object") rec = {}; paintTasks(); } });
+
+  /* ---------- numbers and numerals as text ---------- */
+  var MI = "−", TI = "×";
+  function sub(t) { return "<sub>" + t + "</sub>"; }
+  function sup(t) { return "<sup>" + t + "</sup>"; }
+  function nm(d, b) { return '<span class="nm">' + d + sub(b) + "</span>"; }           /* 2304₅ */
+  function pw(b, k) { return '<span class="nm">' + b + sup(k) + "</span>"; }           /* 5³ */
+  function toBase(v, b) { if (v === 0) return "0"; var s = ""; while (v > 0) { s = (v % b) + s; v = Math.floor(v / b); } return s; }
+  function fromBase(s, b) { var v = 0; for (var i = 0; i < s.length; i++) v = v * b + (+s.charAt(i)); return v; }
+  function expPow(s, b) { var n = s.length; return s.split("").map(function (d, i) { return d + " " + TI + " " + pw(b, n - 1 - i); }).join(" + "); }   /* 4 × 5¹ + 3 × 5⁰ */
+  function expVal(s, b) { var n = s.length; return s.split("").map(function (d, i) { return String(+d * Math.pow(b, n - 1 - i)); }).join(" + "); }  /* 20 + 3 */
+  function expPV(s, b) { var n = s.length; return s.split("").map(function (d, i) { return d + " " + TI + " " + Math.pow(b, n - 1 - i); }).join(" + "); } /* 4 × 25 + 3 × 5 + 0 × 1 */
+  function zeros(n) { return new Array(n + 1).join("0"); }
+  function noLead(s) { return s.replace(/^0+(?=\d)/, ""); }
+  /* a numeral typed by the pupil: digits of base b only, no leading zero, not too long; refused with a short reason */
+  function rng(b) { return b === 2 ? ["0 and 1", "0 dan 1"] : ["0 to " + (b - 1), "0 hingga " + (b - 1)]; }
+  function checkNum(raw, b, max) {
+    var s = String(raw == null ? "" : raw).replace(/\s+/g, ""), r = rng(b), i, c;
+    if (!s) return { ok: false, empty: true, m: ["Type a number first.", "Taip nombor dahulu."] };
+    if (!/^[0-9]+$/.test(s)) return { ok: false, m: ["Use the digits " + r[0] + " only.", "Gunakan digit " + r[1] + " sahaja."] };
+    for (i = 0; i < s.length; i++) { c = s.charAt(i); if (+c >= b) return { ok: false, m: [c + " is not a digit of base " + b + ": use " + r[0] + ".", c + " bukan digit asas " + b + ": gunakan " + r[1] + "."] }; }
+    if (s.length > 1 && s.charAt(0) === "0") return { ok: false, m: ["A numeral does not start with 0.", "Angka tidak boleh bermula dengan 0."] };
+    if (s.length > max) return { ok: false, m: ["Use at most " + max + " digits.", "Gunakan paling banyak " + max + " digit."] };
+    return { ok: true, s: s };
+  }
+  function inv(e, bad) { if (bad) e.setAttribute("aria-invalid", "true"); else e.removeAttribute("aria-invalid"); }
+  function chips(box, vals, attr, label) {
+    box.innerHTML = vals.map(function (v) { return '<button type="button" class="chip num" ' + attr + '="' + v + '" aria-pressed="false" data-al-en="' + label[0] + " " + v + '" data-al-ms="' + label[1] + " " + v + '">' + v + "</button>"; }).join("");
+  }
+  function press(box, attr, val) { $$(".chip", box).forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute(attr) === String(val))); }); }
+  function enter(inp, fn) { inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); fn(); } }); }
+
+  /* ---------- tasks: each one is ticked once, when the Explorer really shows it ---------- */
+  var rec = ld(KEY, {}) || {}; if (typeof rec !== "object") rec = {};
+  function paintTasks() { $$("#tasks li").forEach(function (li) { li.classList.toggle("done", !!rec[li.getAttribute("data-ms")]); }); }
+  function reach(id) { if (rec[id]) return; rec[id] = true; var cur = ld(KEY, {}) || {}; if (typeof cur !== "object") cur = {}; cur[id] = true; sv(KEY, cur); paintTasks();
+    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: MSG, lab: LAB, id: id }, "*"); } catch (e) {}
+    try { if (window.opener) window.opener.postMessage({ type: MSG, lab: LAB, id: id }, "*"); } catch (e) {} }
+
+  /* ---------- tabs, routed by the address ---------- */
+  var TABS = ["blocks", "convert", "arith"], cur = null;
+  function showTab(id) {
+    if (TABS.indexOf(id) < 0) id = "blocks";
+    TABS.forEach(function (t) { var b = $("#t-" + t), on = t === id; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; $("#p-" + t).hidden = !on; });
+    var slot = $("#p-" + id + " .slot"), tc = $("#taskcard"); if (tc.parentNode !== slot) slot.appendChild(tc);
+    cur = id; if (id === "blocks") bkDraw(true);
+  }
+  function setHash(id) { if (location.hash === "#" + id) return; try { history.replaceState(history.state, "", "#" + id); } catch (e) { try { location.hash = id; } catch (e2) {} } }
+  function hashTab() { var h = (location.hash || "").replace(/^#/, ""); return TABS.indexOf(h) >= 0 ? h : null; }
+  $$(".tab").forEach(function (b) {
+    b.addEventListener("click", function () { var id = b.getAttribute("data-tab"); showTab(id); setHash(id); });
+    b.addEventListener("keydown", function (e) { var i = TABS.indexOf(b.getAttribute("data-tab")), j = -1;
+      if (e.key === "ArrowRight") j = (i + 1) % 3; else if (e.key === "ArrowLeft") j = (i + 2) % 3; else if (e.key === "Home") j = 0; else if (e.key === "End") j = 2;
+      if (j < 0) return; e.preventDefault(); showTab(TABS[j]); setHash(TABS[j]); $("#t-" + TABS[j]).focus(); });
+  });
+  window.addEventListener("hashchange", function () { var h = hashTab(); if (h && h !== cur) showTab(h); });
+
+  /* =====================================================================================================
+     Tab 1 · Blocks. c[k] is the number of blocks in the column of place value b^k (unit, long, flat, cube).
+     The board holds four columns, so at most b^4 − 1, and at most maxU loose units at a time.
+     ===================================================================================================== */
+  var BN_EN = [["unit", "units"], ["long", "longs"], ["flat", "flats"], ["cube", "cubes"]], BN_MS = ["unit", "batang", "kepingan", "kubus"];
+  var IN_EN = ["", "", "twos", "threes", "fours", "fives", "sixes", "sevens", "eights", "nines", "tens"];
+  var IN_MS = ["", "", "dua-dua", "tiga-tiga", "empat-empat", "lima-lima", "enam-enam", "tujuh-tujuh", "lapan-lapan", "sembilan-sembilan", "sepuluh-sepuluh"].map(function (w) { return '<span class="nm">' + w + "</span>"; });
+  var BK = { b: 10, c: [0, 0, 0, 0], grouped: false, pred: null, fresh: -1 }, bkWhy = $("#bk-why");
+  function bkT() { var b = BK.b; return BK.c[0] + b * (BK.c[1] + b * (BK.c[2] + b * BK.c[3])); }
+  function bkFull() { for (var k = 0; k < 4; k++) if (BK.c[k] >= BK.b) return false; return true; }
+  function bkNum() { return noLead(BK.c.slice().reverse().join("")); }   /* the numeral; only meaningful when every column is below b */
+  function bkMaxT(b) { return Math.pow(b, 4) - 1; }
+  function bkMaxU(b) { return Math.max(30, 4 * b); }
+  function bkLow() { for (var k = 0; k < 3; k++) if (BK.c[k] >= BK.b) return k; return -1; }   /* the column the next Group press works on */
+  function bkIntro() { var b = BK.b; return ["The board is empty. Put unit blocks on it, then group them in " + IN_EN[b] + ".", "Papan kosong. Letakkan blok unit, kemudian kumpulkan " + IN_MS[b] + "."]; }
+  var NOBLOCK = ["Put some unit blocks on the board first.", "Letakkan beberapa blok unit dahulu."];
+  function bkClearPred() { BK.pred = null; $("#bk-pred").value = ""; inv($("#bk-pred"), false); }
+
+  function bkAdd(n) {
+    var b = BK.b, T = bkT(), mx = bkMaxT(b), mu = bkMaxU(b);
+    if (T + n > mx) { var top = new Array(5).join(String(b - 1)); say(bkWhy, ["In base " + b + ", four columns hold at most " + nm(top, b) + " = " + mx + ".", "Dalam asas " + b + ", empat lajur memuatkan paling banyak " + nm(top, b) + " = " + mx + "."], "bad"); return; }
+    if (BK.c[0] + n > mu) { say(bkWhy, ["The units column holds at most " + mu + " loose units: group them first.", "Lajur unit memuatkan paling banyak " + mu + " unit: kumpulkan dahulu."], "bad"); return; }
+    BK.c[0] += n; BK.fresh = -1; var u = BK.c[0], tail = BK.pred == null ? [" Predict the numeral, then press Group.", " Ramal angkanya, kemudian tekan Kumpul."] : [" Press Group.", " Tekan Kumpul."];
+    if (u >= b) say(bkWhy, [u + " units: " + b + " or more, so a group of " + b + " can be made." + tail[0], u + " unit: " + b + " atau lebih, maka satu kumpulan " + b + " boleh dibuat." + tail[1]]);
+    else say(bkWhy, [u + (u === 1 ? " unit" : " units") + ": fewer than " + b + ", so no group of " + b + " yet.", u + " unit: kurang daripada " + b + ", maka belum ada kumpulan " + b + "."]);
+    bkAfter();
+  }
+  function bkTake() {
+    var b = BK.b, k, j;
+    if (bkT() === 0) { say(bkWhy, ["There is no block to take away.", "Tiada blok untuk dikeluarkan."], "bad"); return; }
+    BK.fresh = -1;
+    if (BK.c[0] > 0) { BK.c[0]--; say(bkWhy, ["One unit taken away: " + BK.c[0] + (BK.c[0] === 1 ? " unit" : " units") + " left.", "Satu unit dikeluarkan: tinggal " + BK.c[0] + " unit."]); }
+    else {
+      for (k = 1; k < 4 && BK.c[k] === 0; k++);
+      for (j = k; j > 0; j--) { BK.c[j]--; BK.c[j - 1] += b; }
+      BK.c[0]--;
+      say(bkWhy, [null,
+        ["No unit is left, so 1 long is broken into " + b + " units first. Then 1 unit is taken away.", "Tiada unit lagi, maka 1 batang dipecahkan kepada " + b + " unit dahulu. Kemudian 1 unit dikeluarkan."],
+        ["No unit or long is left, so 1 flat is broken into " + b + " longs and 1 long into " + b + " units. Then 1 unit is taken away.", "Tiada unit atau batang lagi, maka 1 kepingan dipecahkan kepada " + b + " batang dan 1 batang kepada " + b + " unit. Kemudian 1 unit dikeluarkan."],
+        ["Only cubes are left, so 1 cube is broken into " + b + " flats, 1 flat into " + b + " longs and 1 long into " + b + " units. Then 1 unit is taken away.", "Hanya kubus yang tinggal, maka 1 kubus dipecahkan kepada " + b + " kepingan, 1 kepingan kepada " + b + " batang dan 1 batang kepada " + b + " unit. Kemudian 1 unit dikeluarkan."]][k]);
+    }
+    bkAfter();
+  }
+  function bkStep() { var k = bkLow(); if (k < 0) return -1; BK.c[k] -= BK.b; BK.c[k + 1] += 1; BK.grouped = true; BK.fresh = k + 1; return k; }
+  function bkStepMsg(k) {
+    var b = BK.b;
+    if (k === 0) return [b + " units make 1 long: it moves one column to the left, to " + pw(b, 1) + ".", b + " unit menjadi 1 batang: batang itu bergerak satu lajur ke kiri, ke " + pw(b, 1) + "."];
+    if (k === 1) return [b + " longs make 1 flat (" + b + " " + TI + " " + b + " = " + b * b + "): it moves to " + pw(b, 2) + ".", b + " batang menjadi 1 kepingan (" + b + " " + TI + " " + b + " = " + b * b + "): kepingan itu bergerak ke " + pw(b, 2) + "."];
+    return [b + " flats make 1 cube (" + b + " " + TI + " " + b * b + " = " + b * b * b + "): it moves to " + pw(b, 3) + ".", b + " kepingan menjadi 1 kubus (" + b + " " + TI + " " + b * b + " = " + b * b * b + "): kubus itu bergerak ke " + pw(b, 3) + "."];
+  }
+  function bkNone() { var b = BK.b, s = nm(bkNum(), b); return ["No group can be made: every column has fewer than " + b + " blocks. The numeral is " + s + ".", "Tiada kumpulan yang boleh dibuat: setiap lajur ada kurang daripada " + b + " blok. Angkanya ialah " + s + "."]; }
+  function bkCompare(m) {   /* a kept prediction is compared once the blocks are fully grouped */
+    if (BK.pred == null || !bkFull()) return m; var s = bkNum(), b = BK.b, p = BK.pred; bkClearPred();
+    if (p === s) return [m[0] + " Your prediction " + nm(p, b) + " is right.", m[1] + " Ramalan anda " + nm(p, b) + " betul."];
+    return [m[0] + " You predicted " + nm(p, b) + "; the blocks show " + nm(s, b) + ".", m[1] + " Ramalan anda " + nm(p, b) + ", tetapi blok menunjukkan " + nm(s, b) + "."];
+  }
+  function bkGroup() {
+    if (bkT() === 0) { say(bkWhy, NOBLOCK, "bad"); return; }
+    var k = bkStep();
+    if (k < 0) { BK.fresh = -1; say(bkWhy, bkCompare(bkNone())); bkAfter(); return; }
+    var m = bkStepMsg(k);
+    if (bkFull()) { var s = nm(bkNum(), BK.b); say(bkWhy, bkCompare([m[0] + " No group is left: the numeral is " + s + ".", m[1] + " Tiada kumpulan lagi: angkanya ialah " + s + "."]), "good"); }
+    else say(bkWhy, m);
+    bkAfter();
+  }
+  function bkGroupAll() {
+    if (bkT() === 0) { say(bkWhy, NOBLOCK, "bad"); return; }
+    var n = 0; while (bkStep() >= 0) n++;
+    if (!n) { BK.fresh = -1; say(bkWhy, bkCompare(bkNone())); bkAfter(); return; }
+    var b = BK.b, s = bkNum(), T = bkT();
+    say(bkWhy, bkCompare(["All the groups are made: " + T + " = " + expPow(s, b) + ", so the numeral is " + nm(s, b) + ".", "Semua kumpulan sudah dibuat: " + T + " = " + expPow(s, b) + ", maka angkanya ialah " + nm(s, b) + "."]), "good");
+    bkAfter();
+  }
+  function bkSetBase(nb) {
+    if (nb === BK.b) return;
+    var T = bkT(); BK.b = nb; BK.grouped = false; BK.fresh = -1; bkClearPred();
+    if (T === 0) { BK.c = [0, 0, 0, 0]; say(bkWhy, ["Base " + nb + ": put unit blocks on the board, then group them in " + IN_EN[nb] + ".", "Asas " + nb + ": letakkan blok unit, kemudian kumpulkan " + IN_MS[nb] + "."]); }
+    else if (T > bkMaxT(nb)) { BK.c = [0, 0, 0, 0]; say(bkWhy, ["Base " + nb + ": " + T + " blocks need more than four columns, so the board is cleared.", "Asas " + nb + ": " + T + " blok memerlukan lebih daripada empat lajur, maka papan dikosongkan."], "bad"); }
+    else if (T > bkMaxU(nb)) { BK.c = [0, 0, 0, 0]; say(bkWhy, ["Base " + nb + ": " + T + " loose units are too many for the units column, so the board is cleared.", "Asas " + nb + ": " + T + " unit terlalu banyak untuk lajur unit, maka papan dikosongkan."], "bad"); }
+    else { BK.c = [T, 0, 0, 0]; say(bkWhy, ["Base " + nb + ": the same " + T + " blocks, back as units. Group them in " + IN_EN[nb] + ".", "Asas " + nb + ": " + T + " blok yang sama, kembali sebagai unit. Kumpulkan " + IN_MS[nb] + "."]); }
+    bkAfter();
+  }
+  function bkReset() { BK.c = [0, 0, 0, 0]; BK.grouped = false; BK.fresh = -1; bkClearPred(); say(bkWhy, bkIntro()); bkAfter(); }
+  function bkPredict() {
+    var inp = $("#bk-pred"), b = BK.b, r;
+    if (bkT() === 0) { say(bkWhy, NOBLOCK, "bad"); return; }
+    if (bkFull()) { say(bkWhy, ["The blocks are already grouped and the numeral is shown. Add blocks, then predict.", "Blok sudah dikumpulkan dan angkanya sudah dipaparkan. Tambah blok, kemudian buat ramalan."], "bad"); return; }
+    r = checkNum(inp.value, b, 4);
+    if (!r.ok) { inv(inp, true); say(bkWhy, r.empty ? ["Type your prediction first.", "Taip ramalan anda dahulu."] : r.m, "bad"); return; }
+    inv(inp, false); BK.pred = r.s;
+    say(bkWhy, ["Prediction kept: " + nm(r.s, b) + ". Now group the blocks and compare.", "Ramalan disimpan: " + nm(r.s, b) + ". Sekarang kumpulkan blok dan bandingkan."]);
+  }
+  function bkAfter() { bkRender(); bkJudge(); }
+  function bkJudge() { if (!bkFull() || !BK.grouped) return; var T = bkT(); if (BK.b === 5 && T === 23) reach("group"); if (BK.b === 3 && T === 27) reach("place"); }
+
+  function bkRender() {
+    var b = BK.b, plus = $("#bk-plusb");
+    press($("#bk-base"), "data-b", b);
+    plus.textContent = "+" + b; al(plus, "Add " + b + " unit blocks", "Tambah " + b + " blok unit");
+    $("#bk-predb").textContent = b;
+    bkDraw(true); bkChart();
+  }
+  function bkChart() {
+    var b = BK.b, full = bkFull(), T = bkT(), s = full ? bkNum() : "", lead = full ? 4 - s.length : 0, h = "", k, z;
+    h += '<div class="rl">' + bi("Place value", "Nilai tempat") + "</div>";
+    for (k = 3; k >= 0; k--) h += '<div class="c">' + Math.pow(b, k) + "</div>";
+    h += '<div class="rl">' + bi("Digit = number of blocks in the column", "Digit = bilangan blok dalam lajur") + "</div>";
+    for (k = 3, z = 0; k >= 0; k--, z++) h += '<div class="c dg' + (BK.c[k] >= b ? " over" : z < lead ? " lz" : "") + '">' + BK.c[k] + "</div>";
+    h += '<div class="rl">' + bi("Digit value = digit " + TI + " place value", "Nilai digit = digit " + TI + " nilai tempat") + "</div>";
+    for (k = 3, z = 0; k >= 0; k--, z++) h += '<div class="c' + (z < lead ? " lz" : "") + '">' + BK.c[k] * Math.pow(b, k) + "</div>";
+    $("#bk-chart").innerHTML = h;
+    $("#bk-read").innerHTML = "<dt>" + bi("Numeral", "Angka") + "</dt><dd>" + (full ? '<span class="big">' + nm(s, b) + "</span>" : bi("not yet: group the blocks first", "belum: kumpulkan blok dahulu")) + "</dd>" +
+      "<dt>" + bi("Value of the number", "Nilai nombor") + "</dt><dd>" + (full && s.length > 1 ? expPow(s, b) + " = " + expVal(s, b) + " = " : "") + nm(T, 10) + "</dd>";
+  }
+  /* the board: four columns (cube, flat, long, unit from the left, as in the chart), drawn in screen pixels */
+  function f1(v) { return String(Math.round(v * 10) / 10); }
+  function rect(x, y, w, h, cls) { return '<rect class="' + cls + '" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="' + f1(Math.min(3, w * 0.18)) + '"/>'; }
+  function line(x1, y1, x2, y2) { return '<line class="in" x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '"/>'; }
+  function outline(x, y, w, h) { return '<rect class="grp" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="6"/>'; }
+  function gOpen(nw) { return nw ? '<g class="new">' : "<g>"; }
+  function longS(x, y, s, b, nw) { var h = gOpen(nw) + rect(x, y, s, b * s, "l"); for (var m = 1; m < b; m++) h += line(x, y + m * s, x + s, y + m * s); return h + "</g>"; }
+  function flatS(x, y, s, b, nw) { var A = b * s, h = gOpen(nw) + rect(x, y, A, A, "f"); for (var m = 1; m < b; m++) h += line(x + m * s, y, x + m * s, y + A) + line(x, y + m * s, x + A, y + m * s); return h + "</g>"; }
+  function cubeS(x, y, s, b, dx, dy, nw) {
+    var A = b * s, y1 = y + dy, P2 = function (a) { return a.map(f1).join(" "); };
+    var h = gOpen(nw) + '<polygon class="ct" points="' + P2([x, y1, x + dx, y, x + A + dx, y, x + A, y1]) + '"/><polygon class="cs" points="' + P2([x + A, y1, x + A + dx, y, x + A + dx, y + A, x + A, y1 + A]) + '"/>' + rect(x, y1, A, A, "cf");
+    for (var m = 1; m < b; m++) h += line(x + m * s, y1, x + m * s, y1 + A) + line(x, y1 + m * s, x + A, y1 + m * s);
+    return h + "</g>";
+  }
+  var bkLastW = 0;
+  function bkDraw(force) {
+    var svg = $("#bk-svg"), W = Math.floor($("#bk-wrap").clientWidth);
+    if (!W) return; if (!force && W === bkLastW) return; bkLastW = W;
+    var fs = parseFloat(getComputedStyle(document.body).fontSize) || 15, b = BK.b, G = 6, zw = (W - 3 * G) / 4, p = Math.max(5, Math.round(zw * 0.06)), iw = zw - 2 * p;
+    var s = Math.max(3, Math.min(iw / (1.32 * b), fs * 1.6)), A = b * s, hh = Math.round(fs * 2.7), low = bkLow(), ms = P.lang === "ms", out = "", hs = [], z;
+    for (z = 0; z < 4; z++) {
+      var k = 3 - z, x0 = z * (zw + G), X = x0 + p, Y = hh + p, n = BK.c[k], g = "", h = 0, i, r, c, nw = BK.fresh === k;
+      if (k === 0) {
+        var gu = Math.max(1, Math.round(s * 0.12)), gr = Math.max(3, Math.round(s * 0.45));
+        for (i = 0; i < n; i++) { r = Math.floor(i / b); c = i % b; g += rect(X + c * (s + gu), Y + r * (s + gr), s, s, "u"); }
+        if (n) h = Math.ceil(n / b) * (s + gr) - gr;
+        if (low === 0) g += outline(X - 3, Y - 3, b * s + (b - 1) * gu + 6, s + 6);
+      } else if (k === 1) {
+        var gl = Math.max(1, Math.round(s * 0.25)), gv = Math.max(4, Math.round(s * 0.5));
+        for (i = 0; i < n; i++) { r = Math.floor(i / b); c = i % b; g += longS(X + c * (s + gl), Y + r * (A + gv), s, b, nw && i === n - 1); }
+        if (n) h = Math.ceil(n / b) * (A + gv) - gv;
+        if (low === 1) g += outline(X - 3, Y - 3, b * s + (b - 1) * gl + 6, A + 6);
+      } else if (k === 2) {
+        var ov = Math.max(4, Math.round(A * 0.2)), ox = n > 1 ? Math.max(0, Math.min(Math.round(ov * 0.6), Math.floor((iw - A) / (n - 1)))) : 0;
+        for (i = 0; i < n; i++) g += flatS(X + i * ox, Y + i * ov, s, b, nw && i === n - 1);
+        if (n) h = A + (n - 1) * ov;
+        if (low === 2) g += outline(X - 3, Y - 3, (b - 1) * ox + A + 6, (b - 1) * ov + A + 6);
+      } else {
+        var dx = Math.round(A * 0.28), dy = Math.round(A * 0.2), oc = Math.max(5, Math.round(A * 0.3));
+        for (i = 0; i < n; i++) g += cubeS(X, Y + i * oc, s, b, dx, dy, nw && i === n - 1);
+        if (n) h = dy + A + (n - 1) * oc;
+      }
+      hs.push(h);
+      var cx = f1(x0 + zw / 2);
+      out += '<rect class="zone" x="' + f1(x0 + 0.5) + '" y="0.5" width="' + f1(zw - 1) + '" height="HH" rx="8"/>' +
+        '<text class="zn" x="' + cx + '" y="' + Math.round(fs * 1.15) + '" text-anchor="middle" font-size="' + f1(fs * 0.82) + '">' + (ms ? BN_MS[k] : BN_EN[k][0]) + "</text>" +
+        '<text class="zp" x="' + cx + '" y="' + Math.round(fs * 2.3) + '" text-anchor="middle" font-size="' + f1(fs * 1.02) + '">' + b + '<tspan dy="' + f1(-fs * 0.42) + '" font-size="' + f1(fs * 0.7) + '">' + k + "</tspan></text>" + g;
+    }
+    var H = Math.ceil(hh + p + Math.max(Math.max.apply(null, hs), s * 2) + p + 4);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.innerHTML = out.replace(/HH/g, String(H - 1));
+    var c3 = BK.c;
+    svg.setAttribute("aria-label", ms ? "Blok dalam asas " + b + ": " + c3[3] + " kubus, " + c3[2] + " kepingan, " + c3[1] + " batang, " + c3[0] + " unit"
+      : "Blocks in base " + b + ": " + c3[3] + " " + BN_EN[3][c3[3] === 1 ? 0 : 1] + ", " + c3[2] + " " + BN_EN[2][c3[2] === 1 ? 0 : 1] + ", " + c3[1] + " " + BN_EN[1][c3[1] === 1 ? 0 : 1] + ", " + c3[0] + " " + BN_EN[0][c3[0] === 1 ? 0 : 1]);
+  }
+
+  /* =====================================================================================================
+     Tab 2 · Convert. (a) base ten to base n by repeated division, one row per step, then the reading upward;
+     (b) base 2 to base 8 or base 4 by grouping the digits from the right, with zeros put in front.
+     ===================================================================================================== */
+  var CV = "ld";
+  function cvMode(m) {
+    CV = m; $$("#cv-mode .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-m") === m)); });
+    $("#cv-ld").hidden = m !== "ld"; $("#ld-out").hidden = m !== "ld"; $("#cv-gp").hidden = m !== "gp"; $("#gp-out").hidden = m !== "gp";
+  }
+  var LD = { n: 4, N: 0, cur: 0, rows: [], phase: "idle", wrong: false }, ldWhy = $("#ld-why");
+  var RANGE = ["Type a whole number from 1 to 999.", "Taip nombor bulat dari 1 hingga 999."];
+  function ldInput() { var r = checkNum($("#ld-n").value, 10, 9); if (r.ok && (+r.s < 1 || +r.s > 999)) r = { ok: false, m: RANGE }; return r; }
+  function ldIntro() { return ["Divide " + LD.N + " by " + LD.n + " again and again: each remainder is one digit. Press Next step.", "Bahagi " + LD.N + " dengan " + LD.n + " berulang kali: setiap baki ialah satu digit. Tekan Langkah seterusnya."]; }
+  function ldIdle() {
+    var r = ldInput(), inp = $("#ld-n"); LD.rows = []; LD.phase = "idle"; LD.wrong = false;
+    if (r.ok) { inv(inp, false); LD.N = +r.s; say(ldWhy, ldIntro()); }
+    else if (r.empty) { inv(inp, false); LD.N = 0; say(ldWhy, ["Type a number in base ten, from 1 to 999.", "Taip nombor dalam asas sepuluh, dari 1 hingga 999."]); }
+    else { inv(inp, true); LD.N = 0; say(ldWhy, r.m, "bad"); }
+    ldRender();
+  }
+  function ldNext() {
+    if (LD.phase === "idle") {
+      var r = ldInput(), inp = $("#ld-n");
+      if (!r.ok) { inv(inp, true); LD.N = 0; say(ldWhy, r.empty ? ["Type a number first.", "Taip nombor dahulu."] : r.m, "bad"); ldRender(); return; }
+      inv(inp, false); LD.N = +r.s; LD.cur = LD.N; LD.rows = []; LD.phase = "div";
+    }
+    if (LD.phase === "div") {
+      var a = LD.cur, n = LD.n, q = Math.floor(a / n), rm = a % n, k = LD.rows.length, m;
+      LD.rows.push({ a: a, q: q, r: rm }); LD.cur = q;
+      if (k === 0) m = [a + " ÷ " + n + " = " + q + " remainder " + rm + ": " + q + " groups of " + n + " and " + rm + " left over. The " + rm + " is the digit for the place value " + pw(n, 0) + ".",
+        a + " ÷ " + n + " = " + q + " baki " + rm + ": ada " + q + " kumpulan " + n + " dan tinggal " + rm + ". Baki " + rm + " ialah digit bagi nilai tempat " + pw(n, 0) + "."];
+      else m = [a + " ÷ " + n + " = " + q + " remainder " + rm + ": the " + rm + " is the digit for the place value " + pw(n, k) + ".", a + " ÷ " + n + " = " + q + " baki " + rm + ": baki " + rm + " ialah digit bagi nilai tempat " + pw(n, k) + "."];
+      if (q === 0) { LD.phase = "ask"; m = [m[0] + " The quotient is 0, so the division stops.", m[1] + " Hasil bahagi ialah 0, maka pembahagian berhenti."]; }
+      say(ldWhy, m);
+    } else if (LD.phase === "ask") say(ldWhy, ["First choose how to read the remainders.", "Pilih dahulu cara membaca baki."], "bad");
+    else say(ldWhy, ["Finished. Change the number or the base to start again.", "Selesai. Tukar nombor atau asas untuk bermula semula."]);
+    ldRender();
+  }
+  function ldDigits() { return LD.rows.map(function (r) { return r.r; }).reverse().join(""); }
+  function ldAnswer(up) {
+    if (LD.phase !== "ask") return;
+    var n = LD.n, N = LD.N, res = ldDigits();
+    if (!up) {
+      LD.wrong = true;
+      var td = noLead(LD.rows.map(function (r) { return r.r; }).join("")), same = td === res, vt = fromBase(td, n);
+      say(ldWhy, ["Not that way: the first remainder is the digit for " + pw(n, 0) + ", so it goes on the right." + (same ? " Here both ways happen to give the same digits; usually they do not." : " From the top down the digits give " + nm(td, n) + " = " + vt + ", not " + N + "."),
+        "Bukan begitu: baki pertama ialah digit bagi " + pw(n, 0) + ", maka ia ditulis di sebelah kanan." + (same ? " Di sini kedua-dua arah kebetulan memberi digit yang sama; biasanya tidak." : " Jika dibaca dari atas ke bawah, digit itu memberi " + nm(td, n) + " = " + vt + ", bukan " + N + ".")], "bad");
+      ldRender(); return;
+    }
+    LD.phase = "done";
+    say(ldWhy, ["Yes: the last remainder is the digit of the highest place value, so it is written first. " + nm(N, 10) + " = " + nm(res, n) + ".", "Betul: baki terakhir ialah digit bagi nilai tempat tertinggi, maka ia ditulis dahulu. " + nm(N, 10) + " = " + nm(res, n) + "."], "good");
+    ldRender(); $("#ld-next").focus();
+    if (N === 45 && n === 2) reach("ladder");
+  }
+  function ldRender() {
+    press($("#ld-base"), "data-b", LD.n);
+    var box = $("#ld-out"), ask = $("#ld-ask"), n = LD.n, R = LD.rows.length, done = LD.phase === "done", h, i;
+    ask.hidden = LD.phase !== "ask";
+    $$("button", ask).forEach(function (b) { b.classList.toggle("no", b.getAttribute("data-up") === "0" && LD.wrong); });
+    if (!LD.N) { box.innerHTML = '<p class="muted">' + bi("Type a number to see the division.", "Taip nombor untuk melihat pembahagian.") + "</p>"; return; }
+    function cell(row, col, cls, html, extra) { return '<div class="' + cls + '" style="grid-row:' + row + ";grid-column:" + col + (extra || "") + '">' + html + "</div>"; }
+    h = '<p class="sh">' + nm(LD.N, 10) + " → " + bi("base " + n, "asas " + n) + "</p>";
+    h += '<div class="ladder' + (LD.phase === "ask" || done ? " read" : "") + '">';
+    h += cell(1, 3, "hd", bi("Remainder", "Baki"));
+    h += cell(2, 1, "dv", String(n)) + cell(2, 2, "nb ln", String(LD.N));
+    for (i = 0; i < R; i++) {
+      var q = LD.rows[i].q, last = q === 0, now = i === R - 1 && !done ? " now" : "";
+      h += (last ? "" : cell(i + 3, 1, "dv", String(n))) + cell(i + 3, 2, "nb" + (last ? "" : " ln") + now, String(q)) + cell(i + 3, 3, "rm" + now, "<span>" + LD.rows[i].r + "</span>");
+    }
+    if (done && R) h += '<div class="up" aria-hidden="true" style="grid-row:3 / span ' + R + ';grid-column:4"></div>';
+    h += "</div>";
+    if (done) { var res = ldDigits();
+      h += '<p class="result">' + nm(LD.N, 10) + " = " + nm(res, n) + "</p>";
+      h += '<p class="check">' + bi("Read the remainders from the bottom up. Check: ", "Baca baki dari bawah ke atas. Semak: ") + (res.length > 1 ? expPow(res, n) + " = " + expVal(res, n) : expPow(res, n)) + " = " + LD.N + " ✓</p>"; }
+    box.innerHTML = h;
+  }
+
+  var GP = { t: 8, s: "", phase: 0, wrong: false }, gpWhy = $("#gp-why");   /* phase: 0 idle, 1 which end?, 2 grouped, 3 padded, 4 values, 5 done */
+  function gpK() { return GP.t === 8 ? 3 : 2; }
+  function gpW() { return GP.t === 8 ? [4, 2, 1] : [2, 1]; }
+  function gpIn() { return checkNum($("#gp-s").value, 2, 10); }
+  function gpGroups() { var k = gpK(), s = GP.s, pad = (k - s.length % k) % k, full = zeros(pad) + s, g = [], i; for (i = 0; i < full.length; i += k) g.push(full.substr(i, k)); return { pad: pad, g: g }; }
+  function gpRes() { return noLead(gpGroups().g.map(function (g) { return fromBase(g, 2); }).join("")); }
+  function gpIntro() { var k = gpK(); return [GP.t + " = 2" + sup(k) + ", so one digit of base " + GP.t + " stands for " + (k === 3 ? "three" : "two") + " digits of base 2. Press Next step.", GP.t + " = 2" + sup(k) + ", maka satu digit asas " + GP.t + " mewakili " + (k === 3 ? "tiga" : "dua") + " digit asas 2. Tekan Langkah seterusnya."]; }
+  function gpIdle() {
+    var r = gpIn(), inp = $("#gp-s"); GP.phase = 0; GP.wrong = false;
+    if (r.ok) { inv(inp, false); GP.s = r.s; say(gpWhy, gpIntro()); }
+    else if (r.empty) { inv(inp, false); GP.s = ""; say(gpWhy, ["Type a number in base 2.", "Taip nombor dalam asas 2."]); }
+    else { inv(inp, true); GP.s = ""; say(gpWhy, r.m, "bad"); }
+    gpRender();
+  }
+  function gpNext() {
+    var k = gpK(), G, W;
+    if (GP.phase === 0) {
+      var r = gpIn(), inp = $("#gp-s");
+      if (!r.ok) { inv(inp, true); GP.s = ""; say(gpWhy, r.empty ? ["Type a number in base 2 first.", "Taip nombor dalam asas 2 dahulu."] : r.m, "bad"); gpRender(); return; }
+      inv(inp, false); GP.s = r.s; GP.phase = 1;
+      say(gpWhy, ["Group the digits in " + (k === 3 ? "threes" : "pairs") + ". Start from which end?", "Kumpulkan digit " + (k === 3 ? "tiga-tiga" : "dua-dua") + ". Mula dari hujung mana?"]);
+    } else if (GP.phase === 1) say(gpWhy, ["First choose where the groups start.", "Pilih dahulu tempat kumpulan bermula."], "bad");
+    else if (GP.phase === 2) {
+      G = gpGroups(); GP.phase = 3;
+      if (G.pad) { var left = k - G.pad; say(gpWhy, ["The left group has only " + left + " digit" + (left > 1 ? "s" : "") + ": put " + G.pad + " zero" + (G.pad > 1 ? "s" : "") + " in front. Zeros in front do not change the value.", "Kumpulan paling kiri hanya ada " + left + " digit: tambah " + G.pad + " sifar di hadapan. Sifar di hadapan tidak mengubah nilai."]); }
+      else say(gpWhy, ["Every group already has " + (k === 3 ? "three" : "two") + " digits: no zero is needed in front.", "Setiap kumpulan sudah ada " + (k === 3 ? "tiga" : "dua") + " digit: tiada sifar diperlukan di hadapan."]);
+    } else if (GP.phase === 3) {
+      G = gpGroups(); W = gpW(); GP.phase = 4;
+      var last = G.g[G.g.length - 1], terms = last.split("").map(function (d, i) { return d + " " + TI + " " + W[i]; }).join(" + ");
+      say(gpWhy, ["Read each group as a small number with the place values " + W.join(", ") + ". For example " + last + " → " + terms + " = " + fromBase(last, 2) + ".", "Baca setiap kumpulan sebagai nombor kecil dengan nilai tempat " + W.join(", ") + ". Contohnya " + last + " → " + terms + " = " + fromBase(last, 2) + "."]);
+    } else if (GP.phase === 4) {
+      GP.phase = 5; var res = gpRes();
+      say(gpWhy, ["Write the group values in the same order: " + nm(GP.s, 2) + " = " + nm(res, GP.t) + ".", "Tulis nilai kumpulan mengikut tertib yang sama: " + nm(GP.s, 2) + " = " + nm(res, GP.t) + "."], "good");
+      gpRender(); if (GP.s === "101101" && GP.t === 8) reach("octal"); return;
+    } else say(gpWhy, ["Finished. Change the number or the base to start again.", "Selesai. Tukar nombor atau asas untuk bermula semula."]);
+    gpRender();
+  }
+  function gpAnswer(right) {
+    if (GP.phase !== 1) return;
+    var k = gpK(), W = gpW();
+    if (!right) {
+      GP.wrong = true;
+      var s = GP.s, wl = [], i, v = fromBase(s, 2), same = s.length % k === 0;
+      for (i = 0; i < s.length; i += k) wl.push(s.substr(i, k));
+      var wr = noLead(wl.map(function (g) { return fromBase(g, 2); }).join("")), vw = fromBase(wr, GP.t);
+      say(gpWhy, ["Not from the left: the groups start at the units digit, on the right." + (same ? " Here the number of digits is a multiple of " + k + ", so both ends give the same groups; usually they do not." : " From the left, " + nm(s, 2) + " would become " + nm(wr, GP.t) + " = " + vw + ", but " + nm(s, 2) + " = " + v + "."),
+        "Bukan dari kiri: kumpulan bermula dari digit unit di sebelah kanan." + (same ? " Di sini bilangan digit ialah gandaan " + k + ", maka kedua-dua hujung memberi kumpulan yang sama; biasanya tidak." : " Dari kiri, " + nm(s, 2) + " akan menjadi " + nm(wr, GP.t) + " = " + vw + ", sedangkan " + nm(s, 2) + " = " + v + ".")], "bad");
+      gpRender(); return;
+    }
+    GP.phase = 2;
+    say(gpWhy, ["Yes: start at the units digit, on the right, so that every group has the place values " + W.join(", ") + ".", "Betul: mula dari digit unit di sebelah kanan, supaya setiap kumpulan mempunyai nilai tempat " + W.join(", ") + "."], "good");
+    gpRender(); $("#gp-next").focus();
+  }
+  function gpRender() {
+    press($("#gp-t"), "data-t", GP.t);
+    var box = $("#gp-out"), ask = $("#gp-ask"), s = GP.s, h;
+    ask.hidden = GP.phase !== 1;
+    $$("button", ask).forEach(function (b) { b.classList.toggle("no", b.getAttribute("data-right") === "0" && GP.wrong); });
+    if (!s) { box.innerHTML = '<p class="muted">' + bi("Type a number in base 2.", "Taip nombor dalam asas 2.") + "</p>"; return; }
+    h = '<p class="sh">' + nm(s, 2) + " → " + bi("base " + GP.t, "asas " + GP.t) + "</p>";
+    if (GP.phase < 2) h += '<div class="gp" aria-hidden="true"><div class="grp"><div class="ds">' + s.split("").map(function (d) { return '<span class="d">' + d + "</span>"; }).join("") + "</div></div></div>";
+    else {
+      var G = gpGroups(), W = gpW(), n = G.g.length;
+      h += '<div class="gp" aria-hidden="true">';
+      G.g.forEach(function (g, gi) {
+        var ds = "";
+        g.split("").forEach(function (d, di) { var pad = gi === 0 && di < G.pad; if (pad && GP.phase < 3) return; ds += '<span class="d' + (pad ? " pad" : "") + '">' + d + "</span>"; });
+        h += '<div class="grp g' + ((n - 1 - gi) % 2) + '"><div class="ds">' + ds + "</div>" +
+          (GP.phase >= 4 ? '<div class="w">' + W.map(function (w) { return "<span>" + w + "</span>"; }).join("") + '</div><div class="v">' + fromBase(g, 2) + "</div>" : "") + "</div>";
+      });
+      h += "</div>";
+      h += '<p class="sr">' + bi("Groups: ", "Kumpulan: ") + G.g.map(function (g, gi) { return gi === 0 && GP.phase < 3 ? g.substr(G.pad) : g; }).join(", ") + (GP.phase >= 4 ? " → " + G.g.map(function (g) { return fromBase(g, 2); }).join(", ") : "") + "</p>";
+    }
+    if (GP.phase >= 5) { var res = gpRes(), v = fromBase(s, 2), ones = [];
+      s.split("").forEach(function (d, i) { if (d === "1") ones.push(Math.pow(2, s.length - 1 - i)); });
+      h += '<p class="result">' + nm(s, 2) + " = " + nm(res, GP.t) + "</p>";
+      h += '<p class="check">' + bi("Check: ", "Semak: ") + nm(res, GP.t) + " = " + expPV(res, GP.t) + " = " + v + bi(", and ", ", dan ") + nm(s, 2) + " = " + (ones.length ? ones.join(" + ") : "0") + " = " + v + " ✓</p>"; }
+    box.innerHTML = h;
+  }
+
+  /* =====================================================================================================
+     Tab 3 · Add and subtract in column form, one column per step from the right. The plan of steps is made
+     when the first step is asked for; each step keeps its own short reason.
+     ===================================================================================================== */
+  var AR = { b: 5, op: "+", a: "", d: "", plan: null, k: 0 }, arWhy = $("#ar-why");
+  function arNeg(a, d) { return [nm(a, AR.b) + " is smaller than " + nm(d, AR.b) + ": the answer would be negative. Put the bigger number first.", nm(a, AR.b) + " lebih kecil daripada " + nm(d, AR.b) + ": jawapannya akan menjadi negatif. Letakkan nombor yang lebih besar dahulu."]; }
+  function arIntro() { return ["Press Next step: one column at a time, starting from the right with column " + pw(AR.b, 0) + ".", "Tekan Langkah seterusnya: satu lajur pada satu masa, bermula dari kanan dengan lajur " + pw(AR.b, 0) + "."]; }
+  function arRead() {   /* both boxes, checked for the current base */
+    var ia = $("#ar-a"), id = $("#ar-d"), ra = checkNum(ia.value, AR.b, 6), rd = checkNum(id.value, AR.b, 6);
+    return { ia: ia, id: id, ra: ra, rd: rd };
+  }
+  function arIdle() {
+    var x = arRead(); AR.plan = null; AR.k = 0;
+    inv(x.ia, !x.ra.ok && !x.ra.empty); inv(x.id, !x.rd.ok && !x.rd.empty);
+    AR.a = x.ra.ok ? x.ra.s : ""; AR.d = x.rd.ok ? x.rd.s : "";
+    if (!x.ra.ok && !x.ra.empty) say(arWhy, x.ra.m, "bad");
+    else if (!x.rd.ok && !x.rd.empty) say(arWhy, x.rd.m, "bad");
+    else if (x.ra.empty || x.rd.empty) say(arWhy, ["Type both numbers in base " + AR.b + ".", "Taip kedua-dua nombor dalam asas " + AR.b + "."]);
+    else if (AR.op === "−" && fromBase(AR.a, AR.b) < fromBase(AR.d, AR.b)) say(arWhy, arNeg(AR.a, AR.d), "bad");
+    else say(arWhy, arIntro());
+    arRender();
+  }
+  function arPlan(a, d, b, op) {
+    var A = a.split("").reverse().map(Number), D = d.split("").reverse().map(Number), L = Math.max(A.length, D.length), st = [], i;
+    if (op === "+") {
+      var cin = 0;
+      for (i = 0; i < L; i++) {
+        var x = i < A.length ? A[i] : null, y = i < D.length ? D[i] : null, terms = [], sum, w, co, m;
+        if (x !== null) terms.push(x); if (y !== null) terms.push(y); if (cin) terms.push(cin);
+        sum = (x || 0) + (y || 0) + cin; w = sum % b; co = sum >= b ? 1 : 0;
+        if (terms.length === 1) m = ["Column " + pw(b, i) + ": only " + sum + " here: write " + w + ".", "Lajur " + pw(b, i) + ": hanya ada " + sum + ": tulis " + w + "."];
+        else if (co) m = ["Column " + pw(b, i) + ": " + terms.join(" + ") + " = " + sum + " = 1 " + TI + " " + b + " + " + w + ": write " + w + " and regroup 1 to column " + pw(b, i + 1) + ".",
+          "Lajur " + pw(b, i) + ": " + terms.join(" + ") + " = " + sum + " = 1 " + TI + " " + b + " + " + w + ": tulis " + w + " dan kumpul semula 1 ke lajur " + pw(b, i + 1) + "."];
+        else m = ["Column " + pw(b, i) + ": " + terms.join(" + ") + " = " + sum + ", less than " + b + ": write " + w + ".", "Lajur " + pw(b, i) + ": " + terms.join(" + ") + " = " + sum + ", kurang daripada " + b + ": tulis " + w + "."];
+        st.push({ i: i, w: w, cout: co, m: m }); cin = co;
+      }
+      if (cin) st.push({ i: L, w: 1, cout: 0, m: ["Column " + pw(b, L) + ": only the regrouped 1: write 1.", "Lajur " + pw(b, L) + ": hanya 1 yang dikumpul semula: tulis 1."] });
+    } else {
+      var t = A.slice(), changed = {};
+      for (i = 0; i < L; i++) {
+        var yv = i < D.length ? D[i] : null, y0 = yv || 0, orig = t[i], chain = null, m2, j, q;
+        if (t[i] < y0) {
+          j = i + 1; while (j < L && t[j] === 0) j++;
+          chain = []; t[j] -= 1; chain.push({ col: j, val: t[j] });
+          for (q = j - 1; q > i; q--) { t[q] = b - 1; chain.push({ col: q, val: b - 1 }); }
+          t[i] += b; chain.push({ col: i, val: t[i] });
+          var mids = j - i - 1, mid = [], w2 = t[i] - y0; for (q = j - 1; q > i; q--) mid.push(pw(b, q));
+          var en = "Column " + pw(b, i) + ": " + orig + " " + MI + " " + y0 + " cannot be done, so regroup.", ms = "Lajur " + pw(b, i) + ": " + orig + " " + MI + " " + y0 + " tidak boleh, maka kumpul semula.";
+          if (!mids) { en += " Take 1 from column " + pw(b, j) + ": it is worth " + b + " in column " + pw(b, i) + "."; ms += " Ambil 1 daripada lajur " + pw(b, j) + ": nilainya " + b + " dalam lajur " + pw(b, i) + "."; }
+          else { en += " Column" + (mids > 1 ? "s " : " ") + mid.join(", ") + (mids > 1 ? " have" : " has") + " 0, so take 1 from column " + pw(b, j) + ": " + (mids > 1 ? "each 0 becomes " : "the 0 becomes ") + b + ", gives 1 to the column on its right and keeps " + (b - 1) + ".";
+            ms += " Lajur " + mid.join(", ") + " ialah 0, maka ambil 1 daripada lajur " + pw(b, j) + ": " + (mids > 1 ? "setiap 0 menjadi " : "0 itu menjadi ") + b + ", memberi 1 kepada lajur di sebelah kanannya dan tinggal " + (b - 1) + "."; }
+          en += " Now " + orig + " + " + b + " = " + t[i] + ", and " + t[i] + " " + MI + " " + y0 + " = " + w2 + ": write " + w2 + ".";
+          ms += " Kini " + orig + " + " + b + " = " + t[i] + ", dan " + t[i] + " " + MI + " " + y0 + " = " + w2 + ": tulis " + w2 + ".";
+          m2 = [en, ms];
+          for (q = j; q > i; q--) changed[q] = true;
+        } else {
+          var w3 = t[i] - y0, pre = changed[i] ? ["After regrouping, column " + pw(b, i) + " has " + t[i] + ": ", "Selepas kumpul semula, lajur " + pw(b, i) + " ada " + t[i] + ": "] : ["Column " + pw(b, i) + ": ", "Lajur " + pw(b, i) + ": "];
+          if (yv === null) m2 = [pre[0] + "nothing to take away, write " + w3 + ".", pre[1] + "tiada digit untuk ditolak, tulis " + w3 + "."];
+          else m2 = [pre[0] + t[i] + " " + MI + " " + y0 + " = " + w3 + ", write " + w3 + ".", pre[1] + t[i] + " " + MI + " " + y0 + " = " + w3 + ", tulis " + w3 + "."];
+        }
+        st.push({ i: i, w: t[i] - y0, chain: chain, m: m2 });
+      }
+    }
+    var digits = "", c; for (c = st.length - 1; c >= 0; c--) digits += st[c].w;   /* steps run from the units column upward */
+    var res = noLead(digits), lastM = st[st.length - 1].m, sign = op === "+" ? "+" : MI;
+    if (res.length < digits.length) lastM = [lastM[0] + " Zeros in front are not written.", lastM[1] + " Sifar di hadapan tidak ditulis."];
+    st[st.length - 1].m = [lastM[0] + " So " + nm(a, b) + " " + sign + " " + nm(d, b) + " = " + nm(res, b) + ".", lastM[1] + " Maka " + nm(a, b) + " " + sign + " " + nm(d, b) + " = " + nm(res, b) + "."];
+    st.res = res;
+    return st;
+  }
+  function arNext() {
+    if (!AR.plan) {
+      var x = arRead();
+      inv(x.ia, !x.ra.ok); inv(x.id, !x.rd.ok);
+      if (!x.ra.ok || !x.rd.ok) { var m = !x.ra.ok && !x.ra.empty ? x.ra.m : !x.rd.ok && !x.rd.empty ? x.rd.m : ["Type both numbers first.", "Isi kedua-dua nombor dahulu."]; say(arWhy, m, "bad"); return; }
+      AR.a = x.ra.s; AR.d = x.rd.s;
+      if (AR.op === "−" && fromBase(AR.a, AR.b) < fromBase(AR.d, AR.b)) { say(arWhy, arNeg(AR.a, AR.d), "bad"); arRender(); return; }
+      AR.plan = arPlan(AR.a, AR.d, AR.b, AR.op); AR.k = 0;
+    }
+    if (AR.k >= AR.plan.length) { say(arWhy, ["Finished. Change a number, the base or the operation to start again.", "Selesai. Tukar nombor, asas atau operasi untuk bermula semula."]); return; }
+    var st = AR.plan[AR.k++], done = AR.k === AR.plan.length;
+    say(arWhy, st.m, done ? "good" : "");
+    arRender();
+    if (done && AR.b === 5) {
+      if (AR.op === "+" && ((AR.a === "243" && AR.d === "132") || (AR.a === "132" && AR.d === "243"))) reach("add");
+      if (AR.op === "−" && AR.a === "402" && AR.d === "143") reach("sub");
+    }
+  }
+  function arRender() {
+    var b = AR.b; press($("#ar-base"), "data-b", b); press($("#ar-op"), "data-op", AR.op);
+    $$(".arb").forEach(function (e) { e.textContent = b; });
+    var box = $("#ar-out"), a = AR.a, d = AR.d;
+    if (!a || !d || (AR.op === "−" && fromBase(a, b) < fromBase(d, b))) { box.innerHTML = '<p class="muted">' + bi("The column form appears here.", "Bentuk lazim dipaparkan di sini.") + "</p>"; return; }
+    var L = Math.max(a.length, d.length), nc = AR.op === "+" ? L + 1 : L, plan = AR.plan || [], k = AR.k, done = plan.length > 0 && k === plan.length;
+    var res = {}, mk = {}, nt = {}, on = -1, i, c, h, sign = AR.op === "+" ? "+" : MI;
+    for (i = 0; i < k; i++) { var st = plan[i]; res[st.i] = st.w; on = st.i; if (st.cout) mk[st.i + 1] = "1"; if (st.chain) st.chain.forEach(function (e) { nt[e.col] = e.val; }); }
+    var keep = done ? plan.res.length : nc;
+    function cells(cls, fn) { var s = "", v, x; for (c = -1; c < nc; c++) { var cc = c < 0 ? -1 : nc - 1 - c; v = fn(cc); x = v && typeof v === "object" ? v : { t: v };
+      s += '<span class="' + cls + (x.c ? " " + x.c : "") + (cc >= 0 && cc === on ? " on" : "") + '">' + (x.t == null ? "" : x.t) + "</span>"; } return s; }
+    h = '<p class="sh">' + nm(a, b) + " " + sign + " " + nm(d, b) + "</p>";
+    h += '<div class="colf" aria-hidden="true" style="grid-template-columns:1.1em repeat(' + nc + ',1.5em) 1.4em">';
+    h += cells("pv", function (c) { return c < 0 ? "" : pw(b, c); }) + "<span></span>";
+    h += cells("mk", function (c) { if (c < 0) return ""; return AR.op === "+" ? mk[c] || "" : nt[c] != null ? String(nt[c]) : ""; }) + "<span></span>";
+    h += cells("tp", function (c) { if (c < 0) return ""; if (c >= a.length) return ""; return { t: a.charAt(a.length - 1 - c), c: AR.op !== "+" && nt[c] != null ? "st" : "" }; }) + '<span class="bs">' + b + "</span>";
+    h += cells("bt", function (c) { if (c < 0) return { t: sign, c: "sg" }; return c < d.length ? d.charAt(d.length - 1 - c) : ""; }) + '<span class="bs">' + b + "</span>";
+    h += cells("res", function (c) { if (c < 0) return ""; if (done && c >= keep) return ""; return res[c] != null ? String(res[c]) : ""; }) + '<span class="bs">' + (done ? b : "") + "</span>";
+    h += "</div>";
+    var sofar = []; for (c = nc - 1; c >= 0; c--) if (res[c] != null && !(done && c >= keep)) sofar.push(res[c]);
+    h += '<p class="sr">' + bi("Column form. Digits written so far: ", "Bentuk lazim. Digit yang sudah ditulis: ") + (sofar.length ? sofar.join(" ") : "–") + "</p>";
+    if (done) { var va = fromBase(a, b), vd = fromBase(d, b), vr = AR.op === "+" ? va + vd : va - vd, r = plan.res;
+      h += '<p class="result">' + nm(a, b) + " " + sign + " " + nm(d, b) + " = " + nm(r, b) + "</p>";
+      h += '<p class="check">' + bi("Check in base ten: ", "Semak dalam asas sepuluh: ") + va + " " + sign + " " + vd + " = " + vr + bi(", and ", ", dan ") + nm(r, b) + " = " + expPV(r, b) + " = " + fromBase(r, b) + " ✓</p>"; }
+    box.innerHTML = h;
+  }
+
+  /* ---------- wiring ---------- */
+  chips($("#bk-base"), [2, 3, 4, 5, 6, 7, 8, 9, 10], "data-b", ["Base", "Asas"]);
+  chips($("#ld-base"), [2, 3, 4, 5, 6, 7, 8, 9], "data-b", ["Base", "Asas"]);
+  chips($("#ar-base"), [2, 3, 4, 5, 6, 7, 8, 9, 10], "data-b", ["Base", "Asas"]);
+  $$("#bk-base .chip").forEach(function (c) { c.addEventListener("click", function () { bkSetBase(+c.getAttribute("data-b")); }); });
+  $("#bk-plus1").addEventListener("click", function () { bkAdd(1); });
+  $("#bk-minus1").addEventListener("click", bkTake);
+  $("#bk-plusb").addEventListener("click", function () { bkAdd(BK.b); });
+  $("#bk-reset").addEventListener("click", bkReset);
+  $("#bk-group").addEventListener("click", bkGroup);
+  $("#bk-all").addEventListener("click", bkGroupAll);
+  $("#bk-predbtn").addEventListener("click", bkPredict);
+  enter($("#bk-pred"), bkPredict);
+  $("#bk-pred").addEventListener("input", function () { inv($("#bk-pred"), false); });
+
+  $$("#cv-mode .chip").forEach(function (c) { c.addEventListener("click", function () { cvMode(c.getAttribute("data-m")); }); });
+  $$("#ld-base .chip").forEach(function (c) { c.addEventListener("click", function () { var v = +c.getAttribute("data-b"); if (v !== LD.n) { LD.n = v; ldIdle(); } }); });
+  $("#ld-n").addEventListener("input", ldIdle); enter($("#ld-n"), ldNext);
+  $("#ld-next").addEventListener("click", ldNext);
+  $("#ld-reset").addEventListener("click", ldIdle);
+  $$("#ld-ask button").forEach(function (b) { b.addEventListener("click", function () { ldAnswer(b.getAttribute("data-up") === "1"); }); });
+  $$("#gp-t .chip").forEach(function (c) { c.addEventListener("click", function () { var v = +c.getAttribute("data-t"); if (v !== GP.t) { GP.t = v; gpIdle(); } }); });
+  $("#gp-s").addEventListener("input", gpIdle); enter($("#gp-s"), gpNext);
+  $("#gp-next").addEventListener("click", gpNext);
+  $("#gp-reset").addEventListener("click", gpIdle);
+  $$("#gp-ask button").forEach(function (b) { b.addEventListener("click", function () { gpAnswer(b.getAttribute("data-right") === "1"); }); });
+
+  $$("#ar-base .chip").forEach(function (c) { c.addEventListener("click", function () { var v = +c.getAttribute("data-b"); if (v !== AR.b) { AR.b = v; arIdle(); } }); });
+  $$("#ar-op .chip").forEach(function (c) { c.addEventListener("click", function () { var v = c.getAttribute("data-op"); if (v !== AR.op) { AR.op = v; arIdle(); } }); });
+  $("#ar-a").addEventListener("input", arIdle); $("#ar-d").addEventListener("input", arIdle);
+  enter($("#ar-a"), arNext); enter($("#ar-d"), arNext);
+  $("#ar-next").addEventListener("click", arNext);
+  $("#ar-reset").addEventListener("click", arIdle);
+
+  function redraw() { if (cur === "blocks") bkDraw(true); }
+  if (window.ResizeObserver) new ResizeObserver(function () { if (cur === "blocks") bkDraw(false); }).observe($("#bk-wrap"));
+  else window.addEventListener("resize", function () { if (cur === "blocks") bkDraw(false); });
+
+  $("#tasks").innerHTML = TASKS.map(function (t, i) { return '<li data-ms="' + t.id + '"><span class="n">' + (i + 1) + '</span><span class="t">' + bi(t.en, t.ms) + '<span class="ok sr">' + bi(" (done)", " (selesai)") + "</span></span></li>"; }).join("");
+  try { var mq = matchMedia("(prefers-color-scheme: dark)"), mf = function () { if (!P.theme) applyPrefs(); }; if (mq.addEventListener) mq.addEventListener("change", mf); } catch (e) {}
+  applyPrefs(); paintTasks();
+  say(bkWhy, bkIntro()); bkRender(); ldIdle(); gpIdle(); arIdle(); cvMode("ld");
+  showTab(hashTab() || "blocks");
+})();
+</script>
+</body>
+</html>

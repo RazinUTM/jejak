@@ -888,6 +888,17 @@ a.chcard:hover{border-color:var(--accent)}
 .homehero{display:grid;gap:16px;grid-template-columns:1fr;align-items:center}
 @media (min-width:760px){.homehero{grid-template-columns:1fr auto}}
 .homehero .hav{height:150px;width:auto;justify-self:center}
+/* ---- Chapter 2 (t4b02) ---- */
+/* a sum or a difference in column form (bentuk lazim), written by CF() in src/tools/content_t4b02.py: one digit per
+   cell in a monospaced face so the places line up, the figures regrouped above in small accent type, a rule above
+   the answer, the base once at the end of each row; a short caption (p.cscap) under the block */
+.tbl table.colsum{width:auto;margin:8px 0 12px;font-family:var(--font-num);font-size:calc(19px*var(--ts));line-height:1.35}
+table.colsum td{border:0;padding:0 5px;text-align:center;vertical-align:baseline;font-size:inherit;min-width:1.2em}
+table.colsum td.op{padding:0 6px 0 0;text-align:right;min-width:.8em}
+table.colsum td.bs{padding:0 0 0 1px;text-align:left;min-width:0}
+table.colsum tr.cy td{font-size:.66em;color:var(--accent);line-height:1.2;padding-top:2px}
+table.colsum tr.res td{border-top:2px solid currentColor;padding-top:3px;font-weight:600}
+.cscap{margin:-4px 0 14px;font:calc(13px*var(--ts))/1.45 var(--font-ui);color:var(--muted);max-width:60ch}
 
 </style>
 </head>

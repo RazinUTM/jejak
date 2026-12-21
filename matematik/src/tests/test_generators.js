@@ -2,14 +2,19 @@
    Copyright (c) 2026 Ahmad Razin Zainal Abidin and Universiti Teknologi Malaysia
 
    Property tests of the exercise generators, without a browser:  node src/tests/test_generators.js
-   For every generator and 3000 seeds: the question is well formed in both languages, the key is finite and
-   mathematically right (checked from the parameters, independently of the solution text), the same seed gives
-   the same question, and there is enough variety. The seeds of three class set codes are frozen, so that a
-   code printed on a worksheet keeps its numbers: if a generator must change, raise its version and re-freeze. */
+   For every chapter, every generator and 3000 seeds: the question is well formed in both languages, the key is
+   finite and mathematically right (checked from the parameters, independently of the solution text), the same seed
+   gives the same question, and there is enough variety. The keys of Chapter 2 (number bases) are checked against
+   JavaScript's own parseInt(s, b) and Number.prototype.toString(b), never against the generators' helpers.
+   The seeds of three class set codes per chapter are frozen, so that a code printed on a worksheet keeps its
+   numbers: if a generator must change, raise its version and re-freeze. */
 "use strict";
 const path = require("path"), assert = require("assert");
 const K = require(path.join(__dirname, "../../shared/generators/core.js"));
-const CH = { t4b01: require(path.join(__dirname, "../../shared/generators/t4b01.js")) };
+const CH = {
+  t4b01: require(path.join(__dirname, "../../shared/generators/t4b01.js")),
+  t4b02: require(path.join(__dirname, "../../shared/generators/t4b02.js"))
+};
 const SEEDS = 3000, near = (x, y) => Math.abs(x - y) < 1e-9;
 let fails = 0, checks = 0;
 function ok(cond, msg) { checks++; if (!cond) { fails++; if (fails <= 25) console.error("FAIL", msg); } }
@@ -24,66 +29,215 @@ ok(K.n(-0) === "0" && K.n(-2.5) === "−2.5" && K.n(1 / 3) === "0.333", "n()");
 ok(K.normCode(" 4a-1 x") === "4A1X" && K.normCode("abcdefghijklmnop").length === 10, "normCode");
 { const a = K.rng(42), b = K.rng(42); let same = true, inside = true; for (let i = 0; i < 1000; i++) { const u = a(), v = b(); if (u !== v) same = false; if (!(u >= 0 && u < 1)) inside = false; } ok(same && inside, "rng is deterministic and in [0, 1)"); }
 
+/* ---- how the engine reads a typed answer: a copy of parseNum in shared/course.js ---- */
+function parseNum(t) { var x = String(t == null ? "" : t).replace(/[−–]/g, "-").replace(/\s+/g, ""), one = /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/;
+  if (!x) return NaN; var q = x.split("/");
+  if (q.length === 2 && one.test(q[0]) && /^(\d+([.,]\d*)?|[.,]\d+)$/.test(q[1])) { var d = parseFloat(q[1].replace(",", ".")); return d ? parseFloat(q[0].replace(",", ".")) / d : NaN; }
+  return one.test(x) ? parseFloat(x.replace(",", ".")) : NaN; }
+ok(parseNum("101 101") === 101101 && parseNum(" 2304 ") === 2304 && isNaN(parseNum("12a")) && parseNum("−3") === -3, "parseNum: a numeral is read as its digits, spaces dropped");
+
 /* ---- well-formed HTML in both languages ---- */
 const BAD = [/NaN|undefined|Infinity|null|\[object/, /\+ −|− −|− \+|\+ \+/, /(^|[^0-9.])1<i>/, /(^|[^0-9.])0<i>/, /(^|[^(])--|\+-/, /<i><\/i>/];
-function wellFormed(h, where) {
+/* A numeral with its base: digits (one may be underlined, or the unknown digit k) and a subscript base (or the unknown
+   base n). In Chapter 2 each one is checked on its own (base 2 to 10, every digit below the base, no leading zero) and
+   then masked, because the rule against "1x" above is about coefficients, not about the numeral 1k3₅. */
+const NUMERAL = /((?:\d|<u>\d<\/u>|<i>k<\/i>)+)<sub>(\d+|<i>n<\/i>)<\/sub>/g;
+const BLOCK = new Set(["p", "div", "table", "tr", "td", "th", "ul", "ol", "li", "h5"]);   /* none of these may open inside a <p> */
+function wellFormed(h, where, ch) {
   ok(typeof h === "string" && h.length > 0, where + ": empty");
-  BAD.forEach((re) => ok(!re.test(h), where + ": matches " + re + " in " + h.slice(0, 160)));
+  let t = h;
+  if (ch === "t4b02") t = h.replace(NUMERAL, (all, ds, base) => {
+    const d = ds.replace(/<\/?u>/g, "").replace(/<i>k<\/i>/g, "k");
+    if (base !== "<i>n</i>") ok(+base >= 2 && +base <= 10 && [...d].every((c) => c === "k" || +c < +base) && !(d.length > 1 && d[0] === "0"), where + ": not a numeral of base " + base + ": " + all);
+    return "#";
+  });
+  BAD.forEach((re) => ok(!re.test(t), where + ": matches " + re + " in " + h.slice(0, 160)));
   const st = []; let m; const re = /<(\/?)([a-z0-9]+)[^>]*?(\/?)>/g;
-  while ((m = re.exec(h))) { if (m[3] === "/" || m[2] === "circle" || m[2] === "path" || m[2] === "br") continue; if (m[1]) { const t = st.pop(); if (t !== m[2]) { ok(false, where + ": </" + m[2] + "> closes <" + t + ">"); return; } } else st.push(m[2]); }
+  while ((m = re.exec(h))) { if (m[3] === "/" || m[2] === "circle" || m[2] === "path" || m[2] === "br") continue; if (m[1]) { const t2 = st.pop(); if (t2 !== m[2]) { ok(false, where + ": </" + m[2] + "> closes <" + t2 + ">"); return; } } else { if (BLOCK.has(m[2]) && st.indexOf("p") >= 0) { ok(false, where + ": <" + m[2] + "> inside <p>"); return; } st.push(m[2]); } }
   ok(st.length === 0, where + ": unclosed " + st.join(","));
   ok((h.match(/class="en"/g) || []).length === (h.match(/class="ms"/g) || []).length, where + ": en/ms spans differ");
 }
 
+/* ---- the oracles of Chapter 2: JavaScript's own conversions ---- */
+const valid = (s, b) => typeof s === "string" && /^\d+$/.test(s) && [...s].every((c) => +c < b) && parseInt(s, b).toString(b) === s;   /* parseInt alone stops at a bad digit */
+const inB = (v, b) => Number(v.toString(b));          /* the key of a numeral field: the digits of v in base b, read as a base-ten integer */
+const rdig = (s) => [...s].reverse().map(Number);      /* the digits from the right: the place b⁰ first */
+const dsum = (v, b) => [...v.toString(b)].reduce((a, c) => a + +c, 0);
+const STAT = {};
+function stat(k) { STAT[k] = (STAT[k] || 0) + 1; }
+
 /* ---- the mathematics of each key, from the parameters alone ---- */
 const MATH = {
-  b1(P) { const s = [0, 0, 0]; P.ord.forEach((t) => { s[t[1]] += t[0]; }); ok(P.a !== 0 && s[2] === P.a && s[1] === P.b && s[0] === P.c, "b1 terms"); ok(!(P.ord[0][1] === 2 && (P.ord.length < 3 || P.ord[1][1] === 1)), "b1 already in general form"); ok(P.ord.length >= 2, "b1 one term only"); },
-  b2(P) { const f = (x) => P.a * x * x + P.b * x + P.c; ok(f(P.x1) === P.v && f(P.x2) === P.v && P.x1 !== P.x2 && (P.x1 + P.x2) / 2 === P.h && near(-P.b / (2 * P.a), P.h), "b2 symmetric pair"); },
-  b3(P) { ok(P.a !== 0 && near(-P.b / (2 * P.a), P.h) && Number.isInteger(P.b) && Number.isInteger(2 * P.h), "b3 axis"); },
-  b4(P) { const f = (x) => x * x + P.b * x + P.c; ok(f(P.p) === 0 && f(P.q) === 0 && P.p !== P.q && P.p && P.q, "b4 roots"); },
-  b5(P) { const f = (x) => P.A * x * x + P.B * x + P.C; ok(near(f(P.k / P.m), 0) && f(P.q) === 0 && !near(P.k / P.m, P.q) && P.B !== 0 && P.C !== 0 && K.gcd(K.gcd(P.A, P.B), P.C) === 1 && !Number.isInteger(P.k / P.m), "b5 roots " + JSON.stringify(P)); },
-  b6(P) { const f = (x) => x * x + P.b * x + P.c; ok(f(P.p) === 0 && f(P.q) === 0 && P.p !== P.q, "b6 roots"); },
-  b7(P) { const f = (x) => P.a * x * x + P.b * x + P.c; ok(f(P.p) === 0 && f(P.q) === 0 && f(0) === P.c && f(P.h) === P.k && Number.isInteger(P.h) && P.p < P.q && Math.abs(P.k) <= 18, "b7 features " + JSON.stringify(P)); },
-  b8(P) {
-    if (P.v === 0) ok(P.w > 0 && P.d > 0 && P.w * (P.w + P.d) === P.A, "b8 rectangle");
-    else if (P.v === 1) { const h = (t) => -5 * t * t + P.u * t + P.h0; ok(h(P.T) === 0 && h(0) === P.h0 && P.T > 0 && P.u > 0 && h(-P.s) === 0, "b8 ball"); }
-    else ok(P.x > 0 && P.x % 2 === P.odd && P.x * (P.x + 2) === P.N, "b8 consecutive");
+  t4b01: {
+    b1(P) { const s = [0, 0, 0]; P.ord.forEach((t) => { s[t[1]] += t[0]; }); ok(P.a !== 0 && s[2] === P.a && s[1] === P.b && s[0] === P.c, "b1 terms"); ok(!(P.ord[0][1] === 2 && (P.ord.length < 3 || P.ord[1][1] === 1)), "b1 already in general form"); ok(P.ord.length >= 2, "b1 one term only"); },
+    b2(P) { const f = (x) => P.a * x * x + P.b * x + P.c; ok(f(P.x1) === P.v && f(P.x2) === P.v && P.x1 !== P.x2 && (P.x1 + P.x2) / 2 === P.h && near(-P.b / (2 * P.a), P.h), "b2 symmetric pair"); },
+    b3(P) { ok(P.a !== 0 && near(-P.b / (2 * P.a), P.h) && Number.isInteger(P.b) && Number.isInteger(2 * P.h), "b3 axis"); },
+    b4(P) { const f = (x) => x * x + P.b * x + P.c; ok(f(P.p) === 0 && f(P.q) === 0 && P.p !== P.q && P.p && P.q, "b4 roots"); },
+    b5(P) { const f = (x) => P.A * x * x + P.B * x + P.C; ok(near(f(P.k / P.m), 0) && f(P.q) === 0 && !near(P.k / P.m, P.q) && P.B !== 0 && P.C !== 0 && K.gcd(K.gcd(P.A, P.B), P.C) === 1 && !Number.isInteger(P.k / P.m), "b5 roots " + JSON.stringify(P)); },
+    b6(P) { const f = (x) => x * x + P.b * x + P.c; ok(f(P.p) === 0 && f(P.q) === 0 && P.p !== P.q, "b6 roots"); },
+    b7(P) { const f = (x) => P.a * x * x + P.b * x + P.c; ok(f(P.p) === 0 && f(P.q) === 0 && f(0) === P.c && f(P.h) === P.k && Number.isInteger(P.h) && P.p < P.q && Math.abs(P.k) <= 18, "b7 features " + JSON.stringify(P)); },
+    b8(P) {
+      if (P.v === 0) ok(P.w > 0 && P.d > 0 && P.w * (P.w + P.d) === P.A, "b8 rectangle");
+      else if (P.v === 1) { const h = (t) => -5 * t * t + P.u * t + P.h0; ok(h(P.T) === 0 && h(0) === P.h0 && P.T > 0 && P.u > 0 && h(-P.s) === 0, "b8 ball"); }
+      else ok(P.x > 0 && P.x % 2 === P.odd && P.x * (P.x + 2) === P.N, "b8 consecutive");
+    }
+  },
+  /* key(id): the key of a field; fd(id): the field; s: the spec (some checks read the question back) */
+  t4b02: {
+    b1(P, key, fd, s) {
+      const L = P.s.length, d = rdig(P.s)[P.u], m = s.text(P).match(/(\d*)<u>(\d)<\/u>(\d*)<sub>(\d)<\/sub>/);
+      ok(P.b >= 2 && P.b <= 9 && valid(P.s, P.b) && (P.b === 2 ? L >= 4 && L <= 7 : L >= 3 && L <= 5), "b1 numeral " + JSON.stringify(P));
+      ok(Number.isInteger(P.u) && P.u >= 1 && P.u < L && d > 0, "b1 the underlined digit is a 0 or the units " + JSON.stringify(P));
+      ok(key("pv") === P.b ** P.u && key("dv") === d * P.b ** P.u && key("val") === parseInt(P.s, P.b) && fd("val").base(P) === 10, "b1 keys " + JSON.stringify(P));
+      ok(m && m[1] + m[2] + m[3] === P.s && m[3].length === P.u && +m[4] === P.b, "b1 the question underlines another digit " + JSON.stringify(P));
+    },
+    b2(P, key, fd, s) {
+      const H = P.s.length - 1, r = rdig(P.s), e = (s.text(P).match(/<span class="en">Express <span class="mth">(.*?)<\/span>/) || [])[1] || "";
+      ok(P.b >= 2 && P.b <= 9 && valid(P.s, P.b) && H >= 2 && H <= 4, "b2 numeral " + JSON.stringify(P));
+      ok(r.slice(0, H).some((x) => x === 0) && r.slice(0, H).some((x) => x > 0), "b2 no missing place value, or a single term " + JSON.stringify(P));
+      /* read the expression back from the question, term by term: d × b^p, b^p, d × b, b, d */
+      let sum = 0; const pw = [];
+      e.split(" + ").forEach((t) => {
+        let m, d, p;
+        if ((m = t.match(/^(\d) × (\d)<sup>(\d)<\/sup>$/))) { d = +m[1]; p = +m[3]; ok(+m[2] === P.b, "b2 base of " + t); }
+        else if ((m = t.match(/^(\d)<sup>(\d)<\/sup>$/))) { d = 1; p = +m[2]; ok(+m[1] === P.b, "b2 base of " + t); }
+        else if ((m = t.match(/^(\d) × (\d)$/))) { d = +m[1]; p = 1; ok(+m[2] === P.b, "b2 base of " + t); }
+        else if (/^\d$/.test(t)) { if (+t === P.b) { d = 1; p = 1; } else { d = +t; p = 0; } }
+        else { ok(false, "b2 cannot read the term " + t + " of " + e); return; }
+        ok(d >= 1 && d < P.b && !(d === 1 && /^1 × /.test(t)), "b2 the digit of " + t); sum += d * P.b ** p; pw.push(p);
+      });
+      ok(sum === parseInt(P.s, P.b) && key("val") === sum && key("num") === inB(sum, P.b) && fd("num").base(P) === P.b && fd("val").base(P) === 10, "b2 keys " + JSON.stringify(P) + " " + e);
+      ok(Math.max(...pw) === H && new Set(pw).size === pw.length, "b2 powers " + e);
+      if (pw.join() !== pw.slice().sort((x, y) => y - x).join()) stat("b2 out of order");
+    },
+    b3(P, key, fd, s) {
+      ok(P.b >= 2 && P.b <= 9 && Number.isInteger(P.N) && P.N >= 20 && P.N <= (P.b === 2 ? 255 : 400) && P.N.toString(P.b).length >= 3, "b3 range " + JSON.stringify(P));
+      ok(key("num") === inB(P.N, P.b) && fd("num").base(P) === P.b, "b3 key " + JSON.stringify(P));
+      ok(s.text(P).includes(P.N + "<sub>10</sub>"), "b3 question");
+    },
+    b4(P, key, fd, s) {
+      const V = parseInt(P.s, P.m), pair = Math.min(P.m, P.n) + "-" + Math.max(P.m, P.n);
+      ok(P.m >= 2 && P.m <= 9 && P.n >= 2 && P.n <= 9 && P.m !== P.n && ["2-4", "2-8", "4-8", "3-9"].indexOf(pair) < 0, "b4 bases " + JSON.stringify(P));
+      ok(valid(P.s, P.m) && P.s.length >= 3 && V >= 20 && V <= 300 && V.toString(P.n).length >= 3, "b4 numeral " + JSON.stringify(P));
+      ok(key("ten") === V && fd("ten").base(P) === 10 && key("num") === inB(V, P.n) && fd("num").base(P) === P.n, "b4 keys " + JSON.stringify(P));
+      ok(s.text(P).includes(P.s + "<sub>" + P.m + "</sub>"), "b4 question");
+    },
+    b5(P, key, fd, s) {
+      const from = P.v === 0 ? 2 : 8, to = P.v === 0 ? 8 : 2, V = parseInt(P.s, from);
+      if (P.v === 0) { ok(valid(P.s, 2) && P.s.length >= 6 && P.s.length <= 10, "b5 binary " + P.s); stat("b5 binary"); if (P.s.length % 3) stat("b5 binary, padding for threes"); }
+      else ok(P.v === 1 && valid(P.s, 8) && P.s.length >= 2 && P.s.length <= 3, "b5 octal " + P.s);
+      ok(key("n1") === inB(V, to) && fd("n1").base(P) === to && key("n2") === inB(V, 4) && fd("n2").base(P) === 4, "b5 keys " + JSON.stringify(P));
+      ok(s.text(P).includes(P.s + "<sub>" + from + "</sub>"), "b5 question");
+    },
+    b6(P, key, fd, s) {
+      const b = P.b, lo = b === 2 ? 4 : 3, hi = b === 2 ? 6 : 4, [A, B, C, D] = [P.A, P.B, P.C, P.D].map((x) => parseInt(x, b));
+      ok(b >= 2 && b <= 9 && [P.A, P.B, P.C, P.D].every((x) => valid(x, b) && x.length >= lo && x.length <= hi), "b6 operands " + JSON.stringify(P));
+      ok(key("sum") === inB(A + B, b) && key("diff") === inB(C - D, b) && fd("sum").base(P) === b && fd("diff").base(P) === b, "b6 keys " + JSON.stringify(P));
+      ok(C > D && (C - D).toString(b).length >= 2, "b6 C > D, and the difference has two digits or more " + JSON.stringify(P));
+      /* regrouping really needed: a column total of b or more (each carry lowers the digit sum by b − 1),
+         a top digit less than the one below it (each borrow raises the digit sum of the difference by b − 1) */
+      const a = rdig(P.A), c = rdig(P.B), e = rdig(P.C), f = rdig(P.D);
+      ok(a.some((x, i) => x + (c[i] || 0) >= b) || c.some((x, i) => x + (a[i] || 0) >= b), "b6 the addition needs no regrouping " + JSON.stringify(P));
+      ok(dsum(A + B, b) < dsum(A, b) + dsum(B, b), "b6 the addition needs no regrouping (digit sums) " + JSON.stringify(P));
+      ok(f.some((x, i) => (e[i] || 0) < x), "b6 the subtraction needs no regrouping " + JSON.stringify(P));
+      ok(dsum(C - D, b) > dsum(C, b) - dsum(D, b), "b6 the subtraction needs no regrouping (digit sums) " + JSON.stringify(P));
+    },
+    b7(P, key, fd, s) {
+      const t = s.text(P);
+      stat("b7 variant " + P.v);
+      if (P.v === 1) {   /* one unknown digit k in the place b^p */
+        const b = P.b, L = P.s.length, V = parseInt(P.s, b), i = L - 1 - P.p, sols = [];
+        ok(b >= 3 && b <= 9 && valid(P.s, b) && L >= 3 && L <= 4 && P.p >= 0 && P.p < L && P.c >= 2 && P.c <= 9 && P.c !== b, "b7 unknown digit " + JSON.stringify(P));
+        for (let x = i === 0 ? 1 : 0; x < b; x++) if (parseInt(P.s.slice(0, i) + x + P.s.slice(i + 1), b) === V) sols.push(x);
+        ok(sols.length === 1 && key("unk") === sols[0], "b7 not exactly one digit k " + JSON.stringify(P) + " " + sols);
+        ok(key("second") === inB(V, P.c) && fd("second").base(P) === P.c && V.toString(P.c).length <= 12, "b7 second key " + JSON.stringify(P));
+        ok(t.includes(P.s.slice(0, i) + "<i>k</i>" + P.s.slice(i + 1) + "<sub>" + b + "</sub> = " + V + "<sub>10</sub>"), "b7 question " + JSON.stringify(P));
+      } else {           /* an unknown base n of a 3-digit numeral */
+        const V = parseInt(P.s, P.n), sols = [];
+        ok(P.v === 2 && P.n >= 4 && P.n <= 9 && P.s.length === 3 && valid(P.s, P.n) && [...P.s].every((c) => +c >= 1) && valid(P.t, P.n) && P.t.length >= 3 && P.t !== P.s, "b7 unknown base " + JSON.stringify(P));
+        for (let m = 2; m <= 36; m++) if (valid(P.s, m) && parseInt(P.s, m) === V) sols.push(m);
+        ok(sols.length === 1 && sols[0] === P.n && key("unk") === P.n, "b7 not exactly one base n " + JSON.stringify(P) + " " + sols);
+        ok(key("second") === parseInt(P.t, P.n) && fd("second").base(P) === 10, "b7 second key " + JSON.stringify(P));
+        ok(t.includes(P.s + "<sub><i>n</i></sub> = " + V + "<sub>10</sub>") && t.includes(P.t + "<sub><i>n</i></sub>"), "b7 question " + JSON.stringify(P));
+      }
+    },
+    b8(P, key, fd, s) {
+      const b = P.b, T = parseInt(P.s, b), T2 = T + P.N2, t = s.text(P);
+      ok(b >= 3 && b <= 9 && valid(P.s, b) && P.s.length === 4 && Number.isInteger(P.it) && P.it >= 0 && P.it <= 3, "b8 numeral " + JSON.stringify(P));
+      ok(P.N2 >= b + 1 && P.N2 <= b ** 3 && T2.toString(b).length === 4, "b8 the new total needs a fifth place " + JSON.stringify(P));
+      ok(key("num") === Number(P.s) && key("total") === T && key("newnum") === inB(T2, b) && fd("num").base(P) === b && fd("total").base(P) === 10 && fd("newnum").base(P) === b, "b8 keys " + JSON.stringify(P));
+      /* the counts in the question, in both languages, are the digits: cartons, boxes, packets, loose items */
+      const en = (t.match(/It has (.*?)\. Express/) || [])[1] || "", ms = (t.match(/ mempunyai (.*?)\. Ungkapkan/) || [])[1] || "";
+      const read = (x, and, none) => x.replace(" " + and + " ", ", ").split(", ").map((c) => c.indexOf(none + " ") === 0 ? "0" : c.split(" ")[0]).join("");
+      ok(read(en, "and", "no") === P.s && read(ms, "dan", "tiada") === P.s && t.includes(" " + P.N2 + " "), "b8 the question gives other counts " + JSON.stringify(P) + " " + en + " / " + ms);
+      const x = rdig(P.s), y = rdig(P.N2.toString(b)); let c = 0, run = 0, best = 0;
+      for (let i = 0; i < 4; i++) { c = (x[i] || 0) + (y[i] || 0) + c >= b ? 1 : 0; run = c ? run + 1 : 0; best = Math.max(best, run); }
+      if (best >= 2) stat("b8 chain of regrouping");
+    }
   }
 };
-const MINVAR = { b1: 2000, b2: 400, b3: 500, b4: 60, b5: 300, b6: 100, b7: 60, b8: 100 };
+const MINVAR = {
+  t4b01: { b1: 2000, b2: 400, b3: 500, b4: 60, b5: 300, b6: 100, b7: 60, b8: 100 },
+  t4b02: { b1: 2400, b2: 1900, b3: 1800, b4: 2600, b5: 1000, b6: 2900, b7: 2900, b8: 2900 }   /* reached with version 1, rounded down (b6: all 3000 differ) */
+};
 
 Object.keys(CH).forEach((ch) => {
   const G = CH[ch];
-  ok(G.chapter === ch && G.order.length === Object.keys(G.specs).length, ch + ": order lists every spec");
+  ok(G.chapter === ch && G.order.length === Object.keys(G.specs).length && G.version >= 1, ch + ": order lists every spec");
   G.order.forEach((id) => {
     const s = G.specs[id], seen = new Set(), where = ch + "." + id;
     ok(/^\d\.\d\.\d$/.test(s.sp) && s.tp >= 1 && s.tp <= 6 && s.marks > 0 && s.title.length === 2 && s.hints.length >= 2, where + ": meta");
+    if (ch === "t4b02") ok(s.hints.length === 3 && s.sp.indexOf("2.1.") === 0, where + ": three hints, SP 2.1.x");
     for (let seed = 1; seed <= SEEDS; seed++) {
       const P = s.gen(K.rng(seed)), again = s.gen(K.rng(seed));
       ok(JSON.stringify(P) === JSON.stringify(again), where + ": seed " + seed + " not deterministic");
       seen.add(JSON.stringify(P));
-      MATH[id](P);
-      wellFormed(s.text(P), where + " text #" + seed);
-      wellFormed(s.solution(P), where + " solution #" + seed);
-      s.hints.forEach((h, i) => wellFormed(h(P), where + " hint " + (i + 1) + " #" + seed));
+      const fd = (fid) => s.fields.filter((f) => f.id === fid)[0], key = (fid) => fd(fid).fn(P);
+      MATH[ch][id](P, key, fd, s);
+      const sol = s.solution(P);
+      wellFormed(s.text(P), where + " text #" + seed, ch);
+      wellFormed(sol, where + " solution #" + seed, ch);
+      s.hints.forEach((h, i) => wellFormed(h(P), where + " hint " + (i + 1) + " #" + seed, ch));
       s.fields.forEach((f) => {
         const v = f.fn(P), lab = typeof f.label === "function" ? f.label(P) : f.label;
         ok(Array.isArray(lab) && lab.length === 2 && lab[0] && lab[1], where + ": label of " + f.id);
         if (f.options) ok(f.options.some((o) => o[0] === v), where + ": key of " + f.id + " is not an option");
         else ok(typeof v === "number" && isFinite(v), where + ": key of " + f.id + " = " + v);
+        if (ch !== "t4b02") return;
+        /* Chapter 2: every field is exact, and a numeral field is typed as its digits */
+        ok(f.atol === 0 && f.rtol === 0 && Number.isSafeInteger(v) && v >= 0 && parseNum(String(v)) === v, where + ": field " + f.id + " (atol " + f.atol + ", rtol " + f.rtol + ", key " + v + ")");
+        lab.forEach((l, i) => wellFormed(l, where + " label " + i + " of " + f.id + " #" + seed, ch));
+        if (typeof f.base !== "function") return;
+        const b = f.base(P), str = String(v), sh = f.show(P);
+        ok(Number.isInteger(b) && b >= 2 && b <= 10 && valid(str, b) && v < 2 ** 53 && (b !== 2 || str.length <= 12), where + ": key " + str + " of " + f.id + " in base " + b);
+        ok(sh === str + "<sub>" + b + "</sub>", where + ": show of " + f.id + " is " + sh);
+        ok(lab[0].endsWith(", in base " + b) && lab[1].endsWith(", dalam asas " + b), where + ": the label of " + f.id + " does not name base " + b + ": " + lab);
+        ok(sol.indexOf(sh) >= 0, where + ": the solution of #" + seed + " never states " + sh);
       });
       (s.sets || []).forEach((g) => g.forEach((k) => ok(s.fields.some((f) => f.id === k), where + ": set names an unknown field " + k)));
     }
-    ok(seen.size >= MINVAR[id], where + ": only " + seen.size + " different questions in " + SEEDS + " seeds");
+    ok(seen.size >= MINVAR[ch][id], where + ": only " + seen.size + " different questions in " + SEEDS + " seeds");
     console.log(where.padEnd(10), "SP", s.sp, "TP" + s.tp, String(s.marks).padStart(2), "marks ·", String(seen.size).padStart(4), "different questions in", SEEDS, "seeds");
   });
 });
+
+/* ---- Chapter 2: the mix asked for by the build spec, over the 3000 seeds ---- */
+const share = (k, of) => (STAT[k] || 0) / (of || SEEDS);
+ok(share("b2 out of order") > 0.1 && share("b2 out of order") < 0.6, "b2: terms not in order in " + STAT["b2 out of order"] + " of " + SEEDS);
+ok(share("b5 binary, padding for threes", STAT["b5 binary"]) > 0.5 && share("b5 binary") > 0.3 && share("b5 binary") < 0.7, "b5: binary numerals needing zeros in front " + STAT["b5 binary, padding for threes"] + " of " + STAT["b5 binary"]);
+ok(share("b7 variant 1") > 0.3 && share("b7 variant 2") > 0.3, "b7: unknown digit " + STAT["b7 variant 1"] + ", unknown base " + STAT["b7 variant 2"]);
+ok(share("b8 chain of regrouping") > 0.3 && share("b8 chain of regrouping") < 0.95, "b8: a chain of regrouping in " + STAT["b8 chain of regrouping"] + " of " + SEEDS);
+console.log("t4b02 mix: terms out of order (b2)", STAT["b2 out of order"], "· binary needing zeros (b5)", STAT["b5 binary, padding for threes"] + "/" + STAT["b5 binary"],
+  "· unknown digit/base (b7)", STAT["b7 variant 1"] + "/" + STAT["b7 variant 2"], "· chains of regrouping (b8)", STAT["b8 chain of regrouping"]);
 
 /* ---- frozen: the numbers behind a class set code must not drift ---- */
 const FROZEN = {
   "4A1|t4b01|b4":{p:-6,q:3,b:3,c:-18},
   "KELAS4B|t4b01|b5":{m:2,k:-3,q:-5,A:2,B:13,C:15,form:2},
-  "SET7|t4b01|b8":{v:0,w:4,d:2,A:24,thing:1}
+  "SET7|t4b01|b8":{v:0,w:4,d:2,A:24,thing:1},
+  "4A1|t4b02|b3":{b:4,N:154},
+  "KELAS4B|t4b02|b6":{b:3,A:"1100",B:"202",C:"2000",D:"120"},
+  "SET7|t4b02|b8":{b:9,s:"6254",N2:179,it:0}
 };
 Object.keys(FROZEN).forEach((k) => { const [code, ch, id] = k.split("|"); const P = CH[ch].specs[id].gen(K.rng(K.seedFor(code, ch, id)));
   ok(JSON.stringify(P) === JSON.stringify(FROZEN[k]), "frozen set " + k + " changed: " + JSON.stringify(P)); });
