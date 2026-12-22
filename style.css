@@ -199,6 +199,8 @@ button.hh-cta { border: 0; cursor: pointer; font-weight: 700; text-align: left; 
 .sg.sg-ctx { font-weight: 700; border-color: var(--primary); }
 .arkib { display: grid; gap: 8px; }
 .arkib ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+/* GURU-AI chat log in the parent view (E2): one card per question, long words wrap on a phone */
+.glog p { margin: 6px 0 0; overflow-wrap: anywhere; }
 .file { display: inline-flex; align-items: center; gap: 8px; }
 .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .fhc { display: grid; gap: 6px; margin-bottom: 10px; padding: 10px; border-radius: 12px; background: var(--surface2); }
