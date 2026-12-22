@@ -231,9 +231,9 @@ each team's count. A team with no marks in a lesson keeps its last score. The pa
 ### P19 Cikgu and Tanya Cikgu offline (D3, D4, D5, D9)
 Proposal: how the avatar decisions are read, and one rule the author should decide.
 - Pictures (D3, D4): JEJAK's own, copied unchanged; Cikgu perempuan by default, lelaki by choice (Saya in Murid,
-  the set-up screen in Kelas; the choice survives "Padam semua data"). Fifteen of the twenty are shipped: the male
-  book ("HISTORY"), the male whiteboard (Sejarah monuments) and both card poses (the female card has a crescent and
-  star) are left out of a Math app. The male set therefore has no prayer pose: he waves at the session's start and
+  the set-up screen in Kelas; the choice survives "Padam semua data"). Fifteen of the twenty are shipped. Left out
+  of a Math app: both reading poses (the male book reads "HISTORY"; the female's ornate book can look like a mushaf),
+  the male whiteboard (Sejarah monuments) and both card poses (the female card has a crescent and star). The male set therefore has no prayer pose: he waves at the session's start and
   claps at the day's end.
 - Murid (D9): Cikgu points to today's work on Utama (claps when the chapter is done); a face beside feedback
   (thumbs up when right, thinking when wrong or on a misconception); "Bismillah. Jom mula." with the doa pose at

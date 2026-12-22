@@ -4,9 +4,9 @@
  * cikgu: the Cikgu character of JEJAK Sejarah in both players (the author's decisions D3, D4 and D9 of
  * 21 Dec 2026). The pictures are the author's own, cut for JEJAK from his two character sheets and copied here
  * unchanged (img/cikgu-*.webp, 360 px tall). Female by default, male by choice; JEJAK's poses until the author
- * supplies Math poses (D4). Only poses that suit a Math app are shipped: the male book ("HISTORY"), the male
- * whiteboard (Sejarah monuments) and both card poses are left out, so the male set has no prayer pose and the caller
- * names a stand-in (CK.pose). Kelas, on the projector, uses CK.NEUTRAL only (D9).
+ * supplies Math poses (D4). Only poses that suit a Math app are shipped: both reading poses (a "HISTORY" book, and
+ * an ornate book that can look like a mushaf), the male whiteboard (Sejarah monuments) and both card poses are left
+ * out, so the male set has no prayer pose and the caller names a stand-in (CK.pose). Kelas, on the projector, uses CK.NEUTRAL only (D9).
  */
 (function (root) {
   'use strict';

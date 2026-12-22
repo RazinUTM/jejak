@@ -101,8 +101,8 @@ badge field.
 
 Cikgu (the author's decisions D3, D4 and D9 of 21 Dec 2026): the character of JEJAK Sejarah, female by default and
 male by choice (Saya in Murid, the set-up screen in Kelas), in JEJAK's own pictures until Math poses exist (D4).
-Fifteen of JEJAK's twenty pictures are used. The male book ("HISTORY"), the male whiteboard with Sejarah
-monuments and both card poses are left out, so the male set has no prayer pose and waves or claps in its place.
+Fifteen of JEJAK's twenty pictures are used. Both reading poses (a "HISTORY" book, and an ornate book that can
+look like a mushaf), the male whiteboard with Sejarah monuments and both card poses are left out, so the male set has no prayer pose and waves or claps in its place.
 Murid: Cikgu points to today's work on Utama and claps once the chapter is done; a thumbs-up face beside a right
 answer and a thinking face beside a wrong one or a misconception; at the day's first session "Bismillah. Jom
 mula." (Malay only, the doa pose); at Rehat she claps ("Syabas!"), or, when the day's work is done, the doa pose

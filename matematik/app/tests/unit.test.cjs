@@ -543,7 +543,7 @@ eq(lessons, 6, 'six Kelas lessons (k3 and k4 split in two)');
     ok(b && b.length < 40000, f + ': under 40 KB (' + (b && b.length) + ')');
   });
   ok(!CK.has('doa', 'l') && CK.pose('doa', 'l', 'tepuk') === 'tepuk' && CK.pose('doa', 'p', 'tepuk') === 'doa', 'the male set has no prayer pose; the caller\'s stand-in is used');
-  ok(['baca', 'kad'].every((x) => !CK.has(x, 'p') && !CK.has(x, 'l')), 'the book and card poses (History book, crescent card, Sejarah whiteboard) are not shipped');
+  ok(['baca', 'kad'].every((x) => !CK.has(x, 'p') && !CK.has(x, 'l')), 'the reading and card poses (History book, ornate book, crescent card) are not shipped');
   eq(CK.set('x'), 'p', 'an unknown choice falls back to Cikgu perempuan (D3)');
   ok(CK.NEUTRAL.every((x) => CK.has(x, 'p') && CK.has(x, 'l')) && CK.NEUTRAL.indexOf('doa') < 0 && CK.NEUTRAL.indexOf('phone') < 0, 'Kelas poses (D9): in both sets, never the prayer pose');
   ok(/ alt="" /.test(CK.img('satu', 'p')) && /aria-hidden="true"/.test(CK.face('satu', 'p')), 'the pictures are decorative: empty alt, faces hidden from screen readers');
