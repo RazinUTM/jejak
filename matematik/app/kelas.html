@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT
+     Copyright (c) 2026 Ahmad Razin Zainal Abidin
+     JEJAK Matematik SPM: Kelas (projector) player. Pilot Tingkatan 4 Bab 1. -->
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEJAK Matematik SPM · Mod Kelas</title>
+<meta name="description" content="Mod Kelas untuk guru: satu kad sebagai pelajaran 40 minit di projektor.">
+<meta name="theme-color" content="#0F766E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+  (function () { try { var p = JSON.parse(localStorage.getItem('mspm.kelas.prefs') || '{}'), h = document.documentElement;
+    h.dataset.theme = p.theme === 'dark' || p.theme === 'light' ? p.theme : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); if (p.lang === 'en') h.lang = 'en'; if (+p.font) h.style.setProperty('--font-scale', String(+p.font)); } catch (e) { /* storage blocked */ } })();
+</script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/kelas.css">
+</head>
+<body class="kelas">
+<div id="app" class="kl"></div>
+<div id="modal" class="modal" hidden><div id="sheet" class="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Aplikasi ini memerlukan JavaScript. This app needs JavaScript.</p></noscript>
+<script src="content/lib/mathlib.js"></script>
+<script src="content/lib/familylib.js"></script>
+<script src="content/prereq/families.js"></script>
+<script src="content/t4-b01/families.js"></script>
+<script src="content/packs.js"></script>
+<script src="js/lib/engine.js"></script>
+<script src="js/core/tex.js"></script>
+<script src="js/core/fig.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/items.js"></script>
+<script src="js/core/widgets.js"></script>
+<script src="js/core/lesson.js"></script>
+<script src="js/core/cikgu.js"></script>
+<script src="js/core/explorer.js"></script>
+<script src="js/kelas.js"></script>
+</body>
+</html>

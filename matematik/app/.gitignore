@@ -1,0 +1,18 @@
+# JEJAK Matematik SPM players
+
+# Playwright, installed by npm for the browser tests only
+node_modules/
+
+# Test output and editor files
+shots/
+test-results/
+.DS_Store
+*.swp
+
+# Reference material that must never be committed: the textbooks and examination papers are
+# (c) Kementerian Pendidikan Malaysia / Lembaga Peperiksaan and are used for scope and sequence only.
+ref/
+rujukan/
+textbooks/
+buku-teks/
+*.pdf

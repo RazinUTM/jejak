@@ -1,8 +1,9 @@
 # JEJAK · SPM Sejarah web app (MVP)
 
-> This repository also holds **JEJAK Matematik** (KSSM Mathematics, Form 4 and Form 5) in [`matematik/`](matematik/README.md):
-> a separate set of static pages with its own build, records and licence files. It shares no code with the Sejarah app;
-> the service worker below leaves every request under `matematik/` alone.
+> This repository also holds **JEJAK Matematik SPM** (KSSM Mathematics) in [`matematik/`](matematik/README.md): the Kelas
+> (projector) and Murid (phone) players of the Form 4 Chapter 1 pilot, in `matematik/app/`, with their own build,
+> records, licence files and service worker. They share no code with the Sejarah app. The service worker below leaves
+> every request under `matematik/` alone and deletes only its own `jejak-…` caches, so the players' `mspm-…` caches stay.
 
 Build of *JEJAK design proposal v1.0* (MVP scope, Section 8.3). Static, local-first PWA: no backend, no account, no analytics.
 State and images live in IndexedDB on the device; data leaves only through the manual backup file.
