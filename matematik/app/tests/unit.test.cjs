@@ -21,6 +21,9 @@
  *      text in Chrome)
  *  10. badges (P18): the 13 rules, earned once with the record's date and kept when a skill falls back, the order an
  *      always-right pupil meets them (Asas sedia only during card 3), and the "next" badges
+ *  11. Cikgu and Tanya offline (D3-D9): the pictures shipped (webp, 360 px tall, the widths the markup states), the
+ *      neutral list for Kelas, the stand-in for the missing male prayer pose; what Tanya may show for every skill and
+ *      family (the card's notes, the family's rules and slips, terms), and typed questions in both languages
  * Usage: node tests/unit.test.cjs   (N=200 by default: seeds per family and rung for the rendering sweep)
  */
 'use strict';
@@ -30,8 +33,8 @@ const C = (p) => require(path.join(__dirname, '..', p));
 C('content/lib/mathlib.js'); C('content/lib/familylib.js'); C('content/prereq/families.js'); C('content/t4-b01/families.js'); C('content/packs.js');
 global.JE = C('js/lib/engine.js');
 C('js/core/tex.js'); C('js/core/fig.js'); C('js/core/ui.js'); C('js/core/items.js'); C('js/core/ladder.js'); C('js/core/session.js'); C('js/core/lesson.js');
-C('js/core/badges.js');
-const { F, TX, FG, CT, LD, SS, LS, JE, UI, BG } = global;
+C('js/core/badges.js'); C('js/core/cikgu.js'); C('js/core/tanya.js');
+const { F, TX, FG, CT, LD, SS, LS, JE, UI, BG, CK, TQ } = global;
 const N = +process.env.N || 200;
 let checks = 0, fails = 0;
 const failKinds = {};
@@ -517,6 +520,58 @@ eq(lessons, 6, 'six Kelas lessons (k3 and k4 split in two)');
   eq(BG.next(S, 2, null), ['silap', 'ingat'], 'every card secured, none left to learn: the two event badges come next');
   S.badges.silap = T0; S.badges.ingat = T0; eq(BG.next(S, 2, null), [mas(0), mas(1)], 'then the Mahir badges, card by card'); delete S.badges.silap; delete S.badges.ingat;
   ok(BG.next(S, 13).every((id) => !BG.has(S, id)) && BG.next(S, 13).length === 13 - Object.keys(S.badges).length, '"next" lists only badges not held');
+})();
+
+/* ---------- 11. Cikgu and Tanya Cikgu offline (D3-D9) ---------- */
+(function () {
+  const fs = require('fs');
+  /* the size a webp file states: VP8X canvas, VP8 (lossy) frame or VP8L (lossless) header */
+  function webpSize(b) {
+    if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+    return null;
+  }
+  const files = CK.files();
+  eq(files.length, 15, 'Cikgu: 8 female and 7 male poses shipped');
+  files.forEach((f) => {
+    const abs = path.join(__dirname, '..', f), b = fs.existsSync(abs) ? fs.readFileSync(abs) : null, sz = b && webpSize(b);
+    const m = /cikgu-(l-)?(\w+)\.webp$/.exec(f), set = m[1] ? 'l' : 'p', html = CK.img(m[2], set);
+    ok(!!sz && sz[1] === 360 && html.indexOf('width="' + sz[0] + '" height="360"') >= 0, f + ': a webp 360 px tall whose width the markup states (' + JSON.stringify(sz) + ')');
+    ok(b && b.length < 40000, f + ': under 40 KB (' + (b && b.length) + ')');
+  });
+  ok(!CK.has('doa', 'l') && CK.pose('doa', 'l', 'tepuk') === 'tepuk' && CK.pose('doa', 'p', 'tepuk') === 'doa', 'the male set has no prayer pose; the caller\'s stand-in is used');
+  ok(['baca', 'kad'].every((x) => !CK.has(x, 'p') && !CK.has(x, 'l')), 'the reading and card poses (History book, ornate book, crescent card) are not shipped');
+  eq(CK.set('x'), 'p', 'an unknown choice falls back to Cikgu perempuan (D3)');
+  ok(CK.NEUTRAL.every((x) => CK.has(x, 'p') && CK.has(x, 'l')) && CK.NEUTRAL.indexOf('doa') < 0 && CK.NEUTRAL.indexOf('phone') < 0, 'Kelas poses (D9): in both sets, never the prayer pose');
+  ok(/ alt="" /.test(CK.img('satu', 'p')) && /aria-hidden="true"/.test(CK.face('satu', 'p')), 'the pictures are decorative: empty alt, faces hidden from screen readers');
+  ok(CK.img('doa', 'l').indexOf('cikgu-l-satu.webp') >= 0, 'a pose the set lacks never asks for a missing file');
+  /* Tanya: what it may show */
+  const ix = TQ.index(), by = (k) => ix.filter((e) => e.kind === k).length;
+  const nNotes = CT.chapter.cards.reduce((a, c) => a + CT.cards[c.id].kenal.length, 0);
+  ok(by('note') === nNotes && by('rule') === CT.chapter.principles.length && by('slip') === Object.keys(CT.mis).length && by('word') === CT.chapter.glossary.length,
+    'Tanya index: every note, rule, slip and term (' + [by('note'), by('rule'), by('slip'), by('word')].join('/') + ')');
+  Object.keys(CT.skills).forEach((sid) => {
+    const sk = CT.skills[sid];
+    sk.families.forEach((fid) => {
+      const c = TQ.context(sid, fid), ch = TQ.chips(c), fm = F.familyMis(fid).filter((id) => CT.mis[id]);
+      ok(c.notes.every((e) => e.cid === sk.card) && c.notes.length === (sk.card ? CT.cards[sk.card].kenal.length : 0), fid + ': the notes of its own card only');
+      ok(c.rules.every((e) => e.fids.indexOf(fid) >= 0) && c.rules.length === CT.chapter.principles.filter((x) => x.used_by.indexOf(fid) >= 0).length, fid + ': the rules the family uses');
+      eq(c.slips.map((e) => e.id).sort(), fm.slice().sort(), fid + ': the family\'s known slips');
+      ok(ch.length >= 1 && ch.length <= 3 && ch.every((x) => x.list.length >= 1 && x.list.length <= 4 || x.key === 'notes'), fid + ': one to three ready questions (' + ch.map((x) => x.key).join(',') + ')');
+      ok(c.slips.every((e) => !/[3-9]|\d\d/.test(ML.textOf(e.fb.ms) + ML.textOf(e.fb.en))), fid + ': slip feedback carries no item numbers');
+    });
+  });
+  const c8 = TQ.context('t4b01.s07', 't4b01.f07');
+  const top = (q) => (TQ.search(q, c8)[0] || {}).id;
+  eq(top('apa itu punca'), 't4b01.k3#1', 'typed "apa itu punca": the note on roots first');
+  eq(top('what is a root'), 't4b01.k3#1', 'the same question in English finds the same note');
+  ok(TQ.search('pemfaktoran', c8).length >= 1 && TQ.search('faktor', c8).length >= 1, 'a word inside a longer one counts (faktor, pemfaktoran)');
+  eq(TQ.search('kenapa jawapan saya salah', c8).length + TQ.search('apa itu', c8).length + TQ.search('qwzx plorf', c8).length, 0, 'common words alone or unknown words find nothing (Cikgu then says so)');
+  ok(TQ.search('paksi simetri', c8, 3).length === 3 && TQ.search('paksi simetri', c8, 3)[0].kind !== 'slip', 'at most three answers, a note or a term before a slip');
+  eq(TQ.words('Pintasan-x $x^{2} + bx$ \\frac yang dan Pemfaktoran'), ['pintasanx', 'pemfaktoran'], 'words: maths and common words out, hyphenated terms kept whole');
 })();
 
 console.log((fails ? 'FAILED ' : 'ok ') + checks + ' checks, ' + fails + ' failures (N=' + N + ')');

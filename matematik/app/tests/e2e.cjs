@@ -16,6 +16,10 @@
  *   5. Cetak: the printed worksheet, Paper 2 item, exit slips and key are the projector's items for the set code
  *   6. Settings buttons (rz-settings-buttons checks) on both players, light and dark, BM and EN
  *   7. Blocked storage, small and large screens, graph labels measured with the real fonts, service worker offline
+ *   8. Cikgu and Tanya Cikgu offline (decisions D3-D9): the default and the choice in Saya, the poses on Utama, in
+ *      feedback, at the session's start and at Rehat; Tanya in a task (notes, rules, slips, terms, a typed question),
+ *      closed until the answer in one-try work, counted as help before a first attempt (P19), the same for any
+ *      numbers of the item; English without the Malay greetings; the Kelas poses are checked inside 4
  * Badges (P18) are checked inside 1-4: the order an always-right pupil earns them, Rehat and Saya, Ingat semula on
  * day 2, badges kept when a skill falls back, Belajar dari silap only for the similar item after a known
  * misconception, and the Kelas team record counted per team
@@ -136,6 +140,8 @@ async function murid() {
   ok(st.pre === st.preTotal && st.preTotal === 8, 'all 8 prerequisites checked (' + st.pre + '/' + st.preTotal + ')');
   ok(st.runSecured === 13, 'Rehat lists 13 skills secured this session (' + st.runSecured + ')');
   ok(!st.more, 'no "5 minit lagi" once the chapter is done');
+  const rk = await p.page.evaluate(() => { const i = document.querySelector('#run-main .rehat-ck'), y = document.querySelector('#run-main .ck-say'); return { src: i && i.getAttribute('src'), say: y && y.textContent }; });
+  ok(rk.src === 'img/cikgu-doa.webp' && rk.say === 'Alhamdulillah.', 'the day\'s work done: Rehat shows Cikgu in the doa pose with "Alhamdulillah." (D9, Murid only) (' + JSON.stringify(rk) + ')');
   ok(!st.xpOn && !st.xp, 'XP is off by default and nothing is counted');
   ok(st.seen.leak === 0, 'no open step shows its working before the attempt (' + st.seen.leak + ')');
   ok(st.seen.gloss > 0, 'glossary terms can be tapped on question screens (' + st.seen.gloss + ')');
@@ -397,7 +403,8 @@ function probe() {
     key4: s.it && s.it.options ? s.it.options.findIndex((o) => o.correct) : -1, unfinished: s.v && s.v.steps ? s.v.steps.length : 0,
     whyStep: q('.step.why'), whySay: q('.step.why .st-say'), whyOpts: q('.step.why .k-why .k-opt'), whyRight: q('.k-why .right'),
     nparts: s.it && s.it.parts ? s.it.parts.length : 0, partsOn: q('.k-part'), partsDone: q('.k-part-done'), confirm: q('.k-right .k-fb'), schemeR: q('.k-right .k-steps .step'),
-    exam: q('.k-ask.exam .bi-en') };
+    exam: q('.k-ask.exam .bi-en'), ck: [...st.querySelectorAll('img.cikgu')].map((i) => i.getAttribute('src')), seg: s.type === 'seg' ? K.segs[K.si].seg.seg : null,
+    relig: /Bismillah|Alhamdulillah|Assalamualaikum/i.test(document.body.innerText) };
 }
 /* an answer, or the working that gives it, must not be on the projector before the teacher reveals it */
 function leak(i) {
@@ -426,6 +433,9 @@ async function kelas() {
   await p.page.dispatchEvent('#k-size', 'change');
   const set = await p.page.evaluate(() => ({ size: KL.store().size, code: KL.store().code, teams: document.querySelector('.kl-opts').innerText }));
   ok(set.size === SIZE && set.code === CODE && /8 pasukan/.test(set.teams), 'class size 30 gives 8 teams of four, set code kept (' + JSON.stringify(set) + ')');
+  const ckOpts = await p.page.evaluate(() => [...document.querySelectorAll('.kl-opts .cpk')].map((b) => b.dataset.ck + ':' + b.getAttribute('aria-checked')).join());
+  ok(ckOpts === 'p:true,l:false' && (await p.page.evaluate(() => KL.store().cikgu)) === 'p', 'set-up: Cikgu perempuan by default, lelaki to choose (' + ckOpts + ')');
+  const SEGP = { ulang: 'fikir', ajar: 'tunjuk', latih: 'tulis', semak: 'satu' };
   let carried = null, prevTeam = false, li = 0; const recs = [];
   for (const [cid, lesson] of LESSONS) {
     li++;
@@ -434,11 +444,22 @@ async function kelas() {
     const plan = await p.page.evaluate(() => [...document.querySelectorAll('.kl-plan tr')].map((r) => r.textContent));
     ok(plan.length === 4 && /Ulang/.test(plan[0]) && /Semak/.test(plan[3]), what + ': plan table shows the four segments (' + plan.length + ' rows)');
     if (carried) ok(plan[0].includes('tiket keluar lepas'), what + ': plan shows the skill carried from the last exit ticket');
+    /* lessons 4-6 with Cikgu lelaki, chosen on the set-up screen; the code and class size stay */
+    const ckSet = li >= 4 ? 'l' : 'p';
+    if (li === 4) {
+      await p.page.click('.kl-opts .cpk[data-ck="l"]');
+      const kept = await p.page.evaluate(() => ({ ck: KL.store().cikgu, code: KL.store().code, size: KL.store().size, on: document.querySelector('.cpk[data-ck="l"]').getAttribute('aria-checked') }));
+      ok(kept.ck === 'l' && kept.on === 'true' && kept.code === CODE && kept.size === SIZE, 'set-up: Cikgu lelaki chosen, code and class size kept (' + JSON.stringify(kept) + ')');
+    }
     await p.page.click('[data-k="start"]');
-    const seen = {}, bad = [], small = [], over = [], overR = [], fitted = [], did = {}, badWhy = [], badPart = [];
+    const seen = {}, bad = [], small = [], over = [], overR = [], fitted = [], did = {}, badWhy = [], badPart = [], ckBad = [];
     let n = 0, teamItems = 0, carryShown = null, whys = 0, partScreens = 0, examK2 = 0, whyTally = null;
     for (; n < 700; n++) {
       const info = await p.page.evaluate(probe);
+      /* Cikgu (D9): one neutral pose on the segment and end screens, none on the item screens, no religious phrase */
+      const want = info.type === 'seg' ? SEGP[info.seg] : info.type === 'end' ? 'tepuk' : null, pre = ckSet === 'l' ? 'img/cikgu-l-' : 'img/cikgu-';
+      if (want ? info.ck.length !== 1 || info.ck[0] !== pre + want + '.webp' : info.ck.length) ckBad.push(info.key + ' ' + info.type + ': ' + info.ck.join(','));
+      if (info.ck.some((x) => !/^img\/cikgu-(l-)?(tunjuk|fikir|tulis|satu|tepuk|bagus)\.webp$/.test(x)) || info.relig) ckBad.push(info.key + ' ' + info.type + ': not neutral');
       if (info.rv === 0) {
         seen[info.type] = (seen[info.type] || 0) + 1;
         const l = leak(info); if (l) bad.push(info.key + ' ' + info.type + ': ' + l);
@@ -518,6 +539,7 @@ async function kelas() {
     ok(small.length === 0, what + ': main text under 28 px ' + small.slice(0, 5).join(' '));
     ok(over.length === 0, what + ': stage scrolls before any reveal ' + over.slice(0, 5).join(' '));
     ok(seen.seg === 4, what + ': four segment screens (' + seen.seg + ')');
+    ok(ckBad.length === 0, what + ': Cikgu ' + (ckSet === 'l' ? 'lelaki' : 'perempuan') + ' on the segment and end screens only, neutral poses (' + ckBad.slice(0, 4).join('; ') + ')');
     ok(whys > 0 && badWhy.length === 0, what + ': "Kenapa?" on the marked worked example, say and right reason held to the next reveal (' + whys + ' screens' + (badWhy.length ? ', bad ' + badWhy.join(' ') : '') + ')');
     if (whyTally !== null && li === 1) ok(whyTally === 3, what + ': Kira Kelas counts the three reasons (' + whyTally + ' rows)');
     if (partScreens) ok(badPart.length === 0, what + ': Paper 2 parts open one at a time, each result revealed before the next part (' + partScreens + ' reveals' + (badPart.length ? ', bad ' + badPart.join(' ') : '') + ')');
@@ -602,7 +624,7 @@ async function kelas() {
   const keys = await p.page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; });
   ok(Object.keys(keys).sort().join(',') === 'mspm.kelas.v1', 'Kelas stores one key (' + Object.keys(keys).join(',') + ')');
   const kv = JSON.parse(keys['mspm.kelas.v1'] || '{}');
-  ok(Object.keys(kv).sort().join(',') === 'carry,cid,code,last,lesson,log,place,size,teamOn,teamPrev,teamRec', 'Kelas store holds only class settings and counts (' + Object.keys(kv).sort().join(',') + ')');
+  ok(Object.keys(kv).sort().join(',') === 'carry,cid,cikgu,code,last,lesson,log,place,size,teamOn,teamPrev,teamRec', 'Kelas store holds only class settings and counts (' + Object.keys(kv).sort().join(',') + ')');
   ok(recs.some((n) => n > 1), 'over six lessons some team beats its own record more than once (' + recs.map((n) => n || 0).join(',') + ')');
   clean(p, 'kelas');
   await p.ctx.close();
@@ -854,6 +876,137 @@ async function robust() {
   await p.ctx.close();
 }
 
+/* 8. Cikgu (D3, D4, D9) and Tanya Cikgu offline (D5) */
+async function cikgu() {
+  head('8. Cikgu and Tanya Cikgu (offline)');
+  const p = await open('index.html', { time: T0 }), pg = p.page;
+  const loaded = () => pg.waitForFunction(() => [...document.querySelectorAll('img.cikgu')].every((i) => i.complete));
+  const srcs = (sel) => pg.evaluate((q) => [...document.querySelectorAll(q)].map((i) => i.getAttribute('src') + (i.complete && i.naturalWidth > 0 ? '' : ' (not loaded)')), sel);
+  await loaded();
+  ok((await srcs('#main .hero .cikgu')).join() === 'img/cikgu-tunjuk.webp', 'Utama: Cikgu perempuan, the default, points to today\'s work (' + (await srcs('#main .hero .cikgu')).join() + ')');
+  const hh = await pg.evaluate(() => {
+    const hero = document.querySelector('#main .hero'), ck = hero.querySelector('.cikgu'), a = hero.getBoundingClientRect().height;
+    ck.style.display = 'none'; const b = hero.getBoundingClientRect().height; ck.style.display = '';
+    const r = ck.getBoundingClientRect(), t = hero.querySelector('.hero-txt').getBoundingClientRect();
+    return { a: Math.round(a), b: Math.round(b), overlap: r.left < t.right - 1 };
+  });
+  ok(hh.a - hh.b <= 24 && !hh.overlap, 'Utama: Cikgu beside the text, the hero ' + hh.a + ' px tall (' + hh.b + ' px without her)');
+  await shot(pg, 'ck-utama');
+  await pg.click('#main [data-teka-i="0"]');
+  const tk = await pg.evaluate(() => { const b = document.querySelector('[data-teka]'), i = b.querySelector('.teka-out .fb-ck .cikgu'); return { src: i && i.getAttribute('src'), right: CT.cards[b.dataset.teka].hook.ans === 0 }; });
+  ok(tk.src === 'img/cikgu-' + (tk.right ? 'bagus' : 'fikir') + '.webp', 'Teka dulu: thumbs up when right, thinking when not (' + tk.src + ')');
+  /* Saya: the choice, kept on the phone and through "Padam semua data" */
+  await tab(pg, 'saya');
+  const radios = () => pg.evaluate(() => [...document.querySelectorAll('#main .cpk')].map((b) => b.dataset.ck + ':' + b.getAttribute('aria-checked') + ':' + b.getAttribute('role')).join());
+  ok((await radios()) === 'p:true:radio,l:false:radio', 'Saya: two Cikgu to choose, perempuan by default (' + (await radios()) + ')');
+  await pg.click('#main .cpk[data-ck="l"]');
+  const after = await pg.evaluate(() => ({ s: MU.state().cikgu, f: document.activeElement && document.activeElement.dataset.ck }));
+  ok((await radios()) === 'p:false:radio,l:true:radio' && after.s === 'l' && after.f === 'l', 'Saya: Cikgu lelaki chosen, focus stays on the choice (' + JSON.stringify(after) + ')');
+  await pg.reload(); await tab(pg, 'utama'); await loaded();
+  ok((await srcs('#main .hero .cikgu')).join() === 'img/cikgu-l-tunjuk.webp', 'the choice survives a reload (' + (await srcs('#main .hero .cikgu')).join() + ')');
+  await tab(pg, 'saya');
+  await pg.click('#main [data-go="reset"]'); await pg.click('#sheet [data-reset]');
+  ok((await pg.evaluate(() => MU.state().cikgu)) === 'l', '"Padam semua data" clears the progress, not the Cikgu chosen');
+  /* the day's first session opens with "Bismillah" (BM, D9); the male set has no prayer pose, so he waves */
+  await tab(pg, 'utama');
+  await pg.evaluate(() => { document.getElementById('toast').innerHTML = ''; });
+  await pg.click('[data-go="start"]');
+  const t1 = await pg.evaluate(() => document.getElementById('toast').innerHTML);
+  ok(/Bismillah/.test(t1) && /img\/cikgu-l-satu\.webp/.test(t1), 'first session of the day: "Bismillah", Cikgu lelaki waving (' + t1.replace(/<[^>]+>/g, ' ').trim().slice(0, 60) + ')');
+  await pg.click('.run-x'); await pg.click('#run-main [data-act="stop"]');
+  await pg.evaluate(() => { document.getElementById('toast').innerHTML = ''; });
+  await pg.click('[data-go="start"]');
+  ok(!/Bismillah/.test(await pg.evaluate(() => document.getElementById('toast').innerHTML)), 'a second session the same day starts without it');
+  await pg.click('.run-x'); await pg.click('#run-main [data-act="stop"]');
+  /* Tanya in a task, female set again */
+  await tab(pg, 'saya'); await pg.click('#main .cpk[data-ck="p"]');
+  await auto(pg);
+  const F8 = { kind: 'biasa', sid: 't4b01.s08', fid: 't4b01.f08a', rung: 'R2', mode: 'practice' };
+  await pg.evaluate((a) => MU.play([Object.assign({ seed: 21 }, a), Object.assign({ seed: 22 }, a)]), F8);
+  await loaded();
+  const pill = () => pg.evaluate(() => { const b = document.querySelector('.tq-pill'); return { shown: !b.hidden, locked: b.classList.contains('locked'), text: b.textContent.trim(), label: b.getAttribute('aria-label'), face: b.querySelector('.cikgu').getAttribute('src'), h: Math.round(b.getBoundingClientRect().height) }; });
+  let pl = await pill();
+  ok(pl.shown && !pl.locked && pl.text === 'Tanya' && pl.face === 'img/cikgu-phone.webp' && pl.h >= 44, 'Tanya button in the task, Cikgu with the phone, 44 px (' + JSON.stringify(pl) + ')');
+  await noHScroll(pg, 'runner with the Tanya button');
+  await pg.click('.tq-pill');
+  const sh = await pg.evaluate(() => { const s = document.getElementById('sheet'); return { title: s.querySelector('#sheet-title').textContent, off: (s.querySelector('.tq-off') || {}).textContent, from: (s.querySelector('.tq-from') || {}).textContent,
+    hello: (s.querySelector('.tq-say .bubble') || {}).textContent, chips: s.querySelectorAll('.tq-chip').length, input: !!s.querySelector('#tq-q'), note: (s.querySelector('.tq-note') || {}).textContent, modal: !document.getElementById('modal').hidden }; });
+  ok(sh.modal && sh.title === 'Tanya Cikgu' && sh.off === 'Luar talian' && /Aras Biasa/.test(sh.from), 'Tanya Cikgu opens: "Luar talian", where the pupil came from (' + sh.from + ')');
+  ok(/^Assalamualaikum\./.test(sh.hello) && /bukan beri jawapan/.test(sh.hello), 'the greeting of the mockup (BM)');
+  ok(sh.chips === 3 && sh.input && /belum diaktifkan/.test(sh.note) && /tidak disimpan atau dihantar/.test(sh.note), 'three ready questions, a box to type, and the note that Cikgu online is off and nothing typed is kept or sent');
+  await shot(pg, 'ck-tanya');
+  const chipsText = async () => {
+    const n = await pg.evaluate(() => document.querySelectorAll('#sheet .tq-chip').length);
+    for (let i = 0; i < n; i++) await pg.click('#sheet .tq-chip[data-tq="' + i + '"]');
+    return pg.evaluate(() => ({ text: document.querySelector('#sheet .tq-log').innerText, kinds: [...document.querySelectorAll('#sheet .tq-log .tq-tag')].map((x) => x.textContent) }));
+  };
+  const A = await chipsText();
+  ok(A.kinds.includes('Nota') && A.kinds.includes('Peraturan') && A.kinds.includes('Silap biasa'), 'the ready questions answer from the card\'s notes, the family\'s rules and its common slips (' + [...new Set(A.kinds)].join(', ') + ')');
+  ok((await pg.evaluate(() => MU.run().helped)) === true, 'notes read before the first attempt are marked as help (P19)');
+  await pg.fill('#tq-q', 'apa itu punca'); await pg.press('#tq-q', 'Enter');
+  const q1 = await pg.evaluate(() => { const L = document.querySelectorAll('#sheet .tq-log > *'); return { me: L[L.length - 2].textContent, found: L[L.length - 1].querySelectorAll('.tq-e').length, inp: document.getElementById('tq-q').value, focus: document.activeElement.id }; });
+  ok(q1.me === 'apa itu punca' && q1.found >= 1 && q1.inp === '' && q1.focus === 'tq-q', 'a typed question finds notes by its words (' + q1.found + ' found), the box empties for the next one');
+  await pg.fill('#tq-q', 'qwzx plorf'); await pg.press('#tq-q', 'Enter');
+  const q2 = await pg.evaluate(() => { const L = document.querySelectorAll('#sheet .tq-log > *'); return L[L.length - 1].textContent; });
+  ok(/tidak jumpa/.test(q2), 'nothing found: Cikgu says so and suggests a Maths word or the teacher (' + q2.slice(0, 50) + ')');
+  const kept = await pg.evaluate(() => JSON.stringify(localStorage).indexOf('plorf') >= 0 || JSON.stringify(MU.state()).indexOf('plorf') >= 0);
+  ok(!kept, 'what the pupil typed is not stored');
+  await pg.keyboard.press('Escape');
+  ok((await pg.evaluate(() => document.getElementById('modal').hidden)) && (await pg.evaluate(() => document.activeElement.classList.contains('tq-pill'))), 'Escape closes Tanya, focus back on the button');
+  let r = await pg.evaluate(() => AUTO.step({})); r += ' ' + await pg.evaluate(() => AUTO.step({}));
+  /* the second item: Tanya after the attempt, so it is not help; the same family with other numbers shows the same texts */
+  r += ' ' + await pg.evaluate(() => AUTO.step({}));
+  await pg.click('.tq-pill');
+  const B = await chipsText();
+  ok(A.text.length > 200 && B.text === A.text, 'Tanya shows the same texts for another item of the family: no number, hint, step or answer of the item reaches it (' + A.text.length + ' chars)');
+  await pg.keyboard.press('Escape');
+  r += ' ' + await pg.evaluate(() => AUTO.step({}));
+  const lg = await pg.evaluate(() => MU.state().log.items['t4b01.f08a|R2']);
+  ok(lg && lg.n === 2 && lg.first === 1, 'P19: the item helped before its first attempt is not counted, the other is (' + JSON.stringify(lg && { n: lg.n, first: lg.first }) + '; ' + r + ')');
+  ok((await pg.evaluate(() => AUTO.step({}))) === 'rehat', 'practice ends at Rehat');
+  const rh = await pg.evaluate(() => ({ src: document.querySelector('#run-main .rehat-ck').getAttribute('src'), say: (document.querySelector('#run-main .ck-say') || {}).textContent }));
+  ok(rh.src === 'img/cikgu-tepuk.webp' && rh.say === 'Syabas!', 'Rehat after work: Cikgu claps, "Syabas!" (' + JSON.stringify(rh) + ')');
+  ok((await pill()).shown === false, 'no Tanya button on Rehat');
+  await pg.click('#run-main [data-act="stop"]');
+  /* one-try work: closed until the answer (a review item, then Gaya SPM Kertas 1) */
+  await pg.evaluate((a) => MU.play([Object.assign({}, a, { seed: 23, mode: 'review' }), Object.assign({}, a, { kind: 'spm1', rung: 'R3a', seed: 5 })]), F8);
+  await loaded();
+  pl = await pill();
+  ok(pl.shown && pl.locked && pl.face === 'img/cikgu-satu.webp' && pl.label === 'Tanya (selepas kamu jawab)', 'review item: Tanya waits for the answer (' + JSON.stringify(pl) + ')');
+  await pg.click('.tq-pill');
+  const lk = await pg.evaluate(() => { const s = document.getElementById('sheet'); return { say: s.querySelector('.tq-say .bubble').textContent, chips: s.querySelectorAll('.tq-chip').length, input: !!s.querySelector('#tq-q') }; });
+  ok(/sendiri dulu/.test(lk.say) && !lk.chips && !lk.input, 'locked: "Jawab soalan ini sendiri dulu", no notes and no box (' + lk.say.slice(0, 40) + ')');
+  await pg.keyboard.press('Escape');
+  await pg.evaluate(() => AUTO.step({}));
+  pl = await pill();
+  ok(!pl.locked && pl.face === 'img/cikgu-phone.webp', 'once the review item is checked, Tanya opens');
+  await pg.evaluate(() => AUTO.step({}));
+  ok((await pg.evaluate(() => MU.run().cur.kind)) === 'spm1' && (await pill()).locked, 'Gaya SPM Kertas 1: closed until an option is picked');
+  await pg.evaluate(() => AUTO.step({}));
+  ok(!(await pill()).locked, 'Gaya SPM Kertas 1: open after the pick');
+  /* feedback faces in a task: a misconception gets the thinking face */
+  await pg.evaluate(() => AUTO.step({})); await pg.click('#run-main [data-act="stop"]').catch(() => {});
+  clean(p, 'cikgu BM');
+  await p.ctx.close();
+  /* English and dark: the same Cikgu, no Malay greetings */
+  const e = await open('index.html', { time: T0, dark: true, init: () => { try { localStorage.setItem('mspm.prefs', JSON.stringify({ lang: 'en', theme: 'dark' })); } catch (x) { /* blocked */ } } });
+  const eg = e.page;
+  const rel = await eg.evaluate(() => ({ en: Object.keys(UI.S.en).filter((k) => /Bismillah|Alhamdulillah|Assalamualaikum/i.test(UI.S.en[k])), ms: Object.keys(UI.S.ms).filter((k) => /Bismillah|Alhamdulillah|Assalamualaikum/i.test(UI.S.ms[k])).sort() }));
+  ok(!rel.en.length && rel.ms.join() === 'ck.begin,ck.done,tq.hello', 'the Malay greetings in the Malay strings only (' + rel.ms.join() + '), none in English');
+  await eg.evaluate(() => { document.getElementById('toast').innerHTML = ''; });
+  await eg.click('[data-go="start"]');
+  const t2 = await eg.evaluate(() => document.getElementById('toast').innerHTML);
+  ok(/Let's begin\./.test(t2) && /img\/cikgu-doa\.webp/.test(t2), 'English: the first session starts with "Let\'s begin." (' + t2.replace(/<[^>]+>/g, '').slice(0, 30) + ')');
+  await eg.click('.run-x'); await eg.click('#run-main [data-act="stop"]');
+  await eg.evaluate((a) => MU.play([Object.assign({ seed: 31 }, a)]), F8);
+  await eg.click('.tq-pill');
+  const es = await eg.evaluate(() => ({ title: document.getElementById('sheet-title').textContent, hello: document.querySelector('#sheet .tq-say .bubble').textContent, pill: document.querySelector('.tq-pill').textContent.trim() }));
+  ok(es.title === 'Ask Cikgu' && /^Hello\./.test(es.hello) && es.pill === 'Ask', 'English: "Ask Cikgu", greeting "Hello." (' + es.hello.slice(0, 20) + ')');
+  await shot(eg, 'ck-tanya-en-dark');
+  clean(e, 'cikgu EN');
+  await e.ctx.close();
+}
+
 (async () => {
   const t0 = Date.now();
   const srv = await start(0);
@@ -867,6 +1020,7 @@ async function robust() {
     if (!only || only === 'cetak') await cetak();
     if (!only || only === 'prefs') await prefs();
     if (!only || only === 'robust') await robust();
+    if (!only || only === 'cikgu') await cikgu();
   } catch (e) { fails++; console.log('  FAIL crashed: ' + (e.stack || e)); }
   await browser.close(); srv.close();
   console.log((fails ? 'FAILED ' + fails + ' of ' : 'ok ') + checks + ' browser checks in ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');

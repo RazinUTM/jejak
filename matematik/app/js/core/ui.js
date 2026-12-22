@@ -38,6 +38,7 @@
       'Language (BM / EN), light or dark theme, text size (AA: four sizes in turn), and this guide (ⓘ).'],
     'app.sub': ['Matematik SPM', 'SPM Mathematics'],
     'btn.close': ['Tutup', 'Close'],
+    'ck.p': ['Perempuan', 'Female'], 'ck.l': ['Lelaki', 'Male'],
     'btn.next': ['Seterusnya', 'Next'],
     'btn.back': ['Kembali', 'Back'],
     'btn.check': ['Semak', 'Check'],
