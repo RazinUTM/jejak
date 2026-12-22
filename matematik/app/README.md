@@ -13,7 +13,9 @@ into `content/`, and only that generated `content/` is committed with the player
   Pasukan (teams of four; a team's score is the number of members right; "Rekod baharu pasukan" when a team
   beats its own last score, with a count of its records; no ranking, no speed bonus). Where the plan marks a worked example, the class first answers a
   "Kenapa?" prompt in pairs (which of three true rules makes this step right; not scored). A multi-part Paper 2
-  item opens one part at a time, and the next part starts from the confirmed answer of the last.
+  item opens one part at a time, and the next part starts from the confirmed answer of the last. Cikgu, the
+  character of JEJAK Sejarah, appears in neutral poses on the segment and end screens only (female or male,
+  chosen on the set-up screen).
 - **Murid** (`index.html`), the phone mode. A pupil works alone for about 10 minutes: Ulang kaji (reviews due),
   Sambung (the next rung: worked example, faded example, Biasa, Gaya SPM), one variant (Cari Silap, Skrip Belum
   Lengkap or Apa Diminta) and Rehat. Hints on demand. A known misconception gets its sentence and the full
@@ -25,7 +27,11 @@ into `content/`, and only that generated `content/` is committed with the player
   languages), and a multi-part Paper 2 item is done one part at a time, with paper-only parts self-marked.
   Thirteen badges mark evidence of learning only (prerequisites ready; each card and the chapter Dikuasai and
   Mahir; a review remembered on a later day; learning from a known misconception), each earned once with its
-  date; they give no XP, and none is for speed, streaks or rank.
+  date; they give no XP, and none is for speed, streaks or rank. Cikgu from JEJAK Sejarah (female by default,
+  male by choice in Saya) points the way on Utama, reacts beside the feedback and closes the session. A Tanya
+  button in every task opens Tanya Cikgu, which works offline: it answers from the card's notes, the rules and
+  common slips of the question's family and the glossary, never from the item itself, and keeps nothing the
+  pupil types. In checks, reviews and Gaya SPM it opens once the item is answered.
 - **Cetak** (`cetak.html`), the printed worksheet, Paper 2 item, exit slips and answer key of one Kelas lesson.
   The same set code gives the same items on the projector, the paper and the key. The Paper 2 page uses the
   exam layout with working space per part; the key gives each part's answer and marked lines, and the right
@@ -57,13 +63,13 @@ the teacher panel; T Kira Kelas; S team scores; F full screen; Esc closes a pane
 ## Tests
 
 ```
-node tests/unit.test.cjs       # Node only, about 4 s
-node tests/e2e.cjs             # headless Chrome via Playwright, about 45 s; env CHROME=/path/to/chrome if needed
-node tests/e2e.cjs kelas       # one section: murid, kelas, cetak, prefs or robust
+node tests/unit.test.cjs       # Node only, about 6 s
+node tests/e2e.cjs             # headless Chrome via Playwright, about 90 s; env CHROME=/path/to/chrome if needed
+node tests/e2e.cjs kelas       # one section: murid, kelas, cetak, prefs, robust or cikgu
 ```
 
-Latest results (21 Dec 2026, content v0.4.1 with the author's decisions, badges included): unit 1,144,957 checks, 0 failures (200
-seeds per family and rung); browser 634 checks, 0 failures; build check up to date (41 files). The project files copy gives the same results;
+Latest results (22 Dec 2026, content v0.4.1 with the author's decisions, badges, Cikgu and Tanya included): unit 1,145,136
+checks, 0 failures (200 seeds per family and rung); browser 697 checks, 0 failures; build check up to date (58 files). The project files copy gives the same results;
 its cache name differs from a local build only because that store adds provenance metadata to image files.
 
 What the tests cover, in short (each test file's header lists its sections):
@@ -78,12 +84,17 @@ What the tests cover, in short (each test file's header lists its sections):
   simple), exam marks in both languages, and multi-part Paper 2 items (parts exactly where the pack lists them,
   marks that add up, each step in one part, part marks for right, wrong and self-claimed lines); every graph's point
   labels at phone, projector and print sizes inside the figure and clear of each other and of the points; the 13
-  badges (each rule, the dates, kept after a skill falls back, the next badges to aim for).
+  badges (each rule, the dates, kept after a skill falls back, the next badges to aim for); the Cikgu pictures
+  (format, 360 px tall, the widths the markup states, no missing male pose asked for) and what Tanya may show for
+  every skill and family, with typed questions in both languages.
 - `tests/e2e.cjs`: a quick pupil, reviews over the following weeks, a struggling pupil with a running clock (with
   the badges each earns, their dates, the Rehat card and the message), all six Kelas lessons at 1280 × 720 with
   every decision point and the team records, "Kenapa?" prompts (the say held until a reason is
   chosen, the tally of reasons), Paper 2 parts opened one at a time, the exam layout, printed sheets against the
-  projector, graph labels measured with the real fonts, the settings buttons, blocked storage, phone and projector screen sizes, and offline use. Every page is watched for page
+  projector, graph labels measured with the real fonts, the settings buttons, blocked storage, phone and projector screen sizes, and offline use;
+  Cikgu and Tanya (the default and the choice, the pose on each screen, Tanya closed until the answer in one-try work and
+  counted as help before a first attempt, the same texts for any numbers of an item, nothing typed stored, English
+  without the Malay greetings, and on the projector neutral poses on the segment and end screens only). Every page is watched for page
   errors, console errors, answers shown before the reveal, and any request that leaves the local server.
 
 ## Layout
@@ -97,6 +108,8 @@ What the tests cover, in short (each test file's header lists its sections):
 | `js/core/ladder.js` | Murid learning rules as pure functions: ladder, securing, reviews, relearning, mastery |
 | `js/core/session.js` | the 10-minute Murid session: review plan, next activity, variant, remedy items |
 | `js/core/badges.js` | the 13 Murid badges as pure functions: catalogue, rules, dates, the next badges to aim for |
+| `js/core/cikgu.js` | Cikgu for both players: the two sets, the poses shipped, faces, the neutral poses for Kelas |
+| `js/core/tanya.js` | Tanya Cikgu offline: what it may show for a task, and the word search over it |
 | `js/core/lesson.js` | one Kelas lesson as a list of screens, shared by the projector and the print page |
 | `js/core/tex.js`, `js/core/fig.js` | the small TeX subset the packs use, rendered to HTML; parabola figures in SVG |
 | `js/core/widgets.js`, `js/core/explorer.js` | steps, options, keypad slots and number chips; the Teroka graph |
@@ -104,6 +117,7 @@ What the tests cover, in short (each test file's header lists its sections):
 | `js/lib/engine.js` | date and level helpers, an unchanged copy from JEJAK Sejarah |
 | `content/` | generated by `tools/build.cjs` from the pack; do not edit. `content/LICENSE.md` says which licence covers which file |
 | `fonts/` | Poppins, Inter and STIX Two Text (latin subsets, woff2) with their OFL licence texts |
+| `img/` | 15 Cikgu pictures from JEJAK Sejarah (the author's own art, unchanged) |
 | `tests/`, `tools/` | the tests above, the local server, the build and the icon renderer |
 
 ## Privacy and safety
@@ -112,20 +126,25 @@ The players are for pupils under 18, so they collect nothing and send nothing:
 
 - No account, no name, no AI, no analytics and no network request after the files load (the browser tests fail on
   any request that leaves the local server).
+- Tanya Cikgu works offline: it searches the notes already on the phone, keeps nothing the pupil types and sends
+  nothing. Cikgu online (GURU-AI) is not part of the pilot.
 - Murid keeps progress and badges in that browser only (`localStorage` keys `mspm.murid.v1` and `mspm.prefs`). The "Untuk
   guru" summary and the counts file the pupil may save hold counts only, with no name field.
 - Kelas keeps the class's place, the set code, the class size, carried skills, the teams' last scores and record
   counts, and class tallies per item (counts only) on the teacher's laptop (`mspm.kelas.v1`, `mspm.kelas.prefs`). Nothing about a
   pupil is stored. Tallies leave the laptop only when the teacher exports them.
-- No Quranic text, hadith or other religious text; no third-party textbook or exam material (items are generated
-  by the pack's families).
+- No Quranic text, hadith or Arabic script; no third-party textbook or exam material (items are generated by the
+  pack's families). By the author's decision D9, Murid in Malay uses three everyday expressions in Latin script:
+  "Bismillah" at the day's first session, "Alhamdulillah" when the day's work is done and "Assalamualaikum" as
+  Tanya's greeting. English uses none, and neither does Kelas.
 
 ## Validation status
 
 Verified by the tests above: every item of every family renders at every rung over 200 seeds; answers are not
 shown before the attempt or the reveal; the ladder, review and Kelas rules behave as the pack's v0.4 policies
 state; a "Kenapa?" prompt never shows the step's explanation before a reason is chosen, and a later Paper 2
-part never opens before the one before it is answered; the printed sheets match the projector for a set code; both players work at 320–390 px phone widths and
+part never opens before the one before it is answered; Tanya Cikgu shows the same texts for any numbers of an item;
+the printed sheets match the projector for a set code; both players work at 320–390 px phone widths and
 1024–1920 px projector widths, in both languages and themes, with storage blocked and offline.
 
 Not verified: the mathematics and Malay of the content beyond the pack's own tests (no teacher review yet), the
@@ -156,7 +175,8 @@ was checked; `DECISIONS.md` separates the author's decisions from proposals that
 
 ## Third-party components
 
-Fonts under the SIL Open Font License 1.1 (licence texts in `fonts/`). No runtime library. Playwright is used only
+Fonts under the SIL Open Font License 1.1 (licence texts in `fonts/`). The Cikgu pictures are the author's own,
+from JEJAK Sejarah (MIT). No runtime library. Playwright is used only
 to run the tests. Details in `THIRD_PARTY_LICENSES.md`.
 
 ## Disclaimer

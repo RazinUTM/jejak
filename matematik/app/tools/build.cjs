@@ -83,7 +83,7 @@ function walk(dir, base) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach((d) => {
     const p = path.join(dir, d.name), rel = path.posix.join(base, d.name);
     if (d.isDirectory()) { if (!/^(tools|tests|node_modules|\.)/.test(d.name)) list = list.concat(walk(p, rel)); }
-    else if (/\.(html|js|css|woff2|svg|png|webmanifest|txt)$/.test(d.name) && rel !== 'sw.js') list.push(rel);
+    else if (/\.(html|js|css|woff2|svg|png|webp|webmanifest|txt)$/.test(d.name) && rel !== 'sw.js') list.push(rel);
   });
   return list;
 }
