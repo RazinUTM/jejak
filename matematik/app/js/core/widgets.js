@@ -75,11 +75,12 @@
     if (o.correct) return '<div class="fb fb-good">' + esc(t('why.right')) + '</div>';
     return '<div class="fb fb-warm">' + esc(t('why.foil')) + '</div>' + misHTML(o.mis, 'fb-info');
   }
-  function misHTML(ids, cls) {
+  /* face: Murid's Cikgu face (HTML) beside the line; Kelas passes none */
+  function misHTML(ids, cls, face) {
     ids = (ids || []).filter(function (id) { return CT.mis[id]; });
     if (!ids.length) return '';
-    var m = CT.mis[ids[0]];
-    return '<div class="fb ' + (cls || 'fb-warm') + '"><b>' + R(m.name) + '.</b> ' + R(m.feedback) + '</div>';
+    var m = CT.mis[ids[0]], body = '<b>' + R(m.name) + '.</b> ' + R(m.feedback);
+    return '<div class="fb ' + (cls || 'fb-warm') + (face ? ' fb-ck">' + face + '<div class="fb-t">' + body + '</div>' : '">' + body) + '</div>';
   }
 
   /* ---------- the answer controller ----------

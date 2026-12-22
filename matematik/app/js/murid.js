@@ -10,8 +10,8 @@
  */
 (function () {
   'use strict';
-  var UI = window.UI, CT = window.CT, LD = window.LD, SS = window.SS, W = window.W, EX = window.EX,
-    F = window.F, ML = window.ML, TX = window.TX, JE = window.JE;
+  var UI = window.UI, CT = window.CT, LD = window.LD, SS = window.SS, BG = window.BG, W = window.W, EX = window.EX,
+    F = window.F, ML = window.ML, TX = window.TX, JE = window.JE, CK = window.CK, TQ = window.TQ;
   var t = UI.t, L = UI.L, R = UI.R, esc = TX.esc;
   var KEY = 'mspm.murid.v1', PKEY = 'mspm.prefs';
   var CH = CT.chapter, CARDS = CH.cards, P = CT.P;
@@ -158,8 +158,43 @@
     'rehat.saved': ['Semua kemajuan sudah disimpan dalam telefon ini.', 'All progress is saved on this phone.'],
     'rehat.stop': ['Berhenti', 'Stop'], 'rehat.more': ['Teruskan 5 minit lagi', 'Carry on 5 more minutes'], 'rehat.min': ['{m} minit', '{m} min'],
     'rehat.allclear': ['Tiada lagi kerja untuk hari ini. Datang semula apabila ulang kaji tiba.', 'Nothing more for today. Come back when a review is due.'],
+    /* badges (P18): names and rules; the two mastery names come from the pack */
+    'bg.h': ['Badge', 'Badges'], 'bg.count': ['{n} daripada {m}', '{n} of {m}'], 'bg.none': ['Belum ada badge.', 'No badge yet.'],
+    'bg.next': ['Badge seterusnya', 'Next badges'], 'bg.all': ['Semua badge dan syaratnya', 'All badges and how to earn them'],
+    'bg.new': ['Badge baharu: {x}', 'New badge: {x}'], 'bg.new2': ['Badge baharu: {x}', 'New badges: {x}'], 'bg.rehat': ['Badge baharu', 'New badges'],
+    'bg.on': ['diperoleh {d}', 'earned {d}'], 'bg.prog.skill': ['{a} daripada {b} kemahiran', '{a} of {b} skills'], 'bg.prog.pre': ['{a} daripada {b} semakan', '{a} of {b} checks'],
+    'bg.keep': ['Badge kekal walaupun satu kemahiran perlu diulang kemudian. Badge tidak memberi XP.', 'A badge stays even if a skill needs relearning later. Badges give no XP.'],
+    'bg.card': ['Kad {n}', 'Card {n}'], 'bg.asas': ['Asas sedia', 'Basics ready'], 'bg.ingat': ['Ingat semula', 'Remembered'], 'bg.silap': ['Belajar dari silap', 'Learnt from a mistake'],
+    'bg.c.asas': ['Semua {n} Semak Asas (Tingkatan 1 dan 2) selesai, sama ada sedia terus atau selepas Baiki.', 'All {n} basics checks (Forms 1 and 2) done, ready at once or after a repair.'],
+    'bg.c.sec': ['Setiap kemahiran {x} pernah ' + lo(SEC.ms) + '.', 'Every skill of {x} ' + lo(SEC.en) + ' at least once.'],
+    'bg.c.mas': ['Setiap kemahiran {x} di tahap ' + MAS.ms + ' pada masa yang sama.', 'Every skill of {x} ' + lo(MAS.en) + ' at the same time.'],
+    'bg.c.ingat': ['Lulus satu ulang kaji: setiap soalannya betul pada cubaan pertama, tanpa petunjuk. Ulang kaji pertama tiba {g} hari selepas kemahiran ' + lo(SEC.ms) + '.',
+      'Pass a review: every question right on the first try, with no hint. The first review comes {g} days after a skill is ' + lo(SEC.en) + '.'],
+    'bg.c.silap': ['Selepas satu kesilapan yang dikenal pasti, soalan serupa yang menyusul betul pada cubaan pertama, tanpa petunjuk.', 'After a mistake the app recognises, the similar question that follows right on the first try, with no hint.'],
+    'd.yesterday': ['semalam', 'yesterday'],
     'rev.pass': ['lulus', 'passed'], 'rev.hold': ['separuh', 'half'], 'rev.fail': ['ulang', 'again'],
     'd.today': ['hari ini', 'today'], 'd.tomorrow': ['esok', 'tomorrow'],
+    /* Cikgu (D3, D9) and Tanya Cikgu offline (D5) */
+    'me.cikgu': ['Cikgu kamu', 'Your Cikgu'],
+    'me.cikgu.note': ['Cikgu muncul dalam pelajaran dan pada butang Tanya. Pilihan ini kekal dalam telefon ini.', 'Cikgu appears in the lessons and on the Ask button. The choice stays on this phone.'],
+    'ck.begin': ['Bismillah. Jom mula.', "Let's begin."], 'ck.done': ['Alhamdulillah.', 'All done.'], 'ck.syabas': ['Syabas!', 'Well done!'],
+    'tq.btn': ['Tanya', 'Ask'], 'tq.title': ['Tanya Cikgu', 'Ask Cikgu'], 'tq.off': ['Luar talian', 'Offline'], 'tq.from': ['Dari: {x}', 'From: {x}'],
+    'tq.wait': ['Tanya (selepas kamu jawab)', 'Ask (after you answer)'],
+    'tq.hello': ['Assalamualaikum. Tanya apa-apa tentang langkah tadi. Saya bantu kamu faham dan tunjuk nota yang berkaitan, bukan beri jawapan untuk disalin.',
+      'Hello. Ask anything about the step you are on. I help you understand and show you the notes that go with it, not an answer to copy.'],
+    'tq.lock': ['Jawab soalan ini sendiri dulu. Selepas kamu semak jawapan, Cikgu boleh bantu.', 'Answer this question on your own first. Once you have checked your answer, Cikgu can help.'],
+    'tq.lock.why': ['Semakan, ulang kaji dan Gaya SPM mengukur apa yang kamu ingat sendiri.', 'Checks, reviews and SPM style measure what you remember on your own.'],
+    'tq.c.notes': ['Apa yang perlu saya ingat untuk kad ini?', 'What should I remember from this card?'],
+    'tq.c.rules': ['Peraturan apa yang digunakan di sini?', 'Which rules are used here?'],
+    'tq.c.slips': ['Apa silap yang biasa berlaku?', 'What slips are common here?'],
+    'tq.c.words': ['Apa maksud istilah ini?', 'What do these terms mean?'],
+    'tq.found': ['Jumpa dalam nota kamu', 'Found in your notes'],
+    'tq.none': ['Cikgu tidak jumpa dalam nota. Cuba tulis perkataan Matematik daripada soalan, contohnya {x}, atau tanya guru kamu di kelas.',
+      'Cikgu found nothing in the notes. Try a Maths word from the question, for example {x}, or ask your teacher in class.'],
+    'tq.label': ['Soalan kamu', 'Your question'], 'tq.ph': ['Tanya soalan Matematik…', 'Ask a Maths question…'], 'tq.send': ['Hantar', 'Send'],
+    'tq.note': ['Cikgu dalam talian belum diaktifkan. Buat masa ini Cikgu mencari dalam nota dan contoh di telefon kamu sahaja. Apa yang kamu taip tidak disimpan atau dihantar.',
+      'Cikgu online is not switched on yet. For now Cikgu looks only in the notes and examples on your phone. What you type is not kept or sent.'],
+    'tq.k.note': ['Nota', 'Note'], 'tq.k.rule': ['Peraturan', 'Rule'], 'tq.k.slip': ['Silap biasa', 'Common slip'], 'tq.k.word': ['Istilah', 'Term'],
     'guide.utama': ['Mula 10 minit membuka satu sesi: ulang kaji, sambung kad semasa, satu variasi, kemudian rehat. Teka dulu: ketuk sekali, tiada markah. Senarai kad menunjukkan kemajuan setiap kad.',
       'Start 10 minutes opens one session: review, continue the current card, one variation, then a break. Guess first: tap once, no marks. The card list shows your progress on each card.'],
     'guide.bab': ['Setiap kemahiran ada aras Contoh, Mula, Biasa dan Gaya SPM. Titik menunjukkan aras kamu. Ketuk kemahiran untuk berlatih. "Sambung kad ini" memilih kad yang kelas kamu sedang belajar.',
@@ -167,7 +202,7 @@
     'guide.latih': ['Pilih kemahiran dan aras, kemudian mula. Latihan campur mencampurkan soalan daripada beberapa kemahiran, cara yang membantu ingatan. Petunjuk dibuka apabila kamu minta; tiada markah ditolak.',
       'Pick a skill and a level, then start. Mixed practice mixes items from several skills, which helps memory. Hints open when you ask; no marks are taken off.'],
     'guide.formula': ['Ringkasan idea utama setiap kad dan glosari istilah dalam dua bahasa.', 'A summary of the key idea of each card, and a glossary of terms in two languages.'],
-    'guide.saya': ['Kemajuan kamu, jadual ulang kaji, XP pilihan, kod set daripada guru, ringkasan untuk guru, dan data dalam telefon ini.', 'Your progress, the review schedule, optional XP, a set code from your teacher, a summary for your teacher, and the data on this phone.']
+    'guide.saya': ['Kemajuan kamu, badge, jadual ulang kaji, XP pilihan, kod set daripada guru, ringkasan untuk guru, dan data dalam telefon ini.', 'Your progress, badges, the review schedule, optional XP, a set code from your teacher, a summary for your teacher, and the data on this phone.']
   });
 
   /* ---------- icons ---------- */
@@ -184,6 +219,14 @@
     check: svg('<path d="M5 12.5l4.2 4L19 7"/>'),
     star: svg('<path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1L4.5 10l5.2-.8z"/>')
   };
+  /* one icon per kind of badge, drawn for this app */
+  var BGIC = {
+    asas: svg('<path d="M3.5 19.5h17"/><rect x="5" y="13" width="6" height="6.5" rx="1.2"/><rect x="13" y="13" width="6" height="6.5" rx="1.2"/><rect x="9" y="6" width="6" height="6.5" rx="1.2"/>'),
+    sec: svg('<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>'),
+    mas: svg('<path d="M12 3.5l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.3l-5 2.65.95-5.6L3.9 9.4l5.6-.8z"/>'),
+    ingat: svg('<path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><path d="M19.5 4.5v3.6h-3.6"/><path d="M12 8.5V12l2.4 1.6"/>'),
+    silap: svg('<path d="M9.2 17.2h5.6"/><path d="M10.2 20.2h3.6"/><path d="M12 3.6a5.8 5.8 0 0 0-3.4 10.5c.7.5 1 1.3 1 2.1V17h4.8v-.8c0-.8.3-1.6 1-2.1A5.8 5.8 0 0 0 12 3.6z"/>')
+  };
   var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F766E"/><path d="M7 9c3 13.5 15 13.5 18 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="19" r="2.3" fill="#FDE68A"/></svg>';
 
   /* ---------- state ---------- */
@@ -194,6 +237,9 @@
     if (!s || s.v !== 4 || !s.skills) s = LD.fresh();             /* earlier pilot builds (v1) start afresh */
     s.remedy = s.remedy || []; s.sessions = s.sessions || []; s.pre = s.pre || {}; s.cards = s.cards || {};
     s.log = s.log || {}; s.log.items = s.log.items || {}; s.log.rev = s.log.rev || []; s.log.flags = s.log.flags || 0; s.log.cap = s.log.cap || {}; s.log.why = s.log.why || {};
+    s.badges = s.badges && typeof s.badges === 'object' ? s.badges : {};
+    s.cikgu = CK.set(s.cikgu);    /* D3: Cikgu perempuan by default ('p'), lelaki by choice ('l') */
+    BG.sweep(s, today());        /* badges the record already shows (P18), kept quietly with the dates it gives */
     return s;
   }
   var S = load();
@@ -208,6 +254,14 @@
     var p = iso.split('-');
     return (+p[2]) + ' ' + MON[UI.ui.lang][+p[1] - 1];
   }
+  /* a day that has passed (the date a badge was earned): today, yesterday, else "21 Dis" (with the year if not this one) */
+  function fmtPast(iso) {
+    if (!iso) return '';
+    var d = JE.dayOf(iso) - JE.dayOf(today()), p = iso.split('-');
+    if (d === 0) return t('d.today');
+    if (d === -1) return t('d.yesterday');
+    return (+p[2]) + ' ' + MON[UI.ui.lang][+p[1] - 1] + (p[0] !== today().slice(0, 4) ? ' ' + p[0] : '');
+  }
   function rungName(r) { return t('p.' + r); }
   function sname(sid) { return ML.textOf(L(CT.skills[sid].title)); }
   function need(sid, s) { return s.rung === 'R1' ? FAD.R1_to_R2.correct : CT.secure(sid).streak; }
@@ -219,8 +273,12 @@
   }
   function qpanel(sub, askHTML) { return '<section class="qpanel"><div class="q-sub">' + esc(sub) + '</div><div class="q-ask">' + askHTML + '</div></section>'; }
   function draftNote() { return '<p class="foot-note">' + esc(t('draft')) + '</p>'; }
-  function good(key, p) { return '<div class="fb fb-good">' + esc(t(key, p)) + '</div>'; }
-  function warm(key, p) { return '<div class="fb fb-warm">' + esc(t(key, p)) + '</div>'; }
+  /* feedback with Cikgu's face, as in JEJAK: thumbs up on a good answer, thinking on a wrong one (only the first
+   * face in a feedback area shows, app.css) */
+  function fbck(pose, cls, html) { return '<div class="fb ' + cls + ' fb-ck">' + CK.face(pose, S.cikgu) + '<div class="fb-t">' + html + '</div></div>'; }
+  function good(key, p) { return fbck('bagus', 'fb-good', esc(t(key, p))); }
+  function warm(key, p) { return fbck('fikir', 'fb-warm', esc(t(key, p))); }
+  function misF(ids, cls) { return W.misHTML(ids, cls, CK.face('fikir', S.cikgu)); }
   function frameHTML(id) { var f = CT.frame(id); return f ? '<div class="frame"><b>' + esc(t('frame')) + ':</b> ' + R(f.text) + '</div>' : ''; }
   function stepsOf(fid, Pm) { return '<ol class="steps">' + CT.fam(fid).steps(Pm).map(function (s, i) { return W.stepHTML(s, i + 1, { marks: false }); }).join('') + '</ol>'; }
   /* the key line of the worked solution: shown with a right answer, so feedback is never "right" alone */
@@ -298,13 +356,13 @@
     var i = card ? CARDS.indexOf(card) : CARDS.length, html = '<section class="hero">';
     html += '<div class="hero-top"><span class="chip-l">' + esc(card ? t('home.card', { i: i + 1, n: CARDS.length }) : t('card.done')) + '</span><span class="dots" aria-hidden="true">' +
       CARDS.map(function (c) { return '<i class="' + (LD.cardDone(S, c.id) ? 'on' : '') + '"></i>'; }).join('') + '</span></div>';
-    html += '<svg class="art" viewBox="0 0 320 64" aria-hidden="true"><path d="M8 60 C 90 -14, 230 -14, 312 60" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="6 7"/><circle cx="214" cy="12" r="7" fill="#FDE68A"/></svg>';
+    html += '<div class="hero-mid"><div class="hero-txt"><svg class="art" viewBox="0 0 320 64" aria-hidden="true"><path d="M8 60 C 90 -14, 230 -14, 312 60" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="6 7"/><circle cx="214" cy="12" r="7" fill="#FDE68A"/></svg>';
     html += '<h1>' + (card ? R(card.title) : esc(t('home.alldone.h'))) + '</h1>';
     var lines = [];
     if (due) lines.push(esc(t('home.due', { n: due })));
     if (card) { var sid = card.skills.filter(function (s) { return !(S.skills[s] && S.skills[s].sec); })[0]; if (sid) lines.push(esc(t('home.next', { x: sname(sid) }))); }
     else if (!due) lines.push(esc(t('home.alldone')));
-    html += '<p>' + lines.join(' ') + '</p>';
+    html += '<p>' + lines.join(' ') + '</p></div>' + CK.img(card || due ? 'tunjuk' : 'tepuk', S.cikgu, 'hero-ck') + '</div>';
     html += '<button type="button" class="btn" data-go="start">' + IC.play + esc(t('home.start')) + '</button></section>';
     if (card && card.hook && LD.cs(S, cid).teka == null) {
       var hk = card.hook;
@@ -434,6 +492,34 @@
     return html;
   }
 
+  /* ---------- badges (P18): names, rules and tiles ---------- */
+  function bgWhere(b) { return b.bab ? t('home.chapter') : t('bg.card', { n: b.n }); }
+  function bgName(id) {
+    var b = BG.BY[id];
+    return b.kind === 'sec' || b.kind === 'mas' ? bgWhere(b) + ' ' + L(b.kind === 'sec' ? SEC : MAS) : t('bg.' + b.kind);
+  }
+  function bgRule(id) {
+    var b = BG.BY[id];
+    if (b.kind === 'asas') return t('bg.c.asas', { n: BG.CHECKS.length });
+    if (b.kind === 'sec' || b.kind === 'mas') return t('bg.c.' + b.kind, { x: bgWhere(b) });
+    return b.kind === 'ingat' ? t('bg.c.ingat', { g: P.schedule.offsets_days[0] }) : t('bg.c.silap');
+  }
+  function bgTile(id, mode) {
+    var b = BG.BY[id], pr = BG.progress(S, id), on = mode === 'on';
+    var sub = on ? t('bg.on', { d: fmtPast(S.badges[id]) }) : (pr ? t(b.kind === 'asas' ? 'bg.prog.pre' : 'bg.prog.skill', { a: pr.have, b: pr.need }) + ' · ' : '') + bgRule(id);
+    return '<div class="bg bg-' + b.kind + (on ? ' on' : ' next') + '" data-badge="' + esc(id) + '"><span class="bg-ic">' + BGIC[b.kind] + '</span><span class="bg-t"><b>' + esc(bgName(id)) + '</b><small>' + esc(sub) + '</small></span></div>';
+  }
+  function badgeCard() {
+    var have = BG.earned(S), nx = BG.next(S, 2, heroCard());
+    var html = '<section class="card bg-card"><div class="sec-h"><h2>' + esc(t('bg.h')) + '</h2><small>' + esc(t('bg.count', { n: have.length, m: BG.LIST.length })) + '</small></div>';
+    html += have.length ? '<div class="bg-grid">' + have.map(function (x) { return bgTile(x.id, 'on'); }).join('') + '</div>' : '<p class="muted small">' + esc(t('bg.none')) + '</p>';
+    if (nx.length) html += '<p class="lab-h bg-nh">' + esc(t('bg.next')) + '</p><div class="bg-grid bg-one">' + nx.map(function (id) { return bgTile(id, 'next'); }).join('') + '</div>';
+    html += '<details class="rules"><summary>' + esc(t('bg.all')) + '</summary><ul class="bg-all">' + BG.LIST.map(function (b) {
+      var on = BG.has(S, b.id);
+      return '<li' + (on ? ' class="on"' : '') + '><b>' + esc(bgName(b.id)) + '</b>' + (on ? ' · ' + esc(t('bg.on', { d: fmtPast(S.badges[b.id]) })) : '') + '<br><small>' + esc(bgRule(b.id)) + '</small></li>';
+    }).join('') + '</ul><p class="small muted">' + esc(t('bg.keep')) + '</p></details></section>';
+    return html;
+  }
   function vSaya() {
     var td = today(), chap = CH.skills.map(function (x) { return x.id; });
     var nSec = chap.filter(function (sid) { return S.skills[sid] && S.skills[sid].sec; }).length;
@@ -446,6 +532,7 @@
       '<div><b>' + S.sessions.length + '</b><small>' + esc(t('me.sessions')) + '</small></div>' +
       '<div><b>' + week + '</b><small>' + esc(t('me.week')) + '</small></div></div>' +
       '<details class="rules"><summary>' + esc(t('me.rules')) + '</summary><p class="small">' + esc(t('me.rules.t')) + '</p></details></section>';
+    html += badgeCard();
     var sched = Object.keys(S.skills).filter(function (sid) { var s = S.skills[sid]; return CT.skills[sid] && s.sec && s.sched; })
       .sort(function (p, q) { return JE.dayOf(S.skills[p].sched.due) - JE.dayOf(S.skills[q].sched.due); });
     html += '<section class="card"><h2>' + esc(t('me.next')) + '</h2>' + (sched.length ? '<div class="row-list skill-rows">' + sched.slice(0, 8).map(function (sid) {
@@ -453,6 +540,11 @@
       return '<div class="row"><span class="num ' + (due ? 'warm' : 'done') + '">' + (sc.k + 1) + '</span><span class="rt"><b>' + R(CT.skills[sid].title) + '</b><small>' +
         esc(t('me.revn', { k: sc.k + 1 }) + ' · ' + (due ? t('d.today') : fmtDate(sc.due))) + '</small></span></div>';
     }).join('') + '</div>' : '<p class="muted small">' + esc(t('me.none')) + '</p>') + '</section>';
+    html += '<section class="card"><h2>' + esc(t('me.cikgu')) + '</h2><div class="cpick" role="radiogroup" aria-label="' + esc(t('me.cikgu')) + '">' +
+      ['p', 'l'].map(function (k) {
+        var on = S.cikgu === k;
+        return '<button type="button" class="cpk" role="radio" aria-checked="' + on + '" data-ck="' + k + '">' + CK.face('satu', k) + '<span>' + esc(t('ck.' + k)) + '</span></button>';
+      }).join('') + '</div><p class="muted small">' + esc(t('me.cikgu.note')) + '</p></section>';
     html += '<section class="card"><h2>' + esc(t('me.xp')) + '</h2><label class="switch"><input type="checkbox" data-set="xp"' + (S.xpOn ? ' checked' : '') + '> ' + esc(t('me.xp.on')) + '</label>';
     if (S.xpOn) {
       var lv = JE.levelOf(S.xp || 0), span = lv.next ? lv.next - lv.base : 1, got = (S.xp || 0) - lv.base;
@@ -534,11 +626,12 @@
       S.code = v; save(); UI.toast(esc(t('me.code.ok'))); render(); return;
     }
     if (ds.go === 'nocode') { S.code = ''; save(); render(); return; }
+    if (ds.ck) { S.cikgu = CK.set(ds.ck); save(); render(); var pk = document.querySelector('[data-ck="' + S.cikgu + '"]'); if (pk) pk.focus(); return; }
     if (ds.go === 'summary') { UI.gloss(UI.sheet(summaryHTML(), { title: t('me.teacher') })); return; }
     if (ds.go === 'export') { exportCounts(); return; }
     if (ds.go === 'reset') {
       var sh = UI.sheet('<p>' + esc(t('me.reset.q')) + '</p><div class="form-row"><button type="button" class="btn btn-p" data-reset="yes">' + esc(t('me.reset.yes')) + '</button><button type="button" class="btn" data-close>' + esc(t('btn.close')) + '</button></div>', { title: t('me.reset') });
-      sh.querySelector('[data-reset]').addEventListener('click', function () { UI.store.del(KEY); S = load(); save(); UI.closeSheet(); UI.toast(esc(t('me.reset.done'))); render(); });
+      sh.querySelector('[data-reset]').addEventListener('click', function () { var ck = S.cikgu; UI.store.del(KEY); S = load(); S.cikgu = ck; save(); UI.closeSheet(); UI.toast(esc(t('me.reset.done'))); render(); });
       return;
     }
     if (ds.tekaI != null) {
@@ -546,7 +639,7 @@
       if (box.dataset.done) return;
       box.dataset.done = '1'; LD.cs(S, cid).teka = i; save();
       box.querySelectorAll('[data-teka-i]').forEach(function (o, j) { o.classList.toggle('right', j === hk.ans); o.classList.toggle('picked', j === i && j !== hk.ans); o.setAttribute('aria-disabled', 'true'); });
-      box.querySelector('.teka-out').innerHTML = '<div class="fb fb-info">' + (i === hk.ans ? esc(t('teka.yes')) : esc(t('teka.no', { x: 'ABCD'[hk.ans] }))) + ' ' + R(hk.reveal) + '</div>';
+      box.querySelector('.teka-out').innerHTML = fbck(i === hk.ans ? 'bagus' : 'fikir', 'fb-info', (i === hk.ans ? esc(t('teka.yes')) : esc(t('teka.no', { x: 'ABCD'[hk.ans] }))) + ' ' + R(hk.reveal));
       return;
     }
     if (ds.skill) { location.hash = '#latih/' + ds.skill; return; }
@@ -571,11 +664,13 @@
   function openRunner() {
     var el = runEl();
     el.innerHTML = '<div class="run-top"><button type="button" class="run-x" data-run="close" aria-label="' + esc(t('run.close')) + '">' + IC.close + '</button>' +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="run-ph" aria-live="polite"></span></div>' +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="run-ph" aria-live="polite"></span>' +
+      '<button type="button" class="tq-pill" data-run="tanya" aria-haspopup="dialog" hidden><span class="tq-f"></span><span class="tq-l"></span></button></div>' +
       '<main class="run-main" id="run-main" tabindex="-1"></main>';
     el.hidden = false; document.getElementById('app').hidden = true;
     main = document.getElementById('run-main');
     el.querySelector('[data-run="close"]').addEventListener('click', function () { if (RUN && RUN.phase !== 'rehat') showRehat(); else closeRunner(); });
+    el.querySelector('[data-run="tanya"]').addEventListener('click', tanya);
     try { history.pushState({ run: 1 }, ''); } catch (e) { /* sandboxed */ }
   }
   function closeRunner(fromPop) {
@@ -596,11 +691,16 @@
   }
   function newRun(kind, queue) {
     RUN = { kind: kind, t0: Date.now(), phase: kind === 'session' ? 'ulang' : 'latih', queue: queue || [], items: 0, right: 0, xp: 0,
-      secured: [], mastered: [], reviews: [], fell: [], rev: {}, semakMiss: false, extra: false, varDone: false,
+      secured: [], mastered: [], reviews: [], fell: [], badges: [], rev: {}, semakMiss: false, extra: false, varDone: false,
       total: (queue || []).length, done: 0, cur: null, answer: null, logged: false, gate: null };
     openRunner();
   }
-  function startSession() { newRun('session', SS.reviewPlan(S, today())); save(); nextAct(); }
+  function startSession() {
+    var first = !S.sessions.some(function (x) { return x.d === today(); });
+    newRun('session', SS.reviewPlan(S, today())); save();
+    if (first) UI.toast(CK.face(CK.pose('doa', S.cikgu, 'satu'), S.cikgu) + esc(t('ck.begin')));       /* D9: Murid only */
+    nextAct();
+  }
   function startPractice(sid, rung) {
     var n = practiceCount(rung), q = [];
     for (var i = 0; i < n; i++) {
@@ -628,6 +728,7 @@
   function nextAct() {
     if (!RUN) return;
     RUN.answer = null; RUN.redraw = null; clearTimeout(RUN.gate);
+    var nb = BG.sweep(S, today()); if (nb.length) { save(); badgeNews(nb); }      /* after every activity (P18) */
     if (RUN.queue.length) return play(RUN.queue.shift());
     if (RUN.kind === 'practice') return showRehat();
     var el = elapsed();
@@ -647,9 +748,11 @@
     var ph = { ulang: t('run.ulang'), sambung: t('run.sambung'), 'var': t('run.var'), rehat: t('run.rehat'), latih: t('run.latih') + ' · ' + Math.min(RUN.done + 1, RUN.total) + '/' + RUN.total }[RUN.phase];
     el.querySelector('.run-ph').textContent = ph;
     el.querySelector('.run-x').setAttribute('aria-label', t('run.close'));
+    tqPill();
   }
   function play(act) {
     RUN.cur = act;
+    RUN.tqLock = tqLockFor(act); RUN.tried = false; RUN.helped = false;
     drawTop();
     var h = H[act.kind];
     if (!h) return nextAct();
@@ -670,6 +773,66 @@
       var b = e.target.closest('[data-act]'); if (!b || b.disabled || !main.contains(b)) return;
       if (map[b.dataset.act]) map[b.dataset.act](b, e);
     };
+  }
+  /* ---------- Tanya Cikgu, offline (D5; GURU-AI online is E1, after the pilot) ----------
+   * One-try work (checks and Semak Asas items, reviews, relearning, Gaya SPM) opens Tanya once the item is answered,
+   * so those measure what the pupil remembers alone. Elsewhere it opens at any time; a note shown before the first
+   * attempt counts as help, as a hint does, so that item does not count towards Dikuasai (proposal P19). */
+  var TQ_ITEM = { contoh: 1, mula: 1, biasa: 1, spm1: 1, spm2: 1, kenal: 1, teroka: 1, teka: 1, variasi: 1, beri: 1, silap: 1, skrip: 1, apa: 1 };   /* not the Semak Asas intro */
+  function tqLockFor(act) {
+    return act.kind === 'spm1' || act.kind === 'spm2' || (act.kind === 'biasa' && (act.mode === 'check' || act.mode === 'review' || act.mode === 'relearn'));
+  }
+  function tqFree() { if (RUN && RUN.tqLock) { RUN.tqLock = false; tqPill(); } }
+  function tqPill() {
+    var b = runEl().querySelector('.tq-pill'); if (!b || !RUN) return;
+    var a = RUN.cur, on = RUN.phase !== 'rehat' && !!a && !!TQ_ITEM[a.kind];
+    b.hidden = !on; if (!on) return;
+    b.classList.toggle('locked', !!RUN.tqLock);
+    b.querySelector('.tq-f').innerHTML = CK.face(RUN.tqLock ? 'satu' : 'phone', S.cikgu);
+    b.querySelector('.tq-l').textContent = t('tq.btn');
+    b.setAttribute('aria-label', t(RUN.tqLock ? 'tq.wait' : 'tq.title'));
+  }
+  function tqSay(pose, html) { return '<div class="tq-say">' + CK.face(pose, S.cikgu) + '<div class="bubble">' + html + '</div></div>'; }
+  function tqEntry(e) {
+    var h = '<div class="tq-e"><span class="tq-tag">' + esc(t('tq.k.' + e.kind)) + '</span>';
+    if (e.kind === 'note') h += '<b>' + R(e.title) + '</b><p>' + R(e.body) + '</p>' + (e.figure ? W.figHTML(e.figure, { w: 300, h: 190, labels: true }) : '');
+    else if (e.kind === 'rule') h += '<p>' + R(e.body) + '</p>';
+    else if (e.kind === 'slip') h += '<b>' + R(e.title) + '</b>' + (e.does ? '<p>' + R(e.does) + '</p>' : '') + (e.fb ? '<p>' + R(e.fb) + '</p>' : '');
+    else h += '<b>' + esc(e.title.ms) + '</b> · <i lang="en">' + esc(e.title.en) + '</i>';
+    return h + '</div>';
+  }
+  function tanya() {
+    if (!RUN || !RUN.cur || !main) return;
+    var act = RUN.cur, qs = main.querySelector('.q-sub'), from = qs ? qs.textContent.trim() : '';
+    var html = '<div class="tq-from">' + (from ? '<span>' + esc(t('tq.from', { x: from })) + '</span>' : '<span></span>') + '<span class="pill tq-off">' + esc(t('tq.off')) + '</span></div>';
+    var c = null, ch = [];
+    if (RUN.tqLock) html += tqSay('satu', esc(t('tq.lock'))) + '<p class="muted small">' + esc(t('tq.lock.why')) + '</p>';
+    else {
+      c = TQ.context(act.sid || act.pre || null, act.fid || null, act.cid || null); ch = TQ.chips(c);
+      html += tqSay('phone', esc(t('tq.hello'))) +
+        (ch.length ? '<div class="tq-chips">' + ch.map(function (x, i) { return '<button type="button" class="tq-chip" data-tq="' + i + '">' + esc(t('tq.c.' + x.key)) + '</button>'; }).join('') + '</div>' : '') +
+        '<div class="tq-log" aria-live="polite"></div>' +
+        '<form class="tq-ask" autocomplete="off"><label for="tq-q">' + esc(t('tq.label')) + '</label><div class="form-row"><input class="inp" id="tq-q" type="text" maxlength="120" enterkeyhint="send" spellcheck="false" placeholder="' + esc(t('tq.ph')) + '">' +
+        '<button type="submit" class="btn btn-p">' + esc(t('tq.send')) + '</button></div></form>';
+    }
+    html += '<p class="muted small tq-note">' + esc(t('tq.note')) + '</p>';
+    var sh = UI.sheet(html, { title: esc(t('tq.title')), cls: 'tq' });
+    if (!c) return;
+    var log = sh.querySelector('.tq-log');
+    function answer(q, list) {
+      if (!RUN || RUN.cur !== act) return;
+      if (list.length && !RUN.tried) RUN.helped = true;             /* help before the first attempt (P19) */
+      var ex = (c.words.length ? c.words : TQ.index().filter(function (e) { return e.kind === 'word'; })).slice(0, 2).map(function (e) { return '"' + L(e.title) + '"'; }).join(', ');
+      log.insertAdjacentHTML('beforeend', '<p class="tq-me">' + esc(q) + '</p>' + (list.length ?
+        tqSay('phone', '<p class="tq-found">' + esc(t('tq.found')) + '</p>' + list.map(tqEntry).join('')) : tqSay('fikir', esc(t('tq.none', { x: ex })))));
+      var last = log.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'nearest' });
+    }
+    sh.querySelectorAll('[data-tq]').forEach(function (b) { b.addEventListener('click', function () { var x = ch[+b.dataset.tq]; answer(t('tq.c.' + x.key), x.list); }); });
+    sh.querySelector('.tq-ask').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inp = sh.querySelector('#tq-q'), q = String(inp.value || '').trim(); if (!q) return;
+      answer(q, TQ.search(q, c, 3)); inp.value = ''; inp.focus();
+    });
   }
   function foot(btns) { return '<div class="run-foot">' + btns.join('') + '</div>'; }
   function setFoot(btns) { var f = main.querySelector('.run-foot'); if (f) f.innerHTML = btns.join(''); }
@@ -745,16 +908,24 @@
       ev = LD.record(S, sid, act.rung, out, td, m);
       if (out.bottom && m === 'practice') { RUN.queue.unshift(isoAct(act)); RUN.total++; }
       /* a known misconception ends the item with the full step and no retry; a similar item follows (pack wrong_known) */
-      else if (out.known && !act.iso && (m === 'practice' || !m)) { RUN.queue.unshift(isoAct(act)); if (m === 'practice') RUN.total++; }
+      else if (out.known && !act.iso && (m === 'practice' || !m)) { RUN.queue.unshift(isoAct(act, { isoMis: true })); if (m === 'practice') RUN.total++; }
     }
+    var nb = BG.afterItem(S, act, out, td);                     /* Belajar dari silap: that similar item, right first try */
     if (S.xpOn && out.counted && LADDER[act.kind]) { var x = LD.xpFor(act.rung, out); if (x) { S.xp = (S.xp || 0) + x; RUN.xp += x; UI.toast(esc(t('ev.xp', { n: x }))); } }
     if (ev) {
       if (ev.secured) { RUN.secured.push(sid); UI.toast(esc(t('ev.secured', { s: sname(sid), d: fmtDate(S.skills[sid].sched.due) }))); }
       else if (ev.promoted) UI.toast(esc(t('ev.promoted', { r: rungName(ev.promoted) })));
       else if (ev.detour) UI.toast(esc(t('ev.detour')));
     }
+    badgeNews(nb);
     save();
     nextAct();
+  }
+  /* new badges: one toast line joined to the message already showing, and a line on the Rehat screen */
+  function badgeNews(ids) {
+    if (!ids || !ids.length) return;
+    if (RUN) ids.forEach(function (id) { if (RUN.badges.indexOf(id) < 0) RUN.badges.push(id); });
+    UI.toast(CK.face('tepuk', S.cikgu) + esc(t(ids.length > 1 ? 'bg.new2' : 'bg.new', { x: ids.map(bgName).join(', ') })), true);
   }
 
   /* ---------- act handlers ---------- */
@@ -770,7 +941,7 @@
         if (picked != null) return;
         picked = +b.dataset.i; LD.cs(S, act.cid).teka = picked; save();
         main.querySelectorAll('[data-act="pick"]').forEach(function (o, j) { o.classList.toggle('right', j === hk.ans); o.classList.toggle('picked', j === picked && j !== hk.ans); o.setAttribute('aria-disabled', 'true'); });
-        $('.z-f', main).innerHTML = '<div class="fb fb-info">' + (picked === hk.ans ? esc(t('teka.yes')) : esc(t('teka.no', { x: 'ABCD'[hk.ans] }))) + ' ' + R(hk.reveal) + '</div>';
+        $('.z-f', main).innerHTML = fbck(picked === hk.ans ? 'bagus' : 'fikir', 'fb-info', (picked === hk.ans ? esc(t('teka.yes')) : esc(t('teka.no', { x: 'ABCD'[hk.ans] }))) + ' ' + R(hk.reveal));
         setFoot([btn('next', esc(t('btn.next')), true, false, 'btn-w')]);
       },
       next: function () { finishAct(act, {}); }
@@ -820,6 +991,7 @@
         RUN.reviews.push({ sid: act.sid, c: r.c, n: r.n, result: res.result, due: res.due });
         if (res.mastered && !was) { RUN.mastered.push(act.sid); UI.toast(esc(t('ev.mastered', { s: sname(act.sid) }))); }
         else UI.toast(esc(t(res.result === 'pass' ? 'ev.review.up' : res.result === 'hold' ? 'ev.review.keep' : 'ev.review.down', { d: fmtDate(res.due) })));
+        badgeNews(BG.afterReview(S, act.sid, { c: r.c, n: r.n, result: res.result }, today()));      /* Ingat semula */
         save();
       }
     }
@@ -840,7 +1012,7 @@
         main.querySelectorAll('[data-act="pick"]').forEach(function (o, j) { o.classList.toggle('right', j === ck.ans); o.classList.toggle('wrong', j === picked && j !== ck.ans); o.setAttribute('aria-disabled', 'true'); });
         var mis = (ck.mis && ck.mis[picked]) || [], fb = '';
         if (picked === ck.ans) fb = good('fb.right');
-        else { fb = W.misHTML(mis); SS.addRemedy(S, mis); }
+        else { fb = misF(mis); SS.addRemedy(S, mis); }
         $('.z-f', main).innerHTML = fb + '<div class="fb fb-info">' + R(ck.why) + '</div>';
         setFoot([btn('next', esc(t('btn.next')), true, false, 'btn-w')]);
       },
@@ -943,13 +1115,13 @@
         setFoot([btn('done', esc(t('btn.next')), true, false, 'btn-w')]);
       }
     }
-    function next(msg, cls) { att = 0; freshIdx = k; k++; skipShown(); draw(); $('.z-f', main).innerHTML = '<div class="fb ' + cls + '">' + esc(msg) + (k >= steps.length ? ' ' + esc(t('mula.end')) : '') + '</div>'; }
+    function next(msg, cls) { att = 0; freshIdx = k; k++; skipShown(); draw(); $('.z-f', main).innerHTML = fbck(cls === 'fb-good' ? 'bagus' : 'fikir', cls, esc(msg) + (k >= steps.length ? ' ' + esc(t('mula.end')) : '')); }
     function check() {
       var a = RUN.answer; if (!a) return;
       if (!a.complete()) { UI.toast(esc(t('fb.fill'))); return; }
       if (secs == null) secs = (Date.now() - t0) / 1000;
       var r = F.checkSlots(steps[k].blank.slots, steps[k].blank.answer, a.values());
-      att++;
+      att++; RUN.tried = true;
       if (r.ok) return next(t('mula.good'), 'fb-good');
       first = false;
       if (att === 1) { a.mark(r.each); $('.z-f', main).innerHTML = warm('fb.tryagain'); return; }
@@ -958,7 +1130,7 @@
     skipShown(); draw();
     RUN.redraw = function () { var v = RUN.answer ? RUN.answer.v : null; draw(); if (v && RUN.answer) { RUN.answer.v = v; RUN.answer.render(); } };
     onActs({ check: check, clear: function () { if (RUN.answer) { RUN.answer.v = {}; RUN.answer.marks = {}; RUN.answer.render(); } },
-      done: function () { finishAct(act, { first: first, hint: false, solved: !shown, counted: true, fid: act.fid, secs: secs, fast: secs != null && secs < 5 }); } });
+      done: function () { finishAct(act, { first: first, hint: !!RUN.helped, solved: !shown, counted: true, fid: act.fid, secs: secs, fast: secs != null && secs < 5 }); } });
   };
 
   /* R2 Biasa (pack feedback and hints policies):
@@ -1014,7 +1186,7 @@
       if (!ans.complete()) { UI.toast(esc(t('fb.fill'))); return; }
       if (secs == null) secs = (Date.now() - t0) / 1000;
       closeHint();
-      var r = F.check(act.fid, it.P, ans.values()); att++;
+      var r = F.check(act.fid, it.P, ans.values()); att++; RUN.tried = true;
       if (r.mis.length) mis = mis.concat(r.mis);
       var fb = '';
       if (r.ok) {
@@ -1025,17 +1197,19 @@
         ans.mark(r.each);
         if (r.mis.length) {
           known = true; over = true; ans.lock();
-          fb = W.misHTML(r.mis) + fullStep(act.fid, it.P, r.mis) + '<div class="fb fb-warm">' + esc(t('biasa.answer', { x: '' })) + R(CT.answerT(it)) +
+          fb = misF(r.mis) + fullStep(act.fid, it.P, r.mis) + '<div class="fb fb-warm">' + esc(t('biasa.answer', { x: '' })) + R(CT.answerT(it)) +
             '<br>' + esc(t(isoNext ? 'fb.mis.iso' : 'fb.mis.end')) + '</div>';
         }
         else if (hints < it.hints.length) { openHint(true); fb = warm('biasa.hintwrong'); }
         else fb = warm('fb.tryagain');
       } else {
         over = true; ans.fill(it.answer); ans.mark({}); ans.lock();
-        fb = (r.mis.length ? W.misHTML(r.mis) : '') + '<div class="fb fb-warm">' + esc(t('fb.shown')) + ' ' + esc(t('biasa.answer', { x: '' })) + R(CT.answerT(it)) + '</div>';
+        var shownT = esc(t('fb.shown')) + ' ' + esc(t('biasa.answer', { x: '' })) + R(CT.answerT(it));
+        fb = r.mis.length ? misF(r.mis) + '<div class="fb fb-warm">' + shownT + '</div>' : fbck('fikir', 'fb-warm', shownT);
         showSteps();
       }
       $('.z-f', main).innerHTML = fb;
+      if (over) tqFree();
       drawFoot();
     }
     function showBottom() {
@@ -1089,7 +1263,7 @@
       steps: function () { showSteps(); drawFoot(); },
       done: function () {
         closeHint();
-        finishAct(act, { first: ok && att === 1, hint: hints > 0, hl: hints, hs: hs, quick: quick, solved: ok || bottomOk, bottom: bottom, fid: act.fid,
+        finishAct(act, { first: ok && att === 1, hint: hints > 0 || !!RUN.helped, hl: hints, hs: hs, quick: quick, solved: ok || bottomOk, bottom: bottom, fid: act.fid,
           counted: true, secs: secs, fast: secs != null && secs < 5, mis: mis, known: known });
       }
     });
@@ -1108,7 +1282,8 @@
       var o = it.options[picked], right = !!o.correct, secs = (Date.now() - t0) / 1000;
       $('.z-o', main).innerHTML = W.optionsHTML(it.options, { picked: picked, done: true, bi: bi });
       $('.z-f', main).innerHTML = right ? good('fb.right') + keyLine(act.fid, it.P) :
-        W.misHTML(o.mis) + '<p class="small">' + esc(t('spm1.key', { l: CT.letterOf(it) })) + '</p>';
+        misF(o.mis) + '<p class="small">' + esc(t('spm1.key', { l: CT.letterOf(it) })) + '</p>';
+      tqFree();
       var auto = act.mode === 'review' || act.mode === 'relearn';
       if (auto) showSteps();
       setFoot((auto ? [] : [btn('steps', esc(t('biasa.steps')))]).concat([btn('done', esc(t('btn.next')), true, false, 'btn-w')]));
@@ -1135,7 +1310,7 @@
           return W.stepHTML(s, i + 1, { inner: '<div class="ticks">' + marks.map(function (mk) { return '<label class="tick-l"><input type="checkbox"> ' + esc(mk) + ' · ' + esc(t('spm2.got')) + '</label>'; }).join('') + '</div>' });
         }).join('') + '</ol><p class="muted small">' + esc(t('mark.note')) + '</p>';
         main.querySelector('.z-s').addEventListener('change', total); total();
-        setFoot([btn('done', esc(t('btn.next')), true, false, 'btn-w')]);
+        setFoot([btn('done', esc(t('btn.next')), true, false, 'btn-w')]); tqFree();
       },
       done: function () { finishAct(act, {}); }
     });
@@ -1200,7 +1375,7 @@
       var q = parts[cur], x = st[cur];
       if (!x.done) { setFoot([q.paperOnly ? btn('pshow', esc(t('spm2.show')), true, false, 'btn-w') : btn('pcheck', esc(t('spm2.check', { p: q.id })), true, false, 'btn-w')]); return; }
       if (cur < parts.length - 1) { setFoot([btn('pnext', esc(t('spm2.open', { p: parts[cur + 1].id })), true, false, 'btn-w')]); return; }
-      setFoot([btn('done', esc(t('btn.next')), true, false, 'btn-w')]);
+      setFoot([btn('done', esc(t('btn.next')), true, false, 'btn-w')]); tqFree();
       totalLine();
     }
     function checkPart() {
@@ -1242,7 +1417,7 @@
       function check() {
         if (!ans.complete()) { UI.toast(esc(t('fb.fill'))); return; }
         var r = F.check(act.fid, Pm, ans.values()); over = true;
-        var fb = r.ok ? good('fb.right') : (r.mis.length ? W.misHTML(r.mis) : '') + '<div class="fb fb-warm">' + esc(t('biasa.answer', { x: '' })) + R(CT.answerT({ family: act.fid, rung: 'R2', P: Pm })) + '</div>';
+        var fb = r.ok ? good('fb.right') : (r.mis.length ? misF(r.mis) : '') + '<div class="fb fb-warm">' + esc(t('biasa.answer', { x: '' })) + R(CT.answerT({ family: act.fid, rung: 'R2', P: Pm })) + '</div>';
         if (!r.ok) { ans.fill(f.answer(Pm)); ans.mark({}); }
         ans.lock();
         if (i > 0 && V.changes[i - 1]) fb += '<div class="fb fb-info"><b>' + esc(t('var.changed')) + ':</b> ' + R(V.changes[i - 1]) + '</div>';
@@ -1276,11 +1451,11 @@
         var r = tests[round](v) || {};
         if (r.ok) {
           prev = round === 0 ? key : prev; ans.lock();
-          $('.z-f', main).innerHTML = '<div class="fb fb-good">' + esc(t('beri.good')) + (r.why ? ' ' + R(r.why) : '') + '</div>';
+          $('.z-f', main).innerHTML = fbck('bagus', 'fb-good', esc(t('beri.good')) + (r.why ? ' ' + R(r.why) : ''));
           setFoot([btn('next', esc(t('btn.next')), true, false, 'btn-w')]);
         } else {
           tries++;
-          $('.z-f', main).innerHTML = '<div class="fb fb-warm">' + (r.why ? R(r.why) : esc(t('fb.tryagain'))) + '</div>';
+          $('.z-f', main).innerHTML = fbck('fikir', 'fb-warm', r.why ? R(r.why) : esc(t('fb.tryagain')));
           if (tries >= 2) main.querySelector('.skip-b').hidden = false;
         }
       }
@@ -1397,7 +1572,7 @@
       picked = +b.dataset.opt;
       var o = v.options[picked], right = !!o.correct;
       $('.z-o', main).innerHTML = W.optionsHTML(v.options, { picked: picked, done: true });
-      $('.z-f', main).innerHTML = right ? good('apa.ok') : W.misHTML(o.mis) + '<p class="small">' + esc(t('apa.key', { l: v.options.filter(function (x) { return x.correct; })[0].label })) + '</p>';
+      $('.z-f', main).innerHTML = right ? good('apa.ok') : misF(o.mis) + '<p class="small">' + esc(t('apa.key', { l: v.options.filter(function (x) { return x.correct; })[0].label })) + '</p>';
       setFoot([btn('done', esc(t('btn.next')), true, false, 'btn-w')]);
       out = { first: right, fid: act.fid, secs: (Date.now() - t0) / 1000, mis: right ? [] : (o.mis || []) };
     });
@@ -1410,17 +1585,21 @@
     drawTop(); logSession();
     var td = today(), mins = Math.max(1, Math.round(elapsed() / 60000));
     var dues = Object.keys(S.skills).map(function (sid) { var s = S.skills[sid]; return s.sec && s.sched ? s.sched.due : null; }).filter(Boolean).sort();
-    var html = '<div class="done-big"><div class="h">' + esc(t('run.rehat')) + '</div><p class="muted">' + esc(t('rehat.min', { m: mins })) + '</p>';
+    var more = RUN.kind === 'session' && hasMore(), clear = RUN.kind === 'session' && !more && !LD.dueSkills(S, td, 1).length;
+    var did = RUN.items || RUN.secured.length || RUN.badges.length || RUN.reviews.length;
+    var pose = clear ? CK.pose('doa', S.cikgu, 'tepuk') : did ? 'tepuk' : 'satu', say = clear ? t('ck.done') : did ? t('ck.syabas') : '';
+    var html = '<div class="done-big">' + CK.img(pose, S.cikgu, 'rehat-ck') + '<div class="h">' + esc(t('run.rehat')) + '</div>' + (say ? '<p class="ck-say">' + esc(say) + '</p>' : '') +
+      '<p class="muted">' + esc(t('rehat.min', { m: mins })) + '</p>';
     html += '<p>' + esc(RUN.items ? t('rehat.items', { n: RUN.items, r: RUN.right }) : t('rehat.noitems')) + '</p>';
     if (RUN.secured.length) html += '<div class="card left"><b>' + esc(t('rehat.secured')) + '</b><ul>' + RUN.secured.map(function (sid) { return '<li>' + R(CT.skills[sid].title) + '</li>'; }).join('') + '</ul></div>';
+    if (RUN.badges.length) html += '<div class="card left bg-rehat"><b>' + esc(t('bg.rehat')) + '</b><div class="bg-grid">' + RUN.badges.map(function (id) { return bgTile(id, 'on'); }).join('') + '</div></div>';
     if (RUN.reviews.length) html += '<div class="card left"><b>' + esc(t('rehat.reviews')) + '</b><ul>' + RUN.reviews.map(function (x) {
       return '<li>' + R(CT.skills[x.sid].title) + ' · ' + x.c + '/' + x.n + ' · ' + esc(t('rev.' + x.result)) + (RUN.mastered.indexOf(x.sid) >= 0 ? ' · ' + esc(t('st.mastered')) : '') + '</li>';
     }).join('') + '</ul></div>';
     if (RUN.fell.length) html += '<div class="card left fb-warm"><b>' + esc(t('rehat.fell')) + '</b><ul>' + RUN.fell.map(function (sid) { return '<li>' + R(CT.skills[sid].title) + '</li>'; }).join('') + '</ul><p class="small">' + esc(t('rehat.tell')) + '</p></div>';
     if (S.xpOn && RUN.xp) html += '<p class="pill done">' + esc(t('ev.xp', { n: RUN.xp })) + '</p>';
     if (dues.length) html += '<p>' + esc(t('rehat.next', { d: fmtDate(dues[0]) })) + '</p>';
-    var more = RUN.kind === 'session' && hasMore();
-    if (RUN.kind === 'session' && !more && !LD.dueSkills(S, td, 1).length) html += '<p class="muted">' + esc(t('rehat.allclear')) + '</p>';
+    if (clear) html += '<p class="muted">' + esc(t('rehat.allclear')) + '</p>';
     html += '<p class="muted small">' + esc(t('rehat.saved')) + '</p></div>';
     main.innerHTML = html + foot((more ? [btn('more', esc(t('rehat.more')))] : []).concat([btn('stop', esc(t('rehat.stop')), true, false, 'btn-w')]));
     main.onclick = null;

@@ -19,6 +19,11 @@
  *   9. figures: every point label of every family's graph, at the phone, projector and print sizes, sits inside the
  *      figure and clear of the other labels and the points (boxes from Inter's widths; tests/e2e.cjs measures the real
  *      text in Chrome)
+ *  10. badges (P18): the 13 rules, earned once with the record's date and kept when a skill falls back, the order an
+ *      always-right pupil meets them (Asas sedia only during card 3), and the "next" badges
+ *  11. Cikgu and Tanya offline (D3-D9): the pictures shipped (webp, 360 px tall, the widths the markup states), the
+ *      neutral list for Kelas, the stand-in for the missing male prayer pose; what Tanya may show for every skill and
+ *      family (the card's notes, the family's rules and slips, terms), and typed questions in both languages
  * Usage: node tests/unit.test.cjs   (N=200 by default: seeds per family and rung for the rendering sweep)
  */
 'use strict';
@@ -28,7 +33,8 @@ const C = (p) => require(path.join(__dirname, '..', p));
 C('content/lib/mathlib.js'); C('content/lib/familylib.js'); C('content/prereq/families.js'); C('content/t4-b01/families.js'); C('content/packs.js');
 global.JE = C('js/lib/engine.js');
 C('js/core/tex.js'); C('js/core/fig.js'); C('js/core/ui.js'); C('js/core/items.js'); C('js/core/ladder.js'); C('js/core/session.js'); C('js/core/lesson.js');
-const { F, TX, FG, CT, LD, SS, LS, JE, UI } = global;
+C('js/core/badges.js'); C('js/core/cikgu.js'); C('js/core/tanya.js');
+const { F, TX, FG, CT, LD, SS, LS, JE, UI, BG, CK, TQ } = global;
 const N = +process.env.N || 200;
 let checks = 0, fails = 0;
 const failKinds = {};
@@ -434,6 +440,138 @@ eq(lessons, 6, 'six Kelas lessons (k3 and k4 split in two)');
     });
   });
   ok(n > 1000, 'figures: ' + n + ' graphs checked');
+})();
+
+/* ---------- 10. badges (P18) ---------- */
+(function badges() {
+  const ids = BG.LIST.map((b) => b.id), kinds = BG.LIST.reduce((m, b) => { m[b.kind] = (m[b.kind] || 0) + 1; return m; }, {});
+  eq([ids.length, new Set(ids).size], [13, 13], 'thirteen badges, each id once');
+  eq(kinds, { asas: 1, sec: 5, mas: 5, ingat: 1, silap: 1 }, 'Asas sedia, 4 cards and the chapter Dikuasai and Mahir, Ingat semula, Belajar dari silap');
+  eq(BG.CHECKS.length, CT.prereq.checks.length, 'Asas sedia asks for every prerequisite check (' + BG.CHECKS.length + ')');
+  const planned = new Set(); CT.chapter.cards.forEach((c) => c.plans.forEach((p) => LD.planPrereqs(c, p).forEach((x) => planned.add(x.pre))));
+  ok(BG.CHECKS.every((id) => planned.has(id)), 'every prerequisite check is in some lesson, so Asas sedia can be earned');
+  const k = CT.chapter.cards.map((c) => c.id), sec = (i) => k[i] + '.sec', mas = (i) => k[i] + '.mas';
+
+  /* an always-right pupil on one day: the order the badges come in */
+  const S = LD.fresh(); S.code = 'UNIT'; const order = []; let atAsas = null;
+  for (let n = 0; n < 3000; n++) {
+    const a = LD.nextAct(S, T0); if (!a) break;
+    if (a.kind === 'teka') LD.cs(S, a.cid).teka = 0;
+    else if (a.kind === 'semak') S.pre[a.pre] = { ok: true, d: T0 };
+    else if (a.kind === 'kenal') LD.cs(S, a.cid).kenal[a.idx] = true;
+    else if (a.kind === 'teroka') LD.cs(S, a.cid).teroka[a.task] = 'ok';
+    else if (a.kind === 'apa') LD.doneExtra(S, a.sid, 'apa');
+    else LD.record(S, a.sid, a.rung, { first: true, solved: true }, T0, a.mode);
+    BG.sweep(S, T0).forEach((id) => { order.push(id); if (id === 'asas') atAsas = { card: S.cur, held: Object.keys(S.badges) }; });
+  }
+  eq(order, [sec(0), sec(1), 'asas', sec(2), sec(3), 'bab.sec'], 'always right on one day: Kad 1, Kad 2, Asas sedia, Kad 3, Kad 4, then Bab 1 Dikuasai');
+  eq(atAsas && atAsas.card, k[2], 'Asas sedia comes during card 3 (its second lesson checks the last two prerequisites), not as an early win');
+  ok(Object.keys(S.badges).every((id) => S.badges[id] === T0), 'each badge carries the day it was earned');
+  eq(BG.sweep(S, T0), [], 'a second sweep gives nothing new');
+
+  /* Dikuasai: every skill of the card at least once; kept when a skill falls back */
+  const S1 = LD.fresh(), c1 = CT.cards[k[0]].skills;
+  LD.secureSkill(S1, c1[0], T0); eq(BG.sweep(S1, T0), [], 'one of two card-1 skills: no badge'); eq(BG.progress(S1, sec(0)), { have: 1, need: 2 }, 'progress 1 of 2');
+  eq(BG.next(S1, 2, k[0]), [sec(0), 'silap'], '"next": the badge of the card being learnt, then the one a pupil usually meets first');
+  eq(BG.next(S1, 2, k[2]), [sec(2), 'silap'], '"next" follows the card the pupil picked');
+  LD.secureSkill(S1, c1[1], day(3)); eq([BG.sweep(S1, day(3)), S1.badges[sec(0)]], [[sec(0)], day(3)], 'both secured: Kad 1 Dikuasai, dated the day the last one was secured');
+  LD.unsecure(S1, c1[0], day(9)); eq([BG.sweep(S1, day(9)), S1.badges[sec(0)]], [[], day(3)], 'a skill that falls back keeps the badge and its date');
+  LD.unsecure(S1, c1[1], day(9)); LD.secureSkill(S1, c1[1], day(10)); eq(S1.badges[sec(0)], day(3), 'securing again changes nothing');
+
+  /* Mahir: every skill of the card mastered at the same time */
+  const S2 = LD.fresh(); c1.forEach((sid) => LD.secureSkill(S2, sid, T0)); eq(BG.sweep(S2, T0), [sec(0)], 'card 1 secured: Kad 1 Dikuasai only');
+  const clean = (sid, d) => LD.recordReview(S2, sid, { c: 2, n: 2, clean: true }, d);
+  clean(c1[0], day(2)); clean(c1[0], day(7)); ok(S2.skills[c1[0]].mastered, 'skill A mastered');
+  LD.recordReview(S2, c1[0], { c: 0, n: 2, clean: false }, day(21)); ok(!S2.skills[c1[0]].mastered, 'then a failed review takes it away');
+  clean(c1[1], day(2)); clean(c1[1], day(8)); eq(BG.sweep(S2, day(8)), [], 'B mastered after A lost it: not at the same time, no Kad 1 Mahir');
+  eq(BG.progress(S2, mas(0)), { have: 1, need: 2 }, 'Mahir progress counts skills mastered now');
+  clean(c1[0], day(25)); clean(c1[0], day(30)); eq([BG.sweep(S2, day(30)), S2.badges[mas(0)]], [[mas(0)], day(30)], 'both mastered: Kad 1 Mahir, dated the last clean review');
+  LD.recordReview(S2, c1[1], { c: 0, n: 2, clean: false }, day(40)); eq([BG.has(S2, mas(0)), BG.sweep(S2, day(40))], [true, []], 'losing Mahir later keeps the badge');
+  ok(!BG.has(S2, 'bab.mas') && !BG.has(S2, 'bab.sec'), 'the chapter badges wait for all 13 skills');
+
+  /* Asas sedia: ready at once or after Baiki; a skipped Baiki is not done */
+  const S3 = LD.fresh(); BG.CHECKS.forEach((id, i) => { S3.pre[id] = i === 7 ? { ok: false, d: day(1), how: 'skip' } : { ok: true, d: day(i % 3) }; });
+  eq([BG.sweep(S3, day(4)), BG.progress(S3, 'asas')], [[], { have: 7, need: 8 }], 'seven ready and one Baiki skipped: not yet');
+  S3.pre[BG.CHECKS[7]] = { ok: false, d: day(4), how: 'baiki' }; eq([BG.sweep(S3, day(4)), S3.badges.asas], [['asas'], day(4)], 'the last one repaired with Baiki: Asas sedia');
+
+  /* Ingat semula: a passed review, every item right first try, on a later day than secured */
+  const S4 = LD.fresh(), sid = FULL; LD.secureSkill(S4, sid, T0);
+  eq(BG.afterReview(S4, sid, { c: 2, n: 2, result: 'pass' }, T0), [], 'not on the day the skill was secured');
+  eq(BG.afterReview(S4, sid, { c: 1, n: 2, result: 'hold' }, day(2)), [], 'not for 1 of 2');
+  eq(BG.afterReview(S4, sid, { c: 0, n: 2, result: 'fail' }, day(2)), [], 'not for a failed review');
+  eq(BG.afterReview(S4, sid, { c: 0, n: 0, result: 'pass' }, day(2)), [], 'not for a review with no item');
+  eq([BG.afterReview(S4, sid, { c: 2, n: 2, result: 'pass' }, day(2)), S4.badges.ingat], [['ingat'], day(2)], '2 of 2 on day 2: Ingat semula');
+  eq([BG.afterReview(S4, sid, { c: 2, n: 2, result: 'pass' }, day(7)), S4.badges.ingat], [[], day(2)], 'earned once; the date stays');
+  eq(BG.sweep(S4, day(7)), [], 'the sweep never gives an event badge');
+
+  /* Belajar dari silap: only the similar item queued after a known misconception, right first try and unhinted */
+  const S5 = LD.fresh(), iso = { kind: 'biasa', sid: FULL, rung: 'R2', iso: true, isoMis: true };
+  eq(BG.afterItem(S5, Object.assign({}, iso, { isoMis: false }), { first: true }, T0), [], 'not an ordinary item');
+  eq(BG.afterItem(S5, iso, { first: true, hint: true }, T0), [], 'not after a hint');
+  eq(BG.afterItem(S5, iso, { first: false }, T0), [], 'not on the retry');
+  eq(BG.afterItem(S5, iso, { first: true, bottom: true }, T0), [], 'not after the bottom-out step');
+  eq([BG.afterItem(S5, iso, { first: true }, day(1)), S5.badges.silap], [['silap'], day(1)], 'right first try, unhinted: Belajar dari silap');
+  eq(BG.afterItem(S5, iso, { first: true }, day(2)), [], 'earned once');
+
+  /* dates and "next" */
+  const S6 = LD.fresh(); c1.forEach((x) => LD.secureSkill(S6, x, day(5)));
+  eq(BG.sweep(S6, day(4)) && S6.badges[sec(0)], day(4), 'a record date after today (a clock moved back) is stored as today');
+  eq(BG.next(LD.fresh(), 2, k[0]), [sec(0), 'silap'], 'a new pupil sees Kad 1 Dikuasai and Belajar dari silap as the next badges');
+  eq(BG.next(S, 2, null), ['silap', 'ingat'], 'every card secured, none left to learn: the two event badges come next');
+  S.badges.silap = T0; S.badges.ingat = T0; eq(BG.next(S, 2, null), [mas(0), mas(1)], 'then the Mahir badges, card by card'); delete S.badges.silap; delete S.badges.ingat;
+  ok(BG.next(S, 13).every((id) => !BG.has(S, id)) && BG.next(S, 13).length === 13 - Object.keys(S.badges).length, '"next" lists only badges not held');
+})();
+
+/* ---------- 11. Cikgu and Tanya Cikgu offline (D3-D9) ---------- */
+(function () {
+  const fs = require('fs');
+  /* the size a webp file states: VP8X canvas, VP8 (lossy) frame or VP8L (lossless) header */
+  function webpSize(b) {
+    if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+    return null;
+  }
+  const files = CK.files();
+  eq(files.length, 15, 'Cikgu: 8 female and 7 male poses shipped');
+  files.forEach((f) => {
+    const abs = path.join(__dirname, '..', f), b = fs.existsSync(abs) ? fs.readFileSync(abs) : null, sz = b && webpSize(b);
+    const m = /cikgu-(l-)?(\w+)\.webp$/.exec(f), set = m[1] ? 'l' : 'p', html = CK.img(m[2], set);
+    ok(!!sz && sz[1] === 360 && html.indexOf('width="' + sz[0] + '" height="360"') >= 0, f + ': a webp 360 px tall whose width the markup states (' + JSON.stringify(sz) + ')');
+    ok(b && b.length < 40000, f + ': under 40 KB (' + (b && b.length) + ')');
+  });
+  ok(!CK.has('doa', 'l') && CK.pose('doa', 'l', 'tepuk') === 'tepuk' && CK.pose('doa', 'p', 'tepuk') === 'doa', 'the male set has no prayer pose; the caller\'s stand-in is used');
+  ok(['baca', 'kad'].every((x) => !CK.has(x, 'p') && !CK.has(x, 'l')), 'the reading and card poses (History book, ornate book, crescent card) are not shipped');
+  eq(CK.set('x'), 'p', 'an unknown choice falls back to Cikgu perempuan (D3)');
+  ok(CK.NEUTRAL.every((x) => CK.has(x, 'p') && CK.has(x, 'l')) && CK.NEUTRAL.indexOf('doa') < 0 && CK.NEUTRAL.indexOf('phone') < 0, 'Kelas poses (D9): in both sets, never the prayer pose');
+  ok(/ alt="" /.test(CK.img('satu', 'p')) && /aria-hidden="true"/.test(CK.face('satu', 'p')), 'the pictures are decorative: empty alt, faces hidden from screen readers');
+  ok(CK.img('doa', 'l').indexOf('cikgu-l-satu.webp') >= 0, 'a pose the set lacks never asks for a missing file');
+  /* Tanya: what it may show */
+  const ix = TQ.index(), by = (k) => ix.filter((e) => e.kind === k).length;
+  const nNotes = CT.chapter.cards.reduce((a, c) => a + CT.cards[c.id].kenal.length, 0);
+  ok(by('note') === nNotes && by('rule') === CT.chapter.principles.length && by('slip') === Object.keys(CT.mis).length && by('word') === CT.chapter.glossary.length,
+    'Tanya index: every note, rule, slip and term (' + [by('note'), by('rule'), by('slip'), by('word')].join('/') + ')');
+  Object.keys(CT.skills).forEach((sid) => {
+    const sk = CT.skills[sid];
+    sk.families.forEach((fid) => {
+      const c = TQ.context(sid, fid), ch = TQ.chips(c), fm = F.familyMis(fid).filter((id) => CT.mis[id]);
+      ok(c.notes.every((e) => e.cid === sk.card) && c.notes.length === (sk.card ? CT.cards[sk.card].kenal.length : 0), fid + ': the notes of its own card only');
+      ok(c.rules.every((e) => e.fids.indexOf(fid) >= 0) && c.rules.length === CT.chapter.principles.filter((x) => x.used_by.indexOf(fid) >= 0).length, fid + ': the rules the family uses');
+      eq(c.slips.map((e) => e.id).sort(), fm.slice().sort(), fid + ': the family\'s known slips');
+      ok(ch.length >= 1 && ch.length <= 3 && ch.every((x) => x.list.length >= 1 && x.list.length <= 4 || x.key === 'notes'), fid + ': one to three ready questions (' + ch.map((x) => x.key).join(',') + ')');
+      ok(c.slips.every((e) => !/[3-9]|\d\d/.test(ML.textOf(e.fb.ms) + ML.textOf(e.fb.en))), fid + ': slip feedback carries no item numbers');
+    });
+  });
+  const c8 = TQ.context('t4b01.s07', 't4b01.f07');
+  const top = (q) => (TQ.search(q, c8)[0] || {}).id;
+  eq(top('apa itu punca'), 't4b01.k3#1', 'typed "apa itu punca": the note on roots first');
+  eq(top('what is a root'), 't4b01.k3#1', 'the same question in English finds the same note');
+  ok(TQ.search('pemfaktoran', c8).length >= 1 && TQ.search('faktor', c8).length >= 1, 'a word inside a longer one counts (faktor, pemfaktoran)');
+  eq(TQ.search('kenapa jawapan saya salah', c8).length + TQ.search('apa itu', c8).length + TQ.search('qwzx plorf', c8).length, 0, 'common words alone or unknown words find nothing (Cikgu then says so)');
+  ok(TQ.search('paksi simetri', c8, 3).length === 3 && TQ.search('paksi simetri', c8, 3)[0].kind !== 'slip', 'at most three answers, a note or a term before a slip');
+  eq(TQ.words('Pintasan-x $x^{2} + bx$ \\frac yang dan Pemfaktoran'), ['pintasanx', 'pemfaktoran'], 'words: maths and common words out, hyphenated terms kept whole');
 })();
 
 console.log((fails ? 'FAILED ' : 'ok ') + checks + ' checks, ' + fails + ' failures (N=' + N + ')');

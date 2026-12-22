@@ -19,7 +19,7 @@
  */
 (function () {
   'use strict';
-  var UI = window.UI, CT = window.CT, W = window.W, EX = window.EX, ML = window.ML, TX = window.TX, LS = window.LS;
+  var UI = window.UI, CT = window.CT, W = window.W, EX = window.EX, ML = window.ML, TX = window.TX, LS = window.LS, CK = window.CK;
   var t = UI.t, L = UI.L, R = UI.R, esc = TX.esc;
   var KEY = 'mspm.kelas.v1', PKEY = 'mspm.kelas.prefs';
   var CH = CT.chapter, CARDS = CH.cards, KP = CT.P.modes.kelas, TEAM = KP.team || { size: 4 }, DEC = {};
@@ -37,6 +37,8 @@
     'k.code.note': ['Kod yang sama memberi soalan yang sama pada skrin, lembaran dan skema.', 'The same code gives the same items on screen, worksheet and answer key.'],
     'k.size': ['Bilangan murid', 'Number of pupils'], 'k.teams': ['{n} pasukan berempat', '{n} teams of four'], 'k.teamOn': ['Skor pasukan', 'Team score'],
     'k.size.note': ['Untuk titik keputusan (1 dalam 3, 4 dalam 5) dan pasukan berempat.', 'For the decision points (1 in 3, 4 in 5) and teams of four.'],
+    'k.ck': ['Cikgu pada skrin', 'Cikgu on screen'],
+    'k.ck.note': ['Muncul pada skrin bahagian dan skrin akhir sahaja, dengan pose neutral.', 'Appears on the segment and end screens only, in neutral poses.'],
     'k.start': ['Mula pelajaran', 'Start the lesson'], 'k.resume': ['Sambung dari skrin {n}', 'Resume from screen {n}'],
     'k.print': ['Cetak lembaran, tiket dan skema', 'Print worksheet, slips and key'],
     'k.murid': ['Mod telefon murid', 'Pupil phone mode'],
@@ -104,6 +106,7 @@
     'sc.team': ['Pasukan {i}', 'Team {i}'], 'sc.h': ['Berapa ahli setiap pasukan betul pada soalan ini?', 'How many members of each team are right on this item?'],
     'sc.reset': ['Set semula skor', 'Reset scores'], 'sc.none': ['Skor diisi pada soalan pusingan pasukan.', 'Scores are entered on the team-round items.'],
     'sc.of': ['{a} daripada {b}', '{a} of {b}'], 'sc.prev': ['kali lepas {p}%', 'last time {p}%'], 'sc.best': ['Rekod baharu pasukan', 'New team record'],
+    'sc.bestn': ['(kali ke-{n})', '({n} so far)'], 'k.recs': ['Rekod baharu pasukan setakat ini:', 'New team records so far:'], 'k.recn': ['{n} kali', '{n}×'],
     'sc.enter': ['Isi skor pasukan (S)', 'Enter team scores (S)'], 'sc.members': ['{n} ahli', '{n} members'],
     'd.h': ['Titik keputusan {id}', 'Decision point {id}'], 'd.ok': ['Teruskan', 'Carry on'], 'd.added': ['Ditambah selepas skrin ini', 'Added after this screen'],
     'd.of': ['{n} daripada {m} murid', '{n} of {m} pupils'],
@@ -124,6 +127,8 @@
   if (store.teamOn == null) store.teamOn = true;
   store.last = store.last || {}; store.place = store.place || {}; store.carry = store.carry || {}; store.log = store.log || [];
   if (!Array.isArray(store.teamPrev)) store.teamPrev = [];
+  if (!Array.isArray(store.teamRec)) store.teamRec = [];       /* the team badge (P18): per team, records so far and the last date */
+  store.cikgu = CK.set(store.cikgu);                            /* D3: female by default */
   if (!store.cid || !CT.cards[store.cid]) store.cid = CARDS[0].id;
   if (CT.lessons(store.cid).indexOf(+store.lesson) < 0) store.lesson = CT.lessons(store.cid)[0];
   function saveStore() { UI.store.set(KEY, store); }
@@ -197,7 +202,10 @@
       '<button type="button" class="btn" data-k="newcode">' + esc(t('k.code.new')) + '</button></div><p class="muted small">' + esc(t('k.code.note')) + '</p></div>' +
       '<div><h2>' + esc(t('k.size')) + '</h2><div class="form-row"><input class="inp inp-num" id="k-size" type="number" inputmode="numeric" min="4" max="50" value="' + store.size + '" aria-label="' + esc(t('k.size')) + '">' +
       '<span class="muted small">' + esc(t('k.teams', { n: sizes.length })) + '</span><label class="switch"><input type="checkbox" id="k-teamon"' + (store.teamOn ? ' checked' : '') + '> ' + esc(t('k.teamOn')) + '</label></div>' +
-      '<p class="muted small">' + esc(t('k.size.note')) + '</p></div></section>';
+      '<p class="muted small">' + esc(t('k.size.note')) + '</p>' + recLine() + '</div>' +
+      '<div><h2>' + esc(t('k.ck')) + '</h2><div class="cpick" role="radiogroup" aria-label="' + esc(t('k.ck')) + '">' + ['p', 'l'].map(function (k) {
+        return '<button type="button" class="cpk" role="radio" aria-checked="' + (store.cikgu === k) + '" data-ck="' + k + '">' + CK.face('satu', k) + '<span>' + esc(t('ck.' + k)) + '</span></button>';
+      }).join('') + '</div><p class="muted small">' + esc(t('k.ck.note')) + '</p></div></section>';
     html += '<div class="kl-go"><button type="button" class="btn btn-p" data-k="start">' + esc(t('k.start')) + '</button>' +
       (place && (place.si > 0 || place.k > 0) ? '<button type="button" class="btn" data-k="resume">' + esc(t('k.resume', { n: place.n || 1 })) + '</button>' : '') +
       '<a class="btn" href="' + printURL() + '" target="_blank" rel="noopener">' + esc(t('k.print')) + '</a>' +
@@ -208,6 +216,11 @@
     app.innerHTML = html;
     UI.applyPrefs(prefs);
     UI.wirePrefs(prefs, { lang: setup, guide: guideSetup });
+  }
+  /* the teams that have set a new record so far, by number only (no names) */
+  function recLine() {
+    var x = store.teamRec.map(function (r, i) { return r && r.n ? '<span>' + esc(t('sc.team', { i: i + 1 }) + ': ' + t('k.recn', { n: r.n })) + '</span>' : ''; }).filter(Boolean);
+    return x.length ? '<p class="small k-recs">★ ' + esc(t('k.recs')) + ' ' + x.join(' · ') + '</p>' : '';
   }
   function printURL() { return 'cetak.html?kad=' + encodeURIComponent(store.cid) + '&p=' + store.lesson + '&kod=' + encodeURIComponent(store.code) + '&lang=' + prefs.lang; }
   function guideSetup() { UI.sheet('<p>' + esc(t('k.setup.p')) + '</p><p>' + esc(t('p.keys')) + '</p><p class="muted">' + esc(t('pref.guide.line')) + '</p>', { title: t('pref.guide') }); }
@@ -226,6 +239,7 @@
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.card) { readInputs(); store.cid = b.dataset.card; store.lesson = +b.dataset.lesson; saveStore(); setup(); return; }
     if (b.dataset.k === 'newcode') { readInputs(); store.code = newCode(); saveStore(); setup(); return; }
+    if (b.dataset.ck) { readInputs(); store.cikgu = CK.set(b.dataset.ck); saveStore(); setup(); var pk = document.querySelector('[data-ck="' + store.cikgu + '"]'); if (pk) pk.focus(); return; }
     if (b.dataset.k === 'export') { exportLog(); return; }
     if (b.dataset.k === 'start' || b.dataset.k === 'resume') {
       readInputs(); var tg = document.getElementById('k-teamon'); store.teamOn = !!(tg && tg.checked); saveStore();
@@ -399,6 +413,9 @@
     return '<div class="k-cols"><div class="k-left">' + left + '</div><div class="k-right">' + right + '</div></div>';
   }
 
+  /* Cikgu on the projector (D9): neutral poses only, never the prayer or card poses; segment and end screens only */
+  var SEG_POSE = { ulang: 'fikir', ajar: 'tunjuk', latih: 'tulis', semak: 'satu' };
+  function ckK(pose, cls) { return CK.img(CK.NEUTRAL.indexOf(pose) >= 0 ? pose : 'satu', store.cikgu, cls); }
   function draw() {
     if (!K) return;
     var s = cur(), g = K.segs[K.si], card = CT.cards[K.cid], st = $('#stage'), html = '';
@@ -406,10 +423,10 @@
     switch (s.type) {
       case 'seg':
         var sg = g.seg, decs = (KP.plan.decisions || []).filter(function (d) { return sg.steps.some(function (x) { return x.module === d.after; }); });
-        html = '<div class="k-intro k-seg"><div class="k-tag">' + esc(t('k.min', { a: g.from, b: g.to })) + ' · ' + esc(t('k.segn', { i: g.si + 1 })) + '</div><h1>' + R(sg.name) + '</h1><p class="k-does">' + R(sg.does) + '</p>' +
+        html = '<div class="k-intro k-seg k-ckrow"><div class="k-cktxt"><div class="k-tag">' + esc(t('k.min', { a: g.from, b: g.to })) + ' · ' + esc(t('k.segn', { i: g.si + 1 })) + '</div><h1>' + R(sg.name) + '</h1><p class="k-does">' + R(sg.does) + '</p>' +
           '<ol class="k-steplist">' + sg.steps.map(function (x) { var c = stepCount(x); return '<li>' + esc(modName(x.module)) + (c && x.items ? ' · ' + esc(t('k.items', { n: c })) : '') + '</li>'; }).join('') + '</ol>' +
           (sg.seg === 'ulang' && K.carried.length ? '<p class="k-routine small">' + esc(t('k.carry', { x: K.carried.map(function (x) { return ML.textOf(L(CT.skills[x].title)); }).join(', ') })) + '</p>' : '') +
-          decs.map(function (d) { return '<p class="k-dec-rule"><b>' + d.id + '</b> ' + R(d['if']) + ' → ' + R(d.then) + '</p>'; }).join('') + '</div>';
+          decs.map(function (d) { return '<p class="k-dec-rule"><b>' + d.id + '</b> ' + R(d['if']) + ' → ' + R(d.then) + '</p>'; }).join('') + '</div>' + ckK(SEG_POSE[sg.seg] || 'satu', 'k-ck') + '</div>';
         break;
       case 'r2':
         /* reveal 1: answer and the common errors beside the question; reveal 2: the answer moves under the question
@@ -648,15 +665,16 @@
   function scoreTable() {
     var T = totals(), prev = store.teamPrev;
     return '<div class="k-score' + (K.sizes.length > 4 ? ' k-many' : '') + '">' + K.sizes.map(function (sz, i) {
-      var p = T.pct[i], pv = prev[i], best = p != null && pv != null && p > pv;
+      var p = T.pct[i], pv = prev[i], best = p != null && pv != null && p > pv, rn = (store.teamRec[i] && store.teamRec[i].n) || 0;
       return '<div class="k-sc"><span>' + esc(t('sc.team', { i: i + 1 })) + '</span><span class="k-sc-bar"><i style="width:' + (p || 0) + '%"></i></span><b>' + (p == null ? '–' : p + '%') + '</b>' +
-        '<small>' + (T.poss[i] ? T.tot[i] + '/' + T.poss[i] : '') + (pv != null ? ' · ' + esc(t('sc.prev', { p: pv })) : '') + (best ? ' · <b class="k-best">★ ' + esc(t('sc.best')) + '</b>' : '') + '</small></div>';
+        '<small>' + [T.poss[i] ? '<span>' + T.tot[i] + '/' + T.poss[i] + '</span>' : '', pv != null ? '<span>' + esc(t('sc.prev', { p: pv })) + '</span>' : '',
+          best ? '<b class="k-best">★ ' + esc(t('sc.best')) + (rn ? ' ' + esc(t('sc.bestn', { n: rn + 1 })) : '') + '</b>' : ''].filter(Boolean).join(' · ') + '</small></div>';
     }).join('') + '</div>';
   }
   function endHTML(card) {
     var acc = accuracy(), li = LESSONS.findIndex(function (x) { return x.cid === K.cid && x.n === K.lesson; }), nx = LESSONS[li + 1];
     var carry = Object.keys(store.carry).filter(function (sid) { return store.carry[sid].from === lessonKey(K.cid, K.lesson); });
-    return '<div class="k-intro k-end"><h1>' + esc(t('k.end.h')) + '</h1>' + (K.teamOn && anyMarks() ? scoreTable() : '') +
+    return '<div class="k-intro k-end"><div class="k-endh"><h1>' + esc(t('k.end.h')) + '</h1>' + ckK('tepuk', 'k-ck') + '</div>' + (K.teamOn && anyMarks() ? scoreTable() : '') +
       (acc != null ? '<p class="k-big">' + esc(t('k.end.acc', { p: acc })) + '</p>' : '') +
       (carry.length ? '<p>' + esc(t('k.end.carry', { x: carry.map(function (sid) { return ML.textOf(L(CT.skills[sid].title)); }).join(', ') })) + '</p><p class="muted">' + esc(t('k.end.murid')) + '</p>' : '') +
       (nx ? '<p>' + esc(t('k.end.next', { x: ML.textOf(L(CT.cards[nx.cid].title)) + (nx.many ? ' · ' + t('k.lesson', { i: nx.n }) : '') })) + '</p>' : '') +
@@ -770,7 +788,13 @@
     var key = lessonKey(K.cid, K.lesson), lg = lessonLog();
     if (Object.keys(lg.items).length || Object.keys(lg.decisions).length) { store.log.push(lg); if (store.log.length > 60) store.log = store.log.slice(-60); }
     if (cur().type === 'end') {
-      var T = totals(); if (T.pct.some(function (p) { return p != null; })) store.teamPrev = T.pct;
+      var T = totals(), prev = store.teamPrev;
+      if (T.pct.some(function (p) { return p != null; })) {
+        /* "Rekod baharu pasukan" (P18): a team above its own last score keeps a record, counted, with the date; a team
+           with no marks this lesson keeps its last score for next time */
+        T.pct.forEach(function (p, i) { if (p != null && prev[i] != null && p > prev[i]) store.teamRec[i] = { n: ((store.teamRec[i] && store.teamRec[i].n) || 0) + 1, d: today() }; });
+        store.teamPrev = T.pct.map(function (p, i) { return p != null ? p : prev[i] != null ? prev[i] : null; });
+      }
       if (accuracy() != null) store.last[key] = accuracy();
       K.carried.forEach(function (sid) { if (store.carry[sid] && store.carry[sid].from !== key) delete store.carry[sid]; });
       delete store.place[key];

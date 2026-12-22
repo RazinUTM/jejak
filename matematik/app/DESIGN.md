@@ -29,7 +29,9 @@ free typing, and no marks on first guesses.
                                           |                         |                          |
                              js/core/ladder.js (LD)        js/core/lesson.js (LS)      tex.js, fig.js,
                              js/core/session.js (SS)          |            |           widgets.js, explorer.js
-                                          |                  kelas.js    cetak.js      (shared rendering)
+                             js/core/badges.js (BG)           |            |           (shared rendering)
+                             js/core/tanya.js (TQ)            |            |           cikgu.js (CK: Murid, Kelas)
+                                          |                  kelas.js    cetak.js
                                        murid.js            (projector)   (A4 print)
                                        (phone)
 ```
@@ -42,8 +44,8 @@ or set code (Kelas) always gives the same item.
 ## 3. Murid (phone)
 
 Tabs: Utama (the next card, "Mula 10 minit", a tap-once guess), Bab (cards, lessons and the prerequisite
-checks), Latih (practice and the variants for secured skills), Formula, Saya (progress, coming reviews, a
-summary for the teacher, the counts file).
+checks), Latih (practice and the variants for secured skills), Formula, Saya (progress, badges, coming reviews,
+the choice of Cikgu, a summary for the teacher, the counts file).
 
 A session of about 10 minutes: Ulang kaji (about 4 minutes: a fallen skill's Mula item first, remedy items,
 then at most 4 due skills, mixed), Sambung (the next rung of the current skill until the budget is spent), one
@@ -76,10 +78,42 @@ paper (the sketch) is self-marked: the pupil ticks the marked lines against the 
 right earns all its marks; otherwise the right check lines earn theirs and the pupil may claim the other marked
 lines.
 
+Tanya Cikgu (decision D5; offline in the pilot, since GURU-AI for Math comes after the trial, E1): a Tanya button
+at the top of every task opens a sheet with where the pupil came from, "Luar talian", and up to three ready
+questions: what to remember from the card (its notes), which rules are used (the family's principles) and the
+common slips (its misconceptions: name, what the pupil does, the general feedback), or the skill's glossary terms
+when one of those is missing. A typed question is matched by its words against the same texts in both languages;
+the best three are shown, or Cikgu says nothing was found and suggests a Maths word or the teacher. Tanya is given
+the skill and family, never the item, so no number, hint, step or answer of the question on screen reaches it.
+In one-try work (Semak Asas and check items, reviews, relearning, Gaya SPM) Tanya opens once the item is answered;
+elsewhere it opens at any time, and a note read before the first attempt counts as help, as a hint does, so that
+item does not count towards Dikuasai (P19, for the author to decide).
+
+Badges (the author's decision B3, option A; P18): thirteen, for evidence of learning only, each earned once with
+its date and kept when a skill later falls back. Asas sedia: every prerequisite check done, right at once or after
+Baiki. Kad 1 to 4 Dikuasai and Bab 1 Dikuasai: every skill of the card or chapter secured at least once. Kad 1 to 4
+Mahir and Bab 1 Mahir: every skill of it Mahir at the same time. Ingat semula: a review right on the first try, on
+a later day than the day its skill was secured. Belajar dari silap: after a known misconception, the similar item
+right on the first try. Badges give no XP, and none is for speed, item counts, daily streaks or rank. Saya shows
+the badges earned, the next two to aim for and all thirteen with their rules; Rehat lists the session's new ones,
+and a new badge shows a short message. The rules read the pack's cards, skills and prerequisites; the pack has no
+badge field.
+
+Cikgu (the author's decisions D3, D4 and D9 of 21 Dec 2026): the character of JEJAK Sejarah, female by default and
+male by choice (Saya in Murid, the set-up screen in Kelas), in JEJAK's own pictures until Math poses exist (D4).
+Fifteen of JEJAK's twenty pictures are used. Both reading poses (a "HISTORY" book, and an ornate book that can
+look like a mushaf), the male whiteboard with Sejarah monuments and both card poses are left out, so the male set has no prayer pose and waves or claps in its place.
+Murid: Cikgu points to today's work on Utama and claps once the chapter is done; a thumbs-up face beside a right
+answer and a thinking face beside a wrong one or a misconception; at the day's first session "Bismillah. Jom
+mula." (Malay only, the doa pose); at Rehat she claps ("Syabas!"), or, when the day's work is done, the doa pose
+with "Alhamdulillah." ("All done." in English). Kelas (D9): neutral poses only, and only on the segment cards
+(Ulang thinking, Ajar pointing, Latih writing, Semak one finger up) and the end screen (clapping); no religious
+phrase on the projector. The pictures are decorative (empty alt): the text beside them carries the meaning.
+
 ## 4. Kelas (projector)
 
-Set-up screen: card, lesson, set code, class size (teams of four from it), team score on or off, the plan table,
-the print link. Then the lesson's screens in the plan's order, segment by segment, with a segment card between
+Set-up screen: card, lesson, set code, class size (teams of four from it), team score on or off, Cikgu on screen
+(perempuan or lelaki), the plan table, the print link, and each team's count of new team records so far. Then the lesson's screens in the plan's order, segment by segment, with a segment card between
 segments showing the advisory minutes.
 
 Every item screen shows the question first; parts are revealed by the teacher (Right or Space). Semua Jawab:
@@ -97,6 +131,11 @@ each reveal gives the part's answer and mark scheme, then the next part with the
 screen uses the exam layout; R3a items in Engsel, Pasukan, Campur and the exit ticket stay in one language, to
 keep the reading load low at projector size.
 
+Team score (when on): on each Pasukan item the teacher taps how many members of each team are right (S). The end
+screen shows each team's percentage, in team order, beside the same team's score from its last lesson, with
+"Rekod baharu pasukan" and the team's count of records (kali ke-n) when it beats it (P9, P18). No ranking, no
+speed bonus.
+
 Projector rules: no scrolling before a reveal; long screens shrink to fit; main text is sized for the back row;
 keyboard and clicker keys only.
 
@@ -110,8 +149,9 @@ gives each part's answer and marked lines, and the right reason of each "Kenapa?
 
 ## 6. Data, privacy and offline
 
-Pupils are under 18: no account, no name, no AI, no analytics, no network request. Murid progress stays in the
-pupil's browser; Kelas keeps only class-level counts on the teacher's laptop. Exports are counts only and happen
+Pupils are under 18: no account, no name, no AI, no analytics, no network request. Murid progress and badges stay in
+the pupil's browser; Kelas keeps only class-level counts, with each team's last score and record count, on the
+teacher's laptop. Tanya Cikgu keeps nothing the pupil types and sends nothing. Exports are counts only and happen
 only when a person chooses. The service worker caches every file, so both players work offline after the first
 visit.
 
@@ -127,4 +167,6 @@ clear of the curve where they can.
 ## 8. Not built in this pilot
 
 Catalogue module types that no pilot plan uses (for example Konteks Sepunya and Cabaran); Form 5 content; the
-GURU-AI tutor (a separate thread, off for pupils here); any sharing or syncing between devices.
+GURU-AI tutor (Tanya Cikgu online: a separate thread, after the pilot trial, with its own Worker entry, E1; switched
+on by a parent PIN on each device, D6); Math poses for Cikgu (only if the author supplies a character sheet, D4);
+any sharing or syncing between devices.

@@ -187,14 +187,19 @@ body.kelas:has(.kl-setup-mode) { overflow: auto; }
 .k-sc { grid-template-columns: auto minmax(3em, 1fr) 2.6em minmax(0, auto); }
 .k-sc > span:first-child { white-space: nowrap; }
 .k-sc > b { text-align: right; font-variant-numeric: tabular-nums; }
-.k-sc small { font-size: .72em; color: var(--muted); white-space: nowrap; }
+.k-sc small { font-size: .72em; color: var(--muted); }
+.k-sc small > span, .k-sc small > b { white-space: nowrap; }      /* the line wraps between its parts, never inside one */
 .k-score.k-many { display: grid; grid-template-columns: 1fr 1fr; gap: .3em 1.4em; }
+.k-score.k-many .k-sc { grid-template-columns: auto minmax(3em, 1fr) 2.6em; row-gap: 0; }
+.k-score.k-many .k-sc small { grid-column: 2 / -1; }              /* two columns of teams: the counts go under the bar */
 .k-end { max-width: 40em; }
 .k-end h1 { font-size: 1.4em; }
 .k-end p { font-size: .8em; margin: 0; }
 .k-end .k-big { font-size: .85em; }
 .k-end .btn { font-size: 18px; }
 .k-best { color: var(--gold); }
+.k-recs { margin-top: 6px; color: var(--gold); font-weight: 600; }   /* team records so far (P18) */
+.k-recs span { white-space: nowrap; }
 .inp.inp-num { width: 5.5em; text-transform: none; letter-spacing: 0; }
 .k-steps .st-tag { font-size: .55em; }
 .k-steps .step.carried .st-row, .k-steps .step.planted .st-row { border-width: 3px; }
@@ -213,3 +218,12 @@ body.kelas:has(.kl-setup-mode) { overflow: auto; }
 .k-part-done { display: block; font-size: .7em; line-height: 1.45; color: var(--muted); margin-top: .3em; }
 .k-part-done b { color: var(--ink); }
 .k-opt.right .opt-l { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 1.4em; padding: 0 .25em; white-space: nowrap; }   /* the letter and its tick on one line */
+
+/* Cikgu on the projector (D9: neutral poses; segment and end screens only), sized with the text and --fit */
+.k-ckrow { flex-direction: row; align-items: flex-end; gap: 1.2em; max-width: 38em; }
+.k-cktxt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .5em; }
+.k-ck { flex: none; width: auto; height: calc(8.5em * var(--fit, 1)); }
+.k-endh { display: flex; align-items: flex-end; gap: .6em; }
+.k-endh h1 { flex: 1; }
+.k-endh .k-ck { height: calc(4.6em * var(--fit, 1)); margin-bottom: -.2em; }
+.kl-opts .cpick { max-width: 26em; }

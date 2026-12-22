@@ -57,7 +57,7 @@ Decided by: Ahmad Razin Zainal Abidin (standing decision)
 Status: replaced for this project by A4 of 2026-12-21 (personal holder line, above). The standing line still
 applies to his other projects.
 
-## Proposed while building (decided by the author on 2026-12-21: P2 and P3 changed, the rest adopted; P18 proposed and decided the same day)
+## Proposed while building (decided by the author on 2026-12-21: P2 and P3 changed, the rest adopted; P18 proposed and decided the same day; P19 proposed on 2026-12-22, awaiting the author)
 
 ### P1 Rules and numbers from the pack's v0.4 policies
 Proposal: the players take every rule and number from the pack (secured today = 3 first-try unhinted R2 answers
@@ -216,5 +216,45 @@ Rationale: badges only for evidence of learning, with two early wins for a low-i
 between teams, each against its own record, is the one gamification contrast with support (Sailer and Homner
 2020, in research report 1). Main risk: badges live in the phone's browser storage with the progress, so clearing
 it or sharing one phone loses or mixes them.
-Status: decided by the author on 2026-12-21 (option A on the decision card in the project thread, 23:55 MYT). Not
-yet built.
+Status: decided by the author on 2026-12-21 (option A on the decision card in the project thread, 23:55 MYT).
+Built on 21 Dec 2026 in `js/core/badges.js`, with these readings, for the author's review. A badge's date is the
+day its record was met (the latest check, securing or review date it rests on), so a pupil whose progress already
+met a rule gets the badge with that earlier date. A badge stays earned when a skill later falls back. Saya shows
+the badges earned, the next two to aim for (the current card's Dikuasai first, then the others in the order a
+pupil usually meets them) and all 13 with their rules; Rehat lists the session's new badges; a new badge shows a
+short message, joined to one already showing. With the pilot's plans Asas sedia comes during card 3, where the
+last prerequisite checks open, so the early wins are Kad 1 Dikuasai, Belajar dari silap and Ingat semula at the
+first review (two days after a skill is secured). In Kelas each team's records are counted with its last score
+(number and date): the end screen shows "Rekod baharu pasukan (kali ke-n)", and the set-up screen one line with
+each team's count. A team with no marks in a lesson keeps its last score. The pack has no badge field.
+
+### P19 Cikgu and Tanya Cikgu offline (D3, D4, D5, D9)
+Proposal: how the avatar decisions are read, and one rule the author should decide.
+- Pictures (D3, D4): JEJAK's own, copied unchanged; Cikgu perempuan by default, lelaki by choice (Saya in Murid,
+  the set-up screen in Kelas; the choice survives "Padam semua data"). Fifteen of the twenty are shipped. Left out
+  of a Math app: both reading poses (the male book reads "HISTORY"; the female's ornate book can look like a mushaf),
+  the male whiteboard (Sejarah monuments) and both card poses (the female card has a crescent and star). The male set therefore has no prayer pose: he waves at the session's start and
+  claps at the day's end.
+- Murid (D9): Cikgu points to today's work on Utama (claps when the chapter is done); a face beside feedback
+  (thumbs up when right, thinking when wrong or on a misconception); "Bismillah. Jom mula." with the doa pose at
+  the day's first session, Malay only ("Let's begin." in English); Rehat claps with "Syabas!", or at the day's end
+  the doa pose with "Alhamdulillah." ("All done." in English); the Tanya sheet greets with "Assalamualaikum." in
+  Malay ("Hello." in English), as in the mockup. These three phrases are written in Latin script; there is no
+  Arabic script and no verse.
+- Kelas (D9): neutral poses only (tunjuk, fikir, tulis, satu, tepuk), on the segment cards and the end screen only,
+  never on an item screen, and no religious phrase.
+- Tanya (D5), offline: notes, rules, slips and terms only, given the skill and family and never the item; nothing
+  typed is kept or sent. In one-try work (Semak Asas and check items, reviews, relearning, Gaya SPM Kertas 1 and 2)
+  Tanya opens once the item is answered.
+- To decide: in other work (practice, the ladder's Mula and Biasa) Tanya opens at any time, and a note or rule read
+  before the first attempt counts as help, as a hint does: that item does not count towards Dikuasai (the counted
+  streak) or the Belajar dari silap badge. Opening the sheet without reading an answer does not count.
+Alternatives: (a) Tanya never counts as help (more use of Tanya; Dikuasai may then rest on answers the pupil read
+up just before); (b) Tanya only after the first attempt everywhere, like the bottom-out step (cleanest evidence,
+but no help before trying).
+Rationale: the adopted rule B1 counts first-try answers without a hint; the family's rules and slips are help of
+the same kind, so the proposal keeps Dikuasai as evidence of answers made without help, while Tanya stays open for
+a pupil who wants it. Both alternatives are one-line changes in `js/murid.js` (`tanya`, `tqLockFor`).
+Status: proposed on 2026-12-22, awaits the author. Built as proposed on 22 Dec 2026 in `js/core/cikgu.js`,
+`js/core/tanya.js`, `js/murid.js` and `js/kelas.js`, with the pictures in `img/`. GURU-AI online is not part of it
+(E1: after the pilot trial, its own Worker entry).
