@@ -743,9 +743,14 @@
 
   /* ---------- header search: client-side, over this page only (no network) ---------- */
   function biText(node, lang) { if (!node) return ""; var c = node.cloneNode(true);
-    $$((lang === "ms" ? ".en" : ".ms") + ",script,style,svg,.vh,.tkok,.mk,.tkn,.mk-badge,.xbar,.readck,.conf", c).forEach(function (x) { x.remove(); });
+    $$((lang === "ms" ? ".en" : ".ms") + ",script,style,svg,.vh,.tkok,.mk,.tkn,.mk-badge,.xbar,.readck,.conf,.fb", c).forEach(function (x) { x.remove(); });
+    $$("sub,sup", c).forEach(function (x) { var m = x.tagName === "SUB" ? SUBM : SUPM, t = x.textContent.replace(/\s+/g, ""), o = "";   // 1011100₂, not 10111002
+      for (var i = 0; i < t.length; i++) { if (m[t[i]] === undefined) return; o += m[t[i]]; } x.textContent = o; });
+    $$("button.opt[data-k]", c).forEach(function (x) { x.insertBefore(document.createTextNode(" (" + x.getAttribute("data-k") + ") "), x.firstChild); });
     $$("p,li,div,h2,h3,h4,td,th,tr,br,dt,dd", c).forEach(function (x) { x.appendChild(document.createTextNode(" ")); });
     return c.textContent.replace(/\s+/g, " ").trim(); }
+  var SUBM = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉", n: "ₙ", "+": "₊", "−": "₋", "-": "₋", "(": "₍", ")": "₎" },
+      SUPM = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", n: "ⁿ", "+": "⁺", "−": "⁻", "-": "⁻", "(": "⁽", ")": "⁾" };
   function nrm(s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function goEl(view, node, anchor) { show(view, { noscroll: true, anchor: anchor }); setTimeout(function () { var d = node.closest && node.closest("details:not([open])"); if (d) d.open = true;
     if (node.hidden && node.classList.contains("xstep")) { var sec = node.closest(".xsec"); if (sec) { ST.xrev[sec.id] = 999; save(); $$(".xstep", sec).forEach(function (s) { s.hidden = false; }); } }

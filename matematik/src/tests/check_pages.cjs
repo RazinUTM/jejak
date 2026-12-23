@@ -94,6 +94,8 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
       ok(await p.evaluate(spill), tag + ": the guide's text stays inside its bubble and clear of Dr RJ");
       ok((await p.evaluate(() => [...document.querySelectorAll("#v-notes aside.try li[data-ms]")].map((li) => li.getAttribute("data-ms")).sort().join())) === c.tasks.slice().sort().join(), `${tag}: the six Explorer tasks placed in the notes`);
       ok(await p.evaluate((f) => document.getElementById("labframe").getAttribute("src") === "../../" + f, c.labPage), `${tag}: the Explorer frame shows ${c.labPage}`);
+      { const fn = await p.evaluate(() => { const e = document.getElementById("labframe"); return [e.title, e.getAttribute("aria-label"), e.getAttribute("data-tt-en"), e.getAttribute("data-tt-ms")]; });
+        ok(fn[2] !== fn[3] && fn[0] === fn[lang === "ms" ? 3 : 2] && fn[1] === fn[0], `${tag}: the Explorer frame is named in the page's language (${fn[0]})`); }
       /* a figure drawn twice (src/figs/out/<chapter>/<name>-narrow.svg beside it) shows its narrow drawing on a phone and
          its wide one otherwise, and in print its wide one; every narrow drawing made is on the page */
       const odir = path.join(ROOT, "src/figs/out", c.id), narrow = (fs.existsSync(odir) ? fs.readdirSync(odir) : []).filter((f) => f.endsWith("-narrow.svg")).map((f) => f.slice(0, -11)).sort().join();
@@ -441,6 +443,12 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     /* search: results for a word of the chapter, and its own words suggested when nothing matches */
     await p.fill("#hq", "baki"); ok(await p.evaluate(() => document.querySelectorAll("#hres button").length) > 0, tag + ": search, results for baki");
     await p.fill("#hq", "zzqx"); await p.waitForTimeout(150); ok(/contohnya asas atau digit\.$/.test((await p.textContent("#hres .none")) || ""), tag + ": search, no match suggests this chapter's words");
+    /* snippets keep a numeral's base (1011100₂, not 10111002), label the options of a Part A item, and never show the
+       feedback of an item not yet answered (it explains the answer) */
+    await p.fill("#hq", "1011100"); await p.waitForTimeout(150); { const t = (await p.textContent("#hres")) || ""; ok(/1011100₂/.test(t) && !/10111002/.test(t), tag + ": search, snippets keep the base subscript (" + t.slice(0, 80) + ")"); }
+    await p.fill("#hq", "110010"); await p.waitForTimeout(150); { const t = (await p.textContent("#hres")) || ""; ok(/\(c\) 111₂ \(d\) 110010₂/.test(t) && !/Pembahagian berulang 50/.test(t), tag + ": search, a Part A snippet labels its options and holds no feedback (" + t.slice(0, 120) + ")"); }
+    await p.fill("#hq", "pembahagian pertama hingga pembahagian terakhir"); await p.waitForTimeout(150);   /* words found together only in the feedback of A3 */
+    ok(await p.evaluate(() => [...document.querySelectorAll("#hres button .tg")].every((t) => t.textContent !== "Latihan")), tag + ": search, the feedback of Part A is not searched");
     await p.fill("#hq", "");
     /* the guide: every step's place exists; then the walk carries on with the guide to its closing message */
     const steps = await p.evaluate(() => window.GUIDE.steps.map((s) => ({ id: s.id, go: s.go, target: s.target, hint: !!s.hint })));

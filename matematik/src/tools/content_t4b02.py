@@ -199,7 +199,7 @@ PART = {
                "Satu standard kandungan, SK 2.1, dengan empat standard pembelajaran (SP 2.1.1 hingga 2.1.4). Bab ini bermula dengan membilang objek dalam kumpulan dan berakhir dengan masalah yang melibatkan digit, asas atau jumlah yang tidak diketahui. Bab ini menggunakan asas dari 2 hingga 10 dan nombor bulat sahaja."),
     "minutes": {"n1": 6, "n2": 7, "n3": 7, "n4": 6, "n5": 9, "n6": 8},
     "target_min": 60,
-    "lab": {"id": "bases", "file": "../../labs/bases.html", "name": "Number Base Explorer", "inclass": "group",
+    "lab": {"id": "bases", "file": "../../labs/bases.html", "name": "Number Base Explorer", "name_ms": "Explorer Asas Nombor", "inclass": "group",
             # the Explorer tab's "What to do" ({n}: the number of tasks) and its line for the projector on the Start tab
             "todo": ("Group blocks, convert step by step and work in column form. Say what you expect before each step, then do the {n} tasks. On a phone, open the Explorer in its own tab.",
                      "Kumpulkan blok, tukar asas langkah demi langkah dan kira dalam bentuk lazim. Nyatakan jangkaan anda sebelum setiap langkah, kemudian buat {n} tugasan. Di telefon, buka Explorer dalam tab baharu."),

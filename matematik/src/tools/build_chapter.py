@@ -317,7 +317,7 @@ lab_v = f'''
   {vhead("Explorer", "Explorer", LAB_TODO[0].replace("{n}", str(len(task_ids))), LAB_TODO[1].replace("{n}", str(len(task_ids))),
          "tasks done.", "tugasan yang selesai.", f'<button class="btn ghost vbtn" id="labfull" type="button">{B("Full screen", "Skrin penuh")}</button>')}
   <div class="labgrid">
-    <div><iframe class="labframe" id="labframe" src="{LAB["file"]}" title="{LAB["name"]}" loading="lazy" allowfullscreen></iframe>
+    <div><iframe class="labframe" id="labframe" src="{LAB["file"]}" title="{LAB.get("name_ms", LAB["name"])}" data-tt-en="{LAB["name"]}" data-tt-ms="{LAB.get("name_ms", LAB["name"])}" loading="lazy" allowfullscreen></iframe>
       <p class="lead" style="margin-top:8px">{B("Small screen? ", "Skrin kecil? ")}<a id="labown" href="{LAB["file"]}" target="_blank" rel="noopener">{B("Open the Explorer in its own tab", "Buka Explorer dalam tab baharu")}</a>. {B("Tasks done there are recorded here when you come back.", "Tugasan yang selesai di situ direkodkan di sini apabila anda kembali.")}</p></div>
     <div class="card"><h2>{B("Tasks", "Tugasan")}</h2><p class="lead">{B("Each task ticks itself when the Explorer sees it done. Tick by hand only if it does not.", "Setiap tugasan ditandakan secara automatik apabila Explorer mengesan tugasan itu selesai. Tandakan sendiri hanya jika tugasan itu tidak ditandakan.")}</p>{tasks}</div>
   </div>

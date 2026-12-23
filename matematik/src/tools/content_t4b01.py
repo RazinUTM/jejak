@@ -24,7 +24,7 @@ PART = {
                "Satu standard kandungan, SK 1.1, dengan lapan standard pembelajaran (SP 1.1.1 hingga 1.1.8). Bab ini bermula dengan maksud ungkapan kuadratik dan berakhir dengan masalah yang jawapannya mesti munasabah bagi situasi itu."),
     "minutes": {"n1": 6, "n2": 8, "n3": 7, "n4": 6, "n5": 9, "n6": 8},
     "target_min": 60,
-    "lab": {"id": "quad", "file": "../../labs/quad.html", "name": "Quadratic Explorer", "inclass": "axis",
+    "lab": {"id": "quad", "file": "../../labs/quad.html", "name": "Quadratic Explorer", "name_ms": "Explorer Kuadratik", "inclass": "axis",
             # the Explorer tab's "What to do" ({n}: the number of tasks) and its line for the projector on the Start tab
             "todo": ("Move <i>a</i>, <i>b</i> and <i>c</i> and watch the graph. Say what you expect before you move a slider, then do the {n} tasks. On a phone, open the Explorer in its own tab.",
                      "Gerakkan <i>a</i>, <i>b</i> dan <i>c</i> dan perhatikan graf. Nyatakan jangkaan anda sebelum mengubah sebarang nilai, kemudian buat {n} tugasan. Di telefon, buka Explorer dalam tab baharu."),
