@@ -26,7 +26,7 @@ def shapes():
     b.text(2.5, 4, T("maximum point", "titik maksimum"), dx=10, dy=-8, anchor="start", size=12.5)
     b.text(2.5, -3.4, T("axis of symmetry", "paksi simetri"), dx=14, anchor="middle", size=12, color=BLUE, rot=-90)
     save("shapes", figure(640, 290, [caption(150, 20, it("a") + " &gt; 0"), caption(490, 20, it("a") + " &lt; 0"), a.g(0, 34), b.g(340, 34)],
-                          "The two shapes of the graph of a quadratic function"))
+                          ("The two shapes of the graph of a quadratic function", "Dua bentuk graf fungsi kuadratik")))
 
 
 # 2 · many-to-one: two different x give the same f(x)
@@ -40,7 +40,7 @@ def many():
     p.text(1, 8.6, it("x") + " = 1", dx=6, dy=6, anchor="start", size=12.5, color=BLUE)
     p.text(1, 5, T("3 units", "3 unit"), dx=-52, dy=-6, size=11.5, color=GOLD).text(1, 5, T("3 units", "3 unit"), dx=52, dy=-6, size=11.5, color=GOLD)
     p.text(5.2, -4.6, it("f") + "(" + it("x") + ") = " + it("x") + "² − 2" + it("x") + " − 3", anchor="end", size=12.5, color=ACC)
-    save("many", figure(420, 300, [p.g()], "Two different inputs give the same output"))
+    save("many", figure(420, 300, [p.g()], ("Two different inputs give the same output", "Dua input yang berbeza memberi output yang sama")))
 
 
 # 3 · what a, b and c do: three small panels
@@ -58,7 +58,7 @@ def abc():
     for c_, col, lab in ((3, ACC, "3"), (0, BLUE, "0"), (-3, GREEN, "−3")):
         C.curve(lambda x, c_=c_: 0.6 * x * x + c_, color=col).point(0, c_, col, r=3.4).text(0, c_, it("c") + " = " + lab, dx=9, dy=14, size=12, color=col, anchor="start", weight=600)
     save("abc", figure(790, 290, [caption(125, 20, T("change " + it("a"), "ubah " + it("a"))), caption(395, 20, T("change " + it("b"), "ubah " + it("b"))), caption(665, 20, T("change " + it("c"), "ubah " + it("c"))),
-                                 A.g(0, 36), Bp.g(270, 36), C.g(540, 36)], "The effect of a, b and c on the graph"))
+                                 A.g(0, 36), Bp.g(270, 36), C.g(540, 36)], ("The effect of a, b and c on the graph", "Kesan a, b dan c terhadap graf")))
 
 
 # 4 · roots are where the graph meets the x-axis: two, one, none
@@ -71,7 +71,7 @@ def roots():
         p.curve(f)
         for x in pts: p.point(x, 0, BLUE, r=4.5)
         ps += [caption(120 + 260 * k, 20, cap), p.g(260 * k, 34)]
-    save("roots", figure(760, 268, ps, "A quadratic equation can have two different roots, two equal roots or no real root"))
+    save("roots", figure(760, 268, ps, ("A quadratic equation can have two different roots, two equal roots or no real root", "Persamaan kuadratik boleh mempunyai dua punca berbeza, dua punca sama atau tiada punca nyata")))
 
 
 # 5 · from a situation to an equation: a rectangular plot, x by (x + 5), area 84 m²
@@ -84,7 +84,7 @@ def plot():
          + f'<text x="{x0 + rw / 2}" y="{y0 + rh + 44}" font-size="14" text-anchor="middle" fill="{INK}">({it("x")} + 5) m</text>'
          + f'<path d="M{x0 - 22} {y0}v{rh}m-4 -7l4 7l4 -7M{x0 - 26} {y0 + 7}l4 -7l4 7" stroke="{INK}" stroke-width="1.2" fill="none"/>'
          + f'<text x="{x0 - 32}" y="{y0 + rh / 2 + 5}" font-size="14" text-anchor="end" fill="{INK}">{it("x")} m</text>')
-    save("plot", figure(w, h, [s], "A rectangular plot whose length is 5 m more than its width"))
+    save("plot", figure(w, h, [s], ("A rectangular plot whose length is 5 m more than its width", "Batas sayur berbentuk segi empat tepat yang panjangnya 5 m lebih daripada lebarnya")))
 
 
 # 6 · a finished sketch: f(x) = −x² + 2x + 8
@@ -95,7 +95,7 @@ def sketch():
     p.point(-2, 0).point(4, 0).point(0, 8).point(1, 9)
     p.text(-2, 0, "−2", dx=12, dy=17, size=13).text(4, 0, "4", dx=-10, dy=17, size=13).text(0, 8, "8", dx=-9, dy=-4, anchor="end", size=13)
     p.text(1, 9, "(1, 9)", dx=8, dy=-8, anchor="start", size=13).text(1, -3.6, it("x") + " = 1", dx=6, dy=0, anchor="start", size=12.5, color=BLUE)
-    save("sketch", figure(420, 330, [p.g()], "Sketch of f(x) = −x² + 2x + 8"))
+    save("sketch", figure(420, 330, [p.g()], ("Sketch of f(x) = −x² + 2x + 8", "Lakaran f(x) = −x² + 2x + 8")))
 
 
 # 7 · the sketch of Example 3: f(x) = x² − 6x + 5
@@ -106,7 +106,7 @@ def sketch2():
     p.point(1, 0).point(5, 0).point(0, 5).point(3, -4)
     p.text(1, 0, "1", dx=10, dy=-8, size=13).text(5, 0, "5", dx=-10, dy=-8, size=13).text(0, 5, "5", dx=-9, dy=4, anchor="end", size=13)
     p.text(3, -4, "(3, −4)", dx=8, dy=16, anchor="start", size=13).text(3, 8.6, it("x") + " = 3", dx=6, dy=10, anchor="start", size=12.5, color=BLUE)
-    save("sketch2", figure(420, 330, [p.g()], "Sketch of f(x) = x² − 6x + 5"))
+    save("sketch2", figure(420, 330, [p.g()], ("Sketch of f(x) = x² − 6x + 5", "Lakaran f(x) = x² − 6x + 5")))
 
 
 if __name__ == "__main__":

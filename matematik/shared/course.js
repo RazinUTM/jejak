@@ -9,7 +9,8 @@
    Changed for school pupils (KSSM Mathematics, SPM 1449):
      - no code packs and no Python panel (nothing is fetched from a third party);
      - exercise fields may be a choice (select), may accept fractions ("3/2"), and may be marked as an unordered
-       set (the two roots of an equation in either order); a spec may add its own check;
+       set (the two roots of an equation in either order); a spec may add its own check; the flags of a field
+       (base, int, pow) say how a whole-number answer may be typed, and a form that is refused says why;
      - a class "set code": the seed of every Part B exercise then comes from the code, so a class sees the same
        numbers; "New numbers" is hidden while a code is on;
      - a printable worksheet and its answer key, built from the same generators;
@@ -43,7 +44,7 @@
   AVS.offer = AVS.welcome; AVS.badge = AVS.head; AVS.crossed = AVS["arms-crossed"]; AVS.thumbs = AVS["thumbs-up"];
   window.RZ_AVS = AVS;
   $$("img[data-avsrc]").forEach(function (im) { var k = im.getAttribute("data-avsrc"); if (AVS[k]) im.src = AVS[k]; });
-  /* inside an embedding frame (claude.ai preview), open the links that leave the page in a new tab */
+  /* inside an embedding frame (a preview viewer), open the links that leave the page in a new tab */
   (function () { var framed = true; try { framed = window.top !== window.self; } catch (e) {}
     if (framed) $$(".crumbs a, .contact a, a.homeicon").forEach(function (l) { l.target = "_blank"; l.rel = "noopener"; }); })();
 
@@ -252,7 +253,8 @@
   $$(".xsec").forEach(function (sec) {
     var steps = $$(".xstep", sec), id = sec.id; if (!steps.length) return;
     var bar = el("div", { class: "xbar" }), nb = el("button", { class: "btn", type: "button" }), ab = el("button", { class: "btn ghost", type: "button" }, bi("Show all steps", "Tunjukkan semua langkah")),
-      hb = el("button", { class: "linkbtn", type: "button" }, bi("Hide the steps again", "Sembunyikan semula langkah")), after = $(".xafter", sec);
+      hb = el("button", { class: "linkbtn", type: "button" }, bi("Hide the steps again", "Sembunyikan semula langkah")), after = $(".xafter", sec),
+      said = el("span", { class: "vh", role: "status" });   /* says which step has just appeared */
     function paint() {
       var n = Math.min(ST.xrev[id] || 0, steps.length);
       steps.forEach(function (s, i) { s.hidden = i >= n; });
@@ -261,10 +263,15 @@
       if (after) after.hidden = n < steps.length;
     }
     function done() { if (!ST.read[id]) { ST.read[id] = true; syncRead(); updateProgress(); } emit("example", { id: id }); }
-    nb.addEventListener("click", function () { ST.xrev[id] = Math.min((ST.xrev[id] || 0) + 1, steps.length); save(); paint(); var s = steps[ST.xrev[id] - 1]; if (s) s.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); if (ST.xrev[id] >= steps.length) done(); });
-    ab.addEventListener("click", function () { ST.xrev[id] = steps.length; save(); paint(); done(); });
-    hb.addEventListener("click", function () { ST.xrev[id] = 0; save(); paint(); });
-    bar.appendChild(nb); bar.appendChild(ab); bar.appendChild(hb);
+    /* the button that was pressed may hide itself: keyboard focus then moves to the step it showed, which is read out,
+       or back to "Show step 1" when the steps are hidden again */
+    function land(s) { if (!s) return; s.setAttribute("tabindex", "-1"); s.focus({ preventScroll: true }); }
+    function head(s) { var h = $("h4", s); if (!h) return ""; h = h.cloneNode(true); $$(".xn, .mk-badge", h).forEach(function (x) { x.remove(); }); return h.innerHTML.trim(); }
+    nb.addEventListener("click", function () { ST.xrev[id] = Math.min((ST.xrev[id] || 0) + 1, steps.length); save(); paint(); var n = ST.xrev[id], s = steps[n - 1]; if (s) s.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+      if (n >= steps.length) { said.innerHTML = ""; land(s); done(); } else said.innerHTML = bi("Step " + n + " of " + steps.length + " shown: ", "Langkah " + n + " daripada " + steps.length + " dipaparkan: ") + head(s); });
+    ab.addEventListener("click", function () { ST.xrev[id] = steps.length; save(); paint(); said.innerHTML = ""; land(steps[0]); done(); });
+    hb.addEventListener("click", function () { ST.xrev[id] = 0; save(); paint(); said.innerHTML = ""; nb.focus(); });
+    bar.appendChild(nb); bar.appendChild(ab); bar.appendChild(hb); bar.appendChild(said);
     var last = steps[steps.length - 1]; last.parentNode.insertBefore(bar, last.nextSibling);
     paint();
   });
@@ -292,6 +299,8 @@
   }
   function initSlides() {
     slides = $$(".sl", cv); svInit = true; if (!slides.length) return;
+    /* the deck is copied in after applyLang ran: give its figures their names in the page's language */
+    $$("[data-al-en]", cv).forEach(function (e) { e.setAttribute("aria-label", L2(e.getAttribute("data-al-en"), e.getAttribute("data-al-ms"))); });
     var th = $("#thumbs");
     if (th) { th.innerHTML = ""; slides.forEach(function (s, k) { var b = el("button", { type: "button" }, '<span class="n">' + (k + 1) + '</span><span>' + bi(esc(s.getAttribute("data-title") || ""), esc(s.getAttribute("data-title-ms") || s.getAttribute("data-title") || "")) + '</span>'); b.addEventListener("click", function () { goSlide(k); }); th.appendChild(b); }); }
     goSlide(pendingSlide != null ? pendingSlide : (ST.slide || 0));
@@ -346,7 +355,7 @@
   /* ---------- exercises ---------- */
   var L = { check: ["Check", "Semak"], newnum: ["New numbers", "Nombor baharu"], hint: ["Hint", "Petunjuk"], sol: ["Show solution", "Tunjukkan penyelesaian"],
     sure: ["Sure", "Yakin"], unsure: ["Not sure", "Tidak pasti"], confq: ["Before you check:", "Sebelum menyemak:"],
-    right: ["✓ Correct.", "✓ Betul."], wrong: ["✗ Not yet. Fix the fields marked ✗: try again, open a hint, or show the solution.", "✗ Belum tepat. Betulkan ruang bertanda ✗: cuba lagi, buka petunjuk, atau tunjuk penyelesaian."],
+    right: ["✓ Correct.", "✓ Betul."], wrong: ["✗ Not yet. Fix the fields marked ✗: try again, open a hint, or show the solution.", "✗ Belum tepat. Betulkan ruang bertanda ✗: cuba lagi, buka petunjuk, atau tunjukkan penyelesaian."],
     partial: ["✗ {n} of {m} correct. Fix the fields marked ✗.", "✗ {n} daripada {m} betul. Betulkan ruang bertanda ✗."], viewed: ["Solution shown: counted as answered, not as right.", "Penyelesaian dipaparkan: dikira sebagai dijawab, bukan betul."], youwere: ["you were", "anda"],
     attempt: ["attempt", "cubaan"], within: ["within tolerance", "dalam toleransi"], hintused: ["hints used", "petunjuk digunakan"] };
   function T(k, sub) { var a = L[k][0], b = L[k][1]; if (sub) Object.keys(sub).forEach(function (s) { a = a.replace("{" + s + "}", sub[s]); b = b.replace("{" + s + "}", sub[s]); }); return bi(a, b); }
@@ -361,6 +370,54 @@
     if (!x) return NaN; var q = x.split("/");
     if (q.length === 2 && one.test(q[0]) && /^(\d+([.,]\d*)?|[.,]\d+)$/.test(q[1])) { var d = parseFloat(q[1].replace(",", ".")); return d ? parseFloat(q[0].replace(",", ".")) / d : NaN; }
     return one.test(x) ? parseFloat(x.replace(",", ".")) : NaN; }
+  /* ---- what a pupil may type in a Part B field ----
+     A field with no flag (all of Chapter 1) is read by parseNum, exactly as before. The flags of a field, set by its
+     generator (see the head of shared/generators/t4b02.js), say that the answer is a whole number and how it may be typed:
+       base(P)  a numeral of that base (2 to 10): its digits, with spaces or leading zeros if the pupil likes, or the digits
+                followed by the field's own base: 1015₆, 1015_6, 1015_(6), 1015(6), 1015 base 6, 1015 asas 6;
+       int      a whole number in base ten, which may also be typed in groups of three digits (2,193 or 2 193); on a field
+                with base(P) only when that base is 10, because the digits of another base are never grouped;
+       pow      a place value, which may also be typed as a power: 6^2, 6**2 or 6².
+     On a flagged field the full-width digits of an Asian keyboard (３６) are read as digits, and "k = 4" is read as 4 when
+     the label is the letter k. Any other form is refused, and m says why: {k: "big", d: [6], b: 6} (a digit too big for
+     the base), {k: "base", b: 4, c: 5} (another base written after the digits), {k: "comma"} (a comma that does not
+     separate groups of three), {k: "pow"} or {k: "digits"} (a sign, a point, a fraction or any other character). */
+  var SUBS = "₀₁₂₃₄₅₆₇₈₉", SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function digitsIn(s, set) { var o = ""; for (var i = 0; i < s.length; i++) o += set.indexOf(s.charAt(i)); return o; }
+  function flagged(fd) { return !!(fd.base || fd.int || fd.pow); }
+  function letters(fd, Pm) { var l = typeof fd.label === "function" ? fd.label(Pm) : fd.label;
+    return (l || []).map(function (t) { return String(t).replace(/<[^>]*>/g, "").trim().toLowerCase(); }).filter(function (t) { return /^[a-z]$/.test(t); }); }
+  function readField(fd, Pm, t) {
+    if (!flagged(fd)) return { v: parseNum(t) };
+    var x = String(t == null ? "" : t).replace(/[\uFF01-\uFF5E]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\s+/g, " ").trim(), m;
+    if (!x) return { v: NaN };
+    if ((m = /^([a-z])\s*=\s*/i.exec(x)) && letters(fd, Pm).indexOf(m[1].toLowerCase()) >= 0) x = x.slice(m[0].length);
+    var b = fd.base ? +fd.base(Pm) : 10;
+    if (fd.base && (m = /^(.*?)\s*(?:([\u2080-\u2089]+)|_\s*\(\s*(\d+)\s*\)|_\s*(\d+)|\(\s*(?:(?:base|asas)\s*)?(\d+)\s*\)|(?:base|asas)\s*(\d+))$/i.exec(x)) && m[1]) {
+      var c = m[2] ? +digitsIn(m[2], SUBS) : +(m[3] || m[4] || m[5] || m[6]);
+      if (c !== b) return { v: NaN, m: { k: "base", b: b, c: c } };
+      x = m[1];
+    }
+    x = x.replace(/ /g, "");
+    if (fd.int && b === 10 && /^[\d,]*,[\d,]*$/.test(x)) { if (!/^\d{1,3}(,\d{3})+$/.test(x)) return { v: NaN, m: { k: "comma" } }; x = x.replace(/,/g, ""); }
+    if (fd.pow) {
+      if ((m = /^(\d+)(?:\^|\*\*)(\d+)$/.exec(x))) return { v: Math.pow(+m[1], +m[2]) };
+      if ((m = /^(\d+)([\u2070\u00B9\u00B2\u00B3\u2074-\u2079]+)$/.exec(x))) return { v: Math.pow(+m[1], +digitsIn(m[2], SUPS)) };
+    }
+    if (!/^\d+$/.test(x)) return { v: NaN, m: { k: fd.pow ? "pow" : "digits" } };
+    if (fd.base) { var big = []; x.split("").forEach(function (d) { if (+d >= b && big.indexOf(+d) < 0) big.push(+d); });
+      if (big.length) return { v: NaN, m: { k: "big", d: big.sort(), b: b } }; }
+    return { v: Number(x) };
+  }
+  function andList(a, w) { return a.length === 1 ? String(a[0]) : a.slice(0, -1).join(", ") + " " + w + " " + a[a.length - 1]; }
+  /* the reason under a refused field, short and in both languages */
+  function whyHTML(m) {
+    if (m.k === "big") return bi(andList(m.d, "and") + (m.d.length === 1 ? " is not a digit" : " are not digits") + " of base " + m.b + ".", andList(m.d, "dan") + " bukan digit dalam asas " + m.b + ".");
+    if (m.k === "base") return bi("Give this answer in base " + m.b + ", not base " + m.c + ".", "Berikan jawapan ini dalam asas " + m.b + ", bukan asas " + m.c + ".");
+    if (m.k === "comma") return bi("Put a comma only between groups of three digits.", "Letakkan koma hanya di antara kumpulan tiga digit.");
+    if (m.k === "pow") return bi("Type a number or a power.", "Taip nombor atau kuasa.");
+    return bi("Type the digits only.", "Taip digit sahaja.");
+  }
   function numStr(v) { if (!isFinite(v)) return "—"; var r = Math.round(v * 1000) / 1000; return String(Math.abs(r) < 1e-12 ? 0 : r).replace("-", "−"); }
   function exSeed(id) { if (ST.ex.code) return hashStr(ST.ex.code + "|" + (C.chapter || "") + "|" + id); if (!ST.ex.seed[id]) { ST.ex.seed[id] = (Date.now() % 100000) + Math.floor(Math.random() * 1000); save(); } return ST.ex.seed[id]; }
   function exParams(id) { var s = EX.specs[id]; return s.gen(rng(exSeed(id))); }
@@ -376,12 +433,17 @@
       var inp;
       if (f.options) { inp = el("select", { class: "ans", "data-f": f.id }); inp.appendChild(el("option", { value: "" }, "—"));
         f.options.forEach(function (o) { var op = el("option", { value: o[0] }); op.textContent = L2(o[1][0], o[1][1]); inp.appendChild(op); }); }
-      /* a text keyboard on purpose: the decimal keypad of a phone has no minus sign and no "/" */
-      else inp = el("input", { class: "ans", type: "text", inputmode: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "data-f": f.id });
+      /* a text keyboard on purpose, on every field: the decimal keypad of a phone has no minus sign and no "/", and the
+         numeric keypad that a whole-number field could have has no "_", "^" or letters (and on an iPhone no comma or space),
+         so it could not type 1015_6, 1015 asas 6, 6^2 or 2,193, which the page says may be typed */
+      else inp = el("input", { class: "ans", type: "text", inputmode: "text", enterkeyhint: "go", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "data-f": f.id });
       var v = ST.ex.v[id + "." + f.id]; if (v != null) inp.value = v;
       var fm = el("span", { class: "fmark", "aria-hidden": "true" }), iw = el("span", { class: "inwrap" }); iw.appendChild(inp); iw.appendChild(fm);
-      var onIn = function () { ST.ex.v[id + "." + f.id] = inp.value; inp.removeAttribute("data-state"); fm.textContent = ""; fm.removeAttribute("data-state"); save(); };
-      inp.addEventListener("input", onIn); inp.addEventListener("change", onIn); lab.appendChild(iw); fl.appendChild(lab); });
+      lab.appendChild(iw);
+      /* the reason a typed form is refused: seen under the field, and heard as the field's description */
+      var why = null; if (flagged(f)) { why = el("span", { class: "fwhy", id: "why-" + id + "-" + f.id, "aria-hidden": "true" }); inp.setAttribute("aria-describedby", why.id); lab.appendChild(why); }
+      var onIn = function () { ST.ex.v[id + "." + f.id] = inp.value; inp.removeAttribute("data-state"); fm.textContent = ""; fm.removeAttribute("data-state"); if (why) why.innerHTML = ""; edited(f.id); save(); };
+      inp.addEventListener("input", onIn); inp.addEventListener("change", onIn); fl.appendChild(lab); });
     body.appendChild(fl);
     var conf = el("div", { class: "conf" }, '<span>' + T("confq") + '</span>');
     ["sure", "unsure"].forEach(function (c) { var b = el("button", { type: "button", "data-c": c }, T(c)); b.setAttribute("aria-pressed", String(ST.ex.conf[id] === c)); b.addEventListener("click", function () { ST.ex.conf[id] = c; $$("button", conf).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); save(); }); conf.appendChild(b); });
@@ -394,16 +456,24 @@
     function paintHints() { var n = ST.ex.hint[id] || 0; hints.innerHTML = ""; for (var i = 0; i < n && i < s.hints.length; i++) hints.appendChild(el("div", { class: "hintbox" }, '<b>' + T("hint") + ' ' + (i + 1) + '/' + s.hints.length + '</b>' + s.hints[i](Pm)));
       hb.innerHTML = T("hint") + " " + Math.min(n + 1, s.hints.length) + "/" + s.hints.length; hb.disabled = n >= s.hints.length; }
     function paintSol() { sol.innerHTML = ""; if (ST.ex.sol[id]) { sol.appendChild(el("div", { class: "sol" }, s.solution(Pm))); sb.disabled = true; } else sb.disabled = false; }
-    function paintRes() { var r = ST.ex.chk[id]; res.removeAttribute("data-ok"); if (!r) { res.innerHTML = ""; return; }
+    function paintRes() { var r = ST.ex.chk[id]; res.removeAttribute("data-ok"); $$(".fwhy", body).forEach(function (w) { w.innerHTML = ""; }); if (!r) { res.innerHTML = ""; return; }
       if (r.viewed && !ST.ex.att[id]) { res.innerHTML = T("viewed"); res.setAttribute("data-ok", "viewed"); return; }
-      $$(".ans", body).forEach(function (inp) { var st = r.f[inp.getAttribute("data-f")], fm = inp.nextElementSibling; if (st == null) return; inp.setAttribute("data-state", st ? "right" : "wrong");
-        if (fm) { fm.textContent = st ? "✓" : "✗"; fm.setAttribute("data-state", st ? "right" : "wrong"); } });
+      var said = "";
+      $$(".ans", body).forEach(function (inp) { var k = inp.getAttribute("data-f"), st = r.f[k], fm = inp.nextElementSibling, w = r.m && r.m[k], wb = document.getElementById("why-" + id + "-" + k); if (st == null) return; inp.setAttribute("data-state", st ? "right" : "wrong");
+        if (fm) { fm.textContent = st ? "✓" : "✗"; fm.setAttribute("data-state", st ? "right" : "wrong"); }
+        if (w && wb) { wb.innerHTML = whyHTML(w); said += " " + flabel(s.fields.filter(function (q) { return q.id === k; })[0], Pm) + ": " + whyHTML(w); } });
+      /* a field edited since the check: the line no longer describes what is typed, so it is cleared until the next check */
+      if (r.stale) { res.innerHTML = ""; return; }
       var n = Object.keys(r.f).filter(function (k) { return r.f[k]; }).length, m = s.fields.length;
       res.setAttribute("data-ok", String(n === m));
-      res.innerHTML = '<b class="verdict ' + (n === m ? "v-ok" : "v-no") + '">' + (n === m ? T("right") : n === 0 ? T("wrong") : T("partial", { n: n, m: m })) + '</b> <span class="qmeta">· ' + T("attempt") + ' ' + (ST.ex.att[id] || 1) + (ST.ex.t[id] ? ' · ' + mmss(ST.ex.t[id]) : "") + '</span>'; }
+      res.innerHTML = '<b class="verdict ' + (n === m ? "v-ok" : "v-no") + '">' + (n === m ? T("right") : n === 0 ? T("wrong") : T("partial", { n: n, m: m })) + '</b> <span class="qmeta">· ' + T("attempt") + ' ' + (ST.ex.att[id] || 1) + (ST.ex.t[id] ? ' · ' + mmss(ST.ex.t[id]) : "") + '</span>' + (said ? '<span class="vh">' + said + '</span>' : ""); }
+    /* a field edited after a check: its mark and its reason go, and so does the line (the other marks still hold) */
+    function edited(k) { var r = ST.ex.chk[id]; if (!r || !r.f || (r.viewed && !ST.ex.att[id])) return; delete r.f[k]; if (r.m) delete r.m[k]; if (!r.stale) { r.stale = true; res.removeAttribute("data-ok"); res.innerHTML = ""; } }
+    /* Enter in a field does what the Check button does (not while a word is being composed) */
+    $$("input.ans", fl).forEach(function (inp) { inp.addEventListener("keydown", function (e) { if (e.key !== "Enter" || e.isComposing || e.keyCode === 229 || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); chk.click(); }); });
     chk.addEventListener("click", function () {
-      var f = {}, all = true, val = {}, inSet = {};
-      s.fields.forEach(function (fd) { var inp = $('.ans[data-f="' + fd.id + '"]', body); val[fd.id] = fd.options ? inp.value : parseNum(inp.value); });
+      var f = {}, all = true, val = {}, inSet = {}, why = {};
+      s.fields.forEach(function (fd) { var inp = $('.ans[data-f="' + fd.id + '"]', body); if (fd.options) { val[fd.id] = inp.value; return; } var rd = readField(fd, Pm, inp.value); val[fd.id] = rd.v; if (rd.m) why[fd.id] = rd.m; });
       function near(x, ref, fd) { var tol = Math.max(fd.atol != null ? fd.atol : 0, (fd.rtol != null ? fd.rtol : 0.01) * Math.abs(ref)); return isFinite(x) && Math.abs(x - ref) <= tol + 1e-9; }
       /* an unordered set (the roots of an equation): each typed value may use up one reference value */
       (s.sets || []).forEach(function (g) { var fds = g.map(function (k) { return s.fields.filter(function (q) { return q.id === k; })[0]; }), refs = fds.map(function (q) { return q.fn(Pm); }), used = [];
@@ -413,7 +483,9 @@
       s.fields.forEach(function (fd) { if (!f[fd.id]) all = false; });
       ST.ex.att[id] = (ST.ex.att[id] || 0) + 1; if (!ST.ex.first[id]) ST.ex.first[id] = { ok: all, conf: ST.ex.conf[id] || null, at: Date.now(), hints: ST.ex.hint[id] || 0 };
       if (!ST.ex.t[id]) ST.ex.t[id] = exElapsed() - (ST.ex.t0 && ST.ex.t0[id] || 0);
-      ST.ex.chk[id] = { f: f, ok: all, at: Date.now() }; save(); paintRes(); updateProgress(); renderStats(); emit("check", { id: id, ok: all });
+      s.fields.forEach(function (fd) { if (why[fd.id] && f[fd.id]) delete why[fd.id]; });
+      ST.ex.chk[id] = { f: f, ok: all, at: Date.now() }; if (Object.keys(why).length) ST.ex.chk[id].m = why;
+      save(); paintRes(); updateProgress(); renderStats(); emit("check", { id: id, ok: all });
     });
     nn.addEventListener("click", function () { ST.ex.seed[id] = (ST.ex.seed[id] || 1) + 7919; delete ST.ex.chk[id]; delete ST.ex.sol[id]; ST.ex.hint[id] = 0; s.fields.forEach(function (fd) { delete ST.ex.v[id + "." + fd.id]; }); ST.ex.t0 = ST.ex.t0 || {}; ST.ex.t0[id] = exElapsed(); delete ST.ex.t[id]; save(); renderEx(id); updateProgress(); });
     hb.addEventListener("click", function () { ST.ex.hint[id] = Math.min((ST.ex.hint[id] || 0) + 1, s.hints.length); save(); paintHints(); emit("hint", { id: id }); });
@@ -500,7 +572,7 @@
     ids.forEach(function (id) { var sp = EX.specs[id], Pm = exParams(id), art = $('article.qx[data-ex="' + id + '"]'), hd = $("header h4", art), mk = $("header .mk", art);
       h += '<section class="wsq"><h2>' + (hd ? hd.innerHTML : id.toUpperCase()) + (mk ? ' <span class="wsm">[' + mk.innerHTML + ']</span>' : "") + '</h2><div class="given">' + sp.text(Pm) + '</div>';
       if (key) h += '<p class="wsa"><b>' + bi("Answers", "Jawapan") + ':</b> ' + sp.fields.map(function (fd) { return flabel(fd, Pm) + " = <b>" + fmtRef(fd, Pm) + "</b>" + (funit(fd, Pm) ? " " + funit(fd, Pm) : ""); }).join("; ") + '</p><div class="sol">' + sp.solution(Pm) + '</div>';
-      else h += '<div class="wsf">' + sp.fields.map(function (fd) { return '<span>' + flabel(fd, Pm) + (funit(fd, Pm) ? " (" + funit(fd, Pm) + ")" : "") + ' = <i></i></span>'; }).join("") + '</div><div class="wswork"></div>';
+      else h += '<div class="wsf">' + sp.fields.map(function (fd) { return '<span>' + flabel(fd, Pm) + (funit(fd, Pm) ? " (" + funit(fd, Pm) + ")" : "") + ' = <i class="blank"></i></span>'; }).join("") + '</div><div class="wswork"></div>';
       h += '</section>'; });
     h += '<footer class="wsfoot">' + esc(C.course || "") + ' · ' + bi("generated questions, version ", "soalan dijana, versi ") + esc(String(C.genVersion || 1)) + ' · ' + bi(C.wsNote ? C.wsNote[0] : "", C.wsNote ? C.wsNote[1] : "") + '</footer>';
     ws.innerHTML = h; ws.setAttribute("data-mode", mode);
@@ -517,12 +589,19 @@
   function syncLab() { var k = labKey(); if (!k) return; var rec = ld(k, {}) || {}; var changed = false; MS.forEach(function (m) { if (rec[m.id] && !ST.lab[m.id]) { ST.lab[m.id] = true; changed = true; } });
     MS.forEach(function (m) { var t = $('.tk[data-ms="' + m.id + '"]'); if (t) t.classList.toggle("done", !!ST.lab[m.id]); });
     $$("#v-notes .try li[data-ms]").forEach(function (li) { li.classList.toggle("done", !!ST.lab[li.getAttribute("data-ms")]); }); if (changed) { save(); } updateProgress(); }
-  window.addEventListener("message", function (ev) { var d = ev.data; if (!d || d.type !== PFX + "-lab" || !C.lab || d.lab !== C.lab.id) return; if (!ST.lab[d.id]) { ST.lab[d.id] = true; save(); } syncLab(); emit("lab", { id: d.id }); });
+  /* a message counts only when it comes from the Explorer in this page's frame, or from a window this page opened, and,
+     over http, from this page's own origin (opened from a file, a page has no origin to compare, so only the window is
+     checked). The Explorer posts with the target "*" for the same reason */
+  var lf = $("#labframe");
+  function fromLab(ev) { var w = ev.source, mine = !!(w && lf && w === lf.contentWindow);
+    if (!mine && w && w !== window) try { mine = w.opener === window; } catch (e) {}
+    return mine && (ev.origin === location.origin || location.protocol === "file:"); }
+  window.addEventListener("message", function (ev) { var d = ev.data; if (!d || d.type !== PFX + "-lab" || !C.lab || d.lab !== C.lab.id || !fromLab(ev)) return; if (!ST.lab[d.id]) { ST.lab[d.id] = true; save(); } syncLab(); emit("lab", { id: d.id }); });
   window.addEventListener("focus", syncLab); document.addEventListener("visibilitychange", function () { if (!document.hidden) syncLab(); });
   window.addEventListener("storage", function (e) { if (e.key === labKey()) syncLab(); });
   /* the iframe is lazy and sits in a hidden tab, so the "did not load" note is armed only when the
      Explorer tab is first shown, and removed if the Explorer loads after all */
-  var lf = $("#labframe"), labLoaded = false, labArmed = false, labNote = null;
+  var labLoaded = false, labArmed = false, labNote = null;
   if (lf) lf.addEventListener("load", function () { labLoaded = true; if (labNote) { labNote.remove(); labNote = null; } });
   function armLab() { if (!lf || labArmed) return; labArmed = true;
     setTimeout(function () { if (!labLoaded && !labNote) { labNote = el("p", { class: "note" }, bi("The Explorer did not load inside this page. Open it in its own tab with the link below; tasks done there are still recorded here.", "Explorer tidak dimuatkan di dalam halaman ini. Buka dalam tab baharu melalui pautan di bawah; tugasan yang selesai di situ tetap direkodkan di sini.")); lf.parentNode.insertBefore(labNote, lf); } }, 8000); }
@@ -554,7 +633,7 @@
   function xShow(id) { var b = xCard(id); if (!b || !lf) return; if (xcur !== id) { labLoaded = false; lf.setAttribute("src", b.getAttribute("data-file")); lf.setAttribute("title", $("b", b).textContent); } xMark(id); }
   XC.forEach(function (b) { b.addEventListener("click", function () { xShow(b.getAttribute("data-xlab")); }); });
   if (XC.length) {
-    window.addEventListener("message", function (ev) { var d = ev.data; if (!d) return;
+    window.addEventListener("message", function (ev) { var d = ev.data; if (!d || !fromLab(ev)) return;
       if (d.type === PFX + "-lab") xCounts();                                   /* a task ticked in an Explorer */
       else if (d.type === PFX + "-lab-hello" && xCard(d.lab)) xMark(d.lab); }); /* the student followed a link from one layer to the next */
     window.addEventListener("focus", xCounts); window.addEventListener("storage", xCounts);
@@ -655,46 +734,6 @@
   var rs = $("#resetbtn"), armed = false;
   if (rs) rs.addEventListener("click", function () { if (!armed) { armed = true; tx(rs, "Tap again to erase this chapter’s progress", "Tekan sekali lagi untuk memadam kemajuan bab ini"); setTimeout(function () { armed = false; tx(rs, "Reset this chapter’s progress", "Set semula kemajuan bab ini"); }, 4000); return; }
     var f = fresh(); Object.keys(f).forEach(function (k) { ST[k] = f[k]; }); try { var k = labKey(); if (k) localStorage.removeItem(k); } catch (e) {} saveNow(); location.reload(); });
-
-  /* ---------- downloads: the viewer's downloads capability where it exists (claude.ai), a plain download elsewhere ---------- */
-  var DLP = null;
-  function dlCap() {
-    if (!DLP) { try { DLP = (window.claude && typeof window.claude.use === "function") ? Promise.resolve(window.claude.use("downloads")).catch(function () { return null; }) : Promise.resolve(null); } catch (e) { DLP = Promise.resolve(null); } }
-    return DLP;
-  }
-  function anchorSave(blob, name, href, say) {
-    var u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
-    var direct = href ? ' <a href="' + href + '" target="_blank" rel="noopener">' : "";
-    say("Download started: " + name + "." + (href ? " Nothing arrived?" + direct + "Open the file directly</a>." : ""), "Muat turun bermula: " + name + "." + (href ? " Tiada fail?" + direct + "Buka fail terus</a>." : ""));
-  }
-  var FRAMED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
-  function saveFile(src, name, msgEl, btn) {
-    function say(en, ms) { if (msgEl) msgEl.innerHTML = bi(en, ms); }
-    var href = typeof src === "string" ? src : null;
-    if (btn) btn.disabled = true; say("Preparing " + name + "…", "Menyediakan " + name + "…");
-    var blobP = href ? fetch(href).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); }) : Promise.resolve(typeof src === "function" ? src() : src);
-    return Promise.all([dlCap(), blobP]).then(function (a) {
-      var d = a[0], blob = a[1];
-      if (d && typeof d.save === "function") return d.save({ filename: name, data: blob }).then(function () { say("Saved: " + name, "Disimpan: " + name); }, function (e) {
-        var c = e && e.code;
-        if (c === "declined") say("Download cancelled.", "Muat turun dibatalkan.");
-        else if (c === "rate_limited") say("Another download is waiting for your answer; try again in a moment.", "Satu lagi muat turun menunggu jawapan anda; cuba sebentar lagi.");
-        else blocked();
-      });
-      if (FRAMED) { blocked(); return; }
-      anchorSave(blob, name, href, say);
-    }).catch(function (e) { say("Could not get " + name + " (" + e.message + ").", "Tidak dapat mendapatkan " + name + " (" + e.message + ")."); })
-      .then(function () { if (btn) btn.disabled = false; });
-    function blocked() {
-      var dir = href ? ' <a href="' + href + '" target="_blank" rel="noopener">' : "";
-      say("This view does not allow downloads." + (href ? dir + " Open the file directly</a>." : ""), "Paparan ini tidak membenarkan muat turun." + (href ? dir + " Buka fail terus</a>." : ""));
-    }
-  }
-  dlCap();
-  $$("[data-save]").forEach(function (b) { b.addEventListener("click", function () {
-    var box = b.closest(".recbar, .cardacts, .slidebar") || b.parentNode, m = box ? $(".savemsg", box) : null;
-    saveFile(b.getAttribute("data-save"), b.getAttribute("data-name"), m, b); }); });
 
   /* ---------- wide equations scroll sideways on a narrow screen: fade the edge while there is more ---------- */
   function eqHints() { $$(".eqwrap").forEach(function (w) { var more = w.scrollWidth > w.clientWidth + 2 && w.scrollLeft + w.clientWidth < w.scrollWidth - 2; w.classList.toggle("more", more); }); }
@@ -813,6 +852,6 @@
   window.RZ = { show: function (v) { show(v); }, goTo: function (v, a) { show(v, { anchor: a }); },
     goSlide: function (i) { if (current !== "slides") show("slides"); goSlide(i); }, current: function () { return current; }, lang: function () { return P.lang; } };
   if (VIEWS.length) { updateProgress(); fromHash(); }
-  window.COURSE_API = { show: show, state: ST, save: save, fmt: fmt, bi: bi, saveFile: saveFile, lang: function () { return P.lang; }, parts: parts,
-    exParams: function (id) { return EX.specs[id] ? exParams(id) : null; }, applySet: applySet, worksheet: worksheet, parseNum: parseNum, emit: emit };
+  window.COURSE_API = { show: show, state: ST, save: save, fmt: fmt, bi: bi, lang: function () { return P.lang; }, parts: parts,
+    exParams: function (id) { return EX.specs[id] ? exParams(id) : null; }, applySet: applySet, worksheet: worksheet, parseNum: parseNum, readField: readField, emit: emit };
 })();

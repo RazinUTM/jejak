@@ -68,6 +68,10 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
   const srv = await serve(), base = "http://127.0.0.1:" + srv.address().port + "/matematik/";
   const b = await chromium.launch();
 
+  /* ---------- 0. a built Explorer holds its code and the task texts of its content file, and its first comment says so ---------- */
+  for (const c of CHAPTERS) { const h = fs.readFileSync(path.join(ROOT, c.labPage), "utf8").split("\n").find((l) => l.includes("SPDX-License-Identifier")) || "";
+    ok(/^<!-- SPDX-License-Identifier: MIT \(code\) AND CC-BY-NC-SA-4\.0 \(content: the task texts, written in from src\/tools\/content_/.test(h), `${c.labPage}: its first comment gives both licences (${h})`); }
+
   /* ---------- 1. every page, every setting ---------- */
   for (const [W, H] of [[1440, 900], [390, 844]]) for (const theme of ["light", "dark"]) for (const lang of ["ms", "en"]) {
     const set = `${W}px ${theme} ${lang}`;
@@ -84,10 +88,35 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
       for (const id of ["#btn-lang", "#btn-theme", "#btn-font", "#btn-qr", "#btn-info"]) { const s = await box(p, id); if (id === "#btn-qr" && W < 600) continue; ok(s && s[0] === 30 && s[1] === 30, `${tag}: ${id} is ${s} (want 30 x 30)`); }
       for (const v of VIEWS) { await p.evaluate((v) => window.RZ.show(v), v); await p.waitForTimeout(v === "lab" ? 500 : 120); const o = await overflow(p); ok(o <= 1, `${tag}: tab ${v} overflows sideways by ${o}px`); }
       ok(await p.evaluate(() => document.querySelectorAll("#svcv .sl").length) === c.slides, `${tag}: ${c.slides} slides in the viewer`);
+      { const wr = await p.evaluate((l) => [...document.querySelectorAll("#svcv [data-al-en]")].filter((e) => e.getAttribute("aria-label") !== e.getAttribute(l === "ms" ? "data-al-ms" : "data-al-en")).length, lang);
+        ok(wr === 0, `${tag}: the figures in the slides are named in the page's language (${wr} not)`); }
       ok(new RegExp("1/" + c.steps).test(await p.textContent("#rjtask .tstep")), `${tag}: the guide is at step 1 of ${c.steps}`);
       ok(await p.evaluate(spill), tag + ": the guide's text stays inside its bubble and clear of Dr RJ");
       ok((await p.evaluate(() => [...document.querySelectorAll("#v-notes aside.try li[data-ms]")].map((li) => li.getAttribute("data-ms")).sort().join())) === c.tasks.slice().sort().join(), `${tag}: the six Explorer tasks placed in the notes`);
       ok(await p.evaluate((f) => document.getElementById("labframe").getAttribute("src") === "../../" + f, c.labPage), `${tag}: the Explorer frame shows ${c.labPage}`);
+      /* a figure drawn twice (src/figs/out/<chapter>/<name>-narrow.svg beside it) shows its narrow drawing on a phone and
+         its wide one otherwise, and in print its wide one; every narrow drawing made is on the page */
+      const odir = path.join(ROOT, "src/figs/out", c.id), narrow = (fs.existsSync(odir) ? fs.readdirSync(odir) : []).filter((f) => f.endsWith("-narrow.svg")).map((f) => f.slice(0, -11)).sort().join();
+      const twice = () => p.evaluate(() => [...document.querySelectorAll("figure.fig2")].map((f) => f.getAttribute("data-fig") + ":" + [...f.querySelectorAll(":scope > .paper")].map((d) => (getComputedStyle(d).display === "none" ? 0 : 1)).join("")));
+      let tw = await twice(); ok(tw.map((t) => t.split(":")[0]).sort().join() === narrow && tw.every((t) => t.endsWith(W < 600 ? ":01" : ":10")), `${tag}: figures drawn twice show their ${W < 600 ? "narrow" : "wide"} drawing (${tw.join(" ") || "none"}; narrow files: ${narrow || "none"})`);
+      if (theme === "dark") {   /* printed in the dark theme: the light palette, the wide figures, no notes-mode switch */
+        const pal = () => p.evaluate(() => { const s = getComputedStyle(document.documentElement); return ["--fg", "--bg", "--panel", "--muted", "--line", "--gold", "--note-line", "--eyebrow", "--accent", "--bad", "--good"].map((k) => s.getPropertyValue(k).trim()).join() + "," + s.colorScheme; });
+        const was = await p.evaluate(() => { const t = document.documentElement.getAttribute("data-theme"); document.documentElement.setAttribute("data-theme", "light"); return t; });
+        const light = await pal(); await p.evaluate((t) => { if (t == null) document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); }, was);
+        const dark = await pal(); await p.emulateMedia({ media: "print" }); tw = await twice();
+        const pr = await pal(), nt = await p.evaluate(() => getComputedStyle(document.querySelector(".ntools")).display);
+        await p.emulateMedia({ media: null });
+        ok(dark !== light && pr === light && nt === "none", `${tag}: printed in the dark theme, the page takes the light palette and hides the notes-mode switch (print ${pr}; light ${light}; ${nt})`);
+        ok(tw.every((t) => t.endsWith(":10")), `${tag}: in print, a figure drawn twice shows its wide drawing (${tw.join(" ") || "none"})`);
+        ok(await p.evaluate(() => { const e = document.querySelector(".explain .tbadge"), s = getComputedStyle(e);
+          const L = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+          const a = L(s.color), q = L(s.backgroundColor); return (Math.max(a, q) + 0.05) / (Math.min(a, q) + 0.05) >= 4.5; }), tag + ": the Dr RJ badge has a contrast of 4.5:1 or more");
+      }
+      if (theme === "light" && lang === "ms") {   /* a subscript (the base of a numeral) or a power keeps the line height */
+        await p.evaluate(() => window.RZ.show("notes"));
+        ok(await p.evaluate(() => { const art = document.querySelector("#v-notes .article"), a = document.createElement("p"), q = document.createElement("p");
+          a.textContent = "1"; q.innerHTML = "1<sub>5</sub> 6<sup>2</sup>"; art.append(a, q); const h = [a.offsetHeight, q.offsetHeight]; a.remove(); q.remove(); return h[0] > 0 && h[0] === h[1]; }), tag + ": a subscript or a power does not make its line taller");
+      }
     }
     await p.goto(base + "index.html"); await p.waitForFunction(() => window.RZ);
     ok((await overflow(p)) <= 1, set + ": home overflows sideways");
@@ -103,6 +132,24 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     await ctx.close();
   }
   console.log("matrix done:", checks, "checks,", fails.length, "failed");
+
+  /* ---------- 1b. a phone with a touch screen: no small target, and Dr RJ's button ---------- */
+  for (const c of CHAPTERS) {
+    const tag = "touch 390px " + c.id, ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" }), p = await ctx.newPage(); watch(p, base, tag);
+    await p.goto(base + c.page); await ready(p, c);
+    ok(await p.evaluate(() => matchMedia("(pointer:coarse)").matches), tag + ": the page sees a coarse pointer");
+    await p.evaluate(() => document.querySelectorAll("details.rjlist").forEach((d) => { d.open = true; }));
+    const small = [];
+    for (const v of VIEWS) { await p.evaluate((v) => window.RZ.show(v), v); await p.waitForTimeout(120);
+      small.push(...await p.evaluate(() => [...document.querySelectorAll(".crumbs a, .foldbtn, details.kp summary, .rjlist li button, .linkbtn, #svscrub")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 30; })
+        .map((e) => (e.id ? "#" + e.id : e.tagName.toLowerCase() + "." + e.className) + " " + Math.round(e.getBoundingClientRect().height)))); }
+    ok(small.length === 0, `${tag}: the header links, the fold button, the key-point summaries, the guide's step list, the link buttons and the slide slider are 30 px or more (${[...new Set(small)].join(", ")})`);
+    await p.evaluate(() => { window.RZ.show("notes"); window.scrollTo(0, 0); }); await p.waitForTimeout(150);
+    await p.click("#rjfab"); await p.waitForTimeout(400);
+    const g = await p.evaluate(() => [Math.round(document.getElementById("rzguide").getBoundingClientRect().top), Math.round(document.getElementById("navwrap").getBoundingClientRect().bottom)]);
+    ok(g[0] >= g[1], `${tag}: Dr RJ's button brings the panel to just below the tab bar (panel top ${g[0]}, bar bottom ${g[1]})`);
+    await ctx.close();
+  }
 
   /* ---------- 2. one walk through the Chapter 1 page ---------- */
   {
@@ -158,6 +205,15 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     await p.click("#setclear"); st = await S(); ok(st.ex.code === "" && !st.ex.chk.b1, "set code: cleared, Part B answers cleared");
     await p.fill('article.qx[data-ex="b1"] .ans[data-f="a"]', "99"); await p.click('article.qx[data-ex="b1"] .qbar .btn:not(.ghost)');
     st = await S(); ok(st.ex.chk.b1 && st.ex.chk.b1.ok === false, "exercise b1: a wrong answer is marked wrong");
+    /* the shared checker: an edit after a check clears the verdict line; Enter in a field checks; a field with no flag
+       (every field of this chapter) is read as before and has no line for a reason */
+    await p.type('article.qx[data-ex="b1"] .ans[data-f="a"]', "9");
+    ok(await p.evaluate(() => document.querySelector('article.qx[data-ex="b1"] .resline').textContent === ""), "exercise b1: an edit after the check clears the verdict line");
+    const att1 = (await S()).ex.att.b1; await p.press('article.qx[data-ex="b1"] .ans[data-f="a"]', "Enter"); st = await S();
+    ok(st.ex.att.b1 === att1 + 1 && st.ex.chk.b1.ok === false && !st.ex.chk.b1.stale && /Belum tepat|betul/.test(await p.textContent('article.qx[data-ex="b1"] .resline')), "exercise b1: Enter in a field checks the answer");
+    ok(await p.evaluate(() => !document.querySelector("article.qx .fwhy") && [...document.querySelectorAll("article.qx input.ans")].every((i) => !i.hasAttribute("aria-describedby"))), "exercises: no field of Chapter 1 has a line for a reason");
+    ok(await p.evaluate(() => { const w = window.COURSE_API.worksheet("ws", true), n = Object.keys(window.EX.specs).reduce((s, id) => s + window.EX.specs[id].fields.length, 0);
+      return w.querySelectorAll(".wsf i.blank").length === n && [...w.querySelectorAll(".wsf i:not(.blank)")].every((i) => i.textContent.trim()); }), "worksheet: one blank per answer, and the italic letters of the labels are not blanks");
     /* Part A and Part C */
     await p.click('#a1 .opt[data-k="b"]'); await p.click('#c1 [data-k="2"]'); st = await S();
     ok(st.ex.chk.a1.ok && st.ex.chk.c1.ok, "Part A and Part C: right answers recorded");
@@ -212,7 +268,7 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     /* this chapter's own words around the content, and none of Chapter 1's */
     ok((await p.textContent("#dskp p.lead .ms")).startsWith("Standard kandungan SK 2.1."), tag + ": the DSKP card names SK 2.1");
     ok((await p.evaluate(() => { const e = document.querySelector("#sguide .sgsym b.sp"); return e && e.textContent; })) === "SP 2.1.2", tag + ": the screen guide's example is SP 2.1.2");
-    ok(/Angka ditaip sebagai digitnya sahaja, tanpa asas/.test(await p.evaluate(() => document.querySelectorAll("p.parthow .ms")[1].textContent)), tag + ": Part B says how a numeral is typed");
+    ok(/Taip angka sebagai digitnya, dengan atau tanpa asas/.test(await p.evaluate(() => document.querySelectorAll("p.parthow .ms")[1].textContent)), tag + ": Part B says how a numeral is typed");
     const ch1 = await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll("script,style").forEach((x) => x.remove()); const t = c.textContent;
       return ["SK 1.1", "SP 1.1.", "root or axis", "punca atau paksi", "Move a, b and c", "Predict first", "Ramal dahulu"].filter((w) => t.includes(w)); });
     ok(ch1.length === 0, tag + ": no Chapter 1 wording on the Chapter 2 page (" + ch1.join(", ") + ")");
@@ -236,9 +292,12 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     /* examples: Example 3 opened one step at a time, to the end */
     await p.evaluate(() => window.RZ.goTo("examples", "x3"));
     const nx = await p.evaluate(() => document.querySelectorAll("#x3 .xstep").length);
-    for (let i = 0; i < nx; i++) await p.click("#x3 .xbar .btn:not(.ghost)");
+    const said = []; for (let i = 0; i < nx; i++) { await p.click("#x3 .xbar .btn:not(.ghost)"); said.push(await p.evaluate(() => document.querySelector("#x3 .xbar [role=status]").innerText.trim())); }
     ok(nx > 1 && (await badge("examples")) === "1/4", `${tag}: examples, badge 1/4 after the ${nx} steps of Example 3`);
     ok(await p.evaluate(() => [...document.querySelectorAll("#x3 .xstep")].every((s) => !s.hidden && s.offsetHeight > 0) && document.querySelector("#x3 .xbar .btn:not(.ghost)").hidden), tag + ": examples, every step of Example 3 shown, no step left to open");
+    /* each step shown is announced; after the last one, whose button goes, the focus is on that step */
+    ok(said.slice(0, -1).every((t, i) => t.startsWith(`Langkah ${i + 1} daripada ${nx} dipaparkan: `) && t.length > 30) && said[nx - 1] === "", `${tag}: examples, each step shown is announced (${said.join(" | ")})`);
+    ok(await p.evaluate(() => { const s = document.querySelectorAll("#x3 .xstep"); return document.activeElement === s[s.length - 1]; }), tag + ": examples, the focus is on the last step once its button has gone");
     /* set code: the page and Node give the same questions */
     await p.evaluate(() => window.RZ.show("exercises")); await p.fill("#setcode", "4a1"); await p.click("#setapply");
     ok((await S()).ex.code === C.code, tag + ": set code normalised to 4A1");
@@ -263,6 +322,40 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
       const near = key.slice(0, -1) + (+key.slice(-1) < bb - 1 ? +key.slice(-1) + 1 : +key.slice(-1) - 1);
       await p.fill(sel, near); r = await check("b3");
       ok(Math.abs(+near - +key) <= 0.01 * +key && r && r.ok === false && r.f[f.id] === false, `${tag}: B3, ${near} (the last digit one out of ${key}) is marked wrong`);
+      /* a refused form says why, under the field (its description) and in the verdict line: a digit too big for the base */
+      const why = (id, fid) => p.evaluate(([s, w]) => { const e = document.getElementById(w); return { ms: e ? e.querySelector(".ms").textContent : null, desc: document.querySelector(s).getAttribute("aria-describedby"), line: document.querySelector(s).closest("article").querySelector(".resline").innerText }; }, [`${ex(id)} .ans[data-f="${fid}"]`, `why-${id}-${fid}`]);
+      const bigD = [...new Set([...(big || "9")].filter((d) => +d >= bb))].sort(), sayBig = (bigD.length === 1 ? bigD[0] : bigD.slice(0, -1).join(", ") + " dan " + bigD[bigD.length - 1]) + " bukan digit dalam asas " + bb + ".";
+      await p.fill(sel, big || "9"); r = await check("b3"); let w = await why("b3", f.id);
+      ok(r && r.m && r.m[f.id] && r.m[f.id].k === "big" && w.ms === sayBig && w.desc === "why-b3-" + f.id && w.line.includes(sayBig), `${tag}: B3, ${big} is refused with "${sayBig}" under the field and in the verdict line (${JSON.stringify(w)})`);
+      /* an edit after the check clears the verdict line, the field's mark and its reason, also after a reload */
+      await p.type(sel, "0"); let st3 = (await S()).ex.chk.b3;
+      ok(await p.evaluate((s) => { const a = document.querySelector(s), l = a.querySelector(".resline"); return l.textContent === "" && !l.hasAttribute("data-ok") && a.querySelector(".fwhy").textContent === "" && a.querySelector(".fmark").textContent === ""; }, ex("b3")) && st3.stale === true && st3.f[f.id] == null, `${tag}: B3, an edit after a check clears the verdict line, the mark and the reason`);
+      await p.reload(); await ready(p, C);
+      ok(await p.evaluate((s) => document.querySelector(s + " .resline").textContent === "" && document.querySelector(s + " .fmark").textContent === "", ex("b3")), `${tag}: B3, after a reload the line stays cleared until the next check`);
+      /* the forms of a numeral that are accepted: its digits with its own base after them, leading zeros, spaces; Enter checks */
+      const SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", sub = (n) => [...String(n)].map((d) => SUB[+d]).join(""), sup = (n) => [...String(n)].map((d) => SUP[+d]).join("");
+      const typeIn = async (id, fid, v) => { const s = `${ex(id)} .ans[data-f="${fid}"]`, a0 = (await S()).ex.att[id] || 0; await p.fill(s, v); await p.press(s, "Enter"); const q = (await S()).ex; return { r: q.chk[id], entered: (q.att[id] || 0) === a0 + 1 }; };
+      for (const v of [key + sub(bb), key + "_" + bb, key + "_(" + bb + ")", key + "(" + bb + ")", key + " asas " + bb, key + " base " + bb, "00" + key, [...key].join(" ")]) {
+        const t = await typeIn("b3", f.id, v); ok(t.entered && t.r.f[f.id] === true && (await marks("b3"))[0] === "right:✓", `${tag}: B3, "${v}" for ${key} in base ${bb} is accepted (Enter checks)`); }
+      /* and refused, each with its reason: another base after the digits; a sign, a point or a fraction */
+      for (const [v, k, say] of [[key + "_" + (bb + 1), "base", `Berikan jawapan ini dalam asas ${bb}, bukan asas ${bb + 1}.`], ["+" + key, "digits", "Taip digit sahaja."], [key + ".0", "digits", "Taip digit sahaja."], [key + "/1", "digits", "Taip digit sahaja."], [key + ",0", "digits", "Taip digit sahaja."]]) {
+        const t = await typeIn("b3", f.id, v); w = await why("b3", f.id);
+        ok(t.entered && t.r.f[f.id] === false && t.r.m[f.id].k === k && w.ms === say, `${tag}: B3, "${v}" is refused with "${say}" (${JSON.stringify(t.r.m)}, ${w.ms})`); }
+      /* B1: a place value typed as a power; a value in base ten in groups of three; full-width digits */
+      const p1 = P.b1, pv = gen.specs.b1.fields.find((x) => x.id === "pv"), pvKey = pv.fn(p1);
+      for (const v of [p1.b + "^" + p1.u, p1.b + "**" + p1.u, p1.b + " ^ " + p1.u, p1.b + sup(p1.u), String(pvKey)]) {
+        const t = await typeIn("b1", "pv", v); ok(t.entered && t.r.f.pv === true, `${tag}: B1, the place value ${pvKey} typed as "${v}" is accepted`); }
+      for (const v of [p1.b + "×" + p1.u, "-" + pvKey]) { const t = await typeIn("b1", "pv", v); ok(t.r.f.pv === false && t.r.m.pv.k === "pow" && (await why("b1", "pv")).ms === "Taip nombor atau kuasa.", `${tag}: B1, the place value typed as "${v}" is refused with its reason`); }
+      const group = (n, sep) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep), big10 = [];
+      gen.order.forEach((id) => gen.specs[id].fields.forEach((x) => { if (x.int && (!x.base || x.base(P[id]) === 10) && x.fn(P[id]) >= 1000) big10.push([id, x.id, x.fn(P[id])]); }));
+      ok(big10.length > 0, `${tag}: set code 4A1 has whole numbers of four digits or more to type (${big10.map((q) => q.join(".")).join(" ")})`);
+      for (const [id, fid, v] of big10) for (const form of [group(v, ","), group(v, " ")]) { const t = await typeIn(id, fid, form); ok(t.entered && t.r.f[fid] === true, `${tag}: ${id}.${fid}, ${v} typed as "${form}" is accepted`); }
+      { const [id, fid, v] = big10[0], bad = String(v).slice(0, -2) + "," + String(v).slice(-2), t = await typeIn(id, fid, bad);
+        ok(t.r.f[fid] === false && t.r.m[fid].k === "comma" && (await why(id, fid)).ms === "Letakkan koma hanya di antara kumpulan tiga digit.", `${tag}: ${id}.${fid}, "${bad}" is refused with its reason`); }
+      { const fw = [...String(big10[0][2])].map((d) => String.fromCharCode(0xff10 + +d)).join(""), t = await typeIn(big10[0][0], big10[0][1], fw); ok(t.r.f[big10[0][1]] === true, `${tag}: full-width digits "${fw}" are read as digits`); }
+      /* B7: "k = 4" in the field whose label is the letter k (or n) */
+      { const fu = gen.specs.b7.fields[0], letter = fu.label(P.b7)[0].replace(/<[^>]*>/g, ""), v = fu.fn(P.b7);
+        for (const form of [letter + " = " + v, letter + "=" + v, letter.toUpperCase() + " = " + v]) { const t = await typeIn("b7", fu.id, form); ok(t.entered && t.r.f[fu.id] === true, `${tag}: B7, "${form}" is accepted in the field labelled ${letter}`); } }
       /* B6: each field is marked on its own */
       const [fs6, fd6] = gen.specs.b6.fields, b6 = fs6.base(P.b6);
       await p.fill(ex("b6") + ` .ans[data-f="${fs6.id}"]`, String(fs6.fn(P.b6))); await p.fill(ex("b6") + ` .ans[data-f="${fd6.id}"]`, otherNumeral(String(fd6.fn(P.b6)), b6)); r = await check("b6");
@@ -291,8 +384,15 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     const shown = []; gen.order.forEach((id) => gen.specs[id].fields.forEach((f) => { if (f.show) shown.push(f.show(P[id])); }));
     const missing = shown.filter((h) => !key.html.includes(h));
     ok(shown.length >= 12 && missing.length === 0, `${tag}: answer key, every numeral with its base (${shown.length - missing.length} of ${shown.length}; missing ${missing.join(" ")})`);
+    /* printed, the worksheet's blank is the empty slot only: the italic letter of B7's labels (k or n) stays in the line */
+    await p.emulateMedia({ media: "print" });
+    const ws7 = await p.evaluate(() => { document.documentElement.setAttribute("data-print", "ws"); const w = window.COURSE_API.worksheet("ws", true), q = [...w.querySelectorAll(".wsq")].find((s) => /^B7/.test(s.querySelector("h2").textContent.trim())), its = [...q.querySelectorAll(".wsf i")];
+      const r = { blanks: its.filter((i) => i.classList.contains("blank") && getComputedStyle(i).borderBottomStyle === "solid").length, letters: its.filter((i) => !i.classList.contains("blank")).map((i) => i.textContent + ":" + getComputedStyle(i).borderBottomStyle + ":" + getComputedStyle(i).display) };
+      document.documentElement.removeAttribute("data-print"); return r; });
+    await p.emulateMedia({ media: null });
+    ok(ws7.blanks === 2 && ws7.letters.length >= 2 && ws7.letters.every((x) => /^[kn]:none:inline$/.test(x)), `${tag}: worksheet, B7 prints two blanks and keeps its letter in the line (${JSON.stringify(ws7)})`);
     /* Part A and Part C */
-    const PA = { a1: "c", a2: "a", a3: "b", a4: "c", a5: "b", a6: "c" };
+    const PA = { a1: "c", a2: "a", a3: "d", a4: "b", a5: "c", a6: "d" };
     await p.click('#a1 .conf button[data-c="sure"]');
     for (const q of Object.keys(PA)) await p.click(`#${q} .opt[data-k="${PA[q]}"]`);
     await p.click('#c1 [data-k="4"]'); st = await S();
@@ -310,13 +410,26 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     await p.waitForFunction(() => { const r = document.getElementById("try-n3").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, null, { timeout: 4000 }).catch(() => {});
     ok(await p.evaluate(() => { const r = document.getElementById("try-n3").getBoundingClientRect(); return window.RZ.current() === "notes" && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }), tag + ": try box, the bar leads back to the box in §3");
     ok(await p.evaluate(() => { const t = document.querySelector(".tryback"); return !t || t.hidden; }), tag + ": try box, the bar is gone once back");
+    /* a task is ticked only by a message from the Explorer's own window: the same message from this page's window, or from
+       a page of another origin that frames this one, ticks nothing */
+    {
+      const lab0 = (await S()).lab || {}, free = C.tasks.find((t) => !lab0[t]);
+      await p.evaluate(([l, t]) => window.postMessage({ type: "jejakmat-lab", lab: l, id: t }, "*"), [C.lab, free]); await p.waitForTimeout(250);
+      ok(free && !(await S()).lab[free], `${tag}: Explorer, a message from the page's own window ticks nothing (${free})`);
+      const x = await ctx.newPage(); await x.goto(base.replace("127.0.0.1", "localhost") + "index.html");
+      await x.evaluate((u) => new Promise((res) => { const fr = document.createElement("iframe"); fr.src = u; fr.onload = res; document.body.appendChild(fr); }), base + C.page);
+      const inner = x.frames().find((fr) => fr !== x.mainFrame()); await inner.waitForFunction(() => window.COURSE_API && window.RZ);
+      await x.evaluate(([l, t]) => document.querySelector("iframe").contentWindow.postMessage({ type: "jejakmat-lab", lab: l, id: t }, "*"), [C.lab, free]); await x.waitForTimeout(300);
+      ok(!(await inner.evaluate((t) => window.COURSE_API.state.lab[t], free)) && !(await S()).lab[free], `${tag}: Explorer, a message from a page of another origin ticks nothing`);
+      await x.close();
+    }
     /* Explorer: the six tasks done with its own controls, inside the chapter page */
     await p.evaluate(() => window.RZ.show("lab")); await p.waitForTimeout(300);
     const clickN = async (s, n) => { for (let i = 0; i < n; i++) await f.click(s); };
     await f.click("#t-blocks"); await f.click('#bk-base .chip[data-b="5"]'); await f.click("#bk-reset"); await clickN("#bk-plusb", 4); await clickN("#bk-plus1", 3); await clickN("#bk-group", 4);   /* 23 in base 5 */
     await f.click('#bk-base .chip[data-b="3"]'); await clickN("#bk-plus1", 4); await f.click("#bk-all");                                                                                   /* 27 in base 3 */
-    await f.click("#t-convert"); await f.click('#cv-mode .chip[data-m="ld"]'); await f.fill("#ld-n", "45"); await f.click('#ld-base .chip[data-b="2"]'); await clickN("#ld-next", 6); await f.click('#ld-ask button[data-up="1"]');
-    await f.click('#cv-mode .chip[data-m="gp"]'); await f.fill("#gp-s", "101101"); await f.click('#gp-t .chip[data-t="8"]'); await f.click("#gp-next"); await f.click('#gp-ask button[data-right="1"]'); await clickN("#gp-next", 3);
+    await f.click("#t-convert"); await f.click('#cv-mode .chip[data-m="ld"]'); await f.fill("#ld-n", "44"); await f.click('#ld-base .chip[data-b="2"]'); await clickN("#ld-next", 6); await f.click('#ld-ask button[data-up="1"]');   /* 44 to base 2: six divisions */
+    await f.click('#cv-mode .chip[data-m="gp"]'); await f.fill("#gp-s", "1011100"); await f.click('#gp-t .chip[data-t="8"]'); await f.click("#gp-next"); await f.click('#gp-ask button[data-right="1"]'); await clickN("#gp-next", 3);   /* 1011100 to base 8: 001 011 100 */
     await f.click("#t-arith"); await f.click('#ar-base .chip[data-b="5"]'); await f.fill("#ar-a", "243"); await f.fill("#ar-d", "132"); await f.click('#ar-op .chip[data-op="+"]'); await clickN("#ar-next", 3);
     await f.fill("#ar-a", "402"); await f.fill("#ar-d", "143"); await f.click('#ar-op .chip[data-op="−"]'); await clickN("#ar-next", 3);
     await p.waitForTimeout(300); ok((await badge("lab")) === "5/6", tag + ": Explorer, 5/6 while the subtraction has one step to go (" + (await badge("lab")) + ")");
@@ -392,6 +505,13 @@ function ungrouped(s, bb) { for (let i = 0; i + 1 < s.length; i++) { const d = +
     const c2 = await b.newContext({ viewport: { width: 1440, height: 900 } }), q = await c2.newPage(); watch(q, "file://", "from a file " + c.id);
     await q.goto("file://" + path.join(ROOT, c.page) + "#slides"); await q.waitForFunction(() => window.RZ); await q.waitForTimeout(400);
     ok(await q.evaluate(() => document.querySelectorAll("#svcv .sl").length) === c.slides, `from a file: the slides are there without a server (${c.id})`);
+    /* from a file the page has no origin to compare: a message from the Explorer's frame still ticks its task, and one
+       from the page's own window still does not */
+    await q.evaluate(() => window.RZ.show("lab")); const lfr = await (await q.$("#labframe")).contentFrame(); await lfr.waitForSelector("#tasks li");
+    await lfr.evaluate(([l, t]) => parent.postMessage({ type: "jejakmat-lab", lab: l, id: t }, "*"), [c.lab, c.tasks[0]]);
+    await q.evaluate(([l, t]) => window.postMessage({ type: "jejakmat-lab", lab: l, id: t }, "*"), [c.lab, c.tasks[1]]); await q.waitForTimeout(300);
+    const fl = await q.evaluate(() => window.COURSE_API.state.lab);
+    ok(fl[c.tasks[0]] === true && !fl[c.tasks[1]], `from a file: a message from the Explorer's frame ticks its task, one from the page itself does not (${c.id}: ${JSON.stringify(fl)})`);
     await c2.close();
   }
 

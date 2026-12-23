@@ -113,7 +113,10 @@ def SP(*codes):
     return '<p class="sprow">' + "".join(f'<span class="sp" title="DSKP: Standard Pembelajaran {c}" data-tt-en="DSKP learning standard {c}" data-tt-ms="DSKP: Standard Pembelajaran {c}">SP {c}</span>' for c in codes) + "</p>"
 
 def TP(n):
-    return f'<span class="tp" title="Tahap Penguasaan {n}" data-tt-en="Performance level {n}" data-tt-ms="Tahap Penguasaan {n}">TP{n}</span>'
+    """Curriculum tag: the performance level an item is pitched at. The levels are the author's suggestion, not yet checked
+    by a teacher: the tooltip says so, and so does a note beside every group of them (build_chapter.py)."""
+    return (f'<span class="tp" title="Tahap Penguasaan {n} (cadangan, belum disahkan)" data-tt-en="Performance level {n} (suggested, unverified)" '
+            f'data-tt-ms="Tahap Penguasaan {n} (cadangan, belum disahkan)">TP{n}</span>')
 
 UNVER = ('<span class="unver" title="Draf: belum disemak oleh guru" data-tt-en="Draft: not yet checked by a teacher" data-tt-ms="Draf: belum disemak oleh guru">'
          + B("unverified", "belum disahkan") + "</span>")
@@ -224,7 +227,7 @@ def screen_guide(symbols=True, sp=None):
     <li><b>○ ✓ –</b> {B("in the plan on Start: to do, done, and done in class (not tracked here).", "dalam pelan di Mula: belum, selesai, dan dibuat dalam kelas (tidak direkodkan di sini).")}</li>
     <li><b>✓ ✗</b> {B("your answer is right or not yet right. Exercises in Part B can be tried again with new numbers.", "jawapan anda betul atau belum betul. Latihan Bahagian B boleh dicuba semula dengan nombor baharu.")}</li>
     <li><b class="sp">SP {sp}</b> {B("the learning standard of the national curriculum (DSKP) that the item serves.", "standard pembelajaran dalam kurikulum kebangsaan (DSKP) yang dipenuhi oleh item itu.")}</li>
-    <li><b class="tp">TP3</b> {B("the performance level (1 to 6) the item is pitched at.", "tahap penguasaan (1 hingga 6) yang disasarkan oleh item itu.")}</li>
+    <li><b class="tp">TP3</b> {B("the performance level (1 to 6) the item is pitched at. The levels are suggestions", "tahap penguasaan (1 hingga 6) yang disasarkan oleh item itu. Tahap ini ialah cadangan")} {UNVER}.</li>
     <li><b>← →</b> {B("previous or next slide in the Slides tab.", "slide sebelum atau seterusnya dalam tab Slides.")}</li>
     <li><b>/</b> {B("jumps to the search box.", "terus ke kotak carian.")}</li>
     <li><b>Esc</b> {B("closes this guide, the tour and the Short notes drawer.", "menutup panduan ini, lawatan berpandu dan laci Nota ringkas.")}</li>
@@ -356,15 +359,40 @@ class Assets:
     def fig_svg(self, name):
         return (self.figs / f"{name}.svg").read_text()
 
-    def fig(self, name, cap_en, cap_ms, width=None):
-        s = self.fig_svg(name)
+    @staticmethod
+    def _sized(s, width=None):
+        """The SVG at the given width (its own width if none), and that width."""
         m = re.search(r'width="([\d.]+)" height="([\d.]+)"', s); w0, h0 = float(m.group(1)), float(m.group(2))
         w = width or w0; h = h0 * w / w0
-        s = re.sub(r'width="[\d.]+" height="[\d.]+"', f'width="{w:.0f}" height="{h:.0f}"', s, count=1)
+        return re.sub(r'width="[\d.]+" height="[\d.]+"', f'width="{w:.0f}" height="{h:.0f}"', s, count=1), w
+
+    @staticmethod
+    def _renamed(s, suffix):
+        """The same SVG with every id (and every reference to one) given a suffix, so that two drawings of one figure
+        can sit on one page without sharing an id."""
+        for i in re.findall(r'\bid="([^"]+)"', s):
+            s = s.replace(f'id="{i}"', f'id="{i}{suffix}"').replace(f"url(#{i})", f"url(#{i}{suffix})").replace(f'href="#{i}"', f'href="#{i}{suffix}"')
+            s = re.sub(rf'(aria-(?:labelledby|describedby)="(?:[^"]* )?){re.escape(i)}(?=[ "])', rf"\g<1>{i}{suffix}", s)
+        return s
+
+    def fig(self, name, cap_en, cap_ms, width=None):
+        """A figure and its caption. A wide figure (over 400) keeps 70 % of its width on a narrow screen and scrolls
+        sideways, unless the chapter has drawn it narrow as well (<name>-narrow.svg beside it): then the page holds both
+        drawings, and the stylesheet shows the narrow one up to 600 px and the wide one above that and in print (.fig2
+        in course.css). The slides take the wide drawing alone, through fig_svg."""
+        s, w = self._sized(self.fig_svg(name), width)
+        cap = f"<figcaption>{B(cap_en, cap_ms)}</figcaption>"
+        narrow = self.figs / f"{name}-narrow.svg"
+        if narrow.exists():
+            n = self._renamed(self._sized(narrow.read_text())[0], "-n")
+            both = re.findall(r'\bid="([^"]+)"', s) + re.findall(r'\bid="([^"]+)"', n)
+            assert len(both) == len(set(both)), f"figure {name}: the wide and the narrow drawing share an id"
+            assert re.search(r'<svg [^>]*\baria-label="[^"]+"', n) or "<title>" in n, f"figure {name}: the narrow drawing has no accessible name"
+            return f'<figure class="fig2" data-fig="{name}"><div class="paper fw">{s}</div><div class="paper fn">{n}</div>{cap}</figure>'
         if w > 400:   # a wide figure keeps 70 % of its width on a narrow screen and scrolls sideways
             s = s.replace("<svg ", f'<svg style="min-width:{0.7 * w:.0f}px" ', 1)
-            return f'<figure><div class="paper" style="overflow-x:auto">{s}</div><figcaption>{B(cap_en, cap_ms)}</figcaption></figure>'
-        return f'<figure><div class="paper">{s}</div><figcaption>{B(cap_en, cap_ms)}</figcaption></figure>'
+            return f'<figure><div class="paper" style="overflow-x:auto">{s}</div>{cap}</figure>'
+        return f'<figure><div class="paper">{s}</div>{cap}</figure>'
 
 
 # ---- page --------------------------------------------------------------------

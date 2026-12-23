@@ -8,12 +8,19 @@
    or from a past paper. sp is the DSKP learning standard the question practises (the codes are still to be checked
    against the official DSKP before release); tp is the performance level it is pitched at. The marks are
    suggestions and are not yet checked by an SPM teacher.
-   A field that holds a numeral, in any base, is typed as its digits only. Its key is those digits read as a
-   base-ten integer (the number 101101 for 101101₂), with atol = rtol = 0: the engine's default tolerance of 1 %
-   would accept a wrong numeral. Such a field also has base(P), the base the numeral is written in, and show(P),
-   the numeral with its base for the answer key. The conversions between bases are done in this file and not in
-   core.js, so that the numbers behind Chapter 1's class set codes cannot drift.
-   Tested in Node by src/tests/test_generators.js, against JavaScript's own parseInt(s, b) and toString(b). */
+   Every answer is a whole number, with atol = rtol = 0: the engine's default tolerance of 1 % would accept a wrong
+   numeral. The flags of a field tell the engine how a pupil may type it, and which keyboard to offer:
+   - base(P): the field holds a numeral in that base. The key is its digits read as a base-ten integer (the number
+     101101 for 101101₂), and show(P) is the numeral with its base, for the answer key.
+   - int: true: a whole number in base ten, which may also be typed in groups of three digits (2,193 or 2 193). On a
+     field that also has base(P), it applies only when base(P) is 10: the second field of B7 is a numeral of base c in
+     one variant and a value in base ten in the other, and the digits of a numeral of another base are never grouped.
+   - pow: true: a place value, which may also be typed as a power (6^2, 6**2 or 6²): only the place value of B1.
+   Every base subscript carries a visually hidden word, so that a screen reader says "2304 base 5" (as the notes do).
+   The conversions between bases are done in this file and not in core.js, so that the numbers behind Chapter 1's
+   class set codes cannot drift.
+   Tested in Node by src/tests/test_generators.js, against JavaScript's own parseInt(s, b) and toString(b), and by
+   reading each question back from its text, one language at a time. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./core.js")); else root.JMGEN_T4B02 = factory(root.JMCORE);
 })(typeof self !== "undefined" ? self : this, function (K) {
@@ -36,9 +43,13 @@
   function pow(b, p) { var v = 1; while (p-- > 0) v *= b; return v; }
   function numeral(r, b, len) { var s = String(K.ri(r, 1, b - 1)); while (s.length < len) s += K.ri(r, 0, b - 1); return s; }   /* no leading 0 */
   function each(s, f) { var t = []; for (var p = s.length - 1; p >= 0; p--) t.push(f(dg(s, p), p)); return t; }   /* digit by digit, from the left */
+  /* one digit then zeros (100₇, 30₈, 2000₄): too easy to be worth an item, so the generators draw again */
+  function round(s) { return /^[1-9]0+$/.test(s); }
 
   /* ---- writing ---- */
-  function nb(s, b) { return s + "<sub>" + b + "</sub>"; }    /* 2304<sub>5</sub> */
+  var VHB = '<span class="vh">' + bi(" base ", " asas ") + "</span>";   /* heard, not seen: "2304 base 5" */
+  function sub(b) { return "<sub>" + VHB + b + "</sub>"; }        /* the base of a numeral */
+  function nb(s, b) { return s + sub(b); }                        /* 2304<sub>5</sub> */
   function nm(s, b) { return mth(nb(s, b)); }                   /* the same inside a sentence */
   function bp(b, p) { return b + "<sup>" + p + "</sup>"; }      /* 5<sup>3</sup> */
   function tm(d, x) { return d + "&nbsp;×&nbsp;" + x; }         /* one term, d × x, that a long line never splits */
@@ -54,21 +65,23 @@
   function tenTerms(s, b) { var t = each(s, function (d, p) { return !d ? "" : b === 2 || p === 0 ? String(d * pow(b, p)) : tm(d, pow(b, p)); }).filter(Boolean);
     return nb(s, b) + " = " + (t.length > 1 || t[0].indexOf("×") > 0 ? t.join(" + ") + " = " : "") + fromB(s, b); }
   function tenCheck(s, b) { return b === 2 ? tenShort(s, 2) : nb(s, b) + " = " + pvf(s, b) + " = " + dvals(s, b) + " = " + fromB(s, b); }
-  function faint(t) { return t ? '<span style="opacity:.45">' + t + "</span>" : ""; }
+  /* the zeros put in front of a group: lighter than the digits, in the colour the notes use for them (4.5:1 or more) */
+  function faint(t) { return t ? '<span class="muted">' + t + "</span>" : ""; }
 
-  /* a small table: each row is [heading, cell, cell, …]; with head, the first row is a row of headings */
-  var TBL = '<div class="tbl"><table style="width:auto;margin:4px 0 8px .6em">', PAD = "padding:4px 6px";
+  /* a small table: each row is [heading, cell, cell, …]; with head, the first row is a row of headings. A cell never
+     breaks inside (4 + 2 + 1 = 7 stays on one line): on a narrow phone the table scrolls sideways in its box instead. */
+  var TBL = '<div class="tbl"><table style="width:auto;margin:4px 0 8px .6em">', PAD = "padding:4px 6px", NOWRAP = ";white-space:nowrap";
   function tbl(rows, head) {
     var pad = rows[0].length > 5 ? "padding:4px" : PAD;   /* a little tighter when there are many columns, so that it fits a phone */
     return TBL + rows.map(function (r, i) {
       var tag = head && i === 0 ? "th" : "td";
-      return '<tr><th style="' + pad + '">' + r[0] + "</th>" + r.slice(1).map(function (c) { return "<" + tag + ' style="' + pad + ';text-align:center">' + c + "</" + tag + ">"; }).join("") + "</tr>"; }).join("") + "</table></div>";
+      return '<tr><th style="' + pad + '">' + r[0] + "</th>" + r.slice(1).map(function (c) { return "<" + tag + ' style="' + pad + ';text-align:center' + NOWRAP + '">' + c + "</" + tag + ">"; }).join("") + "</tr>"; }).join("") + "</table></div>";
   }
   function ul(items) { return '<ul style="margin:2px 0 8px;padding-left:1.4em">' + items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
   /* repeated division of v by b as a small table; s is the remainders read from the bottom up */
   function ladder(v, b) {
     var R = '<td style="' + PAD + ';text-align:right">', h = TBL + '<tr><th style="' + PAD + '"></th><th style="' + PAD + ';text-align:right">' + bi("quotient", "hasil bahagi") + '</th><th style="' + PAD + ';text-align:right">' + bi("remainder", "baki") + " ↑</th></tr>", s = "";
-    do { var q = Math.floor(v / b), rm = v % b; h += '<tr><td style="' + PAD + '">' + v + " ÷ " + b + "</td>" + R + q + "</td>" + R + "<b>" + rm + "</b></td></tr>"; s = rm + s; v = q; } while (v > 0);
+    do { var q = Math.floor(v / b), rm = v % b; h += '<tr><td style="' + PAD + NOWRAP + '">' + v + " ÷ " + b + "</td>" + R + q + "</td>" + R + "<b>" + rm + "</b></td></tr>"; s = rm + s; v = q; } while (v > 0);
     return { h: h + "</table></div>", s: s };
   }
   var UP = bi("Read the remainders from the bottom up: ", "Baca baki dari bawah ke atas: ");
@@ -80,7 +93,7 @@
     rows.forEach(function (rw) {
       var st = rw.top ? SMALL : rw.ans ? RULE : "", c = rw.cells.slice();
       while (c.length < W) c.unshift("");
-      h += "<tr>" + [rw.sign || ""].concat(c, [rw.top ? "" : "<sub>" + b + "</sub>"]).map(function (x) { return '<td style="' + TD + st + '">' + x + "</td>"; }).join("") + "</tr>";
+      h += "<tr>" + [rw.sign || ""].concat(c, [rw.top ? "" : sub(b)]).map(function (x) { return '<td style="' + TD + st + '">' + x + "</td>"; }).join("") + "</tr>";
     });
     return h + "</table></div>";
   }
@@ -146,50 +159,63 @@
       else {
         var zs = o.zeros.map(function (q) { return bp(b, q); }), many = zs.length > 1;
         en = pre[0] + x + " is less than " + y + ". " + (many ? "Columns " + and(zs, "and") + " hold" : "Column " + zs[0] + " holds") + " 0, so regroup 1 from " + src + ": " + (many ? "each 0 gets " : "the 0 gets ") + b + ", passes 1 on and keeps " + (b - 1) + ". Then " + tail[0];
-        ms = pre[1] + x + " kurang daripada " + y + ". Lajur " + and(zs, "dan") + " berisi 0, maka kumpul semula 1 daripada " + srm + ": " + (many ? "setiap 0 menerima " : "0 itu menerima ") + b + ", memberi 1 ke kanan dan tinggal " + (b - 1) + ". Kemudian " + tail[1];
+        ms = pre[1] + x + " kurang daripada " + y + ". Lajur " + and(zs, "dan") + " mempunyai 0, maka kumpul semula 1 daripada " + srm + ": " + (many ? "setiap 0 menerima " : "0 itu menerima ") + b + ", memberi 1 ke kanan dan tinggal " + (b - 1) + ". Kemudian " + tail[1];
       }
     }
     if (o.front) { en += ". A 0 at the front of the answer is not written"; ms += ". Sifar di hadapan jawapan tidak ditulis"; }
     return bi("Column " + col + ": " + en + ".", "Lajur " + col + ": " + ms + ".");
   }
 
-  /* ---- answer fields: every one is exact ---- */
-  function fld(id, label, fn) { return { id: id, label: label, fn: fn, atol: 0, rtol: 0 }; }
+  /* ---- answer fields: every one is exact (the flags are explained at the top of the file) ---- */
+  function ext(f, o) { if (o) Object.keys(o).forEach(function (k) { f[k] = o[k]; }); return f; }
+  /* a whole number in base ten with no base in its label: a place value, a digit value, k or n */
+  function fld(id, label, fn, o) { return ext({ id: id, label: label, fn: fn, atol: 0, rtol: 0, int: true }, o); }
   /* a field that holds a numeral: the pupil types its digits; the key is the digits read as a base-ten integer */
-  function nfld(id, label, digits, base) {
-    return { id: id, atol: 0, rtol: 0, base: base,
+  function nfld(id, label, digits, base, o) {
+    return ext({ id: id, atol: 0, rtol: 0, base: base,
       label: function (P) { var l = typeof label === "function" ? label(P) : label, b = base(P); return [l[0] + ", in base " + b, l[1] + ", dalam asas " + b]; },
       fn: function (P) { return Number(digits(P)); },
-      show: function (P) { return nb(digits(P), base(P)); } };
+      show: function (P) { return nb(digits(P), base(P)); } }, o);
   }
+  var INT = { int: true };   /* on a numeral field: a value in base ten, which may be typed in groups of three digits */
   function TEN() { return 10; }
   function BASE(P) { return P.b; }
   var S = {};
 
   /* ---- B1 · the place value and the digit value of one digit, and the value of the number (SP 2.1.1) ---- */
   function under(P) { var i = P.s.length - 1 - P.u; return P.s.slice(0, i) + "<u>" + P.s.charAt(i) + "</u>" + P.s.slice(i + 1); }
+  /* the underline is only seen: a screen reader hears which digit it marks, counted from the left so that the words
+     do not give its place value away (the hints count from the right, as the place values do) */
+  function underSaid(P) { var i = P.s.length - 1 - P.u, d = P.s.charAt(i);
+    return ['<span class="vh"> (the underlined digit is the ' + ORD[i][0] + " digit from the left, which is " + d + ")</span>",
+      '<span class="vh"> (digit yang bergaris ialah digit ' + ORD[i][1] + " dari kiri, iaitu " + d + ")</span>"]; }
   S.b1 = {
     sp: "2.1.1", tp: 2, marks: 3, title: ["Place value and digit value", "Nilai tempat dan nilai digit"],
     gen: function (r) {
-      var b = K.ri(r, 2, 9), len = b === 2 ? K.ri(r, 4, 7) : b <= 6 ? K.ri(r, 3, 5) : K.ri(r, 3, 4), s = numeral(r, b, len), c = [];
-      for (var p = 1; p < len; p++) if (dg(s, p)) c.push(p);
-      return { b: b, s: s, u: K.pick(r, c) };   /* u: the place of the underlined digit, never the units, never a 0 */
+      var b = K.ri(r, 2, 9), len = b === 2 ? K.ri(r, 4, 7) : b <= 6 ? K.ri(r, 3, 5) : K.ri(r, 3, 4), s, c = [];
+      do { s = numeral(r, b, len); } while (round(s));   /* 3000₆: the digit value would be the value of the number */
+      for (var p = 1; p < len; p++) if (dg(s, p) > 1) c.push(p);
+      if (!c.length) for (p = 1; p < len; p++) if (dg(s, p)) c.push(p);   /* a 1 only when there is no other digit (always in base two) */
+      return { b: b, s: s, u: K.pick(r, c) };   /* u: the place of the underlined digit, never the units, never a 0; a digit
+        of 2 or more where there is one, so that its digit value is not its place value, which hint 2 gives */
     },
     text: function (P) {
-      var x = mth(nb(under(P), P.b));
-      return bi("For the number " + x + ", state the place value and the digit value of the underlined digit. Then find the value of the number in base ten.",
-        "Bagi nombor " + x + ", nyatakan nilai tempat dan nilai digit bagi digit yang bergaris. Kemudian, hitung nilai nombor itu dalam asas sepuluh.");
+      var x = mth(nb(under(P), P.b)), w = underSaid(P);
+      return bi("For the number " + x + w[0] + ", state the place value and the digit value of the underlined digit. Then find the value of the number in base ten.",
+        "Bagi nombor " + x + w[1] + ", nyatakan nilai tempat dan nilai digit bagi digit yang bergaris. Kemudian, hitung nilai nombor itu dalam asas sepuluh.");
     },
     fields: [
-      fld("pv", ["place value", "nilai tempat"], function (P) { return pow(P.b, P.u); }),
+      fld("pv", ["place value", "nilai tempat"], function (P) { return pow(P.b, P.u); }, { pow: true }),
       fld("dv", ["digit value", "nilai digit"], function (P) { return dg(P.s, P.u) * pow(P.b, P.u); }),
-      nfld("val", ["value of the number", "nilai nombor itu"], function (P) { return String(fromB(P.s, P.b)); }, TEN)
+      nfld("val", ["value of the number", "nilai nombor itu"], function (P) { return String(fromB(P.s, P.b)); }, TEN, INT)
     ],
     hints: [
       function (P) { return bi("The place values in base " + EN[P.b] + " are powers of " + P.b + ". From the right: " + mth(bp(P.b, 0) + " = 1") + ", then " + mth(bp(P.b, 1)) + ", " + mth(bp(P.b, 2)) + " and so on.",
         "Nilai tempat dalam asas " + MS[P.b] + " ialah kuasa " + P.b + ". Dari kanan: " + mth(bp(P.b, 0) + " = 1") + ", kemudian " + mth(bp(P.b, 1)) + ", " + mth(bp(P.b, 2)) + " dan seterusnya."); },
-      function (P) { var d = dg(P.s, P.u); return bi("The underlined " + d + " is the " + ORD[P.u][0] + " digit from the right, so its place value is " + mth(bp(P.b, P.u)) + ". Its digit value is " + d + " × its place value.",
-        "Digit " + d + " yang bergaris ialah digit " + ORD[P.u][1] + " dari kanan, maka nilai tempatnya ialah " + mth(bp(P.b, P.u)) + ". Nilai digitnya ialah " + d + " × nilai tempatnya."); },
+      /* the place value in both forms, the power and its value, so that a pupil may type either (pow: true) */
+      function (P) { var d = dg(P.s, P.u), pv = mth(bp(P.b, P.u) + " = " + pow(P.b, P.u));
+        return bi("The underlined " + d + " is the " + ORD[P.u][0] + " digit from the right, so its place value is " + pv + ". Its digit value is " + d + " × its place value.",
+          "Digit " + d + " yang bergaris ialah digit " + ORD[P.u][1] + " dari kanan, maka nilai tempatnya ialah " + pv + ". Nilai digitnya ialah " + d + " × nilai tempatnya."); },
       function (P) { return bi("The value of the number is the sum of the digit values of all its digits:", "Nilai nombor itu ialah hasil tambah nilai digit bagi semua digitnya:") + eqn(expd(P.s, P.b)); }
     ],
     solution: function (P) {
@@ -227,7 +253,7 @@
     },
     fields: [
       nfld("num", ["the number", "nombor itu"], function (P) { return P.s; }, BASE),
-      nfld("val", ["its value", "nilainya"], function (P) { return String(fromB(P.s, P.b)); }, TEN)
+      nfld("val", ["its value", "nilainya"], function (P) { return String(fromB(P.s, P.b)); }, TEN, INT)
     ],
     hints: [
       function (P) { var H = P.s.length - 1, all = []; for (var p = H; p >= 0; p--) all.push(mth(bp(P.b, p)));
@@ -259,7 +285,10 @@
   /* ---- B3 · base ten to base n by repeated division (SP 2.1.2) ---- */
   S.b3 = {
     sp: "2.1.2", tp: 3, marks: 3, title: ["Base ten to base <i>n</i>", "Asas sepuluh kepada asas <i>n</i>"],
-    gen: function (r) { var b = K.ri(r, 2, 9); return { b: b, N: K.ri(r, Math.max(20, b * b), b === 2 ? 255 : 400) }; },   /* at least 3 digits in base b */
+    gen: function (r) {   /* at least 3 digits in base b, and not an answer such as 100₇ */
+      var b = K.ri(r, 2, 9), N; do { N = K.ri(r, Math.max(20, b * b), b === 2 ? 255 : 400); } while (round(toB(N, b)));
+      return { b: b, N: N };
+    },
     text: function (P) { var x = nm(String(P.N), 10); return bi("Convert " + x + " to a number in base " + EN[P.b] + ".", "Tukarkan " + x + " kepada nombor dalam asas " + MS[P.b] + "."); },
     fields: [nfld("num", function (P) { var x = nb(String(P.N), 10); return [x, x]; }, function (P) { return toB(P.N, P.b); }, BASE)],
     hints: [
@@ -282,12 +311,13 @@
   S.b4 = {
     sp: "2.1.2", tp: 3, marks: 3, title: ["Through base ten", "Melalui asas sepuluh"],
     gen: function (r) {
-      var m, n; do { m = K.ri(r, 2, 9); n = K.ri(r, 2, 9); } while (m === n || B5PAIRS.indexOf(Math.min(m, n) + "" + Math.max(m, n)) >= 0);
-      return { m: m, n: n, s: toB(K.ri(r, Math.max(20, m * m, n * n), 300), m) };   /* at least 3 digits in both bases */
+      var m, n, V; do { m = K.ri(r, 2, 9); n = K.ri(r, 2, 9); } while (m === n || B5PAIRS.indexOf(Math.min(m, n) + "" + Math.max(m, n)) >= 0);
+      do { V = K.ri(r, Math.max(20, m * m, n * n), 300); } while (round(toB(V, m)) || round(toB(V, n)));   /* at least 3 digits in both bases, neither one such as 200₅ */
+      return { m: m, n: n, s: toB(V, m) };
     },
     text: function (P) { var x = nm(P.s, P.m); return bi("Convert " + x + " to a number in base ten. Then convert your answer to a number in base " + EN[P.n] + ".", "Tukarkan " + x + " kepada nombor dalam asas sepuluh. Kemudian, tukarkan jawapan anda kepada nombor dalam asas " + MS[P.n] + "."); },
     fields: [
-      nfld("ten", function (P) { var x = nb(P.s, P.m); return [x, x]; }, function (P) { return String(fromB(P.s, P.m)); }, TEN),
+      nfld("ten", function (P) { var x = nb(P.s, P.m); return [x, x]; }, function (P) { return String(fromB(P.s, P.m)); }, TEN, INT),
       nfld("num", function (P) { var x = nb(P.s, P.m); return [x, x]; }, function (P) { return toB(fromB(P.s, P.m), P.n); }, function (P) { return P.n; })
     ],
     hints: [
@@ -298,7 +328,7 @@
     solution: function (P) {
       var V = fromB(P.s, P.m), lad = ladder(V, P.n);
       return SOLH + p_(bi("Step 1 · base " + EN[P.m] + " to base ten:", "Langkah 1 · asas " + MS[P.m] + " kepada asas sepuluh:") + tenLines(P.s, P.m)) +
-        p_(bi("Step 2 · base ten to base " + EN[P.n] + ", by repeated division by " + P.n + ":", "Langkah 2 · asas sepuluh kepada asas " + MS[P.n] + ", dengan pembahagian berulang dengan " + P.n + ":")) + lad.h +
+        p_(bi("Step 2 · base ten to base " + EN[P.n] + ", by repeated division by " + P.n + ":", "Langkah 2 · asas sepuluh kepada asas " + MS[P.n] + ", melalui pembahagian berulang dengan " + P.n + ":")) + lad.h +
         p_(UP + mth(nb(String(V), 10) + " = " + nb(lad.s, P.n)) + bi(", so ", ", maka ") + mth(nb(P.s, P.m) + " = " + nb(lad.s, P.n)) + ".") +
         p_(bi("Check: convert the answer back to base ten.", "Semak: tukarkan jawapan itu kembali kepada asas sepuluh.") + eqn(tenCheck(lad.s, P.n) + OK));
     }
@@ -314,9 +344,11 @@
   function b5lab(P) { var x = nb(P.s, b5from(P)); return [x, x]; }
   S.b5 = {
     sp: "2.1.2", tp: 3, marks: 4, title: ["Base two, four and eight", "Asas dua, empat dan lapan"],
-    gen: function (r) {
-      if (K.ri(r, 0, 1) === 0) return { v: 0, s: numeral(r, 2, K.pick(r, [6, 7, 7, 8, 8, 9, 10, 10])) };   /* a length that is often not a multiple of 3 */
-      return { v: 1, s: numeral(r, 8, K.ri(r, 2, 3)) };
+    gen: function (r) {   /* never a numeral such as 40₈ or 100000₂ */
+      var s;
+      if (K.ri(r, 0, 1) === 0) { do { s = numeral(r, 2, K.pick(r, [6, 7, 7, 8, 8, 9, 10, 10])); } while (round(s)); return { v: 0, s: s }; }   /* a length that is often not a multiple of 3 */
+      do { s = numeral(r, 8, K.ri(r, 2, 3)); } while (round(s));
+      return { v: 1, s: s };
     },
     text: function (P) { var x = nm(P.s, b5from(P)), t = b5to(P); return bi("Convert " + x + " to a number in base " + EN[t] + " and to a number in base four.", "Tukarkan " + x + " kepada nombor dalam asas " + MS[t] + " dan kepada nombor dalam asas empat."); },
     fields: [
@@ -324,36 +356,38 @@
       nfld("n2", b5lab, function (P) { return toB(fromB(P.s, b5from(P)), 4); }, function () { return 4; })
     ],
     hints: [
-      function (P) { var x = nm(P.s, b5from(P)); return P.v === 0 ? bi("8 = 2<sup>3</sup>, so one digit in base eight stands for three digits in base two. Group the digits of " + x + " in threes, starting from the right.", "8 = 2<sup>3</sup>, maka satu digit dalam asas lapan mewakili tiga digit dalam asas dua. Kumpulkan tiga-tiga digit bagi " + x + ", bermula dari kanan.")
+      function (P) { var x = nm(P.s, b5from(P)); return P.v === 0 ? bi("8 = 2<sup>3</sup>, so one digit in base eight stands for three digits in base two. Group the digits of " + x + " in threes, starting from the right.", "8 = 2<sup>3</sup>, maka satu digit dalam asas lapan mewakili tiga digit dalam asas dua. Kumpulkan <span style='white-space:nowrap'>tiga-tiga</span> digit bagi " + x + ", bermula dari kanan.")
         : bi("8 = 2<sup>3</sup>: write each digit of " + x + " as three digits in base two, with the place values 4, 2 and 1.", "8 = 2<sup>3</sup>: tulis setiap digit bagi " + x + " sebagai tiga digit dalam asas dua, dengan nilai tempat 4, 2 dan 1."); },
       function (P) { if (P.v === 1) return bi("Keep three digits in every group, zeros included: for example, 1 is written 001 and 2 is written 010. Only the zeros at the very front of the whole number may be dropped.", "Kekalkan tiga digit dalam setiap kumpulan, termasuk sifar: contohnya, 1 ditulis 001 dan 2 ditulis 010. Hanya sifar di bahagian paling hadapan nombor itu boleh digugurkan.");
         var G = groups(P.s, 3), k = 3 - G.pad;
         return G.pad ? bi("The group on the left has only " + k + " digit" + (k > 1 ? "s" : "") + ": write it with zeros in front, as " + G.g[0] + ". In every group of three the place values are 4, 2 and 1.", "Kumpulan paling kiri hanya ada " + k + " digit: tambahkan sifar di hadapannya supaya menjadi " + G.g[0] + ". Dalam setiap kumpulan tiga digit, nilai tempatnya ialah 4, 2 dan 1.")
           : bi("Here every group has three digits. In every group of three the place values are 4, 2 and 1.", "Di sini setiap kumpulan ada tiga digit. Dalam setiap kumpulan tiga digit, nilai tempatnya ialah 4, 2 dan 1."); },
-      function (P) { var pad = P.v === 0 && P.s.length % 2 === 1;
+      function (P) { var pad = toB(fromB(P.s, b5from(P)), 2).length % 2 === 1;   /* the pair on the left has one digit */
         return bi("For base four, 4 = 2<sup>2</sup>: group the digits in base two in pairs from the right" + (pad ? ", with a 0 in front of the pair on the left" : "") + ". In every pair the place values are 2 and 1.",
-          "Untuk asas empat, 4 = 2<sup>2</sup>: kumpulkan dua-dua digit dalam asas dua dari kanan" + (pad ? ", dengan 0 di hadapan pasangan paling kiri" : "") + ". Dalam setiap pasangan, nilai tempatnya ialah 2 dan 1."); }
+          "Untuk asas empat, 4 = 2<sup>2</sup>: kumpulkan <span style='white-space:nowrap'>dua-dua</span> digit dalam asas dua dari kanan" + (pad ? ", dengan 0 di hadapan pasangan paling kiri" : "") + ". Dalam setiap pasangan, nilai tempatnya ialah 2 dan 1."); }
     ],
     solution: function (P) {
       var s = P.s, V = fromB(s, b5from(P)), bin = toB(V, 2), G2 = groups(bin, 2), q = G2.g.map(function (g) { return fromB(g, 2); }).join("").replace(/^0+(?=\d)/, ""), h = SOLH, x = nm(s, b5from(P));
       var four = p_(bi("Base four · 4 = 2<sup>2</sup>, so group the digits in base two in pairs from the right" + (G2.pad ? "; the pair on the left gets a 0 in front (shown faint)" : "") + ":",
-          "Asas empat · 4 = 2<sup>2</sup>, maka kumpulkan dua-dua digit dalam asas dua dari kanan" + (G2.pad ? "; pasangan paling kiri diberi 0 di hadapan (ditunjukkan pudar)" : "") + ":")) +
-        tbl([[bi("pair", "pasangan")].concat(gcells(G2)), [bi("digit in base four", "digit dalam asas empat")].concat(G2.g.map(gval))]) +
+          "Asas empat · 4 = 2<sup>2</sup>, maka kumpulkan <span style='white-space:nowrap'>dua-dua</span> digit dalam asas dua dari kanan" + (G2.pad ? "; pasangan paling kiri diberi 0 di hadapan (ditunjukkan pudar)" : "") + ":")) +
+        tbl([[bi("pair", "pasangan")].concat(gcells(G2)), [bi("base four", "asas empat")].concat(G2.g.map(gval))]) +
         p_(bi("So ", "Maka ") + x + " = " + nm(q, 4) + ".");
       if (P.v === 0) {
         var G3 = groups(s, 3), o = G3.g.map(function (g) { return fromB(g, 2); }).join("").replace(/^0+(?=\d)/, "");
         h += p_(bi("Base eight · 8 = 2<sup>3</sup>, so group the digits in threes from the right" + (G3.pad ? "; the group on the left gets zeros in front (shown faint)" : "") + ":",
-            "Asas lapan · 8 = 2<sup>3</sup>, maka kumpulkan tiga-tiga digit dari kanan" + (G3.pad ? "; kumpulan paling kiri diberi sifar di hadapan (ditunjukkan pudar)" : "") + ":")) +
-          tbl([[bi("group", "kumpulan")].concat(gcells(G3)), [bi("digit in base eight", "digit dalam asas lapan")].concat(G3.g.map(gval))]) +
+            "Asas lapan · 8 = 2<sup>3</sup>, maka kumpulkan <span style='white-space:nowrap'>tiga-tiga</span> digit dari kanan" + (G3.pad ? "; kumpulan paling kiri diberi sifar di hadapan (ditunjukkan pudar)" : "") + ":")) +
+          tbl([[bi("group", "kumpulan")].concat(gcells(G3)), [bi("base eight", "asas lapan")].concat(G3.g.map(gval))]) +
           p_(bi("So ", "Maka ") + x + " = " + nm(o, 8) + ".") + four +
           p_(bi("Check through base ten:", "Semak melalui asas sepuluh:") + eqn(tenTerms(s, 2)) + eqn(tenTerms(o, 8)) + eqn(tenTerms(q, 4) + OK));
         return h;
       }
       var trip = s.split("").map(function (d, i) { var t = toB(+d, 2), z = zeros(3 - t.length); return i === 0 ? faint(z) + t : z + t; }), joined = s.split("").map(function (d) { var t = toB(+d, 2); return zeros(3 - t.length) + t; }).join("").replace(/^0+(?=\d)/, "");
       return h + p_(bi("Base two · 8 = 2<sup>3</sup>, so write each digit of " + x + " as three digits in base two, with the place values 4, 2 and 1:", "Asas dua · 8 = 2<sup>3</sup>, maka tulis setiap digit bagi " + x + " sebagai tiga digit dalam asas dua, dengan nilai tempat 4, 2 dan 1:")) +
-        tbl([[bi("digit in base eight", "digit dalam asas lapan")].concat(s.split(""))].concat(/[3567]/.test(s) ? [[bi("as 4, 2, 1", "sebagai 4, 2, 1")].concat(s.split("").map(function (d) { var t = toB(+d, 2); return gsum(zeros(3 - t.length) + t); }))] : [],   /* the split only where a digit needs two or three place values */
-          [[bi("three digits in base two", "tiga digit dalam asas dua")].concat(trip)])) +
-        p_(bi("Put the groups side by side and drop the zeros at the front: ", "Gabungkan kumpulan-kumpulan itu dan gugurkan sifar di hadapan: ") + x + " = " + nm(joined, 2) + ".") + four +
+        tbl([[bi("base eight", "asas lapan")].concat(s.split(""))].concat(/[3567]/.test(s) ? [[bi("as 4,&nbsp;2,&nbsp;1", "sebagai 4,&nbsp;2,&nbsp;1")].concat(s.split("").map(function (d) { var t = toB(+d, 2); return gsum(zeros(3 - t.length) + t); }))] : [],   /* the split only where a digit needs two or three place values; a
+            narrow screen breaks its heading after "as", never inside the list 4, 2, 1 */
+          [[bi("base two", "asas dua")].concat(trip)])) +
+        p_((+s.charAt(0) < 4 ? bi("Put the groups side by side and drop the zeros at the front: ", "Gabungkan kumpulan-kumpulan itu dan gugurkan sifar di hadapan: ")   /* 1, 2 and 3 are 001, 010 and 011 */
+          : bi("Put the groups side by side: ", "Gabungkan kumpulan-kumpulan itu: ")) + x + " = " + nm(joined, 2) + ".") + four +
         p_(bi("Check through base ten:", "Semak melalui asas sepuluh:") + eqn(tenTerms(s, 8)) + eqn(tenTerms(joined, 2)) + eqn(tenTerms(q, 4) + OK));
     }
   };
@@ -363,13 +397,26 @@
   function regroupsSub(C, D) { for (var p = 0; p < D.length; p++) if (dg(C, p) < dg(D, p)) return true; return false; }
   function b6sum(P) { return nb(P.A, P.b) + " + " + nb(P.B, P.b); }
   function b6dif(P) { return nb(P.C, P.b) + " − " + nb(P.D, P.b); }
+  /* the first column of A + B that regroups (no 1 comes into it, as the columns on its right do not regroup), and the
+     first column of C − D whose top digit is less than the one below it (nothing has been taken from it yet) */
+  function b6addCol(P) { var w = Math.max(P.A.length, P.B.length), p = 0; while (p < w && dg(P.A, p) + dg(P.B, p) < P.b) p++; return p; }
+  function b6subCol(P) { var p = 0; while (p < P.D.length && dg(P.C, p) >= dg(P.D, p)) p++; return p; }
+  /* the numbers of two digits or more that the hints print (column totals, 10 in base b, the values in base ten) */
+  function b6shown(P) {
+    var b = P.b, p = b6addCol(P), q = b6subCol(P), t = dg(P.A, p) + dg(P.B, p), a = fromB(P.A, b), c = fromB(P.B, b), e = fromB(P.C, b), f = fromB(P.D, b);
+    return [b, 10, t, toB(t, b), dg(P.C, q) + b - dg(P.D, q), a, c, e, f, a + c, e - f].map(String);
+  }
   S.b6 = {
     sp: "2.1.3", tp: 3, marks: 4, title: ["Add and subtract", "Tambah dan tolak"],
     gen: function (r) {
-      var b = K.ri(r, 2, 9), lo = b === 2 ? 4 : 3, hi = b === 2 ? 6 : 4, A, B, C, D;
-      do { A = numeral(r, b, K.ri(r, lo, hi)); B = numeral(r, b, K.ri(r, lo, hi)); } while (!regroupsAdd(A, B, b));
-      do { C = numeral(r, b, K.ri(r, lo, hi)); D = numeral(r, b, K.ri(r, lo, hi)); } while (fromB(C, b) - fromB(D, b) < b || !regroupsSub(C, D));
-      return { b: b, A: A, B: B, C: C, D: D };
+      var b = K.ri(r, 2, 9), lo = b === 2 ? 4 : 3, hi = b === 2 ? 6 : 4, A, B, C, D, e;
+      do { A = numeral(r, b, K.ri(r, lo, hi)); B = numeral(r, b, K.ri(r, lo, hi)); } while (!regroupsAdd(A, B, b) || A === B);
+      var sum = toB(fromB(A, b) + fromB(B, b), b), P;
+      /* neither answer is one of the four numbers of the question or a number that a hint prints, and the two answers
+         differ: a pupil must not be shown an answer, nor think that a slip gave the same number twice */
+      do { C = numeral(r, b, K.ri(r, lo, hi)); D = numeral(r, b, K.ri(r, lo, hi)); e = fromB(C, b) - fromB(D, b); P = { b: b, A: A, B: B, C: C, D: D }; }
+      while (e < b || !regroupsSub(C, D) || [A, B, C, D, sum].concat(b6shown(P)).indexOf(toB(e, b)) >= 0 || [C, D].concat(b6shown(P)).indexOf(sum) >= 0);
+      return P;
     },
     text: function (P) {
       var a = mth(b6sum(P)), d = mth(b6dif(P));
@@ -380,21 +427,26 @@
       nfld("diff", function (P) { var x = b6dif(P); return [x, x]; }, function (P) { return toB(fromB(P.C, P.b) - fromB(P.D, P.b), P.b); }, BASE)
     ],
     hints: [
-      function (P) { var b = P.b, w = Math.max(P.A.length, P.B.length), p = 0, ten = nb("10", b);
-        while (p < w && dg(P.A, p) + dg(P.B, p) < b) p++;   /* the first column that regroups; no 1 comes into it, as the columns on its right do not regroup */
+      function (P) { var b = P.b, w = Math.max(P.A.length, P.B.length), p = b6addCol(P), ten = nb("10", b);
         var head = ["Use column form, from the right. In base " + EN[b] + " a column total of " + b + " or more is regrouped, because " + mth(b + " = " + ten) + ".",
           "Gunakan bentuk lazim, dari kanan. Dalam asas " + MS[b] + ", jumlah lajur " + b + " atau lebih dikumpul semula, kerana " + mth(b + " = " + ten) + "."];
         if (p === w) return bi(head[0], head[1]);   /* not reached: gen makes the addition regroup */
         var x = dg(P.A, p), y = dg(P.B, p), t = x + y, e = mth(x + " + " + y + " = " + t + " = " + nb(toB(t, b), b)), col = mth(bp(b, p)), nx = mth(bp(b, p + 1));
         return bi(head[0] + " In the addition the first regrouping is in column " + col + ": " + e + ", so write " + (t - b) + " and regroup 1 to column " + nx + ".",
           head[1] + " Dalam penambahan, pengumpulan semula yang pertama berlaku di lajur " + col + ": " + e + ", maka tulis " + (t - b) + " dan kumpul semula 1 ke lajur " + nx + "."); },
-      function (P) { var b = P.b, p = 0;
-        while (p < P.D.length && dg(P.C, p) >= dg(P.D, p)) p++;   /* the first column whose top digit is less than the digit below it; nothing has been taken from it yet */
-        if (p === P.D.length) return bi("In the subtraction, where a top digit is less than the digit below it, regroup 1 from the column on its left: that 1 is worth " + b + " in this column, not 10.",
-          "Dalam penolakan, apabila digit atas kurang daripada digit di bawahnya, kumpul semula 1 daripada lajur di sebelah kirinya: nilai 1 itu ialah " + b + " dalam lajur ini, bukan 10.");   /* not reached: gen makes the subtraction regroup */
-        var x = dg(P.C, p), y = dg(P.D, p), z = dg(P.C, p + 1) === 0, col = mth(bp(b, p)), e = mth(x + " + " + b + " − " + y + " = " + (x + b - y));
-        return bi("In the subtraction the first column that needs regrouping is column " + col + ": " + x + " is less than " + y + ", so regroup 1 from the column on its left. That 1 is worth " + b + " in this column, not 10: " + e + "." + (z ? " The column on its left holds 0, so that column must first regroup 1 from the column on its own left." : ""),
-          "Dalam penolakan, lajur pertama yang memerlukan pengumpulan semula ialah lajur " + col + ": " + x + " kurang daripada " + y + ", maka kumpul semula 1 daripada lajur di sebelah kirinya. Nilai 1 itu ialah " + b + " dalam lajur ini, bukan 10: " + e + "." + (z ? " Lajur di sebelah kirinya berisi 0, jadi lajur itu perlu mengumpul semula 1 daripada lajur di sebelah kirinya terlebih dahulu." : "")); },
+      function (P) { var b = P.b, p = b6subCol(P);
+        if (p === P.D.length) return bi("In the subtraction, where a top digit is less than the digit below it, regroup 1 from the column on its left: that 1 is worth " + b + " in this column, not ten.",
+          "Dalam penolakan, apabila digit atas kurang daripada digit di bawahnya, kumpul semula 1 daripada lajur di sebelah kirinya: nilai 1 itu ialah " + b + " dalam lajur ini, bukan sepuluh.");   /* not reached: gen makes the subtraction regroup */
+        var x = dg(P.C, p), y = dg(P.D, p), col = mth(bp(b, p)), e = mth(x + " + " + b + " − " + y + " = " + (x + b - y));
+        var q = p + 1; while (q < P.C.length - 1 && dg(P.C, q) === 0) q++;   /* the column the 1 really comes from, past the 0s on the left */
+        var zs = []; for (var j = p + 1; j < q; j++) zs.push(mth(bp(b, j)));
+        var en = "", ms = "";
+        if (zs.length === 1) { en = " The column on its left holds 0, so that column must first regroup 1 from the column on its own left."; ms = " Lajur di sebelah kirinya mempunyai 0, maka lajur itu perlu mengumpul semula 1 daripada lajur di sebelah kirinya dahulu."; }
+        else if (zs.length > 1) {
+          en = " Columns " + and(zs, "and") + " on its left hold 0, so first regroup 1 from column " + mth(bp(b, q)) + ": each 0 on the way gets " + b + ", passes 1 on and keeps " + (b - 1) + ".";
+          ms = " Lajur " + and(zs, "dan") + " di sebelah kirinya mempunyai 0, maka kumpul semula 1 daripada lajur " + mth(bp(b, q)) + " dahulu: setiap 0 di antaranya menerima " + b + ", memberi 1 ke kanan dan tinggal " + (b - 1) + "."; }
+        return bi("In the subtraction the first column that needs regrouping is column " + col + ": " + x + " is less than " + y + ", so regroup 1 from the column on its left. That 1 is worth " + b + " in this column, not ten: " + e + "." + en,
+          "Dalam penolakan, lajur pertama yang memerlukan pengumpulan semula ialah lajur " + col + ": " + x + " kurang daripada " + y + ", maka kumpul semula 1 daripada lajur di sebelah kirinya. Nilai 1 itu ialah " + b + " dalam lajur ini, bukan sepuluh: " + e + "." + ms); },
       function (P) { var b = P.b, a = fromB(P.A, b), c = fromB(P.B, b), e = fromB(P.C, b), f = fromB(P.D, b);
         return bi("To check, convert everything to base ten: " + and([nm(P.A, b) + mth(" = " + a), nm(P.B, b) + mth(" = " + c), nm(P.C, b) + mth(" = " + e), nm(P.D, b) + mth(" = " + f)], "and") + ". Your answers must be worth " + mth(a + " + " + c + " = " + (a + c)) + " and " + mth(e + " − " + f + " = " + (e - f)) + ".",
           "Untuk menyemak, tukarkan semuanya kepada asas sepuluh: " + and([nm(P.A, b) + mth(" = " + a), nm(P.B, b) + mth(" = " + c), nm(P.C, b) + mth(" = " + e), nm(P.D, b) + mth(" = " + f)], "dan") + ". Jawapan anda mesti bernilai " + mth(a + " + " + c + " = " + (a + c)) + " dan " + mth(e + " − " + f + " = " + (e - f)) + "."); }
@@ -416,35 +468,39 @@
   /* ---- B7 · an unknown digit k, or an unknown base n (SP 2.1.4) ---- */
   var KV = "<i>k</i>", NV = "<i>n</i>";
   function withK(s, p) { var i = s.length - 1 - p; return s.slice(0, i) + KV + s.slice(i + 1); }
-  function b7num(P) { return P.v === 1 ? nb(withK(P.s, P.p), P.b) : P.s + "<sub>" + NV + "</sub>"; }
+  function b7num(P) { return P.v === 1 ? nb(withK(P.s, P.p), P.b) : nb(P.s, NV); }   /* 2k3₅, or 213ₙ */
   function b7V(P) { return fromB(P.s, P.v === 1 ? P.b : P.n); }
   function kexp(P) { return each(P.s, function (d, q) { return tm(q === P.p ? KV : d, bp(P.b, q)); }).join(" + "); }                        /* 2 × 5² + k × 5¹ + 3 × 5⁰ */
   function kval(P) { return each(P.s, function (d, q) { var w = pow(P.b, q); return q === P.p ? (w === 1 ? KV : w + KV) : d * w; }).join(" + "); }   /* 50 + 5k + 3 */
   function npow(q) { return NV + "<sup>" + q + "</sup>"; }
   function nexp(s) { return each(s, function (d, q) { return tm(d, npow(q)); }).join(" + "); }                                             /* 2 × n² + 1 × n¹ + 3 × n⁰ */
+  /* the unknown base: a2 n² + a1 n + a0 = V, that is (n − n0)(a2 n + m) = 0 with m = a1 + a2 n0; g is the common factor
+     of a2, a1 and V − a0 (it divides m too), taken out before factorising */
+  function b7quad(P) { var a2 = dg(P.s, 2), a1 = dg(P.s, 1), a0 = dg(P.s, 0), V = fromB(P.s, P.n);
+    return { a2: a2, a1: a1, a0: a0, V: V, m: a1 + a2 * P.n, g: K.gcd(K.gcd(a2, a1), V - a0), big: Math.max(a2, a1, a0) }; }
   S.b7 = {
     sp: "2.1.4", tp: 4, marks: 5, title: ["Unknown digit or base", "Digit atau asas yang tidak diketahui"],
     gen: function (r) {
       if (K.ri(r, 0, 1) === 0) {
         var b = K.ri(r, 3, 9), len = b <= 5 ? K.ri(r, 3, 4) : 3, s = numeral(r, b, len), p = K.ri(r, 0, len - 1), c;
-        do { c = K.ri(r, 2, 9); } while (c === b);
+        do { c = K.ri(r, 2, 9); } while (c === b || round(toB(fromB(s, b), c)));   /* not an answer such as 200₃ */
         return { v: 1, b: b, s: s, p: p, c: c };   /* the digit in the place b^p is the unknown k; then V in base c */
       }
       var n = K.ri(r, 4, 9), s2 = "", t;
       while (s2.length < 3) s2 += K.ri(r, 1, n - 1);   /* every digit at least 1, so the equation in n is a true quadratic */
-      do { t = numeral(r, n, n <= 6 ? K.ri(r, 3, 4) : 3); } while (t === s2);
+      do { t = numeral(r, n, n <= 6 ? K.ri(r, 3, 4) : 3); } while (t === s2 || round(t) || String(fromB(t, n)) === s2);   /* not 300ₙ, which is only 3n², and its value is not the digits of the numeral given */
       return { v: 2, n: n, s: s2, t: t };
     },
     text: function (P) {
       var x = mth(b7num(P) + " = " + nb(String(b7V(P)), 10)), y = mth(b7num(P));
       if (P.v === 1) return bi("Given that " + x + ", find the value of " + KV + ". Hence, express " + y + " as a number in base " + EN[P.c] + ".", "Diberi bahawa " + x + ", cari nilai " + KV + ". Seterusnya, ungkapkan " + y + " sebagai nombor dalam asas " + MS[P.c] + ".");
-      var z = mth(P.t + "<sub>" + NV + "</sub>");
+      var z = mth(nb(P.t, NV));
       return bi("Given that " + x + ", find the value of " + NV + ". Hence, find the value of " + z + " in base ten.", "Diberi bahawa " + x + ", cari nilai " + NV + ". Seterusnya, hitung nilai " + z + " dalam asas sepuluh.");
     },
     fields: [
       fld("unk", function (P) { return P.v === 1 ? [KV, KV] : [NV, NV]; }, function (P) { return P.v === 1 ? dg(P.s, P.p) : P.n; }),
-      nfld("second", function (P) { var x = P.v === 1 ? b7num(P) : P.t + "<sub>" + NV + "</sub>"; return [x, x]; },
-        function (P) { return P.v === 1 ? toB(b7V(P), P.c) : String(fromB(P.t, P.n)); }, function (P) { return P.v === 1 ? P.c : 10; })
+      nfld("second", function (P) { var x = P.v === 1 ? b7num(P) : nb(P.t, NV); return [x, x]; },
+        function (P) { return P.v === 1 ? toB(b7V(P), P.c) : String(fromB(P.t, P.n)); }, function (P) { return P.v === 1 ? P.c : 10; }, INT)
     ],
     hints: [
       function (P) { if (P.v === 1) return bi("Write " + mth(b7num(P)) + " as the sum of its digit values:", "Tulis " + mth(b7num(P)) + " sebagai hasil tambah nilai digitnya:") + eqn(b7num(P) + " = " + kexp(P));
@@ -454,11 +510,11 @@
         if (P.v === 1) { var lead = P.p === P.s.length - 1;
           return bi("So " + mth(kval(P) + " = " + b7V(P)) + ". Solve this equation: " + KV + " must be a digit of base " + EN[P.b] + ", a whole number from " + (lead ? 1 : 0) + " to " + (P.b - 1) + (lead ? " (a number never starts with 0)" : "") + ".",
             "Maka " + mth(kval(P) + " = " + b7V(P)) + ". Selesaikan persamaan ini: " + KV + " mestilah satu digit dalam asas " + MS[P.b] + ", iaitu nombor bulat dari " + (lead ? 1 : 0) + " hingga " + (P.b - 1) + (lead ? " (nombor tidak bermula dengan 0)" : "") + "."); }
-        var big = Math.max.apply(null, P.s.split("").map(Number)), e = mth(K.poly(dg(P.s, 2), dg(P.s, 1), dg(P.s, 0), "n") + " = " + b7V(P));
-        return bi("The equation is " + e + ". " + NV + " is a whole number greater than every digit (here greater than " + big + "): try " + mth(NV + " = " + (big + 1)) + ", " + (big + 2) + ", … in turn, or factorise.",
-          "Persamaannya ialah " + e + ". " + NV + " ialah nombor bulat yang lebih besar daripada setiap digit (di sini lebih besar daripada " + big + "): cuba " + mth(NV + " = " + (big + 1)) + ", " + (big + 2) + ", … satu demi satu, atau faktorkan."); },
+        var Q = b7quad(P), e = mth(K.poly(Q.a2, Q.a1, Q.a0, "n") + " = " + Q.V);
+        return bi("The equation is " + e + ". Subtract " + Q.V + " from both sides" + (Q.g > 1 ? ", divide by the common factor " + Q.g : "") + " and factorise, or try whole numbers for " + NV + ". " + NV + " is a whole number greater than every digit (here greater than " + Q.big + "), so only one root can be the base.",
+          "Persamaannya ialah " + e + ". Tolak " + Q.V + " daripada <span style='white-space:nowrap'>kedua-dua</span> belah persamaan" + (Q.g > 1 ? ", bahagikan dengan faktor sepunya " + Q.g : "") + " dan faktorkan, atau cuba nombor bulat bagi " + NV + ". " + NV + " ialah nombor bulat yang lebih besar daripada setiap digit (di sini lebih besar daripada " + Q.big + "), maka hanya satu punca boleh menjadi asas."); },
       function (P) { if (P.v === 1) return bi("For base " + EN[P.c] + ", divide " + b7V(P) + " by " + P.c + " again and again until the quotient is 0, then read the remainders from the bottom up.", "Untuk asas " + MS[P.c] + ", bahagikan " + b7V(P) + " dengan " + P.c + " berulang kali sehingga hasil bahagi menjadi 0, kemudian baca baki dari bawah ke atas.");
-        var z = mth(P.t + "<sub>" + NV + "</sub>");
+        var z = mth(nb(P.t, NV));
         return bi("With your value of " + NV + ", work out " + z + " as the sum of its digit values:", "Dengan nilai " + NV + " anda, hitung " + z + " sebagai hasil tambah nilai digitnya:") + eqn(nexp(P.t)); }
     ],
     solution: function (P) {
@@ -474,11 +530,13 @@
           p_(UP + mth(nb(String(V), 10) + " = " + nb(lad.s, P.c)) + bi(", so ", ", maka ") + mth(b7num(P) + " = " + nb(lad.s, P.c)) + ".") +
           p_(bi("Check:", "Semak:") + eqn(tenCheck(P.s, b) + OK) + eqn(tenCheck(lad.s, P.c) + OK));
       }
-      var s = P.s, a2 = dg(s, 2), a1 = dg(s, 1), a0 = dg(s, 0), n0 = P.n, big = Math.max(a2, a1, a0), m = a1 + a2 * n0;
+      var s = P.s, Q = b7quad(P), a2 = Q.a2, a1 = Q.a1, a0 = Q.a0, n0 = P.n, big = Q.big, g = Q.g, m = Q.m;
+      /* the factorised equation and its roots, after the common factor g is taken out (G16) */
+      var fac = eqn(K.factor(1, -n0, "n") + K.factor(a2 / g, m / g, "n") + " = 0") + eqn(NV + " = " + n0 + OR + NV + " = " + K.frac(-m, a2));
       return SOLH + p_(bi("The place values of base " + NV + " are " + mth(npow(2)) + ", " + mth(npow(1)) + " and " + mth(npow(0) + " = 1") + ", so", "Nilai tempat dalam asas " + NV + " ialah " + mth(npow(2)) + ", " + mth(npow(1)) + " dan " + mth(npow(0) + " = 1") + ", maka") +
           eqn(b7num(P) + " = " + nexp(s)) + eqn("= " + K.poly(a2, a1, a0, "n"))) +
-        p_(bi("So", "Maka") + eqn(K.poly(a2, a1, a0, "n") + " = " + V) + eqn(K.poly(a2, a1, a0 - V, "n") + " = 0") + eqn(K.factor(1, -n0, "n") + K.factor(a2, m, "n") + " = 0") +
-          eqn(NV + " = " + n0 + OR + NV + " = " + K.frac(-m, a2))) +
+        p_(bi("So", "Maka") + eqn(K.poly(a2, a1, a0, "n") + " = " + V) + eqn(K.poly(a2, a1, a0 - V, "n") + " = 0") + (g > 1 ? "" : fac)) +
+        (g > 1 ? p_(bi("Divide both sides by " + g + ":", "Bahagikan <span style='white-space:nowrap'>kedua-dua</span> belah persamaan dengan " + g + ":") + eqn(K.poly(a2 / g, a1 / g, (a0 - V) / g, "n") + " = 0") + fac) : "") +
         p_(bi("A base is a whole number greater than each of its digits (here greater than " + big + "), so " + mth(NV + " = " + n0) + OK + ".", "Asas ialah nombor bulat yang lebih besar daripada setiap digitnya (di sini lebih besar daripada " + big + "), maka " + mth(NV + " = " + n0) + OK + ".")) +
         p_(bi("Then, in base " + EN[n0] + ":", "Kemudian, dalam asas " + MS[n0] + ":") + tenLines(P.t, n0)) +
         p_(bi("Check:", "Semak:") + eqn(tenCheck(s, n0) + OK));
@@ -506,18 +564,19 @@
     gen: function (r) {
       var b = K.ri(r, 3, 9), s = String(K.ri(r, 1, b - 2)), chain = K.ri(r, 0, 1), N2, n = 0;   /* at most b − 2 cartons, so that the new total keeps 4 digits */
       while (s.length < 4) s += K.ri(r, 0, b - 1);
+      while (round(s)) { s = String(K.ri(r, 1, b - 2)); while (s.length < 4) s += K.ri(r, 0, b - 1); }   /* not 2 cartons and nothing else */
       do { N2 = K.ri(r, b + 1, pow(b, 3)); n++; } while (chain && n < 50 && chainOf(s, toB(N2, b), b) < 2);   /* half of the time a chain of regrouping */
       return { b: b, s: s, N2: N2, it: K.ri(r, 0, ITEM.length - 1) };
     },
     text: function (P) {
       var I = ITEM[P.it], b = P.b, c = counts(P.s, I);
-      return bi(I.who[0] + " packs " + I.en[1] + " " + b + " to a packet, " + b + " packets to a box and " + b + " boxes to a carton. It has " + c[0] + ". Express the number of " + I.en[1] + " as a number in base " + EN[b] + ", and find the number of " + I.en[1] + " in base ten. Then " + I.it[0] + " " + I.add[0] + " " + P.N2 + " more " + I.en[1] + " and packs all its " + I.en[1] + " in the same way. Express the new number of " + I.en[1] + " as a number in base " + EN[b] + ".",
-        I.who[1] + " membungkus " + I.ms + ": setiap paket berisi " + b + " " + I.cw + " " + I.ms + ", setiap kotak berisi " + b + " paket dan setiap karton berisi " + b + " kotak. " + cap(I.it[1]) + " mempunyai " + c[1] + ". Ungkapkan bilangan " + I.ms + " itu sebagai nombor dalam asas " + MS[b] + ", dan hitung bilangan " + I.ms + " itu dalam asas sepuluh. Kemudian, " + I.it[1] + " " + I.add[1] + " " + P.N2 + " " + I.cw + " " + I.ms + " lagi dan membungkus semua " + I.ms + " itu dengan cara yang sama. Ungkapkan bilangan " + I.ms + " yang baharu sebagai nombor dalam asas " + MS[b] + ".");
+      return bi(I.who[0] + " packs " + I.en[1] + " " + b + " to a packet, " + b + " packets to a box and " + b + " boxes to a carton. It has " + c[0] + ". Express the number of " + I.en[1] + " as a number in base " + EN[b] + ", and find the number of " + I.en[1] + " in base ten. Then " + I.it[0] + " " + I.add[0] + " " + P.N2 + " more " + I.en[1] + " and packs all its " + I.en[1] + " in the same way. Express the new total of " + I.en[1] + " as a number in base " + EN[b] + ".",
+        I.who[1] + " membungkus " + I.ms + ": setiap paket berisi " + b + " " + I.cw + " " + I.ms + ", setiap kotak berisi " + b + " paket dan setiap karton berisi " + b + " kotak. " + cap(I.it[1]) + " mempunyai " + c[1] + ". Ungkapkan bilangan " + I.ms + " itu sebagai nombor dalam asas " + MS[b] + ", dan hitung bilangan " + I.ms + " itu dalam asas sepuluh. Kemudian, " + I.it[1] + " " + I.add[1] + " " + P.N2 + " " + I.cw + " " + I.ms + " lagi dan membungkus semua " + I.ms + " itu dengan cara yang sama. Ungkapkan jumlah " + I.ms + " sekarang sebagai nombor dalam asas " + MS[b] + ".");
     },
     fields: [
       nfld("num", function (P) { var I = ITEM[P.it]; return ["number of " + I.en[1], "bilangan " + I.ms]; }, function (P) { return P.s; }, BASE),
-      nfld("total", function (P) { var I = ITEM[P.it]; return ["number of " + I.en[1], "bilangan " + I.ms]; }, function (P) { return String(fromB(P.s, P.b)); }, TEN),
-      nfld("newnum", function (P) { var I = ITEM[P.it]; return ["new number of " + I.en[1], "bilangan " + I.ms + " yang baharu"]; }, b8new, BASE)
+      nfld("total", function (P) { var I = ITEM[P.it]; return ["number of " + I.en[1], "bilangan " + I.ms]; }, function (P) { return String(fromB(P.s, P.b)); }, TEN, INT),
+      nfld("newnum", function (P) { var I = ITEM[P.it]; return ["new total of " + I.en[1], "jumlah " + I.ms + " sekarang"]; }, b8new, BASE)
     ],
     hints: [
       function (P) { var I = ITEM[P.it], b = P.b;
@@ -528,7 +587,7 @@
           "Digit-digitnya, dari kiri, ialah bilangan karton, kotak, paket dan " + I.ms + " yang belum dibungkus" + (z ? "; jika tiada, digitnya ialah 0" : "") + ". Untuk bilangan dalam asas sepuluh, darab setiap digit dengan nilai tempatnya dan tambahkan."); },
       function (P) { var b = P.b;
         return bi("Add " + P.N2 + " to the number in base ten, then convert the sum to base " + EN[b] + " by repeated division by " + b + ". Or write " + P.N2 + " in base " + EN[b] + " and add in base " + EN[b] + ".",
-          "Tambahkan " + P.N2 + " kepada bilangan dalam asas sepuluh, kemudian tukarkan hasil tambah itu kepada asas " + MS[b] + " dengan pembahagian berulang dengan " + b + ". Atau, tulis " + P.N2 + " dalam asas " + MS[b] + " dan tambah dalam asas " + MS[b] + "."); }
+          "Tambahkan " + P.N2 + " kepada bilangan dalam asas sepuluh, kemudian tukarkan hasil tambah itu kepada asas " + MS[b] + " melalui pembahagian berulang dengan " + b + ". Atau, tulis " + P.N2 + " dalam asas " + MS[b] + " dan tambah dalam asas " + MS[b] + "."); }
     ],
     solution: function (P) {
       var I = ITEM[P.it], b = P.b, s = P.s, T = fromB(s, b), T2 = T + P.N2, lad = ladder(T2, b), Nb = toB(P.N2, b), ad = addCols(s, Nb, b), c2 = counts(lad.s, I);

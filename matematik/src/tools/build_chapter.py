@@ -84,8 +84,14 @@ nslides = len(SLIDES)
 lab_src = (SRC / "labs" / f'{LAB["id"]}.html').read_text()
 lab_tasks = json.dumps([{"id": i, "en": t[0], "ms": t[1]} for i, t, _ in mod.LAB_TASKS], ensure_ascii=False)
 if "/*TASKS*/[]" not in lab_src: raise SystemExit("Explorer source: no /*TASKS*/[] placeholder")
+# the source is code only (MIT); the built Explorer also holds the task texts of the content file (CC BY-NC-SA), and its
+# first comment says so, as a built page's does (LICENSE.md)
+LAB_SPDX = "<!-- SPDX-License-Identifier: MIT\n"
+if lab_src.count(LAB_SPDX) != 1: raise SystemExit("Explorer source: its first comment must begin with one SPDX MIT line")
+lab_out = lab_src.replace(LAB_SPDX, "<!-- SPDX-License-Identifier: MIT (code) AND CC-BY-NC-SA-4.0 (content: the task texts, written in from "
+                          f"src/tools/{sys.argv[1]}.py), see LICENSE.md\n", 1).replace("/*TASKS*/[]", lab_tasks.replace("</", "<\\/"))
 (SITE / "labs").mkdir(exist_ok=True)
-(SITE / "labs" / f'{LAB["id"]}.html').write_text(lab_src.replace("/*TASKS*/[]", lab_tasks.replace("</", "<\\/")))
+(SITE / "labs" / f'{LAB["id"]}.html').write_text(lab_out)
 
 marks_a, marks_b, marks_c = len(mod.QUICK), sum(g["marks"] for g in GEN["items"]), 2
 title_en, title_ms = PART["title"]
@@ -95,7 +101,7 @@ cfg = {"title": f"{COURSE} · {FORM[FORM_N][1]} · Bab {CH}: {title_ms}", "descr
                   "lab": {"id": LAB["id"], "milestones": [{"id": t} for t in task_ids]}, "cando": len(mod.CANDO), "targetMin": PART["target_min"],
                   "regions": REGIONS, "slideTitles": [[te, tm] for te, tm, _ in SLIDES],
                   "titles": [f"Chapter {CH}: {title_en}", f"Bab {CH}: {title_ms}"], "course": COURSE, "form": list(FORM[FORM_N]), "genVersion": GEN["version"],
-                  "wsNote": ["original questions written for this site; the marks are suggestions, not yet checked by an SPM teacher", "soalan asal yang ditulis untuk laman ini; markah ialah cadangan, belum disemak oleh guru SPM"],
+                  "wsNote": ["original questions written for this site; the marks and the performance levels (TP) are suggestions, not yet checked by an SPM teacher", "soalan asal yang ditulis untuk laman ini; markah dan tahap penguasaan (TP) ialah cadangan, belum disemak oleh guru SPM"],
                   **({"searchEg": list(SEARCH_EG)} if SEARCH_EG else {})}}
 
 # neighbours in the syllabus order
@@ -209,7 +215,7 @@ start = f'''
   <div class="card" style="margin-top:18px" id="modes"><h2>{B("Two ways to use this page", "Dua cara menggunakan halaman ini")}</h2>{modes}</div>
   <div class="grid2" style="margin-top:18px">
     <div class="card" id="recall"><h2>{B(*PART["recall_title"])}</h2><p class="lead">{B("Two questions before class. Not graded; one try each.", "Dua soalan sebelum kelas. Tiada markah; satu cubaan bagi setiap soalan.")}</p>{"".join(mod.RECALL)}</div>
-    <div class="card" id="cando"><h2>{B("Can-do checklist", "Senarai semak kendiri")}</h2><p class="lead">{B("Rate yourself after the exercises. “Without notes” is the examination condition and counts in full; “With notes” counts half. TP is the performance level, 1 to 6.", "Nilai diri anda selepas latihan. “Tanpa nota” ialah keadaan peperiksaan dan dikira penuh; “Dengan nota” dikira separuh. TP ialah tahap penguasaan, 1 hingga 6.")}</p><div class="cando">{cando_rows}</div></div>
+    <div class="card" id="cando"><h2>{B("Can-do checklist", "Senarai semak kendiri")}</h2><p class="lead">{B("Rate yourself after the exercises. “Without notes” is the examination condition and counts in full; “With notes” counts half. TP is the performance level, 1 to 6; the level beside each line is a suggestion", "Nilai diri anda selepas latihan. “Tanpa nota” ialah keadaan peperiksaan dan dikira penuh; “Dengan nota” dikira separuh. TP ialah tahap penguasaan, 1 hingga 6; tahap di sisi setiap baris ialah cadangan")} {UNVER}.</p><div class="cando">{cando_rows}</div></div>
   </div>
   <div class="card" style="margin-top:18px" id="dskp"><h2>{B("Curriculum map (DSKP)", "Peta kurikulum (DSKP)")} {UNVER}</h2>
     <p class="lead">{B(SK_EN + " Each learning standard (SP) is linked to where this page serves it. The wording is a paraphrase written for this site; the codes and the wording are still to be checked against the official DSKP document.", SK_MS + " Setiap standard pembelajaran (SP) dipautkan ke tempat halaman ini memenuhinya. Ayatnya ialah parafrasa yang ditulis untuk laman ini; kod dan ayat itu masih perlu disemak dengan dokumen DSKP rasmi.")}</p>
@@ -292,7 +298,7 @@ ex_v = f'''
 <section class="view" data-view="exercises" id="v-exercises" role="tabpanel" aria-labelledby="t-exercises" hidden>
   {vhead("Exercises", "Latihan", "Start the timer. For each question choose Sure or Not sure first, then answer. The summary at the end compares your confidence with your results.", "Mulakan pemasa. Bagi setiap soalan, pilih Yakin atau Tidak pasti dahulu, kemudian jawab. Ringkasan di hujung membandingkan keyakinan anda dengan keputusan.",
          "questions answered (B: checked, or solution viewed).", "soalan yang dijawab (B: disemak, atau penyelesaian dilihat).", timer)}
-  <p class="slipnote">{B("All questions are written for this site in the style of the SPM paper; none is taken from a past paper. The marks are suggestions", "Semua soalan ditulis untuk laman ini mengikut gaya kertas SPM; tiada yang diambil daripada kertas peperiksaan lepas. Markah ialah cadangan")} {UNVER}.</p>
+  <p class="slipnote">{B("All questions are written for this site in the style of the SPM paper; none is taken from a past paper. The marks and the performance levels (TP) are suggestions", "Semua soalan ditulis untuk laman ini mengikut gaya kertas SPM; tiada yang diambil daripada kertas peperiksaan lepas. Markah dan tahap penguasaan (TP) ialah cadangan")} {UNVER}.</p>
   {parthead("A", "Concept questions", "Soalan konsep", f"{marks_a} × 1 " + B("mark", "markah"), "Click one option. One try: the right answer is marked ✓ and explained.", "Klik satu pilihan. Satu cubaan: jawapan betul ditanda ✓ dan diterangkan.")}
   <div class="card">{"".join(mod.QUICK)}</div>
   {parthead("B", "Calculation, new numbers each time", "Pengiraan, nombor baharu setiap kali", f"{marks_b} " + B("marks", "markah"), "Type your answers and press Check; each field is marked ✓ or ✗. " + (TYPING[0] + " " if TYPING else "") + "Try again as often as you like, open the hints one at a time, or show the solution. New numbers gives a fresh version.", "Taip jawapan anda dan tekan Semak; setiap ruang ditanda ✓ atau ✗. " + (TYPING[1] + " " if TYPING else "") + "Cuba semula sekerap yang anda mahu, buka petunjuk satu demi satu, atau tunjukkan penyelesaian. Nombor baharu memberi versi baharu.")}
@@ -337,6 +343,7 @@ fb_v = f'''
       <p class="lead">{B("The link opens your own email program; this page sends nothing by itself.", "Pautan ini membuka program e-mel anda sendiri; halaman ini tidak menghantar apa-apa dengan sendirinya.")}</p></div>
     <div class="card"><h2>{B("Not yet verified", "Belum disahkan")} {UNVER}</h2>
       {LI([("The marks beside the steps (K, N, P) and on the exercises: to be checked by an experienced SPM teacher.", "Markah di sisi langkah (K, N, P) dan pada latihan: perlu disemak oleh guru SPM yang berpengalaman."),
+           ("The performance level (TP) of each exercise and of each line of the can-do checklist: to be checked by an experienced SPM teacher.", "Tahap penguasaan (TP) bagi setiap latihan dan setiap baris senarai semak kendiri: perlu disemak oleh guru SPM yang berpengalaman."),
            ("The DSKP codes and the paraphrased wording of each learning standard: to be checked against the official document.", "Kod DSKP dan ayat parafrasa bagi setiap standard pembelajaran: perlu disemak dengan dokumen rasmi."),
            ("The Malay text: drafted with AI assistance; to be read by the author and a Mathematics teacher.", "Teks bahasa Melayu: didraf dengan bantuan AI; perlu dibaca oleh pengarang dan seorang guru Matematik.")])}</div>
   </div>

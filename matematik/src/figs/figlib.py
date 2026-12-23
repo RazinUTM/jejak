@@ -5,7 +5,9 @@
 Every figure is drawn here from the mathematics (no figure is copied from a textbook). The figures sit on a light
 "paper" panel in both themes, so the colours are fixed. A label is written once per language:
 T("axis of symmetry", "paksi simetri") gives two <tspan>s, and the page shows the one of the chosen language.
+The figure's accessible name is given the same way, as a pair: figure(w, h, parts, (EN, MS)).
 """
+import html
 INK, MUTED, GRID = "#1b2330", "#6b6468", "#e4ded9"
 ACC, BLUE, GOLD, GREEN = "#830f3e", "#1f5fa8", "#b9770e", "#237a4d"
 FONT = "'IBM Plex Sans', system-ui, sans-serif"
@@ -126,10 +128,19 @@ class Panel:
         return f'<g transform="translate({dx},{dy})">' + "".join(self.out) + "</g>"
 
 
-def figure(w, h, parts, title=None):
-    """parts: strings (panels already placed with Panel.g, or raw SVG)."""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" font-family="{FONT}">'
-            + (f"<title>{title}</title>" if title else "") + "".join(parts) + "</svg>\n")
+def figure(w, h, parts, name):
+    """parts: strings (panels already placed with Panel.g, or raw SVG). name: (EN, MS), the figure's accessible name
+    in plain text, one per language. It is written as the aria-label in Malay, the page's first language, with
+    data-al-en and data-al-ms beside it: shared/course.js puts the one of the chosen language into the aria-label
+    whenever the language changes, as it does for every element that carries data-al-*. A numeral of another base is
+    written digit by digit with its base in words, as Notes §1 of Chapter 2 reads it ("4 3 base five"), so that a
+    screen reader says it that way. There is no <title>: it would show a tooltip in one language only, and next to an
+    aria-label a screen reader may read it out as a description in the other language."""
+    en, ms = name
+    assert en.strip() and ms.strip() and en != ms, "a figure needs a name in each language"
+    q = lambda s: html.escape(s, quote=True)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="{q(ms)}" data-al-en="{q(en)}" data-al-ms="{q(ms)}" font-family="{FONT}">' + "".join(parts) + "</svg>\n")
 
 
 def caption(x, y, s, size=13, anchor="middle", color=INK, weight=600):

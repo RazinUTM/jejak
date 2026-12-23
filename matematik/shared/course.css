@@ -57,6 +57,7 @@ button{font-family:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .muted{color:var(--muted)}
 .num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+sub,sup{line-height:0}   /* the base of a numeral or a power does not push its line apart from the others */
 .hidden{display:none!important}
 /* language: both languages are in the DOM; the root attribute shows one */
 :root[data-lang="ms"] .en{display:none!important}
@@ -109,7 +110,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid var(--line);padding:5px 8px;font-size:calc(14px*var(--ts));text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 td.r,th.r{text-align:right}
-.tbl{overflow-x:auto;max-width:100%}
+.tbl{overflow-x:auto;max-width:100%;position:relative}   /* relative: the hidden words of a subscript stay inside the scroll box */
 .grid2{display:grid;gap:18px}
 @media (min-width:792px) and (max-width:900px),(min-width:1152px){.grid2{grid-template-columns:1fr 1fr}}
 .grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -128,6 +129,9 @@ details summary{cursor:pointer;font-weight:600;font-size:calc(14px*var(--ts))}
 .eqrow .lbl{font:500 calc(12.5px*var(--ts)) var(--font-num);color:var(--muted);white-space:nowrap}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:#1b2330}
 .paper svg{display:block;margin:0 auto;max-width:100%;height:auto}
+/* a figure drawn twice (sitelib.Assets.fig): the wide drawing, and a narrow one for a phone; print uses the wide one */
+.fig2 .fn{display:none}
+@media (max-width:600px){.fig2 .fw{display:none}.fig2 .fn{display:block}}
 figure{margin:18px 0}
 figcaption{font:calc(13.5px*var(--ts))/1.45 var(--font-ui);color:var(--muted);margin-top:6px}
 .credit{font:calc(12.5px*var(--ts))/1.4 var(--font-ui);color:var(--muted);margin-top:4px}
@@ -276,6 +280,7 @@ details.kp li{margin:3px 0}
 .xstep h4 .xn{color:var(--accent);font-family:var(--font-num);font-weight:600;font-size:calc(12.5px*var(--ts));letter-spacing:.04em;text-transform:uppercase}
 .xstep h4 .mk-badge{margin-left:auto;font:600 calc(12.5px*var(--ts)) var(--font-num);color:var(--muted)}
 .xstep .bd{padding:4px 14px 10px}
+.xstep:focus{outline:none}.xstep:focus-visible{outline:2px solid var(--accent);outline-offset:2px}   /* focus lands on a step shown by the last button press */
 .ans{border:2px solid var(--fg);border-radius:6px;padding:8px 12px;margin:12px 0;font-family:var(--font-ui);font-size:calc(15px*var(--ts))}
 .chk{font-family:var(--font-ui);font-size:calc(14px*var(--ts));color:var(--good);margin:6px 0}
 .chk b{color:var(--good)}
@@ -312,6 +317,8 @@ input.ans[data-state="wrong"]{border:2px solid var(--bad);background:var(--bad-b
 .inwrap{display:inline-flex;align-items:center;gap:6px}
 .fmark{display:inline-block;min-width:1.1em;font:700 calc(18px*var(--ts))/1 var(--font-ui)}
 .fmark[data-state="right"]{color:var(--good)}.fmark[data-state="wrong"]{color:var(--bad)}
+.fwhy{max-width:16em;font:600 calc(12.5px*var(--ts))/1.35 var(--font-ui);color:var(--bad)}
+.fwhy:empty{display:none}
 .resline{margin-top:10px;font:calc(14px*var(--ts)) var(--font-ui)}
 .resline:empty{display:none}
 .resline[data-ok]{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:8px 12px}
@@ -513,13 +520,28 @@ aside.xtry .tryfoot{margin:2px 0 0;font-size:calc(12.5px*var(--ts));color:var(--
 
 /* ---------- print: notes only ---------- */
 @media print{
+  /* paper takes the light palette whatever the theme on screen: these come after the dark rules, so they win */
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+    --bg:#f7f5f2; --panel:#ffffff; --panel2:#fbf8f4; --fg:#21191c; --muted:#6b5f63; --line:#ded5d0; --grid:#ede6e1;
+    --tint:#f9eef2; --tint-line:#e7c7d3;
+    --accent:#830f3e; --accent-fg:#ffffff; --eyebrow:#830f3e; --gold:#e3a130; --sand:#ffe0b1;
+    --warm:#c8501e; --neg:#b42318; --pos:#237a4d;
+    --good:#237a4d; --good-bg:#e3f3ea; --bad:#b42318; --bad-bg:#fde8e6; --note-bg:#fff4e0; --note-line:#e3a130;
+    --chip:#f2ede9; --chip-on:#830f3e; --chip-on-fg:#ffffff;
+    --paper:#fbfbf8; --slide-bg:#ffffff; color-scheme:light;
+  }
+  :root[data-theme="dark"] .xlv.l2,:root:not([data-theme="light"]) .xlv.l2{color:#1f6fa3}
   body{background:#fff;color:#000;padding:0}
-  .navwrap,.tools,.drawer,.scrim,.tpill,.sfoot,.qc,.try,.xtry,.toc,.crumbs,.vhead,.pagenav,.explain,.rjfab,.xbar{display:none!important}
+  .navwrap,.tools,.drawer,.scrim,.tpill,.sfoot,.qc,.try,.xtry,.toc,.crumbs,.vhead,.pagenav,.explain,.rjfab,.xbar,.ntools{display:none!important}
   .xstep[hidden],.xafter[hidden]{display:block!important}
   footer.foot p:not(.copy){display:none}
   .view[hidden]{display:none!important}
   .article{max-width:none}
   details.kp{display:block}details.kp summary{display:none}details.kp[open],details.kp{border:0;padding:0}
+  h2,h3,h4{break-after:avoid}
+  .readtime,.sprow{break-after:avoid}   /* the lines under a section heading: the heading keeps its first paragraph */
+  figure,.tbl,.def,.ok,.note{break-inside:avoid}
+  .fig2 .fw{display:block!important}.fig2 .fn{display:none!important}
 }
 /* touch screens: larger targets; 16px inputs so iOS does not zoom on focus */
 @media (pointer:coarse){
@@ -721,6 +743,7 @@ main [id],main h2,main h3,main tr{scroll-margin-top:118px}
 /* search and anchor targets land just below the sticky tab bar (SEAA 4333: one offset, not two) */
 html{scroll-padding-top:0}
 main [id],main h2,main h3,main tr{scroll-margin-top:104px}
+#rzguide{scroll-margin-top:var(--rz-top,84px)}   /* the Dr RJ button on a phone brings the panel to just below the tab bar */
 
 /* ---------- the chapter switcher in the header tools ---------- */
 .tools .partsw{flex-wrap:nowrap;height:30px;align-items:stretch}
@@ -743,7 +766,7 @@ main [id],main h2,main h3,main tr{scroll-margin-top:104px}
 .explain .bubble{position:relative;z-index:1;min-height:calc(var(--rj-h) + 34px);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;background:var(--bg);transition:background-color .25s,border-color .25s}
 .explain .bubble.task-new{background:var(--note-bg);border-color:var(--note-line)}
 .explain .bubble.task-ok{background:var(--good-bg);border-color:var(--good)}
-.explain .tbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--acc-guide);color:#1b2330;border-radius:999px;padding:2px 9px}
+.explain .tbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#1b2330;border-radius:999px;padding:2px 9px}
 .explain .say{font-size:calc(14px*var(--ts));line-height:1.45;margin:6px 0 10px}
 .explain .rjav{position:absolute;right:-6px;bottom:0;z-index:3;height:var(--rj-h);width:auto;max-width:calc(var(--rj-h)*.58);object-fit:contain;object-position:bottom;pointer-events:none;transform:scaleX(-1);filter:drop-shadow(-3px 5px 6px rgba(0,0,0,.18));transition:opacity .11s}
 .explain .rjav.swap{opacity:0}
@@ -848,7 +871,7 @@ table.dskp td:first-child{white-space:nowrap;font-weight:600}
   .wsheet .wsq h2{font:600 11.5pt "IBM Plex Sans",Arial,sans-serif;margin:0 0 4pt}
   .wsheet .wsm{font-weight:400}
   .wsheet .wsf{display:flex;flex-wrap:wrap;gap:6pt 18pt;margin:6pt 0}
-  .wsheet .wsf i{display:inline-block;width:70pt;border-bottom:1px solid #000}
+  .wsheet .wsf i.blank{display:inline-block;width:70pt;border-bottom:1px solid #000}   /* only the blank: a label may hold an italic letter (k) */
   .wsheet .wswork{height:86pt}
   .wsheet[data-mode="key"] .wsq{border-bottom:1px solid #888}
   .wsheet .sol h5{font:600 10pt "IBM Plex Sans",Arial,sans-serif;margin:6pt 0 2pt}
@@ -885,3 +908,13 @@ table.colsum td.bs{padding:0 0 0 1px;text-align:left;min-width:0}
 table.colsum tr.cy td{font-size:.66em;color:var(--accent);line-height:1.2;padding-top:2px}
 table.colsum tr.res td{border-top:2px solid currentColor;padding-top:3px;font-weight:600}
 .cscap{margin:-4px 0 14px;font:calc(13px*var(--ts))/1.45 var(--font-ui);color:var(--muted);max-width:60ch}
+/* ---- touch screens: the small targets of the header, the notes, the guide and the slides grow to 30 px or more
+   (these come last, after the rules they enlarge) ---- */
+@media (pointer:coarse){
+  .crumbs a{display:inline-block;padding:7px 0}
+  .foldbtn{width:34px;height:34px}
+  details.kp summary{padding:6px 0}
+  .rjlist li button{min-height:34px}
+  .linkbtn{min-height:34px}
+  #svscrub{height:34px}
+}

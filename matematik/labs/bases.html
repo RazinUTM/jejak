@@ -2,7 +2,7 @@
 <html lang="ms" data-lang="ms">
 <head>
 <meta charset="utf-8">
-<!-- SPDX-License-Identifier: MIT
+<!-- SPDX-License-Identifier: MIT (code) AND CC-BY-NC-SA-4.0 (content: the task texts, written in from src/tools/content_t4b02.py), see LICENSE.md
      Copyright (c) 2026 Ahmad Razin Zainal Abidin and Universiti Teknologi Malaysia
 
      JEJAK Matematik · Number Base Explorer (Form 4, Chapter 2). Three tabs: Blocks (put unit blocks on a board, group
@@ -50,7 +50,7 @@ button,input{color:inherit}
 .fontbtn .lvl{display:flex;gap:2px}.fontbtn .lvl i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.25}.fontbtn .lvl i.on{opacity:1}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 h2{font-size:calc(13px*var(--ts));letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-h3{font-size:calc(16px*var(--ts));margin:0;font-weight:600}
+h3,h2.h3{font-size:calc(16px*var(--ts));margin:0;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg)}
 .muted{color:var(--muted)}
 
 /* tabs: the chapter page opens one by setting the address to #blocks, #convert or #arith */
@@ -96,6 +96,7 @@ h3{font-size:calc(16px*var(--ts));margin:0;font-weight:600}
 .result{margin:12px 0 4px;font:600 calc(24px*var(--ts))/1.3 var(--font-num);overflow-wrap:anywhere}
 .result sub{font-size:.55em}
 .check{margin:0;color:var(--muted);font-size:calc(14.5px*var(--ts));overflow-wrap:anywhere}
+.cfnote{margin:2px auto 10px;max-width:34em;color:var(--muted);font-size:calc(13.5px*var(--ts))}
 
 /* Blocks: the board (drawn in screen pixels) and the place-value chart under it, in the same four columns */
 .boardwrap{width:100%}
@@ -114,7 +115,7 @@ svg.board{display:block;width:100%;height:auto}
 .chart .c{border:1px solid var(--line);border-radius:6px;background:var(--panel2);text-align:center;font:600 calc(15px*var(--ts))/1.7 var(--font-num);min-width:0;overflow-wrap:anywhere}
 .chart .c.dg{font-size:calc(20px*var(--ts));line-height:1.5;background:var(--panel)}
 .chart .c.over{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
-.chart .c.lz{color:var(--muted);opacity:.55}
+.chart .c.lz{color:var(--muted)}
 dl.read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:calc(15px*var(--ts));align-items:baseline}
 dl.read dt{color:var(--muted);font-weight:600}
 dl.read dd{margin:0;font-family:var(--font-read);font-size:1.06em;overflow-wrap:anywhere}
@@ -142,7 +143,7 @@ dl.read dd{margin:0;font-family:var(--font-read);font-size:1.06em;overflow-wrap:
 .gp .grp.g1{border-color:var(--g1);background:var(--g1-bg)}
 .gp .ds{display:flex}
 .gp .d{display:inline-grid;place-items:center;width:1.2em;height:1.45em}
-.gp .d.pad{opacity:.42;border:1.5px dashed currentColor;border-radius:5px}
+.gp .d.pad{color:var(--muted);font-weight:400;border:1.5px dashed currentColor;border-radius:5px}
 .gp .w{display:flex;font-size:.6em;color:var(--muted)}
 .gp .w span{width:2em;text-align:center}            /* 2em here = 1.2em of a digit above */
 .gp .v{font-size:.95em}
@@ -151,7 +152,7 @@ dl.read dd{margin:0;font-family:var(--font-read);font-size:1.06em;overflow-wrap:
 .colf{display:inline-grid;font:600 clamp(18px,6.6vw,calc(28px*var(--ts)))/1.2 var(--font-num);margin:6px 0}   /* seven columns still fit at 320 px */
 .colf span{text-align:center;padding:1px 0}
 .colf .pv{font:500 .5em/1.9 var(--font-ui);color:var(--muted)}
-.colf .mk{font-size:.58em;line-height:1.5;color:var(--accent);font-weight:700}
+.colf .mk{font-size:.66em;line-height:1.35;color:var(--accent);font-weight:700}
 .colf .st{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
 .colf .sg{color:var(--muted)}
 .colf .bs{font-size:.5em;align-self:end;color:var(--muted);text-align:left;padding-left:2px}
@@ -219,7 +220,7 @@ ol.tasks li:not(.done) .ok{display:none}
       <div class="bar"><button type="button" class="btn pri" id="bk-group"><span class="en">Group</span><span class="ms">Kumpul</span></button><button type="button" class="btn" id="bk-all"><span class="en">Group all</span><span class="ms">Kumpul semua</span></button></div>
       <p class="why" id="bk-why" aria-live="polite"></p>
       <div class="field pred"><label class="lbl" for="bk-pred"><span class="en">Predict the numeral before you group</span><span class="ms">Ramal angka sebelum anda mengumpulkan blok</span></label>
-        <div class="bar"><span class="numin"><input class="inp" id="bk-pred" style="--w:4.4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done"><sub id="bk-predb">10</sub></span><button type="button" class="btn" id="bk-predbtn"><span class="en">Predict</span><span class="ms">Ramal</span></button></div></div>
+        <div class="bar"><span class="numin"><input class="inp" id="bk-pred" style="--w:4.4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="sr"><span class="en"> base </span><span class="ms"> asas </span></span><sub id="bk-predb">10</sub></span><button type="button" class="btn" id="bk-predbtn"><span class="en">Predict</span><span class="ms">Ramal</span></button></div></div>
     </div>
     <div class="card stage">
       <div class="boardwrap" id="bk-wrap"><svg class="board" id="bk-svg" role="img" aria-label=""></svg></div>
@@ -244,9 +245,9 @@ ol.tasks li:not(.done) .ok{display:none}
           <button type="button" class="chip" data-m="gp" aria-pressed="false"><span class="en">Base 2 → base 8 or 4</span><span class="ms">Asas 2 → asas 8 atau 4</span></button>
         </div></div>
       <div class="stack" id="cv-ld">
-        <h3><span class="en">Repeated division</span><span class="ms">Pembahagian berulang</span></h3>
+        <h2 class="h3"><span class="en">Repeated division</span><span class="ms">Pembahagian berulang</span></h2>
         <div class="field"><label class="lbl" for="ld-n"><span class="en">Number in base ten (1 to 999)</span><span class="ms">Nombor dalam asas sepuluh (1 hingga 999)</span></label>
-          <span class="numin"><input class="inp" id="ld-n" style="--w:4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="30"><sub>10</sub></span></div>
+          <span class="numin"><input class="inp" id="ld-n" style="--w:4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="30"><span class="sr"><span class="en"> base </span><span class="ms"> asas </span></span><sub>10</sub></span></div>
         <div class="field"><span class="lbl" id="ld-bl"><span class="en">Convert to base</span><span class="ms">Tukar kepada asas</span></span><div class="seg" id="ld-base" role="group" aria-labelledby="ld-bl"></div></div>
         <div class="bar"><button type="button" class="btn pri" id="ld-next"><span class="en">Next step</span><span class="ms">Langkah seterusnya</span></button><button type="button" class="btn" id="ld-reset"><span class="en">Reset</span><span class="ms">Set semula</span></button></div>
         <p class="why" id="ld-why" aria-live="polite"></p>
@@ -254,9 +255,9 @@ ol.tasks li:not(.done) .ok{display:none}
           <div class="bar"><button type="button" class="btn" data-up="0"><span class="en">From the top down ↓</span><span class="ms">Dari atas ke bawah ↓</span></button><button type="button" class="btn" data-up="1"><span class="en">From the bottom up ↑</span><span class="ms">Dari bawah ke atas ↑</span></button></div></div>
       </div>
       <div class="stack" id="cv-gp" hidden>
-        <h3><span class="en">Grouping the digits</span><span class="ms">Mengumpulkan digit</span></h3>
+        <h2 class="h3"><span class="en">Grouping the digits</span><span class="ms">Mengumpulkan digit</span></h2>
         <div class="field"><label class="lbl" for="gp-s"><span class="en">Number in base 2 (up to 10 digits)</span><span class="ms">Nombor dalam asas 2 (hingga 10 digit)</span></label>
-          <span class="numin"><input class="inp" id="gp-s" style="--w:10.6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="11101"><sub>2</sub></span></div>
+          <span class="numin"><input class="inp" id="gp-s" style="--w:10.6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="11101"><span class="sr"><span class="en"> base </span><span class="ms"> asas </span></span><sub>2</sub></span></div>
         <div class="field"><span class="lbl" id="gp-tl"><span class="en">Convert to</span><span class="ms">Tukar kepada</span></span>
           <div class="seg" id="gp-t" role="group" aria-labelledby="gp-tl">
             <button type="button" class="chip" data-t="8" aria-pressed="true"><span class="en">base 8 (threes)</span><span class="ms">asas 8 (<span class="nm">tiga-tiga</span>)</span></button>
@@ -277,14 +278,14 @@ ol.tasks li:not(.done) .ok{display:none}
     <div class="card ctrl">
       <div class="field"><span class="lbl" id="ar-bl"><span class="en">Base</span><span class="ms">Asas</span></span><div class="seg" id="ar-base" role="group" aria-labelledby="ar-bl"></div></div>
       <div class="field"><label class="lbl" for="ar-a"><span class="en">First number</span><span class="ms">Nombor pertama</span></label>
-        <span class="numin"><input class="inp" id="ar-a" style="--w:6.6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="34"><sub class="arb">5</sub></span></div>
+        <span class="numin"><input class="inp" id="ar-a" style="--w:6.6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="34"><span class="sr"><span class="en"> base </span><span class="ms"> asas </span></span><sub class="arb">5</sub></span></div>
       <div class="field"><span class="lbl" id="ar-ol"><span class="en">Operation</span><span class="ms">Operasi</span></span>
         <div class="seg" id="ar-op" role="group" aria-labelledby="ar-ol">
           <button type="button" class="chip" data-op="+" aria-pressed="true"><b>+</b> <span class="en">Add</span><span class="ms">Tambah</span></button>
           <button type="button" class="chip" data-op="−" aria-pressed="false"><b>−</b> <span class="en">Subtract</span><span class="ms">Tolak</span></button>
         </div></div>
       <div class="field"><label class="lbl" for="ar-d"><span class="en">Second number</span><span class="ms">Nombor kedua</span></label>
-        <span class="numin"><input class="inp" id="ar-d" style="--w:6.6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="23"><sub class="arb">5</sub></span></div>
+        <span class="numin"><input class="inp" id="ar-d" style="--w:6.6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" value="23"><span class="sr"><span class="en"> base </span><span class="ms"> asas </span></span><sub class="arb">5</sub></span></div>
       <div class="bar"><button type="button" class="btn pri" id="ar-next"><span class="en">Next step</span><span class="ms">Langkah seterusnya</span></button><button type="button" class="btn" id="ar-reset"><span class="en">Reset</span><span class="ms">Set semula</span></button></div>
       <p class="why" id="ar-why" aria-live="polite"></p>
     </div>
@@ -295,7 +296,7 @@ ol.tasks li:not(.done) .ok{display:none}
 <script>
 (function () {
   "use strict";
-  var TASKS = [{"id": "group", "en": "Tab 1: With base 5, put 23 unit blocks and group them until no group can be made. What is the numeral?", "ms": "Tab 1: Dengan asas 5, letakkan 23 blok unit dan kumpulkannya sehingga tiada kumpulan lagi yang boleh dibuat. Apakah angkanya?"}, {"id": "place", "en": "Tab 1: Change to base 3. Find the smallest number of unit blocks that needs four columns.", "ms": "Tab 1: Tukar kepada asas 3. Cari bilangan blok unit paling sedikit yang memerlukan empat lajur."}, {"id": "ladder", "en": "Tab 2: Convert 45<sub>10<\/sub> to base 2 by repeated division, to the last step.", "ms": "Tab 2: Tukarkan 45<sub>10<\/sub> kepada asas 2 dengan pembahagian berulang, hingga langkah terakhir."}, {"id": "octal", "en": "Tab 2: Turn 101101<sub>2<\/sub> into base 8 by grouping the digits in threes.", "ms": "Tab 2: Tukarkan 101101<sub>2<\/sub> kepada asas 8 dengan mengumpulkan digit tiga-tiga."}, {"id": "add", "en": "Tab 3: Add 243<sub>5<\/sub> and 132<sub>5<\/sub> column by column, to the last step.", "ms": "Tab 3: Tambahkan 243<sub>5<\/sub> dan 132<sub>5<\/sub> lajur demi lajur, hingga langkah terakhir."}, {"id": "sub", "en": "Tab 3: Subtract 143<sub>5<\/sub> from 402<sub>5<\/sub> column by column, to the last step.", "ms": "Tab 3: Tolak 143<sub>5<\/sub> daripada 402<sub>5<\/sub> lajur demi lajur, hingga langkah terakhir."}];
+  var TASKS = [{"id": "group", "en": "Tab 1: With base 5, put 23 unit blocks and group them until no group can be made. What is the numeral?", "ms": "Tab 1: Dengan asas 5, letakkan 23 blok unit dan kumpulkannya sehingga tiada kumpulan lagi yang boleh dibuat. Apakah angkanya?"}, {"id": "place", "en": "Tab 1: Choose base 3. Find the smallest number of unit blocks that needs four columns.", "ms": "Tab 1: Pilih asas 3. Cari bilangan blok unit paling sedikit yang memerlukan empat lajur."}, {"id": "ladder", "en": "Tab 2: Convert 44<sub><span class=\"vh sr\"> base <\/span>10<\/sub> to base 2 by repeated division, to the last step.", "ms": "Tab 2: Tukarkan 44<sub><span class=\"vh sr\"> asas <\/span>10<\/sub> kepada asas 2 dengan pembahagian berulang, hingga langkah terakhir."}, {"id": "octal", "en": "Tab 2: Turn 1011100<sub><span class=\"vh sr\"> base <\/span>2<\/sub> into base 8 by grouping the digits in threes.", "ms": "Tab 2: Tukarkan 1011100<sub><span class=\"vh sr\"> asas <\/span>2<\/sub> kepada asas 8 dengan mengumpulkan <span style=\"white-space:nowrap\">tiga-tiga<\/span> digit."}, {"id": "add", "en": "Tab 3: Add 243<sub><span class=\"vh sr\"> base <\/span>5<\/sub> and 132<sub><span class=\"vh sr\"> base <\/span>5<\/sub> column by column, to the last step.", "ms": "Tab 3: Tambahkan 243<sub><span class=\"vh sr\"> asas <\/span>5<\/sub> dan 132<sub><span class=\"vh sr\"> asas <\/span>5<\/sub> lajur demi lajur, hingga langkah terakhir."}, {"id": "sub", "en": "Tab 3: Subtract 143<sub><span class=\"vh sr\"> base <\/span>5<\/sub> from 402<sub><span class=\"vh sr\"> base <\/span>5<\/sub> column by column, to the last step.", "ms": "Tab 3: Tolak 143<sub><span class=\"vh sr\"> asas <\/span>5<\/sub> daripada 402<sub><span class=\"vh sr\"> asas <\/span>5<\/sub> lajur demi lajur, hingga langkah terakhir."}];
   var PREFS = "jejakmat-prefs", KEY = "jejakmat-lab-bases", LAB = "bases", MSG = "jejakmat-lab";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -340,8 +341,10 @@ ol.tasks li:not(.done) .ok{display:none}
 
   /* ---------- numbers and numerals as text ---------- */
   var MI = "−", TI = "×";
-  function sub(t) { return "<sub>" + t + "</sub>"; }
-  function sup(t) { return "<sup>" + t + "</sup>"; }
+  /* heard, not seen: a base or an index is read with its word ("34 base 5", "5 to the power 1"), as the notes do */
+  var SRB = '<span class="sr">' + bi(" base ", " asas ") + "</span>", SRP = '<span class="sr">' + bi(" to the power ", " kuasa ") + "</span>";
+  function sub(t) { return "<sub>" + SRB + t + "</sub>"; }
+  function sup(t) { return "<sup>" + SRP + t + "</sup>"; }
   function nm(d, b) { return '<span class="nm">' + d + sub(b) + "</span>"; }           /* 2304₅ */
   function pw(b, k) { return '<span class="nm">' + b + sup(k) + "</span>"; }           /* 5³ */
   function toBase(v, b) { if (v === 0) return "0"; var s = ""; while (v > 0) { s = (v % b) + s; v = Math.floor(v / b); } return s; }
@@ -619,7 +622,7 @@ ol.tasks li:not(.done) .ok{display:none}
     LD.phase = "done";
     say(ldWhy, ["Yes: the last remainder is the digit of the highest place value, so it is written first, on the left. " + nm(N, 10) + " = " + nm(res, n) + ".", "Betul: baki terakhir ialah digit bagi nilai tempat yang tertinggi, maka baki itu ditulis paling kiri. " + nm(N, 10) + " = " + nm(res, n) + "."], "good");
     ldRender(); $("#ld-next").focus();
-    if (N === 45 && n === 2) reach("ladder");
+    if (N === 44 && n === 2) reach("ladder");
   }
   function ldRender() {
     press($("#ld-base"), "data-b", LD.n);
@@ -678,7 +681,7 @@ ol.tasks li:not(.done) .ok{display:none}
     } else if (GP.phase === 4) {
       GP.phase = 5; var res = gpRes();
       say(gpWhy, ["Write the group values in the same order: " + nm(GP.s, 2) + " = " + nm(res, GP.t) + ".", "Tulis nilai kumpulan mengikut tertib yang sama: " + nm(GP.s, 2) + " = " + nm(res, GP.t) + "."], "good");
-      gpRender(); if (GP.s === "101101" && GP.t === 8) reach("octal"); return;
+      gpRender(); if (GP.s === "1011100" && GP.t === 8) reach("octal"); return;
     } else say(gpWhy, ["Finished. Change the number or the base to start again.", "Selesai. Tukar nombor atau asas untuk bermula semula."]);
     gpRender();
   }
@@ -731,7 +734,7 @@ ol.tasks li:not(.done) .ok{display:none}
      ===================================================================================================== */
   var AR = { b: 5, op: "+", a: "", d: "", plan: null, k: 0 }, arWhy = $("#ar-why");
   function arNeg(a, d) { return [nm(a, AR.b) + " is smaller than " + nm(d, AR.b) + ": the answer would be negative. Put the bigger number first.", nm(a, AR.b) + " lebih kecil daripada " + nm(d, AR.b) + ": jawapannya akan menjadi negatif. Letakkan nombor yang lebih besar dahulu."]; }
-  function arIntro() { return ["Press Next step: one column at a time, starting from the right with column " + pw(AR.b, 0) + ".", "Tekan Langkah seterusnya: satu lajur pada satu masa, bermula dari kanan dengan lajur " + pw(AR.b, 0) + "."]; }
+  function arIntro() { return ["Press Next step: one column at a time, starting from the right with column " + pw(AR.b, 0) + ".", "Tekan Langkah seterusnya: lajur demi lajur, bermula dari kanan dengan lajur " + pw(AR.b, 0) + "."]; }
   function arRead() {   /* both boxes, checked for the current base */
     var ia = $("#ar-a"), id = $("#ar-d"), ra = checkNum(ia.value, AR.b, 6), rd = checkNum(id.value, AR.b, 6);
     return { ia: ia, id: id, ra: ra, rd: rd };
@@ -853,11 +856,12 @@ ol.tasks li:not(.done) .ok{display:none}
     h += cells("bt", function (c) { if (c < 0) return { t: sign, c: "sg" }; return c < d.length ? d.charAt(d.length - 1 - c) : ""; }) + '<span class="bs">' + b + "</span>";
     h += cells("res", function (c) { if (c < 0 || c >= keep) return ""; return res[c] != null ? String(res[c]) : ""; }) + '<span class="bs">' + (done ? b : "") + "</span>";
     h += "</div>";
+    if (AR.op !== "+" && Object.keys(nt).length) h += '<p class="cfnote">' + bi("A digit that changes when regrouping is crossed out; the small figure above it is the value of its column after regrouping.", "Digit yang berubah semasa mengumpul semula dicoret; angka kecil di atasnya ialah nilai lajur itu selepas mengumpul semula.") + "</p>";
     var sofar = []; for (c = nc - 1; c >= 0; c--) if (res[c] != null && c < keep) sofar.push(res[c]);
     h += '<p class="sr">' + bi("Column form. Digits written so far: ", "Bentuk lazim. Digit yang sudah ditulis: ") + (sofar.length ? sofar.join(" ") : "–") + "</p>";
     if (done) { var va = fromBase(a, b), vd = fromBase(d, b), vr = AR.op === "+" ? va + vd : va - vd, r = plan.res;
       h += '<p class="result">' + nm(a, b) + " " + sign + " " + nm(d, b) + " = " + nm(r, b) + "</p>";
-      h += '<p class="check">' + bi("Check in base ten: ", "Semak dalam asas sepuluh: ") + va + " " + sign + " " + vd + " = " + vr + bi(", and ", ", dan ") + nm(r, b) + " = " + expPV(r, b) + ' <span class="nm">= ' + fromBase(r, b) + " ✓</span></p>"; }
+      h += '<p class="check">' + bi("Check through base ten: ", "Semak melalui asas sepuluh: ") + va + " " + sign + " " + vd + " = " + vr + bi(", and ", ", dan ") + nm(r, b) + " = " + expPV(r, b) + ' <span class="nm">= ' + fromBase(r, b) + " ✓</span></p>"; }
     box.innerHTML = h;
   }
 
