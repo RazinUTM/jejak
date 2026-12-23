@@ -12,18 +12,20 @@ abstract: >-
   A static, bilingual (Bahasa Melayu and English) web app for teaching and learning KSSM Mathematics
   (SPM 1449), Form 4 and Form 5: short notes, slides, worked examples in answer-scheme form, exercises
   with seeded question generators and a class set code, an interactive Explorer and a scripted guide.
-  No login and no pupil data. Draft: only Form 4 Chapter 1 is built, and its marks, DSKP wording and
-  Malay text are not yet verified.
+  No login and no pupil data. Draft: Form 4 Chapters 1 (Quadratic Functions and Equations in One
+  Variable) and 2 (Number Bases) are built, and their marks, performance levels, DSKP wording and Malay
+  text are not yet verified.
 keywords:
   - mathematics education
   - KSSM
   - SPM
   - quadratic functions
+  - number bases
   - question generator
   - bilingual
 license:
   - MIT
   - CC-BY-NC-SA-4.0
 license-url: "https://github.com/RazinUTM/jejak/blob/main/matematik/LICENSE.md"
-version: "0.1.0-draft"
-date-released: "2026-12-14"
+version: "0.2.0-draft"
+date-released: "2026-12-23"

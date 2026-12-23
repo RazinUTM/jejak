@@ -1,7 +1,8 @@
 # Decisions · JEJAK Matematik
 
 The owner's decisions come first. The second table lists choices the builder (an AI assistant) made while
-building the pilot, between 7 and 14 Dec 2026; each stands until the owner confirms or changes it.
+building the pilot, between 7 and 14 Dec 2026, and Form 4 Chapter 2, between 14 and 23 Dec 2026; each stands
+until the owner confirms or changes it.
 
 ## The owner's decisions
 
@@ -15,6 +16,7 @@ building the pilot, between 7 and 14 Dec 2026; each stands until the owner confi
 | 7 Dec 2026 (handover) | Scripted guide only, no AI chat; no login, no names, nothing stored outside the browser. | The pupils are under 18. |
 | 7 Dec 2026 (handover) | Nothing is copied from the textbooks or from examination papers; questions come from generators. | The textbooks are © Kementerian Pendidikan Malaysia, all rights reserved. |
 | 7 Dec 2026 (handover) | K/N/P marks stay "unverified" until an experienced SPM teacher has checked them. | A wrong marking scheme misleads pupils. |
+| 14 Dec 2026 | Carry on: "update saya status terkini dan teruskan lagi". | The builder read this as the next chapter in teaching order (handover §7, Phase 3); see the builder's choices of 21 Dec 2026. |
 
 Still open from the handover: whether there is an SPM teacher to verify the marks and try the pilot in a
 class.
@@ -41,6 +43,22 @@ class.
 | 14 Dec 2026 | The guide's text flows round the avatar: a float of his size sits at the bottom-right corner of the bubble and `guide.js` sets the height of the spacer above it. | With CSS alone (a percentage height inside a flex item) the text spilled out of the bubble on a phone when a hint was open. | None. |
 | 14 Dec 2026 | The root `sw.js` of the Sejarah app leaves every request under `matematik/` alone. | Its cache-first rule would otherwise keep serving the first copy of a Matematik page for good. | One line in `sw.js`; the Sejarah app is unchanged otherwise. |
 | 14 Dec 2026 | Intermediate build output (`src/eq/out`, `src/figs/out`) is not committed; the built pages are. | GitHub Pages serves the built pages; the intermediates are written again by `build.sh`. | Remove the two lines from `.gitignore`. |
+| 21 Dec 2026 | **Form 4 Chapter 2 was built before the class trial**, in teaching order. The template is therefore not frozen. | The handover says "stay one chapter ahead of the class"; no teacher was available for Phase 2. | Whatever the trial changes in the shell must be applied to both chapters. |
+| 21 Dec 2026 | Chapter 2 was reviewed by AI reviewers who tried to break it: 89 findings (2 blocker, 23 major, 45 minor, 19 nit) in maths, generators, Malay, compliance, use and teaching. 84 were fixed, 2 rejected (below), 1 kept by decision (U8, below), and 2 fixed in part (the Explorer frame's name, fixed on 23 Dec; the Explorer view's heading levels, left as in the template). | A second reader catches what the writer cannot; the findings and their evidence were checked before anything was changed. | None: it adds to, and does not replace, the author's and a teacher's review. |
+| 21 Dec 2026 | **How a numeral is read** (Chapter 2): the digits with or without the field's own base (`1015`, `1015₆`, `1015_6`, `1015(6)`, `1015 asas 6`). Refused, with the reason: a digit too big for the base ("6 bukan digit dalam asas 6"), another base written after it, a sign, a point or a fraction. Whole-number fields accept commas between thousands (`2,193`); place-value fields accept a power (`6^2`, `6**2`, `6²`); "k = 4" is read as 4; full-width digits are read. Chapter 1's fields are read as before. | The first draft marked `6²` wrong although its own hint wrote "6²", and read `2,193` as 2.193. A refusal that names the digit teaches; a silent "wrong" does not. | The flags `base`, `int` and `pow` on a field in `t4b02.js`, read by `readField()` in `course.js`. |
+| 21 Dec 2026 | Answer fields keep the text keyboard (`inputmode="text"`), not the numeric keypad (review finding U8, not taken). | A numeric keypad has no `_`, `^` or letters, and on an iPhone no comma or space: it could not type `1015_6`, `6^2` or `2,193`, which the checker accepts. | `inputmode` in `course.js`; then the accepted forms shrink to digits only. |
+| 21 Dec 2026 | Figures of Chapter 2 have a narrow drawing for phones (`<name>-narrow`, shown at 600 px and below); Chapter 1 keeps its rule that a wide figure scrolls sideways. | On a phone the wide drawings shrank until the results ("= 32") could not be read. | Chapter 1's three wide figures can get the same treatment, one drawing each in `figs_t4b01.py`. |
+| 21 Dec 2026 | Accessible names: every figure is named in the page's language; numerals are read digit by digit with their base ("1 0 1 5 base six"); a numeral's subscript holds a visually hidden word (" base " / " asas "). | A screen reader said "10156" for 1015₆, which is another number. | The hidden word is in `sub()` of `t4b02.js` and `N()` of `content_t4b02.py`. |
+| 21 Dec 2026 | Explorer tasks of Chapter 2 use numbers for which the usual wrong method gives a wrong answer: 44 → 101100₂ (read downward it gives 1101₂ = 13) and 1011100₂ → 134₈ (grouped from the left it gives 560₈ = 368). The notes keep 45 → 101101₂ → 55₈ as their worked example. | The first draft used palindromes, which give the right answer by the wrong method. | The task texts in `LAB_TASKS` and the milestones in `bases.html`. |
+| 21 Dec 2026 | Part A of Chapter 2 has four options, A to D, each wrong option a named mistake. Chapter 1 keeps three. | SPM Paper 1 has four options. | Chapter 1's Part A can be given a fourth option. |
+| 21 Dec 2026 | Performance levels (TP) are labelled "suggested, unverified" wherever they appear; the can-do levels of Chapter 2 follow the Part B items that practise them (B1 TP2, B2–B6 TP3, B7 TP4, B8 TP5). | A TP is a teacher's judgement, like a mark. | The `tp` of each generator and the `TP()` calls in the content file. |
+| 21 Dec 2026 | The in-class plan of Chapter 2 fits one lesson of about 65 minutes (slides 1–8, Explorer tab 1, B1 and B3 with a set code, the exit question); slides 9–11 and B6–B8 go to the next lesson or after class. | The first plan needed about two lessons. | `INCLASS` in `content_t4b02.py`. |
+| 21 Dec 2026 | Every page carries `<meta name="robots" content="noindex">` while the site is a draft. | Draft marks and unverified TP levels should not be found by search engines before the release. | Remove `NOINDEX` in `sitelib.py` and the line in the two Explorer sources at the release. |
+| 21 Dec 2026 | Rejected finding C3: the Stack Overflow address in `shared/rz-share.js` stays. | It is a comment inside the vendored qrcode-generator (MIT, Kazuhiko Arase), recorded in `THIRD_PARTY_LICENSES.md`; the module is the owner's and copies are not edited. | None. |
+| 21 Dec 2026 | Rejected finding C6: the "Adapted from" headers stay. | They name the owner's own template, truthfully. | None. |
+| 21 Dec 2026 | `shared/course.js` now differs from the template it was adapted from: the download block written for the template's hosted-artifact form is removed (it was dead code here), lab messages are taken only from the page's own Explorer frame or the tab it opened, and the flagged answer reader is added. | The page runs only on GitHub Pages or from a file; a message from any other window must not tick a task. | Offer the changes to the template's source of record. |
+| 21 Dec 2026 | `LICENSE.md` states that an Explorer page is code (MIT) holding content (its task texts, CC BY-NC-SA 4.0), and the Explorer's first comment says the same. | The task texts are written into the Explorer by the build. | None. |
+| 23 Dec 2026 | Search snippets show a numeral's base as a subscript character (`1011100₂`, not `10111002`), label the options of a Part A item `(a)` to `(d)`, and leave out the feedback of a question, which is hidden until it is answered and explains the answer. The Explorer frame is named in the page's language. | Found in the final check of Chapter 2; the feedback leak was also in Chapter 1. | `biText()` in `course.js`; `name_ms` of `PART["lab"]`. |
 
 ## Malay wording (audit of 14 Dec 2026)
 
@@ -71,3 +89,23 @@ session, so no spelling or term below was checked against it**; a person still h
 | scripted guide | mengikut skrip yang tetap; bukan ruang sembang | |
 | question generator | penjana soalan | |
 | performance level, learning standard, content standard | tahap penguasaan (TP), standard pembelajaran (SP), standard kandungan (SK) | DSKP usage |
+
+### Chapter 2 (Number Bases), 21 Dec 2026
+
+Same audience, register and caveat: drafted and reviewed by AI, not checked against PRPM, not yet read by a
+person.
+
+| English | Malay used | Note |
+| --- | --- | --- |
+| number base, numeral, digit | asas nombor, angka, digit | KSSM usage; *angka* is the written form, *digit* one symbol of it |
+| place value, digit value, number value | nilai tempat, nilai digit, nilai nombor | KSSM usage |
+| collection process | proses pengumpulan | KSSM usage |
+| repeated division, remainder, quotient | pembahagian berulang, baki, hasil bahagi | KSSM usage |
+| regroup (carry, borrow) | mengumpul semula; "1 dikumpul semula" | one verb for both directions, as in KSSM |
+| column form | bentuk lazim | KSSM usage |
+| expanded form | bentuk cerakinan | introduced once, as the name of the sum of the digit values, with a glossary entry |
+| group the digits in threes / in twos | kumpulkan tiga-tiga digit / dua-dua digit | word order of the distributive numeral fixed everywhere |
+| ones place | sa (*lajur sa*, *tempat sa*) | KSSM usage; the fives and twenty-fives columns are *lajur lima*, *lajur dua puluh lima* |
+| unit block, rod, flat, cube | unit, batang, kepingan, kubus | the Explorer's blocks; *unit* is the block, *sa* the place |
+| from 0 to 7 (a range) | dari 0 hingga 7 | one form for every range |
+| digit by digit; "four three base five" | digit demi digit; "empat tiga asas lima" | how a numeral is read aloud, never "empat puluh tiga" |

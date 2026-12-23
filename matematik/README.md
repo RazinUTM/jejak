@@ -3,9 +3,11 @@
 A bilingual (Bahasa Melayu and English) web app for teaching and learning KSSM Mathematics (SPM 1449),
 Form 4 and Form 5. Static pages, no login, no pupil data, nothing loaded from another site.
 
-**Status, 14 Dec 2026: a draft pilot.** One chapter is built, Form 4 Chapter 1 (Quadratic Functions and
-Equations in One Variable). It has not been reviewed by the author line by line, by an SPM teacher, or
-tried in a class. See "Not yet verified" below before showing it to pupils.
+**Status, 23 Dec 2026: a draft.** Two chapters are drafted, in teaching order: Form 4 Chapter 1 (Quadratic
+Functions and Equations in One Variable) and Chapter 2 (Number Bases). Chapter 2 went through a review by AI
+reviewers (89 findings, fixed or decided; see `DECISIONS.md`), which does not replace a human one: neither
+chapter has been reviewed by the author line by line, checked by an SPM teacher, or tried in a class. See
+"Not yet verified" below before showing them to pupils. Every page carries `noindex` until the release.
 
 It lives in the same repository as JEJAK Sejarah (the files at the root) and shares no code with it.
 
@@ -15,8 +17,10 @@ It lives in the same repository as JEJAK Sejarah (the files at the root) and sha
 | --- | --- | --- |
 | Course home | `index.html` | Form 4 and Form 5 chapter lists with progress, notes for teachers, the planned SPM hub |
 | Form 4 Chapter 1 | `t4/bab-01/index.html` | eight tabs: Start · Notes · Slides · Examples · Exercises · Explorer · Glossary · Feedback, with the scripted guide (Dr RJ) beside them |
-| Slides of the chapter | `t4/bab-01/slides/deck.html` | 12 slides, 1920 × 1080 |
-| Quadratic Explorer | `labs/quad.html` | sliders a, b, c; graph, readouts, six tasks; also opens on its own |
+| Form 4 Chapter 2 | `t4/bab-02/index.html` | the same eight tabs and guide |
+| Slides of each chapter | `t4/bab-0N/slides/deck.html` | 12 slides each, 1920 × 1080 |
+| Quadratic Explorer (Chapter 1) | `labs/quad.html` | sliders a, b, c; graph, readouts, six tasks; also opens on its own |
+| Number Base Explorer (Chapter 2) | `labs/bases.html` | three tabs: blocks grouped in base 2 to 9, conversion step by step (repeated division, groups of three or two digits), addition and subtraction in column form; six tasks; also opens on its own |
 
 For a teacher in class: slides and the Explorer in full screen, a **set code** (for example `4A1`) that
 gives the whole class the same generated questions, a timer, a printable worksheet and answer key from
@@ -46,13 +50,15 @@ Explorer and the home page, and runs the generator tests. With `--pages` it also
 The built pages are committed, because GitHub Pages serves them as they are. Never edit a built page:
 edit the sources and build again.
 
+In this table `<id>` is the chapter, `t4b01` or `t4b02`.
+
 | To change | Edit |
 | --- | --- |
-| Notes, examples, fixed questions, glossary, guide script, DSKP map of Chapter 1 | `src/tools/content_t4b01.py` |
-| Slides | `src/tools/deck_t4b01.py` |
-| Generated exercises | `shared/generators/t4b01.js` (then `node src/tests/test_generators.js`) |
-| Figures | `src/figs/figs_t4b01.py` |
-| Explorer | `src/labs/quad.html` (task texts come from `LAB_TASKS` in the content file) |
+| Notes, examples, fixed questions, glossary, guide script, DSKP map of a chapter | `src/tools/content_<id>.py` |
+| Slides | `src/tools/deck_<id>.py` |
+| Generated exercises | `shared/generators/<id>.js` (then `node src/tests/test_generators.js`) |
+| Figures (a figure may also have a narrow drawing for phones, `<name>-narrow`) | `src/figs/figs_<id>.py` |
+| Explorer | `src/labs/quad.html` or `src/labs/bases.html` (task texts come from `LAB_TASKS` in the content file) |
 | Header, footer, guide panel, screen guide | `src/tools/sitelib.py` |
 | Behaviour of every page | `shared/course.js`, `shared/course.css`, `shared/guide.js` |
 
@@ -69,10 +75,10 @@ node src/tests/test_generators.js
 node src/tests/check_pages.cjs
 ```
 
-| Test | Result on 14 Dec 2026 | What it covers |
+| Test | Result on 23 Dec 2026 | What it covers |
 | --- | --- | --- |
-| `test_generators.js` | pass, 1,284,028 assertions | 3,000 seeds for each of the eight exercises: reference answers satisfy the question, wrong answers are rejected, both languages are well formed, frozen seeds give frozen questions |
-| `check_pages.cjs` | pass, 268 checks | chapter page, home and Explorer at 1440 px and 390 px, light and dark, BM and EN: no page error, no request to another site, no sideways overflow, buttons 30 × 30; then one walk through progress, the set code, all eight exercises, the worksheet, the Explorer's tasks, the guide, text size, search and routes; storage blocked; opened from a file |
+| `test_generators.js` | pass, 5,389,000 assertions | 3,000 seeds for each of the 16 exercises (eight per chapter): reference answers satisfy the question, wrong answers are rejected, both languages are well formed, frozen seeds give frozen questions; for Chapter 2 the keys are checked against JavaScript's own base conversion, and each question is read back from its text (its numbers and base, no answer shown in a question or hint) |
+| `check_pages.cjs` | pass, 787 checks | both chapter pages, the home page and both Explorers at 1440 px and 390 px, light and dark, BM and EN: no page error, no request to another site, no sideways overflow, buttons 30 × 30, figures named in the page's language, narrow figures on a phone; then one walk through each chapter: progress, the set code, every exercise, the worksheet, the Explorer's tasks, the guide, text size, search and routes, and for Chapter 2 the numerals typed in every accepted and refused form; storage blocked; opened from a file |
 
 Not tested: Safari and Firefox, a real phone, a real projector, printing on paper, a screen reader, and
 whether a question is pitched right for SPM.
@@ -82,13 +88,18 @@ whether a question is pitched right for SPM.
 | Item | Who must check it |
 | --- | --- |
 | Marks beside the steps (K, N, P) and on the exercises | an experienced SPM teacher |
+| Performance levels (TP) on the can-do list, the exercises and the worksheet | an experienced SPM teacher |
 | DSKP codes and the paraphrased wording of each learning standard | against the official DSKP |
 | The Malay text, drafted with AI assistance | the author and a Mathematics teacher |
 | The mathematics and its level, section by section | the author |
-| Chapter titles in the other language, for the 17 chapters not yet built | against the official editions |
+| Chapter titles in the other language, for the 16 chapters not yet built | against the official editions |
 | Use of UTM's name as a holder on a public site | UTM ICC, before release |
 
 Every one of these is labelled on the pages ("unverified" / "belum disahkan").
+
+Known gaps: Chapter 1's wide figures scroll sideways on a phone (Chapter 2's have narrow drawings); the
+equations are named by their TeX source for a screen reader; the Explorer view's task headings skip a level
+(h2 to h4, as in the template).
 
 ## Privacy
 
