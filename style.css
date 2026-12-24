@@ -688,7 +688,7 @@ body.in-chat main { max-width: 760px; padding-top: 10px; padding-bottom: 0; }
 .card .coach .bubble, .coach.card .bubble { background: var(--surface2); box-shadow: none; }
 .coach.card { padding: 12px 14px 0; }
 .daycoach { margin: 4px 0 6px; }
-.rescoach { justify-content: center; text-align: left; margin: 10px 0 4px; }
+.rescoach { justify-content: center; text-align: left; margin: 10px 0 4px; } .uj-part span { flex: 1; min-width: 0; } .uj-part b { flex: none; }
 .rescoach .cikgu { width: 84px; }
 
 /* mood cards with Cikgu */
@@ -963,3 +963,29 @@ html.lkfs, html.lkfs body { overflow: hidden; }
   .lkboard.fs .tools { flex-wrap: wrap; overflow-x: visible; justify-content: center; }
   .lkboard.fs .fsrot { display: block; margin: 0; text-align: center; }
 }
+
+/* Mission rows that are buttons keep their text on the left, like the ones that are links */
+.ms-t { text-align: left; }
+button.mission { border: 0; width: 100%; font: inherit; cursor: pointer; }
+button.mission:disabled { opacity: .7; cursor: default; }
+
+/* Simulasi Kertas 1 dan 2 (uji.js) */
+.uj-q { max-width: 680px; margin: 0 auto; }
+.uj .card { margin-bottom: 12px; }
+.uj .card > .btn.wide { margin-top: 8px; }
+.uj .opt.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+.uj .opt:not(.on):hover:not(:disabled) { border-color: var(--line); } /* on a touch screen the hover colour stays after a tap and would look like a chosen answer */
+.uj-flag { min-height: 44px; margin-top: 10px; }
+.uj-nav { margin: 0 0 12px; } .uj-nav .btn { flex: 1; } .uj-nav .btn:disabled { opacity: .45; }
+.uj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin: 10px 0; }
+.uj-grid button { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 .9em Poppins, sans-serif; cursor: pointer; position: relative; }
+.uj-grid .a { background: color-mix(in srgb, var(--primary) 22%, var(--surface)); border-color: var(--primary); }
+.uj-grid .c { outline: 3px solid var(--primary); outline-offset: 1px; }
+.uj-grid .f::after { content: "⚑"; position: absolute; top: -5px; right: 1px; font-size: 13px; color: var(--coral); }
+.uj-log { list-style: none; padding: 0; margin: 12px 0 0; } .uj-log li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: .92em; }
+.uj-bar { display: grid; grid-template-columns: 82px 1fr 48px; gap: 10px; align-items: center; padding: 6px 0; font-size: .92em; } .uj-bar > b { text-align: right; }
+.uj-bar i { height: 8px; border-radius: 8px; background: var(--surface2); overflow: hidden; } .uj-bar u { display: block; height: 100%; background: var(--primary); }
+.uj-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.uj-rev summary { min-height: 32px; cursor: pointer; } .uj-m { padding: 12px 0; border-top: 1px solid var(--line); } .uj-m p { margin: 6px 0 0; }
+.uj-clock { position: sticky; top: 8px; z-index: 6; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; margin-bottom: 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-s); }
+.uj-part { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 4px; } .uj-part span { flex: 1; min-width: 0; } .uj-part b { flex: none; }

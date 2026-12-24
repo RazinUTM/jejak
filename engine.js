@@ -123,6 +123,33 @@
     m = s.match(/^([a-z-]+)/); return { el: "FHC", cue: m ? m[1] : "" };
   }
 
-  const JE = { CFG, dayOf, isoOf, todayISO, grace, status, fog, attempt, xpSusun, xpJawab, xpBoss, adjacentPairs, levelOf, totalXP, retention, perancah, RANKS };
+  /* ---- Buku Silap: missed objective questions come back (24 Dec 2026) ----
+   * box = { items: { "<card>#<j>": { s, due, n } }, out }. A miss (re)enters the question, due tomorrow. A right FIRST try on a due
+   * question moves it on (next gap 3, then 7 days); the third one in a row takes it out. A right answer before the due date changes
+   * nothing, like an early review of a card. n counts the misses. Mutates box; returns "in", "up", "out" or null. */
+  const SILAP_GAPS = [1, 3, 7];
+  function silapMark(box, key, ok, today) {
+    const t = dayOf(today), e = box.items[key];
+    if (!ok) { box.items[key] = { s: 0, due: isoOf(t + SILAP_GAPS[0]), n: (e ? e.n : 0) + 1 }; return "in"; }
+    if (!e || dayOf(e.due) > t) return null;
+    if (e.s + 1 >= SILAP_GAPS.length) { delete box.items[key]; box.out = (box.out || 0) + 1; return "out"; }
+    e.s++; e.due = isoOf(t + SILAP_GAPS[e.s]); return "up";
+  }
+  const silapDue = (box, today) => Object.keys(box.items).filter((k) => dayOf(box.items[k].due) <= dayOf(today)).sort((a, b) => dayOf(box.items[a].due) - dayOf(box.items[b].due) || box.items[b].n - box.items[a].n);
+  /* first use: fill the book from the misses the practice and Kilat logs already hold ({ date, miss: [key] }) */
+  function silapSeed(records, valid) {
+    const box = { items: {}, out: 0 };
+    (records || []).filter((r) => r && r.date && r.miss).sort((a, b) => dayOf(a.date) - dayOf(b.date)).forEach((r) => r.miss.forEach((k) => { if (valid(k)) silapMark(box, k, false, r.date); }));
+    return box;
+  }
+
+  /* ---- mock papers: n keys spread evenly over the groups (chapters); keys in avoid (the last paper) are used only when nothing else is left ---- */
+  function pickSpread(groups, n, avoid, shuffle) {
+    const old = new Set(avoid || []), g = shuffle(groups).map((ks) => { const k = shuffle(ks); return k.filter((x) => !old.has(x)).concat(k.filter((x) => old.has(x))); }), out = [];
+    while (out.length < n && g.some((k) => k.length)) for (const k of g) if (k.length && out.length < n) out.push(k.shift());
+    return out;
+  }
+
+  const JE = { CFG, SILAP_GAPS, silapMark, silapDue, silapSeed, pickSpread, dayOf, isoOf, todayISO, grace, status, fog, attempt, xpSusun, xpJawab, xpBoss, adjacentPairs, levelOf, totalXP, retention, perancah, RANKS };
   if (typeof module !== "undefined" && module.exports) module.exports = JE; else root.JE = JE;
 })(typeof window !== "undefined" ? window : globalThis);

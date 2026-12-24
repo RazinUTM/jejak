@@ -164,6 +164,15 @@ function noteDay() { const t = today(); S.days = S.days || []; if (!S.days.inclu
 const draftGet = (key) => (S.drafts || {})[key] || null;
 function draftSet(key, v) { S.drafts = S.drafts || {}; S.drafts[key] = Object.assign(v, { at: today() }); save(); }
 function draftDel(key) { if (S.drafts && S.drafts[key]) { delete S.drafts[key]; save(); } }
+/* Buku Silap (engine: JE.silapMark): made on first use, from the misses the practice and Kilat logs already hold */
+const qOf = (key) => { const [id, j] = String(key).split("#"), k = CARDS[id], q = k && k.mcq[+j]; return q ? { k, q, j: +j } : null; };
+function silapBox() { if (!S.silap || !S.silap.items) S.silap = JE.silapSeed((S.practice || []).concat(S.kilat || []), (key) => !!qOf(key)); return S.silap; }
+function silapMark(key, ok) { const r = JE.silapMark(silapBox(), key, ok, today()); if (r) save(); return r; }
+const silapDue = () => JE.silapDue(silapBox(), today()).filter(qOf);
+function runSilap() {
+  const pool = silapDue().slice(0, 10).map(qOf); if (!pool.length) return route();
+  runPractice(pool[0].k.chapter.id, pool, "Buku Silap", () => { const left = silapDue().length; return L("Soalan yang betul pada cubaan pertama datang semula selepas 3 hari, kemudian 7 hari, lalu keluar dari buku. Yang tersilap datang semula esok.", "Questions right on the first try come back after 3 days, then 7 days, then leave the book. Missed ones come back tomorrow.") + (left ? " " + L("Masih ada " + left + " soalan untuk hari ini.", left + " more for today.") : ""); });
+}
 let flushDraft = null; // set by the screen that owns an unsaved drawing; called before leaving and when the app is hidden
 const cs = (id) => (S.cards[id] = S.cards[id] || { cardId: id, stage: 0, due: null, mastered: false, drawingId: null, attempts: [], flow: {}, jawabBest: null });
 
@@ -517,20 +526,23 @@ function wrapSvg(text, x, y, lh, max) {
 
 /* ---------- Jawab (practice) ---------- */
 function viewJawab() {
-  const p = PACKS[moodCh()], n = p.cards.reduce((a, k) => a + k.mcq.length, 0);
+  const p = PACKS[moodCh()], n = p.cards.reduce((a, k) => a + k.mcq.length, 0), sd = silapDue().length, sn = Object.keys(silapBox().items).length;
   view.innerHTML = '<div class="home">' + moodHead(L("Jawab", "Answer"), L("Latihan soalan ikut bab. Tiada XP untuk latihan objektif.", "Practice by chapter. Objective practice gives no XP."), "m-jawab") + chChips() +
     '<button class="mission" id="mcq"><span class="ms-ic t-g">' + svgI("kilat") + '</span><span class="ms-t"><span class="small">' + L("Kertas 1 · tanpa had masa", "Paper 1 · untimed") + "</span><b>" + L("Latihan objektif", "Objective practice") + " · " + Math.min(10, n) + L(" soalan", " questions") + '</b></span><span class="ms-go">' + L("Mula", "Start") + "</span></button>" +
+    (sn ? '<button class="mission" id="silap"' + (sd ? "" : " disabled") + '><span class="ms-ic t-r">' + svgI("hari") + '</span><span class="ms-t"><span class="small">' + L("Semua bab · ", "All chapters · ") + sn + L(" soalan dalam buku", " in the book") + "</span><b>Buku Silap · " + (sd ? sd + L(" untuk hari ini", " for today") : L("tiada untuk hari ini", "none today")) + "</b></span>" + (sd ? '<span class="ms-go">' + L("Mula", "Start") + "</span>" : "") + "</button>" : "") +
+    (window.UJI ? window.UJI.mission() : "") + // Simulasi Kertas 1 dan 2 (uji.js)
     '<a class="mission" href="#kbat"><span class="ms-ic t-p">' + svgI("guru") + '</span><span class="ms-t"><span class="small">' + L("Kertas 2 · langkah demi langkah", "Paper 2 · step by step") + "</span><b>" + L("KBAT · bina hujah", "KBAT · build an argument") + '</b></span><span class="ms-go">' + L("Mula", "Start") + "</span></a>" +
     (window.DETEKTIF ? window.DETEKTIF.mission(moodCh()) : "") + // Detektif Sejarah (detektif.js): the chapter's case, else the pilot case
     '<div class="sec-h"><h2>' + L("Soalan struktur (Kertas 2)", "Structured items (Paper 2)") + "</h2></div>" +
     '<div class="stack">' + p.cards.map((k) => { const c = S.cards[k.id], ok = learned(k.id); return '<div class="card row" style="justify-content:space-between"><span><b>' + esc(k.title) + '</b><br><span class="small muted">' + (ok ? (c.jawabBest != null ? L("Terbaik ", "Best ") + c.jawabBest + "/10" : L("Belum dijawab", "Not answered yet")) : L("Dibuka selepas kad ini dipelajari", "Opens after this card is learned")) + "</span></span>" + (ok ? '<button class="btn ghost" data-jw="' + k.id + '">' + L("Jawab", "Answer") + "</button>" : '<span class="chip">' + ico("new") + "</span>") + "</div>"; }).join("") + "</div></div>";
   bindChips(viewJawab);
   $("#mcq").addEventListener("click", () => runPractice(moodCh()));
+  if ($("#silap")) $("#silap").addEventListener("click", () => { snd("tap"); runSilap(); });
   $$("[data-jw]").forEach((b) => b.addEventListener("click", () => stepJawab(b.dataset.jw, false)));
 }
 /* Objective practice. The result names what to do next: at most two cards to read again (straight to the card, and back to this result)
    and a retry of only the missed questions. A retry never adds a second "done" record; only the first run is logged in S.practice. */
-function runPractice(chId, redo, title) {
+function runPractice(chId, redo, title, note) {
   const pool = redo ? redo.slice() : shuffle(PACKS[chId].cards.flatMap((k) => k.mcq.map((q, j) => ({ k, q, j })))).slice(0, 10); let i = 0, right = 0, fixed = 0, logged = false; const wrong = [];
   const fin = () => {
     if (!logged) {
@@ -540,7 +552,7 @@ function runPractice(chId, redo, title) {
     const by = {}; wrong.forEach((w) => (by[w.k.id] = (by[w.k.id] || 0) + 1));
     const topics = Object.keys(by).sort((a, b) => by[b] - by[a]).slice(0, 2);
     view.innerHTML = '<div class="endcard brk">' + ring(right / pool.length, 120, 10, '<text x="60" y="68" text-anchor="middle" class="lvn" style="font-size:28px">' + right + "/" + pool.length + "</text>") + "<h1>" + (title ? esc(title) + L(" selesai", " done") : redo ? L("Ulangan selesai", "Retry done") : L("Latihan selesai", "Practice done")) + "</h1>" +
-      '<p class="small muted" style="margin:-4px 0 6px">' + L("Skor ikut cubaan pertama", "Score from first tries") + (fixed ? " · " + fixChip().replace("</span>", " " + fixed + "</span>") : "") + "</p>" +
+      '<p class="small muted" style="margin:-4px 0 6px">' + L("Skor ikut cubaan pertama", "Score from first tries") + (fixed ? " · " + fixChip().replace("</span>", " " + fixed + "</span>") : "") + "</p>" + (note ? '<p class="small muted">' + note() + "</p>" : "") +
       (wrong.length
         ? '<p class="muted">' + L("Baca semula kad ini dulu, kemudian cuba soalan yang tersilap.", "Read this card again first, then retry the questions you missed.") + '</p><div class="stack" style="width:100%;max-width:400px">' +
           topics.map((cid) => '<div class="card topicrow"><span><b>' + esc(CARDS[cid].title) + '</b><br><span class="small muted">' + by[cid] + L(" soalan tersilap", by[cid] > 1 ? " questions missed" : " question missed") + '</span></span><button class="btn ghost sm" data-read="' + cid + '">' + L("Baca kad ini", "Read this card") + "</button></div>").join("") +
@@ -559,9 +571,9 @@ function runPractice(chId, redo, title) {
     bindBack(() => { location.hash = "jawab"; route(); });
     $("#ghint").addEventListener("click", () => openGuru({ card: k.id, kind: "hint", q: q.q, key: q.o[0], from: "jawab", task: L("soalan latihan", "the practice question"), back: ask }));
     const reveal = retryOpts($$(".opt"), (j) => opts[j].ok, {
-      wrong: (n) => { if (n === 1) wrong.push(pool[i]); $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); },
+      wrong: (n) => { if (n === 1) { wrong.push(pool[i]); silapMark(k.id + "#" + pool[i].j, false); } $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); },
       done: (r) => {
-        if (r.first) right++; else if (r.fixed) fixed++;
+        if (r.first) { right++; silapMark(k.id + "#" + pool[i].j, true); } else if (r.fixed) fixed++;
         $("#why").innerHTML = afterBox(r, q.w || "") + '<button class="btn wide" id="nq" style="margin-top:10px">' + (i + 1 < pool.length ? L("Seterusnya", "Next") : L("Lihat skor", "See score")) + "</button>" + (r.first ? "" : '<button class="btn ghost wide" id="gwhy" style="margin-top:8px">' + L("Tanya GURU-AI kenapa", "Ask GURU-AI why") + "</button>");
         $("#nq").addEventListener("click", () => { i++; ask(); });
         if ($("#gwhy")) $("#gwhy").addEventListener("click", () => openGuru({ card: k.id, kind: "why", q: q.q, key: q.o[0], from: "jawab", task: L("latihan", "the practice"), back: () => { i++; ask(); } }));
@@ -805,6 +817,13 @@ function blob(seed, r) {
   return d + "Z";
 }
 const AVATAR = '<g class="avatar"><ellipse cx="0" cy="30" rx="13" ry="4" fill="rgba(0,0,0,.35)"/><path d="M-9 28c0-12 3-18 9-18s9 6 9 18z" fill="var(--primary)"/><path d="M-9 16c4 3 14 3 18 0" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="2" r="8" fill="#F6D2B0"/><path d="M-8 0c0-7 4-10 8-10s9 3 8 10c-3-3-10-4-16 0z" fill="#1B2040"/><circle cx="-3" cy="3" r="1.2" fill="#1B2040"/><circle cx="3" cy="3" r="1.2" fill="#1B2040"/><path d="M10 26 20 6" stroke="#8B5E34" stroke-width="2.5" stroke-linecap="round"/><path d="M20 6l2-4" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/></g>';
+/* a chapter title on the map, in at most two lines of n characters, so it never runs off a phone screen */
+function mapTitle(t, n) {
+  if (t.length <= n) return [t];
+  const cut = (x) => (x.length > n ? x.slice(0, n - 1).trimEnd() + "…" : x); let a = "", w = t.split(" ");
+  while (w.length && (a + " " + w[0]).trim().length <= n) a = (a + " " + w.shift()).trim();
+  return a ? (w.length ? [a, cut(w.join(" "))] : [a]) : [cut(t)];
+}
 async function drawMap() {
   const box = $("#map"); if (!box) return;
   const W = Math.max(300, box.clientWidth), cx = W / 2, amp = Math.min(118, W * 0.25), gap = 128, R0 = 38;
@@ -829,7 +848,7 @@ async function drawMap() {
     const fogAvg = cards.length ? fogs.reduce((a, b) => a + b, 0) / cards.length : 1;
     const top = !p ? "new" : sts.every((s) => s === "gold") ? "gold" : sts.includes("grey") ? "grey" : sts.includes("amber") ? "amber" : sts.some((s) => s === "green" || s === "gold") ? "green" : "new";
     let img = null; for (const k of cards) { const id = S.cards[k.id] && S.cards[k.id].drawingId; if (id) { img = await getImg(id); if (img) break; } }
-    const shape = blob(c.form * 10 + c.no, r), title = W < 480 && c.title.length > 24 ? c.title.slice(0, 22) + "…" : c.title;
+    const shape = blob(c.form * 10 + c.no, r), room = Math.max(9, Math.floor((left ? lx - 6 : W - lx - 6) / 7.8)), lines = mapTitle(c.title, room), up = lines.length > 1 ? 8 : 0;
     svg += '<g class="terr' + (p ? "" : " locked") + (c.id === here ? " here" : "") + '" ' + (p ? 'tabindex="0" role="link" data-ch="' + c.id + '" aria-label="' + esc("Tingkatan " + c.form + " Bab " + c.no + ": " + c.title) + '"' : 'aria-hidden="true"') + ' transform="translate(' + x + "," + y0 + ')">' +
       (c.id === here ? '<circle r="' + r * 2 + '" fill="url(#glow)" class="halo"/>' : "") +
       '<ellipse cx="0" cy="' + (r * 0.95) + '" rx="' + r * 1.15 + '" ry="' + r * 0.28 + '" fill="rgba(0,0,0,.35)"/>' +
@@ -841,8 +860,8 @@ async function drawMap() {
       (!p ? '<path d="M-5 -3v-3a5 5 0 0 1 10 0v3M-7 -3h14v9h-14z" transform="translate(' + (r * 0.95) + ',' + (r * 0.35) + ') scale(.7)" class="lock"/>' : "") +
       sts.map((s, j) => '<g transform="translate(' + ((j - (sts.length - 1) / 2) * 17) + "," + (r + 18) + ')" class="gemm g-' + s + '"><path d="M0 -7 6 0 0 7 -6 0z"/></g>').join("") +
       (c.id === here ? '<g transform="translate(' + (left ? r * 1.05 : -r * 1.05) + "," + (-r * 0.85) + ')">' + AVATAR + "</g>" : "") +
-      '<text x="' + (lx - x) + '" y="-2" text-anchor="' + anc + '" class="tl1">' + esc(title) + "</text>" +
-      '<text x="' + (lx - x) + '" y="16" text-anchor="' + anc + '" class="tl2">' + (p ? "Bab " + c.no + " · " + sts.filter((s) => s === "green" || s === "gold").length + "/" + sts.length + " " + L("cerah", "bright") : "Bab " + c.no + " · " + L("akan datang", "coming soon")) + "</text></g>";
+      '<text x="' + (lx - x) + '" y="' + (-2 - up) + '" text-anchor="' + anc + '" class="tl1">' + lines.map((t, n) => '<tspan x="' + (lx - x) + '" dy="' + (n ? 16 : 0) + '">' + esc(t) + "</tspan>").join("") + "</text>" +
+      '<text x="' + (lx - x) + '" y="' + (16 + up) + '" text-anchor="' + anc + '" class="tl2">' + (p ? "Bab " + c.no + " · " + sts.filter((s) => s === "green" || s === "gold").length + "/" + sts.length + " " + L("cerah", "bright") : "Bab " + c.no + " · " + L("akan datang", "coming soon")) + "</text></g>";
   }
   box.innerHTML = '<svg viewBox="0 0 ' + W + " " + (y - 40) + '" width="' + W + '" height="' + (y - 40) + '" role="img" aria-label="Peta Masa">' + defs + svg + "</svg>";
   $$(".terr[data-ch]", box).forEach((g) => { const go = () => { snd("tap"); chapterSheet(g.dataset.ch); }; g.addEventListener("click", go); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
@@ -924,7 +943,7 @@ const backToDay = () => { location.hash = "hari-ini"; route(); };
 function markDone(key) { const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] }; if (!S.today.done.includes(key)) S.today.done.push(key); save(); refreshChip(); }
 function viewHari() {
   const t = today(); if (S.today.date !== t) S.today = { date: t, done: [] };
-  const mods = buildModules(), bonus = bossBonus(), kb = window.KBAT ? window.KBAT.bonus() : [], dt = window.DETEKTIF ? window.DETEKTIF.bonus() : [];
+  const mods = buildModules(), bonus = bossBonus(), kb = window.KBAT ? window.KBAT.bonus() : [], dt = window.DETEKTIF ? window.DETEKTIF.bonus() : [], sd = silapDue().length;
   if (MOD) { // playing a module: next step, or the break screen when it is finished
     const m = mods[MOD.n - 1], x = m && m.items.find((y) => !y.done);
     if (x) return runStep(x);
@@ -939,13 +958,14 @@ function viewHari() {
     '<ol class="mods">' + mods.map((m, mi) => '<li class="mod ' + pastel(mi) + (m.done ? " done" : m === next ? " next" : "") + '"><div class="mod-h"><span class="mod-n">' + (m.done ? "✓" : m.n) + '</span><span class="mod-t"><b>' + L("Modul ", "Module ") + m.n + " · " + esc(m.name) + '</b><span class="small muted">' + (m.done ? L("Selesai", "Done") : "~" + m.left + " min") + "</span></span>" +
       (m === next ? '<button class="btn" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : !m.done ? '<button class="btn ghost sm" data-mod="' + m.n + '">' + L("Mula", "Start") + "</button>" : "") + "</div>" +
       '<ul class="mod-i">' + m.items.map((x) => '<li class="' + (x.done ? "ok" : "") + '">' + qIcon(x.kind === "review" && status(x.id) === "grey" ? "reclaim" : x.kind) + '<span><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="small muted">' + (x.done ? "✓" : x.min + " min") + "</span></li>").join("") + "</ul></li>").join("") + "</ol>" +
-    (bonus.length || kb.length || dt.length ? '<h3 style="margin-top:18px">' + L("Bonus (pilihan)", "Bonus (optional)") + '</h3><ol class="quests">' + dt.map((x) => '<li><button class="q" data-dtk="' + x.id + '">' + qIcon("new") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + kb.map((x) => '<li><button class="q" data-kbat="' + x.id + '">' + qIcon("new") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + bonus.map((x) => '<li><button class="q boss" data-boss="' + x.id + '">' + qIcon("boss") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + "</ol>" : "") +
+    (bonus.length || kb.length || dt.length || sd ? '<h3 style="margin-top:18px">' + L("Bonus (pilihan)", "Bonus (optional)") + '</h3><ol class="quests">' + (sd ? '<li><button class="q" id="qsilap">' + qIcon("reclaim") + '<span class="t"><b>Buku Silap</b><span class="small muted">' + sd + L(" soalan yang pernah tersilap", " questions missed before") + '</span></span><span class="m">~' + Math.max(2, Math.ceil(Math.min(10, sd) * 0.6)) + " min</span></button></li>" : "") + dt.map((x) => '<li><button class="q" data-dtk="' + x.id + '">' + qIcon("new") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + kb.map((x) => '<li><button class="q" data-kbat="' + x.id + '">' + qIcon("new") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + bonus.map((x) => '<li><button class="q boss" data-boss="' + x.id + '">' + qIcon("boss") + '<span class="t"><b>' + esc(x.title) + '</b><span class="small muted">' + esc(x.sub) + '</span></span><span class="m">~' + x.min + " min</span></button></li>").join("") + "</ol>" : "") +
     (next ? '<div class="cta"><button class="btn wide big3d" id="go">' + L("Mula Modul ", "Start Module ") + next.n + " · ~" + next.left + " min</button></div>" : "") + "</div>";
   $$("[data-mod]").forEach((b) => b.addEventListener("click", () => startModule(+b.dataset.mod)));
   $$("[data-boss]").forEach((b) => b.addEventListener("click", () => { snd("tap"); runBoss(b.dataset.boss); }));
   $$("[data-kbat]").forEach((b) => b.addEventListener("click", () => { snd("tap"); window.KBAT.run(b.dataset.kbat, "hari"); }));
   $$("[data-dtk]").forEach((b) => b.addEventListener("click", () => { snd("tap"); window.DETEKTIF.run(b.dataset.dtk, "hari"); }));
   if ($("#go")) $("#go").addEventListener("click", () => startModule(next.n));
+  if ($("#qsilap")) $("#qsilap").addEventListener("click", () => { snd("tap"); runSilap(); });
 }
 /* between modules: calm, no guilt, progress already saved */
 function breakScreen(m, mods) {
@@ -1381,7 +1401,9 @@ function stepJawab(id, inFlow) {
 
 /* Kilat: 5 minutes of Kertas 1 items from learned cards; no XP; feeds diagnostics */
 function runKilat() {
-  const pool = shuffle(Object.keys(CARDS).filter(learned).flatMap((id) => CARDS[id].mcq.map((q, j) => ({ id, j, q })))).slice(0, 15);
+  // questions due in Buku Silap come first, at most 8 of the 15, so the warm-up also puts old misses right
+  const all = shuffle(Object.keys(CARDS).filter(learned).flatMap((id) => CARDS[id].mcq.map((q, j) => ({ id, j, q })))), dueS = new Set(silapDue()), back = all.filter((x) => dueS.has(x.id + "#" + x.j)).slice(0, 8);
+  const pool = shuffle(back.concat(all.filter((x) => !back.includes(x)).slice(0, 15 - back.length)));
   let n = 0, right = 0, fixed = 0, combo = 0; const end = Date.now() + MIN.kilat * 60000, miss = [];
   const one = () => {
     if (n >= pool.length || Date.now() > end) return fin();
@@ -1390,9 +1412,9 @@ function runKilat() {
     bindBack(() => { stopTimer(); fin(); });
     stopTimer(); const tk = () => { const el = $("#tm"); if (!el) return stopTimer(); const l = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = Math.floor(l / 60) + ":" + String(l % 60).padStart(2, "0"); }; tk(); timerId = setInterval(tk, 1000);
     const reveal = retryOpts($$(".opt"), (j) => o[j].ok, {
-      wrong: (t) => { if (t === 1) { combo = 0; miss.push(it.id + "#" + it.j); } $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); },
+      wrong: (t) => { if (t === 1) { combo = 0; miss.push(it.id + "#" + it.j); silapMark(it.id + "#" + it.j, false); } $("#why").innerHTML = tryBox() + '<button class="skb" id="shw" style="margin-top:8px">' + L("Tunjuk jawapan", "Show the answer") + "</button>"; $("#shw").addEventListener("click", () => reveal()); },
       done: (r) => {
-        if (r.first) { right++; combo++; } else if (r.fixed) fixed++;
+        if (r.first) { right++; combo++; silapMark(it.id + "#" + it.j, true); } else if (r.fixed) fixed++;
         $("#why").innerHTML = afterBox(r, it.q.w) + '<div class="row" style="margin-top:10px"><button class="btn" id="nq">' + L("Seterusnya", "Next") + "</button></div>";
         $("#nq").focus(); $("#nq").addEventListener("click", () => { n++; one(); });
       }
@@ -1554,6 +1576,7 @@ async function viewParent() {
     (sug.length ? '<div class="card" style="margin-top:12px"><b>' + L("Cadangan", "Suggestions") + "</b><ul>" + sug.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
     "<h2 style='margin-top:20px'>" + L("Markah sekolah (ukuran utama)", "School marks (primary outcome)") + '</h2><div class="row"><input type="text" id="smd" placeholder="' + L("Ujian / tarikh", "Test / date") + '" style="max-width:200px"><input type="number" id="sk1" placeholder="K1 /40" style="max-width:110px"><input type="number" id="sk2" placeholder="K2 /100" style="max-width:120px"><button class="btn ghost" id="sma">' + L("Tambah", "Add") + "</button></div>" +
     (S.profile.schoolMarks.length ? "<table style='margin-top:8px'><tr><th>" + L("Ujian", "Test") + "</th><th>K1</th><th>K2</th></tr>" + S.profile.schoolMarks.map((m) => "<tr><td>" + esc(m.label) + "</td><td class='n'>" + esc(m.k1) + "</td><td class='n'>" + esc(m.k2) + "</td></tr>").join("") + "</table>" : "") +
+    (window.UJI ? window.UJI.parentHtml() : "") + // mock papers and Buku Silap (uji.js)
     "<h2 style='margin-top:20px'>" + L("Untuk disahkan: ", "To verify: ") + unver.length + " " + L("percubaan", "attempts") + (unver.some((u) => !u[2].photoId) ? " · " + unver.filter((u) => !u[2].photoId).length + L(" tanpa foto", " without a photo") : "") + '</h2><p class="small muted">' + L("Sasaran: semak lebih kurang 1 daripada 5.", "Aim to check about 1 in 5.") + '</p><div id="ver" class="stack"></div>' +
     "<h2 style='margin-top:20px'>" + L("Semakan fakta (halaman buku teks)", "Fact audit (textbook pages)") + '</h2><p class="small muted">' + withPage + " / " + allFacts.length + L(" fakta ada halaman. Tiada fakta patut digunakan tanpa disemak dengan buku teks.", " facts have a page. No fact should be used unchecked.") + '</p><details><summary class="btn ghost">' + L("Buka senarai", "Open list") + "</summary><table style='margin-top:8px'><tr><th>Kad</th><th>Fakta</th><th>" + L("Hlm", "Page") + "</th></tr>" + allFacts.map(([k, f]) => "<tr><td class='small'>" + esc(k.id.replace(/^t(\d)-/, "T$1 ")) + " " + f.id + "</td><td class='small'>" + esc(f.text) + "</td><td><input type='number' data-pg='" + k.id + ":" + f.id + "' value='" + (factPage(k.id, f) != null ? factPage(k.id, f) : "") + "'></td></tr>").join("") + "</table></details>" +
     "<h2 style='margin-top:20px'>" + L("Teach-back (Malam Arkib)", "Teach-back night") + '</h2><p class="small muted">' + L("10 minit seminggu. Dia terangkan satu kad dari lukisannya. Tanya \"kenapa?\" dan \"lepas tu?\" sahaja.", "10 minutes weekly. He explains one card from his drawing. Ask only \"why?\" and \"then what?\".") + "</p>" + '<div id="arkib"></div><details style="margin-top:10px"><summary class="btn ghost">' + L("Soalan teach-back lain", "Other teach-back prompts") + "</summary><ul>" + (Object.values(PACKS).filter((p) => p.cards.some((c) => learned(c.id))).length ? Object.values(PACKS).filter((p) => p.cards.some((c) => learned(c.id))) : Object.values(PACKS).slice(0, 1)).flatMap((p) => p.teach.map((x) => "<li><span class='small muted'>T" + p.chapter.form + " Bab " + p.chapter.no + ":</span> " + esc(x) + "</li>")).join("") + "</ul></details>" +
@@ -1721,7 +1744,7 @@ function showQr() {
 }
 
 /* helpers for kbat.js (the KBAT module lives in its own file; it reads these at call time) */
-window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, guruNoticeOk, guruLog, guruLead, JE, route: () => route(), get S() { return S; } };
+window.JEJAK = { L, esc, view, head, bindBack, save, ledger, today, tier, FREE_CLUES, cface, cikgu, toast, snd, fx, moodHead, chChips, bindChips, moodCh, PACKS, CARDS, learned, guruHealth, guruEndpoint, guruSession, guruNotice, guruNoticeOk, guruLog, guruLead, JE, shuffle, draftGet, draftSet, draftDel, noteDay, qOf, silapMark, svgI, viewBaca, modal, closeModal, setFlush: (fn) => { flushDraft = fn; }, route: () => route(), get S() { return S; } };
 
 /* A new version took over (new service worker): the screen still shows the old files. Offer a reload at once, and apply it
    by itself the next time the app comes back from the background, so an update never needs two or three openings. */
@@ -1746,11 +1769,11 @@ function route() {
   if ((location.hash || "#utama").slice(1) !== "guru") G.ctx = null;
   if (MOD && (location.hash || "#utama").slice(1) !== "hari-ini") MOD = null;
   const h = (location.hash || "#utama").slice(1);
-  $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === h || (h === "ibu-bapa" && a.dataset.r === "saya") || (["hari-ini", "baca", "jawab", "main", "kbat", "detektif"].includes(h) && a.dataset.r === "utama")));
+  $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === h || (h === "ibu-bapa" && a.dataset.r === "saya") || (["hari-ini", "baca", "jawab", "main", "kbat", "detektif", "uji"].includes(h) && a.dataset.r === "utama")));
   const q = buildModules().filter((m) => !m.done), bd = $("#badge"); bd.hidden = !q.length; bd.textContent = q.length;
   $("#appname").textContent = S.profile.appName || "JEJAK"; refreshChip();
   document.body.classList.toggle("in-chat", h === "guru");
-  if (h === "hari-ini") viewHari(); else if (h === "galeri") viewGaleri(); else if (h === "saya") viewSaya(); else if (h === "ibu-bapa") viewParent(); else if (h === "peta") viewPeta(); else if (h === "guru") viewGuru(); else if (h === "baca") viewBaca(); else if (h === "jawab") viewJawab(); else if (h === "main") viewMain(); else if (h === "kbat" && window.KBAT) window.KBAT.view(); else if (h === "detektif" && window.DETEKTIF) window.DETEKTIF.view(); else viewUtama();
+  if (h === "hari-ini") viewHari(); else if (h === "galeri") viewGaleri(); else if (h === "saya") viewSaya(); else if (h === "ibu-bapa") viewParent(); else if (h === "peta") viewPeta(); else if (h === "guru") viewGuru(); else if (h === "baca") viewBaca(); else if (h === "jawab") viewJawab(); else if (h === "main") viewMain(); else if (h === "kbat" && window.KBAT) window.KBAT.view(); else if (h === "detektif" && window.DETEKTIF) window.DETEKTIF.view(); else if (h === "uji" && window.UJI) window.UJI.view(); else viewUtama();
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 /* the app going to the background (home button, another tab, screen off) must not lose work: write the drawing draft and the state now */
