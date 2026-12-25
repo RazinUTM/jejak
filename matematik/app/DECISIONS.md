@@ -57,7 +57,7 @@ Decided by: Ahmad Razin Zainal Abidin (standing decision)
 Status: replaced for this project by A4 of 2026-12-21 (personal holder line, above). The standing line still
 applies to his other projects.
 
-## Proposed while building (decided by the author on 2026-12-21: P2 and P3 changed, the rest adopted; P18 proposed and decided the same day; P19 proposed on 2026-12-22, awaiting the author)
+## Proposed while building (decided by the author on 2026-12-21: P2 and P3 changed, the rest adopted; P18 proposed and decided the same day; P19 proposed on 2026-12-22 and decided on 2026-12-25)
 
 ### P1 Rules and numbers from the pack's v0.4 policies
 Proposal: the players take every rule and number from the pack (secured today = 3 first-try unhinted R2 answers
@@ -246,7 +246,7 @@ Proposal: how the avatar decisions are read, and one rule the author should deci
 - Tanya (D5), offline: notes, rules, slips and terms only, given the skill and family and never the item; nothing
   typed is kept or sent. In one-try work (Semak Asas and check items, reviews, relearning, Gaya SPM Kertas 1 and 2)
   Tanya opens once the item is answered.
-- To decide: in other work (practice, the ladder's Mula and Biasa) Tanya opens at any time, and a note or rule read
+- Rule, decided by the author: in other work (practice, the ladder's Mula and Biasa) Tanya opens at any time, and a note or rule read
   before the first attempt counts as help, as a hint does: that item does not count towards Dikuasai (the counted
   streak) or the Belajar dari silap badge. Opening the sheet without reading an answer does not count.
 Alternatives: (a) Tanya never counts as help (more use of Tanya; Dikuasai may then rest on answers the pupil read
@@ -255,6 +255,7 @@ but no help before trying).
 Rationale: the adopted rule B1 counts first-try answers without a hint; the family's rules and slips are help of
 the same kind, so the proposal keeps Dikuasai as evidence of answers made without help, while Tanya stays open for
 a pupil who wants it. Both alternatives are one-line changes in `js/murid.js` (`tanya`, `tqLockFor`).
-Status: proposed on 2026-12-22, awaits the author. Built as proposed on 22 Dec 2026 in `js/core/cikgu.js`,
+Status: decided by the author on 2026-12-25 (the proposal, option A on the decision card in the project thread, 00:56
+MYT), so the build stays as it is. Built on 22 Dec 2026 in `js/core/cikgu.js`,
 `js/core/tanya.js`, `js/murid.js` and `js/kelas.js`, with the pictures in `img/`. GURU-AI online is not part of it
 (E1: after the pilot trial, its own Worker entry).

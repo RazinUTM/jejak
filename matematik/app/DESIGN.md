@@ -87,7 +87,7 @@ the best three are shown, or Cikgu says nothing was found and suggests a Maths w
 the skill and family, never the item, so no number, hint, step or answer of the question on screen reaches it.
 In one-try work (Semak Asas and check items, reviews, relearning, Gaya SPM) Tanya opens once the item is answered;
 elsewhere it opens at any time, and a note read before the first attempt counts as help, as a hint does, so that
-item does not count towards Dikuasai (P19, for the author to decide).
+item does not count towards Dikuasai (P19, decided by the author on 25 Dec 2026).
 
 Badges (the author's decision B3, option A; P18): thirteen, for evidence of learning only, each earned once with
 its date and kept when a skill later falls back. Asas sedia: every prerequisite check done, right at once or after
