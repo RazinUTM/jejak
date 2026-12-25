@@ -10,7 +10,7 @@ Lembaga Peperiksaan.
 ## Content
 
 The notes, slides, worked examples, exercises and the questions their generators produce, the task
-texts of the Explorers, the glossary, the guide's script and the figures in this folder are licensed,
+texts of the Explorers, the glossary, the guide's script, the figures and the brief `BRIEF_T4B02.md` in this folder are licensed,
 except where stated otherwise, under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
 International licence (CC BY-NC-SA 4.0): <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
 

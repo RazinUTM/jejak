@@ -1,5 +1,11 @@
 # JEJAK Matematik
 
+> **Archived, 25 Dec 2026.** This branch is the archive of the tabbed JEJAK Matematik site. On `main` the
+> tabbed pages were replaced by the Kelas and Murid players (the owner's decision A2 of 21 Dec 2026,
+> recorded in `matematik/app/DECISIONS.md` on `main`), so this branch will not be merged: a merge would undo
+> A2. Form 4 Chapter 2 (Number Bases) goes to the players as a brief, [`BRIEF_T4B02.md`](BRIEF_T4B02.md),
+> whose numbers are checked by `src/tests/brief_t4b02_numbers.cjs`.
+
 A bilingual (Bahasa Melayu and English) web app for teaching and learning KSSM Mathematics (SPM 1449),
 Form 4 and Form 5. Static pages, no login, no pupil data, nothing loaded from another site.
 
@@ -75,10 +81,15 @@ node src/tests/test_generators.js
 node src/tests/check_pages.cjs
 ```
 
+```bash
+node src/tests/brief_t4b02_numbers.cjs
+```
+
 | Test | Result on 23 Dec 2026 | What it covers |
 | --- | --- | --- |
 | `test_generators.js` | pass, 5,389,000 assertions | 3,000 seeds for each of the 16 exercises (eight per chapter): reference answers satisfy the question, wrong answers are rejected, both languages are well formed, frozen seeds give frozen questions; for Chapter 2 the keys are checked against JavaScript's own base conversion, and each question is read back from its text (its numbers and base, no answer shown in a question or hint) |
 | `check_pages.cjs` | pass, 787 checks | both chapter pages, the home page and both Explorers at 1440 px and 390 px, light and dark, BM and EN: no page error, no request to another site, no sideways overflow, buttons 30 × 30, figures named in the page's language, narrow figures on a phone; then one walk through each chapter: progress, the set code, every exercise, the worksheet, the Explorer's tasks, the guide, text size, search and routes, and for Chapter 2 the numerals typed in every accepted and refused form; storage blocked; opened from a file |
+| `brief_t4b02_numbers.cjs` | pass on 25 Dec 2026, 2,314 checks | every number that `BRIEF_T4B02.md` states: counts, rates over seeded draws of the Chapter 2 generators, worked values, and the archive lines it cites, read at commit 1dbbf01 through git (so it needs a clone with that history; about 3.5 minutes) |
 
 Not tested: Safari and Firefox, a real phone, a real projector, printing on paper, a screen reader, and
 whether a question is pitched right for SPM.

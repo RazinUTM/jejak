@@ -1,6 +1,10 @@
 # Design · JEJAK Matematik
 
-> Drafted by AI from the author's description (the handover note of 7 Dec 2026 and his answers of the
+> **Archived, 25 Dec 2026.** This file describes the tabbed site of this archive branch. On `main` the site
+> is the Kelas and Murid players (decision A2 of 21 Dec 2026); Form 4 Chapter 2 goes to them as a brief,
+> [`BRIEF_T4B02.md`](BRIEF_T4B02.md).
+
+> Drafted by AI from the author's description (the handover note of 7 Dec 2026 and the author's answers of the
 > same day) - reviewed and amended by: ___ on ___
 >
 > Until that line is filled in, read this file as a proposal. Where it describes what was built, it was
