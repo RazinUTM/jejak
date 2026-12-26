@@ -2,12 +2,12 @@
 
 Pack t4b02 · schema mspm.pack/0.4 · PROPOSAL, not yet reviewed by the author
 
-- **Date.** 25 Dec 2026.
+- **Date.** 25 Dec 2026; Q1 and Q2 decided by the owner on 26 Dec 2026 (§2).
 - **Drafted by** an AI assistant, from the archive branch claude/intelligent-davinci-iby6yc at commit 1dbbf01 and the players on main at commit 1819cbd.
 - **Status.** A proposal. The K/N/P marks are unverified until an experienced SPM teacher checks them. The TP levels are suggested, unverified. The Malay is not checked against PRPM and not yet read by a person.
 - **Where it lives.** On the archive branch, as matematik/BRIEF_T4B02.md, with its numbers script at matematik/src/tests/brief_t4b02_numbers.cjs (§10). The branch is kept as the source of record and will not be merged into main (§11.6).
 - **Who reads what.** The owner: §1 and §2. The content thread: §3 to §6, §8, §9 and Appendix A. The engine work: §7 and §10. Everyone: §11.
-- **Paths.** "ARC <path>:<lines>" is the archive branch at 1dbbf01, with the path relative to matematik/. "APP <path>:<lines>" is main at 1819cbd, with the path relative to matematik/app/, so APP ../README.md is matematik/README.md on main. A path alone means the whole file. A line number without a file, such as ":223", is in the file last cited; §7.7's table, §9 and Appendix A name their own default file. Line numbers are those of the commit named. On the archive branch four records changed after 1dbbf01 (README.md, DESIGN.md, DECISIONS.md and AI_USAGE.md, for the archive banner and the rows of 25 Dec 2026), so read ARC lines at that commit, with `git show 1dbbf01:matematik/<path>` or at github.com/RazinUTM/jejak/blob/1dbbf01/matematik/<path>, and APP lines at 1819cbd.
+- **Paths.** "ARC <path>:<lines>" is the archive branch at 1dbbf01, with the path relative to matematik/. "APP <path>:<lines>" is main at 1819cbd, with the path relative to matematik/app/, so APP ../README.md is matematik/README.md on main. A path alone means the whole file. A line number without a file, such as ":223", is in the file last cited; §7.7's table, §9 and Appendix A name their own default file. Line numbers are those of the commit named. On the archive branch five records changed after 1dbbf01 (README.md, DESIGN.md, DECISIONS.md, AI_USAGE.md and LICENSE.md, for the archive banner, the brief's licence and the rows of 25 and 26 Dec 2026), so read ARC lines at that commit, with `git show 1dbbf01:matematik/<path>` or at github.com/RazinUTM/jejak/blob/1dbbf01/matematik/<path>, and APP lines at 1819cbd. Main reached 7dd3eb2 on 25 Dec 2026, recording P19 as decided. Under matematik/app/ only four records changed (AI_USAGE.md, DECISIONS.md, DESIGN.md and RELEASE_CHECK.md), so every cited code line reads the same at 7dd3eb2 and no claim of this brief changes; there, the cited lines of AI_USAGE.md sit one line lower, and the Records row, APP RELEASE_CHECK.md:23, gives P19 as decided.
 - **Ids.** Q1 to Q13 are the owner's questions (§2). G1 to G25 and N1 to N5 are engine gaps and new needs (§7.2); in a mark scheme, K1, N1 and P1 are SPM marks. A1 to A5, B3 to B5 and P17 are the players' decision and proposal ids (APP DECISIONS.md); B1 to B8 on their own are the archive generators (ARC shared/generators/t4b02.js). Pack ids drop the prefix t4b02. where it is clear: skills s01 to s13, families f01a to f13, misconceptions m01 to m27, principles p01 to p25 and Explorer tasks x1 to x6; k1[0] is the first Kenal screen of card k1, and L1 to L7 are the lessons. R0, R1, R2, R3a and R3b are the rungs Contoh, Mula, Biasa, Gaya SPM Kertas 1 and Gaya SPM Kertas 2.
 
 ## Contents
@@ -33,9 +33,9 @@ Pack t4b02 · schema mspm.pack/0.4 · PROPOSAL, not yet reviewed by the author
 
 **What the pack holds.** t4b02 covers content standard 2.1 and its four learning standards, 2.1.1 to 2.1.4, in 4 cards and 7 lessons of 40 minutes, 280 minutes in all (§3, §4.1). It has 13 skills, 3 of them choice skills, and 18 item families: 16 reach Gaya SPM Kertas 1 (R3a), 6 have a Kertas 2 multi-part rung (R3b), and 11 answer with a numeral, in 15 slots (§5). The cards carry 16 Kenal screens (5, 5, 2 and 4) and 4 hooks; the pack adds 25 principles with 11 Kenapa? prompts, 27 misconceptions (§6) and 17 glossary terms. A lesson holds 23 to 26 items. Six prerequisite checks serve it: two reused from Forms 1 and 2, and four new, three from primary school and one from Form 3 (§4.10). The archive's six Explorer tasks are parked, each with a Kelas alternative, until the players have a Chapter 2 Explorer (G15; §4.14).
 
-**Decisions that block work** (§2). Q1 and Q2 come first: nothing is carried from the archive before both are settled.
-- Q1, timing: author now; build the engine work on a branch and merge it after the Chapter 1 trial.
-- Q2, holder line: the personal line (A4) on carried material, once its basis sentence is recorded; the legal call is the owner's.
+**Decisions that block work** (§2). Q1 and Q2 came first; the owner decided both on 26 Dec 2026, as recommended. Under Q2's answer nothing carried from the archive, this brief's strings included, is committed to main before A4's basis sentence is recorded.
+- Q1, timing (decided): author now; build the engine work on a branch and merge it after the Chapter 1 trial.
+- Q2, holder line (decided): the personal line (A4) on carried material, once its basis sentence is recorded; that sentence, still "(to be added)" (APP DECISIONS.md:16-20), is the owner's legal call.
 - Q3, a digit not less than the base: refuse it before marking, after the distractor match, without using the attempt.
 - Q4, spoken numerals: digit by digit, then the base in words.
 - Q5, answers over six digits: raise the cap for numeral slots (G7).
@@ -49,9 +49,9 @@ Pack t4b02 · schema mspm.pack/0.4 · PROPOSAL, not yet reviewed by the author
 - Q13, the TP6 idea: an extension question for k3.
 
 **Order of work.**
-1. The owner answers Q1 to Q13 (§2), Q1 and Q2 first.
-2. The content writer writes t4-b02/pack.json and families.js in the project's content-design folder, outside the players (APP README.md:5-7), from §3 to §6 with §8, §9 and Appendix A. Authoring touches no player file.
-3. The engine builder does the Must work on a branch: G1 with G2, G3, G4, G17 and G19; then G6 with G10 and G11; then G5 and G7 (§7.1). No archive code is copied before Q2 is answered (G23).
+1. The owner answers Q1 to Q13 (§2), Q1 and Q2 first. Both were answered on 26 Dec 2026; Q2's answer waits on A4's basis sentence.
+2. The content writer writes t4-b02/pack.json and families.js in the project's content-design folder, outside the players (APP README.md:5-7), from §3 to §6 with §8, §9 and Appendix A. Authoring touches no player file. Text carried from the archive, this brief's strings included, reaches main only once A4's basis sentence is recorded (Q2, §11.2).
+3. The engine builder does the Must work on a branch: G1 with G2, G3, G4, G17 and G19; then G6 with G10 and G11; then G5 and G7 (§7.1). No archive code is copied before A4's basis sentence is recorded (Q2, G23).
 4. Tests: the players' tests with per-chapter constants (§7.7), the checks no players' test makes, and this brief's numbers script (§8.11, §10).
 5. The author reviews the pack and the branch (A3); the branch merges after the Chapter 1 trial (Q1).
 6. An experienced SPM teacher checks the K/N/P marks and the TP levels, which stay "unverified" until then (§11.5).
@@ -66,18 +66,18 @@ Pack t4b02 · schema mspm.pack/0.4 · PROPOSAL, not yet reviewed by the author
 | C. Kelas only at first, led by the teacher; no Murid until G6 | Medium, as a stopgap | A teacher wants Chapter 2 on the projector early: Kelas takes no typed answer (APP README.md:11), so it needs G1, and G6 matters less | The trial is still running, since G1 changes code the trial uses (APP js/core/items.js:41); or pupils are to practise on their phones |
 | D. Wait for the Chapter 1 trial before any Chapter 2 work | Low | The trial may change the players so much that Chapter 2 work would be redone | Chapter 2 should follow soon after the trial: nothing is ready when it ends (Q1) |
 
-**Recommended approach.** Option A, which is Q1's option (a). Authoring touches no player file, so the pack and its families can be written now. The engine work stays on a branch, so the Chapter 1 trial runs on unchanged code: the players take the first chapter pack as the chapter (APP js/core/items.js:41), and G1 changes that shared code. The archive built Chapter 2 before its trial and recorded the cost: every shell change the trial makes must be applied to both chapters (ARC DECISIONS.md:46). G1 and G6 unblock all seven lessons. G5 and G7 then remove the two fallbacks that cost most: L1's missing ulang step (§4.10) and the six-digit cap on six families (§7.1). Figures improve every card but block none, and an Explorer is a separate program (Q6).
+**Recommended approach.** Option A, which is Q1's option (a). Authoring touches no player file, so the pack and its families can be written now. The engine work stays on a branch, so the Chapter 1 trial runs on unchanged code: the players take the first chapter pack as the chapter (APP js/core/items.js:41), and G1 changes that shared code. The archive built Chapter 2 before its trial and recorded the cost: every shell change the trial makes must be applied to both chapters (ARC DECISIONS.md:46). G1 and G6 unblock all seven lessons. G5 and G7 then remove the two fallbacks that cost most: L1's missing ulang step (§4.10) and the six-digit cap on six families (§7.1). Figures improve every card but block none, and an Explorer is a separate program (Q6). The owner chose this option on 26 Dec 2026.
 
 **What this brief does not do.** It holds no pack file: t4-b02/pack.json and families.js are still to be written from it. Its K/N/P marks and TP levels are not verified. Its Malay is not checked against PRPM and not yet read by a person (§9). Nothing in it is merged into main: it stays on the archive branch with its numbers script (§10, §11.6).
 
 ## 2. Owner decisions needed
 
-Q1 and Q2 come first: nothing is carried from the archive before both are settled. Q3 to Q5 shape typed answers. The brief follows the recommendations.
+Q1 and Q2 came first, and the owner decided both on 26 Dec 2026, as recommended: under Q2's answer nothing carried from the archive, this brief's strings included, is committed to main before A4's basis sentence is recorded. Q3 to Q5 shape typed answers. The brief follows the recommendations; Q3 to Q13 are still open.
 
 | Q | Decision needed | Recommended | Blocks | If the owner chooses otherwise |
 | --- | --- | --- | --- | --- |
-| Q1 | When work starts | Author now; engine branch merged after the Chapter 1 trial | §4 to §7 | §7 merge order |
-| Q2 | Holder line on archive material | Personal line (A4), after its basis sentence | carried files (§11) | §5, §6, Appendix A, §11 |
+| Q1 | When work starts | Author now; engine branch merged after the Chapter 1 trial. **Decided** 26 Dec 2026 | §4 to §7 | §7 merge order |
+| Q2 | Holder line on archive material | Personal line (A4), after its basis sentence. **Decided** 26 Dec 2026 | carried files (§11) | §5, §6, Appendix A, §11 |
 | Q3 | Digit not less than the base | Refuse before marking, after the distractor match; attempt not used | numeral slot (§7), m01 (§6) | §7, §6 m01 |
 | Q4 | Spoken numerals | Digit by digit, then the base in words | speech (§7) | §7, §9 |
 | Q5 | Answers over six digits | Raise the cap for numeral slots | G7 (§7), draws (§5) | §5 keeps capped draws |
@@ -98,7 +98,7 @@ Q1 and Q2 come first: nothing is carried from the archive before both are settle
 
 **Options.** (a) Author now; build G1 and G6, then G5 and G7, on a branch; merge after the trial, which runs on unchanged code. (b) Merge as built: the trial runs on shared code changed for another chapter (APP js/core/items.js:41). (c) Wait: nothing is ready when it ends.
 
-**Recommendation.** (a). Authoring touches no player file.
+**Recommendation.** (a). Authoring touches no player file. **Decided** by the owner on 26 Dec 2026: (a).
 
 **Otherwise.** (b): each merge in §7 waits for the Chapter 1 tests. (c): only §5 and §6 are drafted.
 
@@ -110,7 +110,7 @@ Q1 and Q2 come first: nothing is carried from the archive before both are settle
 
 **Options.** (a) Carry with the personal line once A4's basis sentence is recorded; provenance names branch claude/intelligent-davinci-iby6yc, commit 1dbbf01. (b) Re-author from this brief, copying no archive file or sentence. (c) Keep the joint line on carried files: two holder lines in one pack.
 
-**Recommendation.** (a), after the basis sentence. The legal call is the owner's: if the work was made in the course of the author's employment at UTM, Copyright Act 1987 s.26(2) applies whatever is chosen.
+**Recommendation.** (a), after the basis sentence. The legal call is the owner's: if the work was made in the course of the author's employment at UTM, Copyright Act 1987 s.26(2) applies whatever is chosen. **Decided** by the owner on 26 Dec 2026: (a). The basis sentence is still to be recorded (APP DECISIONS.md:16-20), and the players' release check recommends a written query to ICC before a public release (APP RELEASE_CHECK.md:25).
 
 **Otherwise.** (b): §5, §6 and Appendix A become specifications; §11 drops the provenance line. (c): §11 adds the joint line.
 
@@ -269,7 +269,7 @@ The ids are those of APP DECISIONS.md; its B3 to B5 are decisions, not the archi
 
 - A1: code by pull request to matematik/app/ (APP DECISIONS.md:14-15), engine work included.
 - A3: the author reviews first (APP DECISIONS.md:34), with §8.
-- A4: personal holder line (APP DECISIONS.md:16-20); Q2 covers archive material.
+- A4: personal holder line (APP DECISIONS.md:16-20); Q2 covers archive material: the A4 line, once its basis sentence is recorded (decided 26 Dec 2026).
 - A5: content CC BY-NC-SA 4.0, code MIT, family files content (APP DECISIONS.md:21-25; §11).
 - B3: XP with badges (APP DECISIONS.md:26-27); Chapter 2 adds badges (§7).
 - B4: "Dikuasai" and "Mahir" (APP DECISIONS.md:28).
@@ -391,7 +391,7 @@ The players read only the first chapter pack's policy (APP js/core/items.js:41-4
 | Key | t4b02 value |
 |---|---|
 | items | as t4b01 |
-| copyright | "Copyright (c) 2026 Ahmad Razin Zainal Abidin" (A4, APP DECISIONS.md:16-20), **pending Q2**: the archive files carry the joint line with Universiti Teknologi Malaysia (ARC LICENSE.md:3; ARC shared/generators/t4b02.js:2), which A4 replaced here (APP DECISIONS.md:54-58). |
+| copyright | "Copyright (c) 2026 Ahmad Razin Zainal Abidin" (A4, APP DECISIONS.md:16-20), **pending A4's basis sentence** (Q2, decided 26 Dec 2026): the archive files carry the joint line with Universiti Teknologi Malaysia (ARC LICENSE.md:3; ARC shared/generators/t4b02.js:2), which A4 replaced here (APP DECISIONS.md:54-58). |
 | licence | content and code as t4b01 (A5, APP DECISIONS.md:21-25); item_wording "CC BY-NC-SA 4.0: t4-b02/families.js and prereq/families.js hold the wording and are content; lib/ is MIT", without t4b01's tools/make_packs.py, which the players' tools/ lacks (§11.3) |
 | review | "the author reviews the content first (A3); examiner conventions (marks, the paper layout), the TP levels and the misconceptions seen in scripts still need an SPM teacher", t4b01's, with the TP added and calculator answers left out (APP content/packs.js:6; A3: APP DECISIONS.md:34) |
 | kenal_screens | "adapted from the archive's Chapter 2 notes (same author)" |
@@ -2409,7 +2409,7 @@ Each row gives what is wrong today, the change, the tests and what needs it. "Al
 | G11 | f.equal is used in F.check and in F.define's distractor test (APP content/lib/familylib.js:103, :258-268). checkSlots, which marks parts and steps, compares through eqVal (APP content/lib/familylib.js:240-256) at six Murid sites (APP js/murid.js:1076, :1123, :1233, :1386, :1517, :1551). | The numeral comparison goes into eqVal, chosen by slot type, so that F.check, checkSlots and its unordered branch agree. | 0430 for 430 in base five is right in F.check and in checkSlots, and so at all eight Murid sites (with APP js/murid.js:1189, :1419). | the numeral families; with G6 |
 | G17 | Shared policy holds t4b01 ids: variants.unfinished.not_for and .misconception (t4b01.m38) and ladder.paper2.multi_part (APP js/core/items.js:115; APP js/kelas.js:531; APP tests/unit.test.cjs:379-384). CT.P is the first chapter's (APP js/core/items.js:43-46). | Nothing beyond G1's per-chapter CT.P; t4b02's own lists then apply (§4.2). With a narrower G1, the R3b items of f03, f06, f10c, f11a, f11b and f13 would come as one part. | APP tests/unit.test.cjs:379 reads the chapter's CT.P. | f03, f06, f10c, f11a, f11b, f13 |
 | G19 | APP tests/unit.test.cjs holds t4b01 constants (§7.7). | One table of constants per chapter; the suite runs per chapter. | §7.7 | all |
-| G23 | The archive code carries the joint holder line (ARC shared/course.js:1-2; ARC shared/generators/t4b02.js:1-2; ARC src/labs/bases.html:6). The players' code carries the personal line (APP content/lib/familylib.js:1-2; APP js/core/tex.js:1-2). | Until Q2 is answered, build from §7.3 to §7.5 and copy no archive code into APP. | none | the numeral slot, figures and Explorer |
+| G23 | The archive code carries the joint holder line (ARC shared/course.js:1-2; ARC shared/generators/t4b02.js:1-2; ARC src/labs/bases.html:6). The players' code carries the personal line (APP content/lib/familylib.js:1-2; APP js/core/tex.js:1-2). | Until A4's basis sentence is recorded (Q2), build from §7.3 to §7.5 and copy no archive code into APP. | none | the numeral slot, figures and Explorer |
 
 **Should: quality or accessibility**
 
@@ -2488,7 +2488,7 @@ The family's answer and every distractor value are digit strings in the slot's b
 - The aria-label holds the base and the digits.
 - APP tests/auto.js makes a wrong numeral by changing the last digit to another digit below the base. Today it adds 97 (APP tests/auto.js:58-59), which the refusal blocks. It clears a box with max Backspaces, not 9 (APP tests/auto.js:43).
 
-**Copying (G23, Q2).** The archive's reader and checkNum carry the joint holder line (ARC shared/course.js:1-2; ARC src/labs/bases.html:6). Build the slot from this specification, and copy no archive code until Q2 is answered. The four messages are archive text, which Q2 also covers (§11).
+**Copying (G23, Q2).** The archive's reader and checkNum carry the joint holder line (ARC shared/course.js:1-2; ARC src/labs/bases.html:6). Build the slot from this specification, and copy no archive code until A4's basis sentence is recorded (Q2). The four messages are archive text, which Q2 also covers (§11).
 
 ### 7.4 TeX and speech (G12, G13, N4)
 
@@ -2726,7 +2726,7 @@ The review found 89 problems: 84 fixed, 2 rejected, 1 kept by decision, 2 fixed 
 
 - [ ] Copy nothing from a KPM textbook or an SPM or trial paper (§11.5; ARC src/tools/content_t4b02.py:5-7).
 - [ ] Open t4-b02/families.js with the SPDX id `CC-BY-NC-SA-4.0`, the holder line and the licence sentence, as APP content/t4-b01/families.js:1-4 does; the build refuses a file without a known SPDX id (APP tools/build.cjs:52-56).
-- [ ] Carry archive wording or code to main only after Q2 (§11.2).
+- [ ] Carry archive wording or code to main only after A4's basis sentence is recorded (Q2, §11.2).
 - [ ] Name no AI model in a file; the commit trailer does (ARC DECISIONS.md:34; §11.4).
 
 ### 8.11 Checks before the pack goes to the author
@@ -2837,7 +2837,7 @@ It uses Node's built-in modules only and runs in nine parts, one per block of se
 
 ## 11. Licence, holder line, provenance and records
 
-Weakest point: the holder line of anything carried from the archive is open (Q2). The archive names the author and Universiti Teknologi Malaysia; the players name the author alone (A4), whose basis (work made outside the author's UTM duties?) is "(to be added)" (APP DECISIONS.md:16-20).
+Weakest point: the holder line of anything carried from the archive rests on a sentence not yet written. Q2 was decided on 26 Dec 2026: carried files take the A4 line once its basis is recorded. The archive names the author and Universiti Teknologi Malaysia; the players name the author alone (A4), whose basis (work made outside the author's UTM duties?) is "(to be added)" (APP DECISIONS.md:16-20).
 
 ### 11.1 Licence (A5) and how the build records it
 
@@ -2860,13 +2860,13 @@ For t4b02 the build needs engine work (G2, §7): its copied files and chapter pa
 | Basis | the owner's standing rule for work made in the course of employment, Copyright Act 1987 s.26(2) (ARC DECISIONS.md:14) | A4 replaces the standing line for this project (APP DECISIONS.md:54-58); basis sentence to come (APP RELEASE_CHECK.md:25) |
 | Credit | "JEJAK Matematik, Ahmad Razin Zainal Abidin, Universiti Teknologi Malaysia" (ARC LICENSE.md:17-19) | "JEJAK Matematik SPM, Ahmad Razin Zainal Abidin" (APP content/LICENSE.md:10) |
 
-Waiting on Q2: archive wording in pack strings (Appendix A), archive code in the engine such as the numeral reader (ARC shared/course.js:373-420; G23), and the provenance sentence on the carry-over. Commit none of it to main before the owner answers.
+Waiting on A4's basis sentence (Q2, decided 26 Dec 2026): archive wording in pack strings (Appendix A); the strings this brief writes (§4 to §6), since the brief is an archive file under this branch's LICENSE.md; archive code in the engine such as the numeral reader (ARC shared/course.js:373-420; G23); and the provenance sentence on the carry-over. Drafts in content-design/ may be written now, since it is kept outside the players (APP README.md:5-7); commit none of it to main before the sentence is recorded.
 
 ### 11.3 Provenance of t4b02
 
 t4b01's provenance holds items, copyright, licence (content, code, item_wording, decided), review, kenal_screens, evidence and ai_use (APP content/packs.js:6); the build reads only copyright and the licence names (APP tools/build.cjs:39-41). §4.2 gives the t4b02 values, which should:
 
-- carry the A4 line and the A5 licences, or what Q2 decides;
+- carry the A4 line and the A5 licences (Q2);
 - say, as t4b01's items does, that every item is generated and none is copied from a textbook or an SPM paper;
 - name the source: the archive branch at 1dbbf01 and the files used;
 - say where each named file lives: t4b01's item_wording names tools/make_packs.py, which the repository lacks (the players' tools/ holds build.cjs and icons.cjs; the pack source is outside, APP README.md:5-7);
@@ -2877,7 +2877,7 @@ t4b01's provenance holds items, copyright, licence (content, code, item_wording,
 
 | File (APP unless named) | Update when the pack lands |
 | --- | --- |
-| DECISIONS.md | each answer to Q1 to Q13 as a "Decided by the author" entry with date and source (form of :7-35); readings made while building as "Proposed while building", with a Status line (:3-5) |
+| DECISIONS.md | each answer to Q1 to Q13 as a "Decided by the author" entry with date and source (form of :7-35), first Q1 and Q2, answered on 26 Dec 2026; readings made while building as "Proposed while building", with a Status line (:3-5) |
 | AI_USAGE.md | a row per new or changed component (:28-47); human verification (:16-20); "Last updated" (:22-26) |
 | README.md | title and scope, "pilot, Form 4 Chapter 1" (:1-7); test results (:71-73); layout table (:100-121); the licence paragraph naming the family files (:160-164) |
 | RELEASE_CHECK.md, THIRD_PARTY_LICENSES.md, CITATION.cff | re-run the gates (RELEASE_CHECK.md:15-27); the content row of family files (THIRD_PARTY_LICENSES.md:13); the title (CITATION.cff:4) |
@@ -2955,7 +2955,7 @@ In the worktree's matematik/: `node src/tests/test_generators.js` and `node src/
 
 ## Appendix A. Archive wording to reuse
 
-Every item was reviewed with the rest of Chapter 2: 89 findings, of which 84 were fixed, 2 rejected, 1 kept by decision and 2 fixed in part (ARC DECISIONS.md:47). The fixes are in commit 958ab72. The Malay is still unchecked against PRPM and unread by a person (§9). The table points to the text and does not copy it; reused text follows §9 and carries the holder line of Q2 (§11). Lines are in ARC src/tools/content_t4b02.py unless a file is named.
+Every item was reviewed with the rest of Chapter 2: 89 findings, of which 84 were fixed, 2 rejected, 1 kept by decision and 2 fixed in part (ARC DECISIONS.md:47). The fixes are in commit 958ab72. The Malay is still unchecked against PRPM and unread by a person (§9). The table points to the text and does not copy it; reused text follows §9 and carries the holder line Q2 decided: the A4 line, once its basis sentence is recorded (§11.2). Lines are in ARC src/tools/content_t4b02.py unless a file is named.
 
 | Item | Lines | What the review changed | Where it goes |
 | --- | --- | --- | --- |
